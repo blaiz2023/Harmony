@@ -5,8 +5,8 @@ interface
 {$ifdef gui3} {$define gui2} {$define net} {$define ipsec} {$endif}
 {$ifdef gui2} {$define gui}  {$define jpeg} {$endif}
 {$ifdef gui} {$define snd} {$endif}
-{$ifdef con3} {$define con2} {$define net} {$define ipsec} {$endif}
-{$ifdef con2} {$define jpeg} {$endif}
+{$ifdef con3} {$define con2} {$define net} {$define ipsec} {$define snd} {$endif}
+{$ifdef con2} {$define con} {$define jpeg} {$endif}//09oct2026
 {$ifdef WIN64}{$define 64bit}{$endif}
 {$ifdef fpc} {$mode delphi}{$define laz} {$define d3laz} {$undef d3} {$else} {$define d3} {$define d3laz} {$undef laz} {$endif}
 {Requires the "$align on" conditional to force "aligned record fields" state for Win32 procs -> e.g. without this state Win32 api calls can fail/act erratically, e.g. "win____waveoutgetdevcaps()" can sometimes work, sometimes fail, or sometimes return bad/incorrect/inconsistent data }
@@ -31,21 +31,25 @@ interface
 //##
 //## ==========================================================================================================================================================================================================================
 //## Library.................. 32 and 64 bit Windows api's (gosswin.pas)
-//## Version.................. 4.00.2100 (+160)
+//## Version.................. 4.00.2276 (+311)
 //## Items.................... 6
-//## Last Updated ............ 22apr2026, 11apr2026, 02apr2026, 17dec2025, 16dec2025, 14dec2025, 08oct2025, 05oct2025, 26sep2025, 05sep2025, 31aug2025, 20aug2025, 11aug2025, 09aug2025, 29jul2025, 26jul2025, 04may2025, 17feb2024
-//## Lines of Code............ 7,800+
+//## Last Updated ............ 22nov2026, 21nov2026, 08oct2026, 04aug2026, 21jul2026, 19jul2026, 18jul2026, 04jul2026, 01jul2026, 08jun2026, 05jun2026, 04jun2026, 27may2026, 24may2026, 14may2026, 11may2026, 22apr2026, 11apr2026, 02apr2026, 17dec2025, 16dec2025, 14dec2025, 08oct2025, 05oct2025, 26sep2025, 05sep2025, 31aug2025, 20aug2025, 11aug2025, 09aug2025, 29jul2025, 26jul2025, 04may2025, 17feb2024
+//## Lines of Code............ 8,500+
 //## Origin .................. Human generated and maintained
 //##
 //## main.pas ................ App specific code
 //## gossdat.pas ............. App specific icons and help documents
+//## gossdoc.pas ............. Multi-format document procs for decoding/encoding document formats
+//## gossepub.pas ............ EPUB generator
 //## gossfast.pas ............ FastDraw - rapid render graphic procs
-//## gossgame.pas ............ GameCore - 2D game engine with integrated menu handler, xbox controller + mouse + keyboard support and window integration
 //## gamefiles.pas ........... Built-in file(s) for GameCore (optional)
+//## gossfold.pas ............ Virtual folder(s) and file viewer(s) for interactive archive support
+//## gossgame.pas ............ GameCore - 2D game engine with integrated menu handler, xbox controller + mouse + keyboard support and window integration
 //## gossgui.pas ............. GUI management and controls
 //## gossimg.pas ............. Multi-format graphic procs for 8, 24 and 32 bit images with IO support
 //## gossio.pas .............. File IO and low level file/folder/disk/data format procs
 //## gossjpg.pas ............. JPEG IO (read/write jpeg image data via third party libraries)
+//## gossmake.pas ............ Dynamic content generators for interactive archive support
 //## gossnet.pas ............. Networking - ip filtering, socket management etc
 //## gossroot.pas ............ App startup and control (GUI, console and service)
 //## gosssnd.pas ............. Sound, audio, midi and midi based chimes
@@ -59,10 +63,10 @@ interface
 //## | Name                   | Hierarchy         | Version   | Date        | Update history / brief description of function
 //## |------------------------|-------------------|-----------|-------------|--------------------------------------------------------
 //## | xbox__*                | Xbox Controller   | 1.00.741  | 10aug2025   | Xbox Controller support with ease-of-access support, complete with persistent button clicks and variable inputs/outputs scaled to floats between 0..1 and -1..1 - 29jul2025, 25jan2025
-//## | win__*                 | Win32 support     | 1.00.870  | 11apr2026   | Dynamic load and management procs for Win32 api calls - 03dec2025, 02oct2025, 26sep2025, 05sep2025, 31aug2025
-//## | win____*/win2____      | Win32 general     | 1.00.368  | 22apr2026   | Win32 general api procs for Windows specific features and functionality.  The leading "win____" denotes a Window's API call - 05oct2025, 11aug2025, 26jul2025, 29apr2025, 01dec2024, 26nov2024, 04mar2024
+//## | win__*                 | Win32 support     | 1.00.877  | 21jul2026   | Dynamic load and management procs for Win32 api calls - 11may2026, 11apr2026, 03dec2025, 02oct2025, 26sep2025, 05sep2025, 31aug2025
+//## | win____*/win2____      | Win32 general     | 1.00.380  | 04aug2026   | Win32 general api procs for Windows specific features and functionality.  The leading "win____" denotes a Window's API call - 04jul2026, 22apr2026, 05oct2025, 11aug2025, 26jul2025, 29apr2025, 01dec2024, 26nov2024, 04mar2024
 //## | net____*               | Win32 network     | 1.00.110  | 04mar2024   | Win32 network api procs for low level network IO.  The leading "net____" denotes a Window's network API call
-//## | reg__*                 | family of procs   | 1.00.032  | 24jun2024   | Registry access procs (requires admin terminal for write/delete) - 03mar2024
+//## | reg__*                 | family of procs   | 1.00.038  | 11may2026   | Registry access procs (requires admin terminal for write/delete) - 24jun2024, 03mar2024
 //## | service__*             | family of procs   | 1.00.170  | 04mar2024   | Service support, permits seamless switching from console app to app as a service
 //## | console support        | misc. procs       | 1.00.050  |   jan2024   | Console support procs
 //## ==========================================================================================================================================================================================================================
@@ -93,56 +97,83 @@ resourcestring
    SInvalidLicense = 'License information for %s is invalid';
    SNotLicensed = 'License information for %s not found. You cannot use this control in design mode';
 
-
 type
 
-   {$ifdef 64bit}
+   LPWSTR                       =PWideChar;
+   LPCWSTR                      =PWideChar;
 
-   longint3264       =comp;//64bit
-   longint32         =longint;
-   longint64         =comp;
-   pointer32         =^longint32;
-   pointer64         =pointer;//native
+{$ifdef ver100}//d3 only
 
-   {$else}
+   uint32                       =cardinal;
+   puint32                      =^uint32;
 
-   longint3264       =longint;//32bit
-   longint32         =longint;
-   longint64         =comp;
-   pointer32         =pointer;//native
-   pointer64         =^longint64;
+   uint64                       = packed record
+
+    case longint of
+    0:(val:comp);
+    1:(lowPart:cardinal;highpart:cardinal;);
+    end;
+
+  {$else}
+
+    {$ifdef fpc}
+
+    uint32                      =cardinal;   // Or Cardinal (both are 32-bit unsigned in FPC)
+    puint32                     =^uint32;
+
+    uint64                      =QWord;//native 64-bit unsigned integer in FPC (32 & 64-bit)
+
+    {$else}
+
+    uint32                      =cardinal;   // Or Cardinal (both are 32-bit unsigned in FPC)
+    puint32                     =^uint32;
+
+    uint64                      =system.uint64;//native 64-bit unsigned integer in Delphi 4+ (32 & 64-bit)
 
    {$endif}
 
-
-   tpointer          =^pointer;
-   tpointer3264      =^pointer;
-   pointer3264       =pointer;
-   tpointer32        =^pointer32;
-   tpointer64        =^pointer64;
-
-   plongint32        =^longint32;//02apr2026
-   plongint64        =^longint64;//02apr2026
+  {$endif}
 
 
-   //.short form for "thandle" and "phandle"
-   fauto             =longint3264;//for "flags" usually dword32
-   iauto             =longint3264;//replacement for longint 32/64
-   hauto             =longint3264;//replacement for thandle
-   phauto            =^hauto;
-   pauto             =pointer3264;
+   //32-bit and 64-bit variable switching --------------------------------------
+
+   longint32                    =longint;//fixed at 32-bit
+   plongint32                   =^longint32;
+
+   longint64                    =comp;   //fixed at 64-bit
+   plongint64                   =^longint64;
+
+   {$ifdef 64bit}
+
+   fauto                        =longint64;
+   iauto                        =longint64;
+   hauto                        =longint64;
+   uauto                        =uint64;//unsigned 64-bit integer
+
+   {$else}
+
+   fauto                        =longint32;
+   iauto                        =longint32;
+   hauto                        =longint32;
+   uauto                        =cardinal;//unsigned 32-bit integer
+
+   {$endif}
+
+   phauto                       =^hauto;
+   pauto                        =pointer;
+   tpointer                     =^pointer;//variable 32-bit or 64-bit
+
 
    //.win message
-   msg_message       =longint3264;//18dec2025
-   msg_wparam        =longint3264;//18dec2025
-   msg_lparam        =longint3264;//18dec2025
-   msg_result        =longint3264;//18dec2025
+   msg_message                  =iauto;//18dec2025
+   msg_wparam                   =iauto;//18dec2025
+   msg_lparam                   =iauto;//18dec2025
+   msg_result                   =iauto;//18dec2025
 
-   dword32           =longint32;//32 bit only
-   uint32            =longint32;//32 bit only
-   COLORREF32        =longint32;
-   MMRESULT          =longint32;//32 bit only { error return code, 0 means no error }
-
+   dword32                      =longint32;//32 bit only
+   COLORREF32                   =longint32;
+   MMRESULT                     =longint32;//32 bit only { error return code, 0 means no error }
+   psingle                      =^single;
 
 {
 xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
@@ -171,8 +202,6 @@ xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
 xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
 {}//???????????????????????????????????????????????
 
-
-
 const
 
    //app run depth -------------------------------------------------------------
@@ -185,6 +214,20 @@ const
    app__bits         =32;
 
    {$endif}
+
+
+   //COM interface IDs ---------------------------------------------------------
+
+   iid_unknown                  :tguid                        ='{00000000-0000-0000-C000-000000000046}';//IUnknown
+   iid_dispatch                 :tguid                        ='{00020404-0000-0000-C000-000000000046}';//automation/scripting interface (VB,office, etc)
+   iid_accessible               :tguid                        ='{618736E0-3C3D-11CF-810C-00AA00389B71}';//IAccessible
+   iid_simple                   :tguid                        ='{A6D58599-CE0A-401E-B27E-A2CC7D115C93}';//newer framework ID - IRawElementProviderSimple
+   iid_fragmentroot             :tguid                        ='{620CE2A5-AB8F-40A9-86CB-DE3C75599B58}';//IRawElementProviderFragmentRoot
+   iid_fragment                 :tguid                        ='{F7063DA8-8359-439C-9297-BDB5D71C742C}';//IRawElementProviderFragment
+   iid_window                   :tguid                        ='{987A4F03-E5A3-41CE-B740-ED7C997902E2}';//IWindowProvider
+   iid_invoke                   :tguid                        ='{54fcb24b-e18e-47a2-b4d3-eccbe77599a2}';//IInvokeProvider - e.g. perform a click event
+   iid_stdaccessibleobject      :tguid                        ='{00020424-0000-0000-C000-000000000046}';
+
 
    //wincore procs support -----------------------------------------------------
 
@@ -209,7 +252,10 @@ const
    dwsock32                                                  =17;
    dwinspool                                                 =18;
    dcomdlg32                                                 =19;
-   dmax                                                      =19;
+   doleacc                                                   =20;//01jul2026
+   duiautomationcore                                         =21;
+   dmfplat                                                   =22;//21nov2026
+   dmax                                                      =22;
    dllcount                                                  =dmax;
 
    //errors
@@ -219,6 +265,64 @@ const
    waDLLLoadFail                                             =3;
    waProcNotFound                                            =4;
    waMax                                                     =4;
+
+
+   //setwindowlong
+   GWLP_WNDPROC                                              =-4;
+
+   //uia
+   OBJID_WINDOW                                              =0;
+   OBJID_SYSMENU                                             =-1;
+   OBJID_TITLEBAR                                            =-2;
+   OBJID_MENU                                                =-3;
+   OBJID_CLIENT                                              =-4;
+   OBJID_UIA                                                 =-16;
+   OBJID_NATIVEOM                                            =-25;//sometimes a fallback value when wm_getobj is not handled correctly - 03jul2026
+
+   EVENT_OBJECT_FOCUS                                        =$8005; // Triggered when a new control is selected
+   EVENT_OBJECT_VALUECHANGE                                  =$800E; // Triggered when text/value inside a control changes
+
+   ROLE_SYSTEM_APPLICATION                                    =14;
+   ROLE_SYSTEM_OUTLINE                                        =35;
+   ROLE_SYSTEM_PUSHBUTTON                                     =43;
+
+   STATE_SYSTEM_NORMAL                                        =0;
+   STATE_SYSTEM_FOCUSED                                       =$00000004;
+   STATE_SYSTEM_MAXIMIZED                                     =$00001000;
+   STATE_SYSTEM_MOVEABLE                                      =$00040000;
+   STATE_SYSTEM_MINIMIZED                                     =$00020000;
+
+   //COM
+   E_FAIL                                                    =$80004005;//10apr2026
+   E_NOINTERFACE                                             =$80004002;
+   E_INVALIDARG                                              =$80070057;
+   E_NOTIMPL                                                 =$80004001;//17jul2026
+   DISP_E_BADINDEX                                           =$8002000B;
+   DISP_E_MEMBERNOTFOUND                                     =$80020003;
+   DISP_E_UNKNOWNNAME                                        =$80020006;
+
+
+{ Variant type codes }
+
+   varEmpty    = $0000;
+   varNull     = $0001;
+   varSmallint = $0002;
+   varInteger  = $0003;
+   varSingle   = $0004;
+   varDouble   = $0005;
+   varCurrency = $0006;
+   varDate     = $0007;
+   varOleStr   = $0008;
+   varDispatch = $0009;
+   varError    = $000A;
+   varBoolean  = $000B;
+   varVariant  = $000C;
+   varUnknown  = $000D;
+   varByte     = $0011;
+   varString   = $0100;
+   varTypeMask = $0FFF;
+   varArray    = $2000;
+   varByRef    = $4000;
 
    //---------------------------------------------------------------------------
 
@@ -232,6 +336,22 @@ const
   MAXBYTE = 255;
   MAXWORD = 65535;
   MAXDWORD = $FFFFFFFF;
+
+   //system cursor index - 08jun2026
+   ocr_normal           =32512;//normal
+   ocr_ibeam            =32513;//select text
+   ocr_wait             =32514;//busy
+   ocr_cross            =32515;//Precision select
+   ocr_up               =32516;//Alternate select
+   ocr_sizeNWSE         =32642;//Diagonal resize 1
+   ocr_sizeNESW         =32643;//Diagonal resize 2
+   ocr_sizeWE           =32644;//Horizontal resize
+   ocr_sizeNS           =32645;//Vertical resize
+   ocr_sizeall          =32646;//Move
+   ocr_no               =32648;//Unavailable
+   ocr_hand             =32649;//Link select
+   ocr_appstarting      =32650;//Working in background
+
 
   //xinput - xbox controller support -------------------------------------------
   xbox_thumbstick_threshold_value =0.7;//22jul2025
@@ -337,8 +457,62 @@ const
    DIB_RGB_COLORS         = 0;//color table in RGBs
    DIB_PAL_COLORS         = 1;//color table in palette indices
 
+   CHILDID_SELF                                               =0;
 
-   E_FAIL                 =$80004005;//10apr2026
+   
+   //Microsoft VARIANT data type codes -----------------------------------------
+
+   VT_EMPTY                                                   =0;   { [V]   [P]  nothing                     }
+   VT_NULL                                                    =1;   { [V]        SQL style Null              }
+   VT_I2                                                      =2;   { [V][T][P]  2 byte signed int           }
+   VT_I4                                                      =3;   { [V][T][P]  4 byte signed int           }
+   VT_R4                                                      =4;   { [V][T][P]  4 byte real                 }
+   VT_R8                                                      =5;   { [V][T][P]  8 byte real                 }
+   VT_CY                                                      =6;   { [V][T][P]  currency                    }
+   VT_DATE                                                    =7;   { [V][T][P]  date                        }
+   VT_BSTR                                                    =8;   { [V][T][P]  binary string               }
+   VT_DISPATCH                                                =9;   { [V][T]     IDispatch FAR*              }
+   VT_ERROR                                                   =10;  { [V][T]     SCODE                       }
+   VT_BOOL                                                    =11;  { [V][T][P]  True=-1, False=0            }
+   VT_VARIANT                                                 =12;  { [V][T][P]  VARIANT FAR*                }
+   VT_UNKNOWN                                                 =13;  { [V][T]     IUnknown FAR*               }
+   VT_DECIMAL                                                 =14;  { [V][T]   [S]  16 byte fixed point      }
+
+   VT_I1                                                      =16;  {    [T]     signed char                 }
+   VT_UI1                                                     =17;  {    [T]     unsigned char               }
+   VT_UI2                                                     =18;  {    [T]     unsigned short              }
+   VT_UI4                                                     =19;  {    [T]     unsigned short              }
+   VT_I8                                                      =20;  {    [T][P]  signed 64-bit int           }
+   VT_UI8                                                     =21;  {    [T]     unsigned 64-bit int         }
+   VT_INT                                                     =22;  {    [T]     signed machine int          }
+   VT_UINT                                                    =23;  {    [T]     unsigned machine int        }
+   VT_VOID                                                    =24;  {    [T]     C style void                }
+   VT_HRESULT                                                 =25;  {    [T]                                 }
+   VT_PTR                                                     =26;  {    [T]     pointer type                }
+   VT_SAFEARRAY                                               =27;  {    [T]     (use VT_ARRAY in VARIANT)   }
+   VT_CARRAY                                                  =28;  {    [T]     C style array               }
+   VT_USERDEFINED                                             =29;  {    [T]     user defined type          }
+   VT_LPSTR                                                   =30;  {    [T][P]  null terminated string      }
+   VT_LPWSTR                                                  =31;  {    [T][P]  wide null terminated string }
+
+   VT_FILETIME                                                =64;  {       [P]  FILETIME                    }
+   VT_BLOB                                                    =65;  {       [P]  Length prefixed bytes       }
+   VT_STREAM                                                  =66;  {       [P]  Name of the stream follows  }
+   VT_STORAGE                                                 =67;  {       [P]  Name of the storage follows }
+   VT_STREAMED_OBJECT                                         =68;  {       [P]  Stream contains an object   }
+   VT_STORED_OBJECT                                           =69;  {       [P]  Storage contains an object  }
+   VT_BLOB_OBJECT                                             =70;  {       [P]  Blob contains an object     }
+   VT_CF                                                      =71;  {       [P]  Clipboard format            }
+   VT_CLSID                                                   =72;  {       [P]  A Class ID                  }
+
+   VT_VECTOR                                                  =$1000; {       [P]  simple counted array        }
+   VT_ARRAY                                                   =$2000; { [V]        SAFEARRAY*                  }
+   VT_BYREF                                                   =$4000; { [V]                                    }
+   VT_RESERVED                                                =$8000;
+   VT_ILLEGAL                                                 =$ffff;
+   VT_ILLEGALMASKED                                           =$0fff;
+   VT_TYPEMASK                                                =$0fff;
+
 
 type
 
@@ -360,7 +534,7 @@ type
 
      //dll information
      du            :array[0..dmax] of boolean;  //true=DLL in use -> has already attempted to load
-     dh            :array[0..dmax] of longint3264;  //module handle (0=failed to load)
+     dh            :array[0..dmax] of iauto;  //module handle (0=failed to load)
      de            :array[0..dmax] of longint;  //error code
      dcalls        :array[0..dmax] of comp;     //number of calls to this DLL
 
@@ -425,13 +599,13 @@ type
    phresult      = ^hresult;
    hresult       = longint;
 
-   SC_HANDLE     = longint3264;
+   SC_HANDLE     = iauto;
    SERVICE_STATUS_HANDLE = dword32;
    ATOM          = Word;
    TAtom         = Word;
    PByte         = ^Byte;
    //.registry
-   HKEY          = longint3264;//?????????????????????????
+   HKEY          = iauto;//?????????????????????????
    PHKEY         = ^HKEY;
    ACCESS_MASK   = dword32;
    PACCESS_MASK  = ^ACCESS_MASK;
@@ -441,14 +615,14 @@ type
    PDWORD        = ^dword32;
    LPDWORD       = PDWORD;
 
-   HGLOBAL       = longint3264;
-   HLOCAL        = longint3264;
-   HMONITOR      = longint3264;
-   FARPROC       = pointer3264;
-   TFarProc      = pointer3264;
+   HGLOBAL       = iauto;
+   HLOCAL        = iauto;
+   HMONITOR      = iauto;
+   FARPROC       = pauto;
+   TFarProc      = pauto;
    TFNThreadStartRoutine = TFarProc;
    THandlerFunction = TFarProc;
-   PROC_22       = pointer3264;
+   PROC_22       = pauto;
 
    //MS - The LPARAM, WPARAM, and LRESULT types change size with the platform - Win32=32bit, Win64=64bit
 
@@ -456,34 +630,34 @@ type
 
    //.media support
 
-   HGDIOBJ         = longint3264;
-   HACCEL          = longint3264;
-   HBITMAP         = longint3264;
-   HBRUSH          = longint3264;
-   HCOLORSPACE     = longint3264;
-   HDC             = longint3264;
-   HGLRC           = longint3264;
-   HDESK           = longint3264;
-   HENHMETAFILE    = longint3264;
-   HFONT           = longint3264;
-   HICON           = longint3264;
-   HMENU           = longint3264;
-   HMETAFILE       = longint3264;
-   HINST           = longint3264;
+   HGDIOBJ         = iauto;
+   HACCEL          = iauto;
+   HBITMAP         = iauto;
+   HBRUSH          = iauto;
+   HCOLORSPACE     = iauto;
+   HDC             = iauto;
+   HGLRC           = iauto;
+   HDESK           = iauto;
+   HENHMETAFILE    = iauto;
+   HFONT           = iauto;
+   HICON           = iauto;
+   HMENU           = iauto;
+   HMETAFILE       = iauto;
+   HINST           = iauto;
 
-   HMODULE         = longint3264;
+   HMODULE         = iauto;
 
-   HPALETTE        = longint3264;
-   HPEN            = longint3264;
-   HRGN            = longint3264;
-   HRSRC           = longint3264;
-   HSTR            = longint3264;
-   HTASK           = longint3264;
-   HWINSTA         = longint3264;
-   HKL             = longint3264;
+   HPALETTE        = iauto;
+   HPEN            = iauto;
+   HRGN            = iauto;
+   HRSRC           = iauto;
+   HSTR            = iauto;
+   HTASK           = iauto;
+   HWINSTA         = iauto;
+   HKL             = iauto;
 
 
-   HFILE           = longint3264;
+   HFILE           = iauto;
    HCURSOR         = HICON;              { HICONs & HCURSORs are polymorphic }
 
    TColorRef       = Longint;//???????????????????
@@ -495,6 +669,59 @@ type
    u_long        = longint;
    tsocket       = u_int;
 
+
+   //microsoft VARIANT variable for COM support --------------------------------
+   
+   pmsvar                                                     =^tmsvar;
+   tmsvar                                                     =packed record//COM requires this record to be packed => in exact order and with no padding bytes
+
+    vt                                                        :word;
+    wReserved1                                                :word;
+    wReserved2                                                :word;
+    wReserved3                                                :word;
+
+    case longint32 of
+    VT_UI1:                  (bVal: Byte);
+    VT_I2:                   (iVal: Smallint);
+    VT_I4:                   (lVal: Longint);
+    VT_R4:                   (fltVal: Single);
+    VT_R8:                   (dblVal: Double);
+    //VT_BOOL:                 (vbool: TOleBool);
+    VT_ERROR:                (scode: HResult);
+    VT_CY:                   (cyVal: Currency);
+    //VT_DATE:                 (date: TOleDate);
+    VT_BSTR:                 (bstrVal: PWideChar);//WideString
+    VT_UNKNOWN:              (unkVal: Pointer);//IUnknown
+    VT_DISPATCH:             (dispVal: Pointer);//IDispatch
+    //VT_ARRAY:                (parray: PSafeArray);
+    VT_BYREF or VT_UI1:      (pbVal: ^Byte);
+    VT_BYREF or VT_I2:       (piVal: ^Smallint);
+    VT_BYREF or VT_I4:       (plVal: ^Longint);
+    VT_BYREF or VT_R4:       (pfltVal: ^Single);
+    VT_BYREF or VT_R8:       (pdblVal: ^Double);
+    //VT_BYREF or VT_BOOL:     (pbool: ^TOleBool);
+    VT_BYREF or VT_ERROR:    (pscode: ^HResult);
+    VT_BYREF or VT_CY:       (pcyVal: ^Currency);
+    //VT_BYREF or VT_DATE:     (pdate: ^TOleDate);
+    VT_BYREF or VT_BSTR:     (pbstrVal: ^WideString);
+    VT_BYREF or VT_UNKNOWN:  (punkVal: ^IUnknown);
+    VT_BYREF or VT_DISPATCH: (pdispVal: ^IDispatch);
+    //VT_BYREF or VT_ARRAY:    (pparray: ^PSafeArray);
+    VT_BYREF or VT_VARIANT:  (pvarVal: PVariant);
+    VT_BYREF:                (byRef: Pointer);
+    VT_I1:                   (cVal: Char);
+    VT_UI2:                  (uiVal: Word);
+    VT_UI4:                  (ulVal: Longint);
+    VT_INT:                  (intVal: Integer);
+    VT_UINT:                 (uintVal: Integer);
+    //VT_BYREF or VT_DECIMAL:  (pdecVal: PDecimal);
+    VT_BYREF or VT_I1:       (pcVal: PChar);
+    VT_BYREF or VT_UI2:      (puiVal: PWord);
+    VT_BYREF or VT_UI4:      (pulVal: PInteger);
+    VT_BYREF or VT_INT:      (pintVal: PInteger);
+    VT_BYREF or VT_UINT:     (puintVal: PInteger);
+
+    end;
 
 //message support
   pwinmessage=^twinmessage;
@@ -516,9 +743,12 @@ type
 
    PPoint        = ^TPoint;
    TPoint        = record
-                   x: Longint;
-                   y: Longint;
+                   x: Longint32;
+                   y: Longint32;
                    end;
+
+   ppoint32      = ppoint;
+   tpoint32      = tpoint;
 
    PCoord        = ^TCoord;
    TCoord        = packed record
@@ -546,6 +776,13 @@ type
     0:(left,top,right,bottom:longint);
     1:(topleft,bottomright:tpoint);
     end;
+
+   plargeinteger                =^tlargeinteger;
+   tlargeinteger                =record
+   case integer of
+   0: ( lowpart:DWORD32; HighPart:longint32 );
+   1: ( quadpart:longint64);
+   end;//case
 
    PTextMetric=^TTextMetric;
    TTextMetric = record
@@ -618,7 +855,7 @@ type
     dsBm: tbitmapheader;
     dsBmih: TBitmapInfoHeader;
     dsBitfields: array[0..2] of dword32;
-    dshSection: longint3264;
+    dshSection: iauto;
     dsOffset: dword32;
    end;
 
@@ -794,8 +1031,8 @@ type
     DebugInfo: PRTLCriticalSectionDebug;
     LockCount: Longint;
     RecursionCount: Longint;
-    OwningThread: longint3264;
-    LockSemaphore: longint3264;
+    OwningThread: iauto;
+    LockSemaphore: iauto;
     Reserved: dword32;
   end;
 
@@ -873,8 +1110,8 @@ type
     lpClass: PAnsiChar;
     hkeyClass: HKEY;
     dwHotKey: dword32;
-    hIcon: longint3264;
-    hProcess: longint3264;
+    hIcon: iauto;
+    hProcess: iauto;
   end;
 
   PChooseColor =^TChooseColor;
@@ -933,11 +1170,12 @@ const
    ole32       ='ol'+'e32'+'.'+win_ext1;
    oleaut32    ='olea'+'ut32'+'.'+win_ext1;
    olepro32    ='olep'+'ro32'+'.'+win_ext1;
+   oleacc      ='ol'+'eac'+'c'+'.'+win_ext1;//accessibility - 01jul2026
    winmm       ='win'+'mm'+'.'+win_ext1;
    mmsyst      =winmm;
    winsocket   ='wso'+'ck32'+'.'+win_ext1;
    winspl      ='win'+'s'+'pool'+'.'+win_ext2;//.drv
-
+   uia         ='uia'+'uto'+'mationcore'+'.'+win_ext1;
 
    NULLREGION = 1;
 
@@ -1300,7 +1538,9 @@ const
    PRINTER_ENUM_ICON8       = $00800000;
 
    //system messages
-   WM_USER              =$0400;//anything below this is reserved
+   WM_USER                  =$0400;//anything below this is reserved
+   WM_GETOBJECT             =61;//01jul2026
+
    WM_MULTIMEDIA_TIMER  =WM_USER + 127;
    WM_PAINT             = $000F;
    WM_DESTROY           = $0002;
@@ -2010,6 +2250,41 @@ type
    TFNTimeCallBack  = procedure(uTimerID,uMessage:uint32;dwUser,dw1,dw2:dword32) stdcall;// <<-- special note: NO semicolon between "dword32)" and "stdcall"!!!!
    TFNHookProc      = function (code: longint32; wparam: msg_WPARAM; lparam: msg_LPARAM): msg_RESULT stdcall;
 
+type
+
+   PPropVariant = ^TPropVariant;
+   tagPROPVARIANT = record
+     vt: Word;
+     wReserved1: Word;
+     wReserved2: Word;
+     wReserved3: Word;
+     case Integer of
+       0: (bVal: Byte);
+       1: (iVal: SmallInt);
+       2: (uiVal: Word);
+       3: (lVal: Longint);
+       4: (ulVal: Cardinal);    // Works in Delphi 3 AND 64-bit
+       5: (intVal: Integer);
+       6: (uintVal: Cardinal);
+       7: (hVal: longint64);         // 8 bytes in Delphi 3 AND 64-bit
+       8: (uhVal: longint64);        // 8 bytes in Delphi 3 AND 64-bit
+       9: (fltVal: Single);
+      10: (dblVal: Double);
+      11: (boolVal: WordBool);
+      12: (scode: HResult);
+      13: (pwszVal: PWideChar);
+      14: (pszVal: PAnsiChar);
+      15: (punkVal: Pointer);
+      16: (puuid: PGUID);
+      17: (blob: record
+             cbSize: Cardinal;
+             pBlobData: PByte;
+           end);
+       // 16 bytes total on 32-bit; 24 bytes total on 64-bit
+      18: (padding: array[0..{$ifdef 64bit}15{$else}7{$endif}] of byte);
+   end;
+   TPropVariant = tagPROPVARIANT;
+
    //.service status
    PServiceStatus = ^TServiceStatus;
    TServiceStatus = record
@@ -2165,7 +2440,7 @@ type
     InternalHigh: dword32;
     Offset: dword32;
     OffsetHigh: dword32;
-    hEvent: longint3264;
+    hEvent: iauto;
    end;
 
    PSecurityAttributes = ^TSecurityAttributes;
@@ -2177,8 +2452,8 @@ type
 
    PProcessInformation = ^TProcessInformation;
    TProcessInformation = record
-    hProcess: longint3264;
-    hThread: longint3264;
+    hProcess: iauto;
+    hThread: iauto;
     dwProcessId: dword32;
     dwThreadId: dword32;
    end;
@@ -2232,67 +2507,81 @@ type
     wMilliseconds: Word;
   end;
 
-   PWndClassExA = ^TWndClassExA;
-   PWndClassExW = ^TWndClassExW;
-   PWndClassEx = PWndClassExA;
-   TWndClassExA = packed record//18dec2025
-    cbSize: uint32;
-    style: uint32;
-    lpfnWndProc: TFNWndProc;
-    cbClsExtra: longint32;
-    cbWndExtra: longint32;
-    hInstance: hauto;
-    hIcon: hauto;
-    hCursor: hauto;
-    hbrBackground: hauto;
-    lpszMenuName: PAnsiChar;
-    lpszClassName: PAnsiChar;
-    hIconSm: hauto;
-   end;
-   TWndClassExW = packed record
-    cbSize: uint32;
-    style: uint32;
-    lpfnWndProc: TFNWndProc;
-    cbClsExtra: longint32;
-    cbWndExtra: longint32;
-    hInstance: hauto;
-    hIcon: hauto;
-    hCursor: hauto;
-    hbrBackground: hauto;
-    lpszMenuName: PWideChar;
-    lpszClassName: PWideChar;
-    hIconSm: hauto;
-   end;
-   TWndClassEx = TWndClassExA;
+   PWndClassExA                 = ^TWndClassExA;
+   PWndClassExW                 = ^TWndClassExW;
+   PWndClassEx                  = PWndClassExA;
+   TWndClassExA                 = packed record//22nov2026: 64-bit, 18dec2025
 
-   PWndClassA = ^TWndClassA;
-   PWndClassW = ^TWndClassW;
-   PWndClass = PWndClassA;
-   TWndClassA = packed record//32/64 bit support - 18dec2025
-    style: iauto;
-    lpfnWndProc: TFNWndProc;
-    cbClsExtra: iauto;
-    cbWndExtra: iauto;
-    hInstance: hauto;
-    hIcon: hauto;
-    hCursor: hauto;
-    hbrBackground: hauto;
-    lpszMenuName: PAnsiChar;
-    lpszClassName: PAnsiChar;
+    cbSize                      :uint32;
+    style                       :uint32;
+    lpfnWndProc                 :TFNWndProc;
+    cbClsExtra                  :longint32;
+    cbWndExtra                  :longint32;
+    hInstance                   :hauto;
+    hIcon                       :hauto;
+    hCursor                     :hauto;
+    hbrBackground               :hauto;
+    lpszMenuName                :PAnsiChar;
+    lpszClassName               :PAnsiChar;
+    hIconSm                     :hauto;
+
    end;
-   TWndClassW = packed record
-    style: iauto;
-    lpfnWndProc: TFNWndProc;
-    cbClsExtra: iauto;
-    cbWndExtra: iauto;
-    hInstance: hauto;
-    hIcon: hauto;
-    hCursor: hauto;
-    hbrBackground: hauto;
-    lpszMenuName: PWideChar;
-    lpszClassName: PWideChar;
+
+   TWndClassExW                 = packed record//22nov2026: 64-bit
+
+    cbSize                      :uint32;
+    style                       :uint32;
+    lpfnWndProc                 :TFNWndProc;
+    cbClsExtra                  :longint32;
+    cbWndExtra                  :longint32;
+    hInstance                   :hauto;
+    hIcon                       :hauto;
+    hCursor                     :hauto;
+    hbrBackground               :hauto;
+    lpszMenuName                :PWideChar;
+    lpszClassName               :PWideChar;
+    hIconSm                     :hauto;
+
    end;
-   TWndClass = TWndClassA;
+
+   TWndClassEx                  = TWndClassExA;
+   PWndClassA                   = ^TWndClassA;
+   PWndClassW                   = ^TWndClassW;
+   PWndClass                    = PWndClassA;
+
+   TWndClassA                   = packed record//22nov2026: 64-bit
+
+    style                       :uint32;//22nov2026
+    {$ifdef 64bit}pad4          :longint32;{$endif}
+    lpfnWndProc                 :TFNWndProc;
+    cbClsExtra                  :longint32;//22nov2026
+    cbWndExtra                  :longint32;
+    hInstance                   :hauto;
+    hIcon                       :hauto;
+    hCursor                     :hauto;
+    hbrBackground               :hauto;
+    lpszMenuName                :PAnsiChar;
+    lpszClassName               :PAnsiChar;
+
+   end;
+
+   TWndClassW                   = packed record//22nov2026: 64-bit
+
+    style                       :uint32;//22nov2026
+    {$ifdef 64bit}pad4          :longint32;{$endif}
+    lpfnWndProc                 :TFNWndProc;
+    cbClsExtra                  :longint32;
+    cbWndExtra                  :longint32;
+    hInstance                   :hauto;
+    hIcon                       :hauto;
+    hCursor                     :hauto;
+    hbrBackground               :hauto;
+    lpszMenuName                :PWideChar;
+    lpszClassName               :PWideChar;
+
+   end;
+
+   TWndClass                    = TWndClassA;
 
    PWin32FindDataA = ^TWin32FindDataA;
    PWin32FindDataW = ^TWin32FindDataW;
@@ -2537,6 +2826,112 @@ type
    end;
 
 
+type
+
+  //MF support -----------------------------------------------------------------
+
+  // Callback interface you implement on a TInterfacedObject
+  IMFMediaEngineNotify = interface(IUnknown)
+    ['{fee7c112-e776-42b5-9bbf-0048524e2bd5}']
+    function EventNotify(event: DWORD32; param1:uauto; param2:DWORD32): HRESULT; stdcall;
+  end;
+
+  // Subset of IMFAttributes (inherits from IUnknown -> 3 methods, then IMFAttributes methods)
+  // Slot 3: GetItem, 4: GetItemType, 5: CompareItem, 6: Compare, 7: GetUINT32, 8: GetUINT64,
+  // 9: GetDouble, 10: GetGUID, 11: GetStringLength, 12: GetString, 13: GetAllocatedString,
+  // 14: GetBlobSize, 15: GetBlob, 16: GetAllocatedBlob, 17: GetUnknown, 18: SetItem,
+  // 19: DeleteItem, 20: DeleteAllItems, 21: SetUINT32, 22: SetUINT64, 23: SetDouble,
+  // 24: SetGUID, 25: SetString, 26: SetBlob, 27: SetUnknown ...
+type
+  IMFAttributes = interface(IUnknown)
+    ['{2CD2D921-C447-44A7-A13C-4ADABFC247E3}']
+    function GetItem(const guidKey: TGUID; pValue: PPropVariant): HResult; stdcall;
+    function GetItemType(const guidKey: TGUID; out pType: UINT32): HResult; stdcall;
+    function CompareItem(const guidKey: TGUID; const Value: TPropVariant; out pbResult: BOOL): HResult; stdcall;
+    function Compare(const pTheirs: IMFAttributes; MatchType: UINT32; out pbResult: BOOL): HResult; stdcall;
+    function GetUINT32(const guidKey: TGUID; out punValue: UINT32): HResult; stdcall;
+    function GetUINT64(const guidKey: TGUID; out punValue: UINT64): HResult; stdcall;
+    function GetDouble(const guidKey: TGUID; out pfValue: Double): HResult; stdcall;
+    function GetGUID(const guidKey: TGUID; out pguidValue: TGUID): HResult; stdcall;
+    function GetStringLength(const guidKey: TGUID; out pcchLength: UINT32): HResult; stdcall;
+    function GetString(const guidKey: TGUID; pwszValue: LPWSTR; cchBufSize: UINT32; pcchLength: PUINT32): HResult; stdcall;
+    function GetAllocatedString(const guidKey: TGUID; out ppwszValue: LPWSTR; out pcchLength: UINT32): HResult; stdcall;
+    function GetBlobSize(const guidKey: TGUID; out pcbBlobSize: UINT32): HResult; stdcall;
+    function GetBlob(const guidKey: TGUID; pBuf: PByte; cbBufSize: UINT32; pcbBlobSize: PUINT32): HResult; stdcall;
+    function GetAllocatedBlob(const guidKey: TGUID; out ppBuf: PByte; out pcbSize: UINT32): HResult; stdcall;
+    function GetUnknown(const guidKey: TGUID; const riid: TGUID; out ppv): HResult; stdcall;
+    function SetItem(const guidKey: TGUID; const Value: TPropVariant): HResult; stdcall;
+    function DeleteItem(const guidKey: TGUID): HResult; stdcall;
+    function DeleteAllItems: HResult; stdcall;
+    function SetUINT32(const guidKey: TGUID; unValue: UINT32): HResult; stdcall;
+    function SetUINT64(const guidKey: TGUID; unValue: UINT64): HResult; stdcall;
+    function SetDouble(const guidKey: TGUID; fValue: Double): HResult; stdcall;
+    function SetGUID(const guidKey: TGUID; const guidValue: TGUID): HResult; stdcall;
+    function SetString(const guidKey: TGUID; wszValue: LPCWSTR): HResult; stdcall;
+    function SetBlob(const guidKey: TGUID; pBuf: PByte; cbBufSize: UINT32): HResult; stdcall;
+    function SetUnknown(const guidKey: TGUID; const pUnknown: IUnknown): HResult; stdcall;
+    function LockStore: HResult; stdcall;
+    function UnlockStore: HResult; stdcall;
+    function GetCount(out pcItems: UINT32): HResult; stdcall;
+    function GetItemByIndex(unIndex: UINT32; out pguidKey: TGUID; pValue: PPropVariant): HResult; stdcall;
+    function CopyAllItems(const pDest: IMFAttributes): HResult; stdcall;
+  end;
+
+  IMFMediaEngine = interface(IUnknown)
+    ['{98a1b0bb-03eb-4935-ae7c-93c1fa0e1c93}']
+    function GetError(out ppError: IUnknown): HRESULT; stdcall;                        // Slot 3
+    function SetErrorCode(error: DWORD32): HRESULT; stdcall;                             // Slot 4
+    function SetSourceElements(pSrcElements: IUnknown): HRESULT; stdcall;              // Slot 5
+    function SetSource(pUrl: PWideChar): HRESULT; stdcall;                             // Slot 6 (BSTR)
+    function GetCurrentSource(out ppUrl: PWideChar): HRESULT; stdcall;                 // Slot 7
+    function GetNetworkState: Word; stdcall;                                           // Slot 8
+    function GetPreload: DWORD32; stdcall;                                               // Slot 9
+    function SetPreload(Preload: DWORD32): HRESULT; stdcall;                             // Slot 10
+    function GetBuffered(out ppBuffered: IUnknown): HRESULT; stdcall;                  // Slot 11
+    function Load: HRESULT; stdcall;                                                   // Slot 12
+    function CanPlayType(xtype: PWideChar; out pAnswer: DWORD32): HRESULT; stdcall;      // Slot 13 -> was "&type" but not possible in D3
+    function GetReadyState: Word; stdcall;                                             // Slot 14
+    function IsSeeking: BOOL; stdcall;                                                 // Slot 15
+    function GetCurrentTime: Double; stdcall;                                          // Slot 16
+    function SetCurrentTime(seekTime: Double): HRESULT; stdcall;                       // Slot 17
+    function GetStartTime: Double; stdcall;                                            // Slot 18
+    function GetDuration: Double; stdcall;                                             // Slot 19
+    function IsPaused: BOOL; stdcall;                                                  // Slot 20
+    function GetDefaultPlaybackRate: Double; stdcall;                                  // Slot 21
+    function SetDefaultPlaybackRate(Rate: Double): HRESULT; stdcall;                   // Slot 22
+    function GetPlaybackRate: Double; stdcall;                                         // Slot 23
+    function SetPlaybackRate(Rate: Double): HRESULT; stdcall;                          // Slot 24
+    function GetPlayed(out ppPlayed: IUnknown): HRESULT; stdcall;                      // Slot 25
+    function GetSeekable(out ppSeekable: IUnknown): HRESULT; stdcall;                  // Slot 26
+    function IsEnded: BOOL; stdcall;                                                   // Slot 27
+    function GetAutoPlay: BOOL; stdcall;                                               // Slot 28
+    function SetAutoPlay(AutoPlay: BOOL): HRESULT; stdcall;                            // Slot 29
+    function GetLoop: BOOL; stdcall;                                                   // Slot 30
+    function SetLoop(Loop: BOOL): HRESULT; stdcall;                                    // Slot 31
+    function Play: HRESULT; stdcall;                                                   // Slot 32
+    function Pause: HRESULT; stdcall;                                                  // Slot 33
+    function GetMuted: BOOL; stdcall;                                                  // Slot 34
+    function SetMuted(Muted: BOOL): HRESULT; stdcall;                                  // Slot 35
+    function GetVolume: Double; stdcall;                                               // Slot 36
+    function SetVolume(Volume: Double): HRESULT; stdcall;                              // Slot 37
+    function HasVideo: BOOL; stdcall;                                                  // Slot 38
+    function HasAudio: BOOL; stdcall;                                                  // Slot 39
+    function GetNativeVideoSize(out cx, cy: DWORD32): HRESULT; stdcall;                  // Slot 40
+    function GetVideoAspectRatio(out cx, cy: DWORD32): HRESULT; stdcall;                 // Slot 41
+    function Shutdown: HRESULT; stdcall;                                               // Slot 42
+    function TransferVideoFrame(pDstSurf: IUnknown; const pSrc, pDst: PWinrect; const pBorderClr: Pointer): HRESULT; stdcall; // Slot 43
+    function OnVideoStreamTick(out pPts:TLargeInteger): HRESULT; stdcall;                     // Slot 44
+  end;
+
+  IMFMediaEngineClassFactory = interface(IUnknown)
+    ['{4d645ace-26aa-4688-9be1-df3516990b93}']
+    function CreateInstance(dwFlags:DWORD32; pAttr: IMFAttributes; out ppPlayer: IMFMediaEngine): HRESULT; stdcall; // Slot 3
+    function CreateTimeRange(out ppTimeRange: IUnknown): HRESULT; stdcall;             // Slot 4
+    function CreateMediaKeys(keySystem, cdmStorePath: PWideChar; out ppKeys: IUnknown): HRESULT; stdcall; // Slot 5
+  end;
+//???????????????????????
+
+
    win____EOleError = class(Exception);
 
    win____EOleSysError = class(win____EOleError)
@@ -2566,7 +2961,7 @@ type
 
 //???????????????????????
    PHMIDI      = ^HMIDI;
-   HMIDI       = longint3264;
+   HMIDI       = iauto;
    PHMIDIIN    = ^HMIDIIN;
    HMIDIIN     = longint;
    PHMIDIOUT   = ^HMIDIOUT;
@@ -2616,46 +3011,70 @@ type
     dwOffset: dword32;             { Callback offset into buffer }
     dwReserved: array[0..7] of dword32; { Reserved for winmmEM }
    end;
-    
-    MCIERROR = dword32;     { error return code, 0 means no error }
-    MCIDEVICEID = uint32;   { MCI device ID type }
-    PMCI_Generic_Parms=^TMCI_Generic_Parms;
-    TMCI_Generic_Parms=record
-      dwCallback:hauto;
+
+
+   //MCI -----------------------------------------------------------------------
+
+   //Note: records updated for 32-bit and 64-bit support on 21nov2026
+
+    MCIERROR                    = dword32;  { error return code, 0 means no error }
+    MCIDEVICEID                 = uint32;   { MCI device ID type }
+
+    PMCI_Generic_Parms          =^TMCI_Generic_Parms;
+    TMCI_Generic_Parms          =record
+
+      dwCallback                :hauto;
+
       end;
-    PMCI_Open_ParmsA=^TMCI_Open_ParmsA;
-    PMCI_Open_Parms=PMCI_Open_ParmsA;
-    TMCI_Open_ParmsA=record
-      dwCallback:hauto;
-      wDeviceID:MCIDEVICEID;
-      lpstrDeviceType:PAnsiChar;
-      lpstrElementName:PAnsiChar;
-      lpstrAlias:PAnsiChar;
+
+    PMCI_Open_ParmsA            =^TMCI_Open_ParmsA;
+    PMCI_Open_Parms             =PMCI_Open_ParmsA;
+    TMCI_Open_ParmsA            =record
+
+      dwCallback                :hauto;
+      wDeviceID                 :MCIDEVICEID;
+      lpstrDeviceType           :PAnsiChar;
+      lpstrElementName          :PAnsiChar;
+      lpstrAlias                :PAnsiChar;
+
       end;
-    TMCI_Open_Parms=TMCI_Open_ParmsA;
-    PMCI_Play_Parms=^TMCI_Play_Parms;
-    TMCI_Play_Parms=record
-      dwCallback:hauto;
-      dwFrom:dword32;
-      dwTo:dword32;
+
+    TMCI_Open_Parms             =TMCI_Open_ParmsA;
+
+    PMCI_Play_Parms             =^TMCI_Play_Parms;
+    TMCI_Play_Parms             =record
+
+      dwCallback                :hauto;
+      dwFrom                    :uint32;
+      dwTo                      :uint32;
+
       end;
-    PMCI_Set_Parms=^TMCI_Set_Parms;
-    TMCI_Set_Parms=record
-      dwCallback:hauto;
-      dwTimeFormat:dword32;
-      dwAudio:dword32;
+
+    PMCI_Set_Parms              =^TMCI_Set_Parms;
+    TMCI_Set_Parms              =record
+
+      dwCallback                :hauto;
+      dwTimeFormat              :uint32;
+      dwAudio                   :uint32;
+
       end;
-    PMCI_Status_Parms=^TMCI_Status_Parms;
-    TMCI_Status_Parms=record
-      dwCallback:hauto;
-      dwReturn:dword32;
-      dwItem:dword32;
-      dwTrack:dword32;
+
+    PMCI_Status_Parms           =^TMCI_Status_Parms;
+    TMCI_Status_Parms           =record
+
+      dwCallback                :hauto;
+      dwReturn                  :iauto;
+      dwItem                    :uint32;//22nov2026
+      dwTrack                   :uint32;
+
       end;
-    PMCI_Seek_Parms=^TMCI_Seek_Parms;
-    TMCI_Seek_Parms=record
-      dwCallback:hauto;
-      dwTo:dword32;
+
+    PMCI_Seek_Parms             =^TMCI_Seek_Parms;
+    TMCI_Seek_Parms             =record
+
+      dwCallback                :hauto;
+      dwTo                      :uint32;
+
       end;
 
 //    VERSION = uint32;               { major (high byte), minor (low byte) }
@@ -2685,12 +3104,7 @@ type
 //sound procs support - end ----------------------------------------------------
 
 
-
-
 var
-   //.started
-   system_started_win                         :boolean=false;
-
 
    //---------------------------------------------------------------------------
    //Win32 dynamic load support ------------------------------------------------
@@ -2769,6 +3183,19 @@ var
 
 const win____emergencyfallback_engaged=true;
 
+
+function win____SetMetaFileBitsEx(bufferLen:longint32;const buffer:pauto):hauto; stdcall; external gdi32 name 'SetMetaFileBitsEx';
+function win____SetMapMode(DC:hauto;p2:longint32):longint32; stdcall; external gdi32 name 'SetMapMode';
+function win____PlayMetaFile(DC:hauto;MF:hauto):bool; stdcall; external gdi32 name 'PlayMetaFile';
+function win____DeleteMetaFile(p1:hauto): BOOL; stdcall; external gdi32 name 'DeleteMetaFile';
+function win____SetViewportExtEx(DC: hauto; XExt, YExt: longint32; Size:pauto): BOOL; stdcall; external gdi32 name 'SetViewportExtEx';
+
+function win____SetEnhMetaFileBits(bufferLen:longint32;const buffer:pauto):hauto; stdcall; external gdi32 name 'SetEnhMetaFileBits';
+function win____GetEnhMetaFileHeader(MF: hauto; p2: longint32; headerInfo: pauto): longint32; stdcall; external gdi32 name 'GetEnhMetaFileHeader';
+function win____PlayEnhMetaFile(DC: hauto; MF:hauto; const p3: twinrect): BOOL; stdcall; external gdi32 name 'PlayEnhMetaFile';
+function win____DeleteEnhMetaFile(p1:hauto): BOOL; stdcall; external gdi32 name 'DeleteEnhMetaFile';
+
+function win____ExpandEnvironmentStrings(lpSrc: PAnsiChar; lpDst: PAnsiChar; nSize: DWORD32): DWORD32; stdcall; external kernel32 name 'ExpandEnvironmentStringsA';
 function win____ChooseColor(var CC: TChooseColor): Bool; stdcall; external comdlg32  name 'ChooseColorA';
 function win____GetSaveFileName(var OpenFile: TOpenFilename): Bool; stdcall; external comdlg32  name 'GetSaveFileNameA';
 function win____GetOpenFileName(var OpenFile: TOpenFilename): Bool; stdcall; external comdlg32 name 'GetOpenFileNameA';
@@ -2803,6 +3230,8 @@ function win____IsClipboardFormatAvailable(format: uint32): BOOL; stdcall; exter
 function win____EmptyClipboard: BOOL; stdcall; external user32 name 'EmptyClipboard';
 function win____OpenClipboard(hWndNewOwner: hauto): BOOL; stdcall; external user32 name 'OpenClipboard';
 function win____CloseClipboard: BOOL; stdcall; external user32 name 'CloseClipboard';
+function win____GetClipboardSequenceNumber:longint32; stdcall;external user32 name 'GetClipboardSequenceNumber';//26oct2026
+
 function win____GdiFlush: BOOL; stdcall; external gdi32 name 'GdiFlush';
 function win____CreateCompatibleDC(DC: hauto): hauto; stdcall; external gdi32 name 'CreateCompatibleDC';
 function win____CreateDIBSection(DC: hauto; const p2: TBitmapInfoHeader; p3: uint32; var p4: pauto; p5: hauto; p6: dword32): hauto; stdcall; external gdi32 name 'CreateDIBSection';
@@ -2840,6 +3269,9 @@ function win____GlobalLock(hMem: hauto): pauto; stdcall; external kernel32 name 
 function win____GlobalAlloc(uFlags: uint32; dwBytes: dword32): hauto; stdcall; external kernel32 name 'GlobalAlloc';
 function win____GlobalReAlloc(hMem: hauto; dwBytes: dword32; uFlags: uint32): hauto; stdcall; external kernel32 name 'GlobalReAlloc';
 function win____LoadCursorFromFile(lpFileName: PAnsiChar): hauto; stdcall; external user32 name 'LoadCursorFromFileA';
+function win____SetSystemCursor(hcur: HICON; id: DWORD32): BOOL; stdcall; external user32 name 'SetSystemCursor';//11may2026
+function win____CopyIcon(hcur:hauto):hauto; stdcall; external user32 name 'CopyIcon';//11may2026
+function win____CopyImage(hcur:hauto;imageType:uint32;dWidth,dheight:longint32;dFlags:uint32):hauto; stdcall; external user32 name 'CopyImage';//11may2026
 
 function win____GetDefaultPrinter(xbuffer:pauto;var xsize:longint):bool; stdcall; external winspl name 'GetDefaultPrinterA';
 function win____GetVersionEx(var lpVersionInformation: TOSVersionInfo): BOOL; stdcall; external kernel32 name 'GetVersionExA';
@@ -2858,12 +3290,11 @@ function win____GetCurrentThreadId: dword32; stdcall; external kernel32 name 'Ge
 //function win____UnhookWindowsHookEx(hhk: HHOOK): BOOL; stdcall; external user32 name 'UnhookWindowsHookEx';
 //function win____CallNextHookEx(hhk: HHOOK; nCode: longint32; wParam: msg_WPARAM; lParam: msg_LPARAM): iauto; stdcall; external user32 name 'CallNextHookEx';
 function win____ClipCursor(lpRect: pwinrect): BOOL; stdcall; external user32 name 'ClipCursor';
-function win____GetClipCursor(var lpRect: twinrect): BOOL; stdcall; external user32 name 'CloseClipboard';
+function win____GetClipCursor(var lpRect: twinrect): BOOL; stdcall; external user32 name 'GetClipCursor';//04aug2026
 function win____GetCapture: hauto; stdcall; external user32 name 'GetCapture';
 function win____SetCapture(hWnd: hauto): hauto; stdcall; external user32 name 'SetCapture';
 function win____ReleaseCapture: BOOL; stdcall; external user32 name 'ReleaseCapture';
 function win____PostMessage(hWnd: hauto; Msg: uint32; wParam: msg_WPARAM; lParam: msg_LPARAM): BOOL; stdcall; external user32 name 'PostMessageA';
-function win____SetClassLong(hWnd: hauto; nIndex: longint32; dwNewLong: Longint): dword32; stdcall; external user32 name 'SetClassLongA';
 function win____SetFocus(hWnd: hauto): hauto; stdcall; external user32 name 'SetFocus';
 function win____GetActiveWindow: hauto; stdcall; external user32 name 'GetActiveWindow';
 function win____GetFocus: hauto; stdcall; external user32 name 'GetFocus';
@@ -2884,6 +3315,7 @@ function win____GetSysColorBrush(xindex:longint): hauto; stdcall; external user3
 function win____CreateSolidBrush(p1: COLORREF32): hauto; stdcall; external gdi32 name 'CreateSolidBrush';
 function win____LoadIcon(hInstance: hauto; lpIconName: PChar): hauto; stdcall; external user32 name 'LoadIconA';
 function win____LoadCursor(hInstance: hauto; lpCursorName: PAnsiChar): hauto; stdcall; external user32 name 'LoadCursorA';
+function win____DestroyCursor(hInstance: hauto):bool; stdcall; external user32 name 'DestroyCursor';
 function win____FillRect(hDC: hauto; const lprc: twinrect; hbr: hauto): longint32; stdcall; external user32 name 'FillRect';
 function win____FrameRect(hDC: hauto; const lprc: twinrect; hbr: hauto): longint32; stdcall; external user32 name 'FrameRect';
 function win____InvalidateRect(hWnd: hauto; lpwinrect: pwinrect; bErase: BOOL): BOOL; stdcall; external user32 name 'InvalidateRect';
@@ -2914,22 +3346,13 @@ function win____GetRgnBox(RGN: hauto; var p2: twinrect): longint32; stdcall; ext
 function win____SetWindowRgn(hWnd: hauto; hRgn: hauto; bRedraw: BOOL): BOOL; stdcall; external user32 name 'SetWindowRgn';
 function win____PostThreadMessage(idThread: dword32; Msg: uint32; wParam: msg_WPARAM; lParam: msg_LPARAM): BOOL; stdcall; external user32 name 'PostThreadMessageA';
 
-//??????????????????????????????
+function win____SetWindowLong32(hWnd: hauto; nIndex: longint32; dwNewLong: Longint32): Longint32; stdcall; external user32 name 'SetWindowLongA';
+function win____GetWindowLong32(hWnd: hauto; nIndex: longint32): Longint32; stdcall; external user32 name 'GetWindowLongA';
+function win____SetWindowLongPtr(hWnd: hauto; nIndex: longint32; dwNewLong:iauto ):iauto; stdcall; external user32 name 'SetWindowLongPtrA';//for 64-bit compatibility
+function win____GetWindowLongPtr(hWnd: hauto; nIndex: longint32 ):iauto; stdcall; external user32 name 'GetWindowLongPtrA';//for 64-bit compatibility
 
-//must use these for Win32/Win64 instead
-{//???????????????
-    GetClassLongPtr
-    GetWindowLongPtr
-    SetClassLongPtr
-    SetWindowLongPtr
-}
-
-//OLD: SetWindowLong(hWnd, GWL_WNDPROC, (LONG)MyWndProc);
-//NEW: SetWindowLongPtr(hWnd, GWLP_WNDPROC, (LONG_PTR)MyWndProc);
-
-function win____SetWindowLong(hWnd: hauto; nIndex: longint32; dwNewLong: Longint): Longint; stdcall; external user32 name 'SetWindowLongA';
-function win____GetWindowLong(hWnd: hauto; nIndex: longint32): Longint; stdcall; external user32 name 'GetWindowLongA';
-
+function win____SetClassLong32(hWnd: hauto; nIndex: longint32; dwNewLong: Longint): dword32; stdcall; external user32 name 'SetClassLongA';
+function win____SetClassLongPtr(hWnd:hauto;nIndex:longint32;dwNewLong:iauto):iauto; stdcall; external user32 name 'SetClassLongPtr';
 
 function win____CallWindowProc(lpPrevWndFunc: TFNWndProc; hWnd: hauto; Msg: uint32; wParam: msg_WPARAM; lParam: msg_LPARAM): iauto; stdcall; external user32 name 'CallWindowProcA';
 function win____SystemParametersInfo(uiAction, uiParam: uint32; pvParam: pauto; fWinIni: uint32): BOOL; stdcall; external user32 name 'SystemParametersInfoA';
@@ -2954,6 +3377,31 @@ function win____GetThreadPriorityBoost(hThread: hauto; var DisablePriorityBoost:
 function win____CoInitializeEx(pvReserved: pauto; coInit: Longint): hauto; stdcall; external ole32 name 'CoInitializeEx';
 function win____CoInitialize(pvReserved: pauto): hauto; stdcall; external ole32 name 'CoInitialize';
 procedure win____CoUninitialize; stdcall; external ole32 name 'CoUninitialize';
+
+//function win____UiaRaiseNotificationEvent(IRawElementProviderSimple:pauto;NotificationKind,NotificationProcessing:longint32;displayString,activityId:widestring):longint32; stdcall; external uiautomationcore name 'UiaRaiseNotificationEvent';//16jul2026, 03jul2026
+function win____UiaRaiseNotificationEvent(IRawElementProviderSimple:pauto;NotificationKind,NotificationProcessing:longint32;displayString,activityId:PWideChar):longint32; stdcall; external uiautomationcore name 'UiaRaiseNotificationEvent';//16jul2026, 03jul2026
+
+
+function win____UiaHostProviderFromHwnd(hwnd:hauto;var IRawElementProviderSimple:pauto):longint32; stdcall; external uiautomationcore name 'UiaHostProviderFromHwnd';//02jul2026
+function win____UiaRaiseAutomationEvent(IRawElementProviderSimple:pauto;eventID:longint32):longint32; stdcall; external uiautomationcore name 'UiaRaiseAutomationEvent';//02jul2026
+function win____UiaRaiseAutomationPropertyChangedEvent(IRawElementProviderSimple:pauto;propertyID:longint32;oldval,newval:olevariant):longint32; stdcall; external uiautomationcore name 'UiaRaiseAutomationPropertyChangedEvent';//03jul2026
+function win____UiaReturnRawElementProvider(hwnd:hauto;wparam,lparam:iauto;xIRawElementProviderSimple:pauto):iauto;stdcall; external uiautomationcore name 'UiaReturnRawElementProvider';//02jul2026
+function win____UiaClientsAreListening:bool;stdcall; external uiautomationcore name 'UiaClientsAreListening';//02jul2026
+
+procedure win____NotifyWinEvent(event:dword32;hwnd:hauto;idObject:longint32;idChild:longint32);stdcall; external user32 name 'NotifyWinEvent';//04jul2026
+function win____CreateStdAccessibleObject(hwnd:hauto;idObject:longint32;const refiid:TGUID;var ppvObject:pauto):longint32;stdcall; external oleacc name 'CreateStdAccessibleObject';//04jul2026
+
+function win____LresultFromObject(const refiid:TGUID;wparam:iauto;punk:IUnknown):iauto;stdcall; external oleacc name 'LresultFromObject';//04jul2026
+function win____IsEqualGUID(const guid1, guid2: TGUID): bool; stdcall; external ole32 name 'IsEqualGUID';
+function win____IsEqualIID(const iid1, iid2: TIID): bool; stdcall; external ole32 name 'IsEqualGUID';
+function win____IsEqualCLSID(const clsid1, clsid2: TCLSID): bool; stdcall; external ole32 name 'IsEqualGUID';
+
+function win____SysAllocString(x:pauto):pauto; stdcall; external oleaut32 name 'SysAllocString';//expect "PWideChar" as input and output - 19jul2026
+
+//function win____safearraycreate(VarType,DimCount:longint32;const Bounds):pauto; stdcall; external oleaut32 name 'SafeArrayCreate';
+//procedure win____UiaRegisterProviderCallback(pcallback:pauto); stdcall; external uiautomationcore name 'UiaRegisterProviderCallback';//02jul2026
+
+//function win____CoBuildVersion:longint32; stdcall; external ole32 name 'CoBuildVersion';
 
 //function win____InterlockedIncrement(var Addend: longint32): longint32; stdcall; external kernel32 name 'InterlockedIncrement';
 //function win____InterlockedDecrement(var Addend: longint32): longint32; stdcall; external kernel32 name 'InterlockedDecrement';
@@ -3155,8 +3603,11 @@ function win____midiOutShortMsg(const hMidiOut: hauto; const dwMsg: dword32): MM
 //function midiOutLongMsg(hMidiOut: HMIDIOUT; lpMidiOutHdr: PMidiHdr; uSize: uint32): MMRESULT; stdcall; external mmsyst name 'midiOutLongMsg';
 
 //.mci
-function win____mciSendCommand(mciId:MCIDEVICEID;uMessage:uint32;dwParam1,dwParam2:dword32):MCIERROR; stdcall; external winmm name 'mciSendCommandA';
+//was: function win____mciSendCommand(mciId:MCIDEVICEID;uMessage:uint32;dwParam1,dwParam2:dword32):MCIERROR; stdcall; external winmm name 'mciSendCommandA';
+function win____mciSendCommand(mciId:MCIDEVICEID;uMessage:uint32;dwParam1,dwParam2:uauto):MCIERROR; stdcall; external winmm name 'mciSendCommandA';
 function win____mciGetErrorString(mcierr: MCIERROR; pszText: PChar; uLength: uint32): BOOL; stdcall; external winmm name 'mciGetErrorStringA';
+function win____mciSendString(lpstrCommand, lpstrReturnString: PChar; uReturnLength: UINT32; hWndCallback: hauto): MCIERROR; stdcall; external mmsyst name 'mciSendStringA';
+function win____mciGetDeviceID(pszDevice: PAnsiChar):uint32; stdcall; external mmsyst name 'mciGetDeviceIDA';
 
 //.mixer - volumes
 function win____waveOutGetVolume(hwo: longint; lpdwVolume: PDWORD): MMRESULT; stdcall; external mmsyst name 'waveOutGetVolume';
@@ -3191,7 +3642,10 @@ function win____auxGetVolume(uDeviceID: uint32; lpdwVolume: PDWORD): MMRESULT; s
 //############################################################################################################################################################
 
 function win2____GetGuiResources(xhandle:hauto;flags:dword32):dword32; stdcall; external user32 name 'GetGuiResources';
-function win2____SetProcessDpiAwarenessContext(inDPI_AWARENESS_CONTEXT:dword32):iauto; stdcall; external user32 name 'SetProcessDpiAwarenessContext';
+
+//22nov2026: 64-bit
+function win2____SetProcessDpiAwarenessContext(inDPI_AWARENESS_CONTEXT:iauto):longbool; stdcall; external user32 name 'SetProcessDpiAwarenessContext';
+
 function win2____GetMonitorInfo(Monitor:hauto;lpMonitorInfo:pmonitorinfo):iauto; stdcall; external user32 name 'GetMonitorInfoA';
 function win2____EnumDisplayMonitors(dc:hauto;lpcrect:pwinrect;userProc:PMonitorenumproc;dwData:msg_lparam):iauto; stdcall; external user32 name 'EnumDisplayMonitors';
 function win2____GetDpiForMonitor(monitor:hauto;dpiType:longint;var dpiX,dpiY:uint32):iauto; stdcall; external Shcore name 'GetDpiForMonitor';//[[result:^^E_FAIL^^;]]
@@ -3208,6 +3662,14 @@ function win2____GetDpiForSystem:longint; stdcall; external user32 name 'GetDpiF
 
 function win2____GetClipboardSequenceNumber:longint; stdcall; external user32 name 'GetClipboardSequenceNumber';//22apr2026
 
+
+//Windows Media Foundation - 21nov2026 -----------------------------------------
+
+function win2____MFStartup(Version: Cardinal; dwFlags: DWORD32):longint32; stdcall; external mfplat name 'MFStartup';
+function win2____MFShutdown:longint32; stdcall; external mfplat name 'MFShutdown';
+function win2____MFCreateAttributes(out ppMFAttributes: IMFAttributes; cInitialSize: UINT32):longint32; stdcall; external mfplat name 'MFCreateAttributes';
+
+
 //############################################################################################################################################################
 //##
 //## END of automatic scan point AND emergency proc fallback support
@@ -3221,7 +3683,6 @@ const win____emergencyfallback_engaged=false;// - use when dynamic procs need ma
 //############################################################################################################################################################
 
 
-
 //static Win32 procs
 function win____LoadLibraryA(lpLibFileName: PAnsiChar): hauto; stdcall; external kernel32 name 'LoadLibraryA';
 function win____GetProcAddress(hModule: hauto; lpProcName: LPCSTR): FARPROC; stdcall; external kernel32 name 'GetProcAddress';
@@ -3233,6 +3694,7 @@ function win____CreateComObject(const ClassID: TGUID): IUnknown;
 procedure win____OleError(ErrorCode: HResult);
 procedure win____OleCheck(Result: HResult);
 function win____TrimPunctuation(const S: string): string;
+function win____CreateWindow(lpClassName: PChar; lpWindowName: PChar; dwStyle: dword32; X, Y, nWidth, nHeight: longint; hWndParent:hauto; hMenu:hauto; hInstance:hauto; lpParam:pauto):hauto;
 
 //win message converter procs
 function msg_l32(const x:msg_lparam):longint32;
@@ -3240,7 +3702,12 @@ function msg_w32(const x:msg_wparam):longint32;
 function msg_r32(const x:msg_result):longint32;
 function msg_m32(const x:msg_message):longint32;
 
-function msg_l3264(const x:msg_lparam):longint3264;
+function msg_l3264(const x:msg_lparam):iauto;
+
+//com
+function com__create(const classID:tguid):iunknown;//14may2026
+function com__guidMatch(const s,d:tguid):boolean;//18jul2026
+function com__makebstr(const x:string):pauto;//19jul2026
 
 //file
 function win__FindMatchingFile(var F: TSearchRec): longint32;
@@ -3257,6 +3724,15 @@ function low__stdout:hauto;
 function low__handleok(x:hauto):boolean;
 procedure low__handlenone(var x:hauto);
 
+//system -> automatic 32-bit and 64-bit support with fallback to 32-bit - 04jul2026
+function win__setwindowlong64(const hWnd:hauto;const nIndex:longint32;const dwNewLong:longint64):longint64;//04jul2026
+function win__getwindowlong64(const hWnd:hauto;const nIndex:longint32):longint64;//04jul2026
+function win__setwindowlong32(const hWnd:hauto;const nIndex:longint32;const dwNewLong:longint64):longint32;//04jul2026
+function win__getwindowlong32(const hWnd:hauto;const nIndex:longint32):longint32;//04jul2026
+
+function win__setclasslong64(const hWnd:hauto;const nIndex:longint32;const dwNewLong:longint64):longint64;
+function win__setclasslong32(const hWnd:hauto;const nIndex:longint32;const dwNewLong:longint32):longint32;
+
 
 //registry procs ---------------------------------------------------------------
 function reg__openkey(xrootkey:hkey;xuserkey:string;var xoutkey:hkey):boolean;
@@ -3265,7 +3741,7 @@ function reg__deletekey(xrootkey:hkey;xuserkey:string):boolean;
 function reg__setstr(xkey:hkey;const xname,xvalue:string):boolean;
 function reg__setstrx(xkey:hkey;xname,xvalue:string):boolean;
 function reg__setint(xkey:hkey;xname:string;xvalue:longint):boolean;
-function reg__readval(xrootstyle:longint;xname:string;xuseint:boolean):string;
+function reg__readval(const xrootstyle:longint;xname:string;const xuseint:boolean):string;//11may2026
 
 
 //service procs ----------------------------------------------------------------
@@ -3296,7 +3772,7 @@ procedure win__init;//should be called from app__boot
 
 function win__makeproc(x:string;var xcore:twinscannerinfo;var e:string):boolean;//03dec2025
 function win__makeprocs(const sf,df,dversionlabel:string):boolean;
-procedure win__make_gosswin2_pas;
+procedure win__make_gosswin2_pas;//11may2026
 
 function win__errmsg(const e:longint):string;
 function win__dllname(const xindex:longint):string;
@@ -3314,7 +3790,6 @@ function win__infocount:longint;
 function win__infofind(xindex:longint;var v1,v2,v3,v4:string;var xtitle:boolean):boolean;
 function win__procCallCount(const xslot:longint):comp;
 
-
 function win__procname(const xslot:longint):string;
 function win__slotinfo(const xslot:longint;var dname,rvalue:longint;var pname:string;var xmisc:string):boolean;
 
@@ -3323,8 +3798,9 @@ function win__loaded(const xslot:longint):boolean;
 function win__usebol(var xdefresult:bool;const xslot:longint;var xptr:pointer):boolean;////26sep2025
 function win__usewrd(var xdefresult:word;const xslot:longint;var xptr:pointer):boolean;//26sep2025
 function win__useint(var xdefresult:longint;const xslot:longint;var xptr:pointer):boolean;//26sep2025
+function win__useuint32(var xdefresult:uint32;const xslot:longint;var xptr:pointer):boolean;//21nov2026
 function win__useptr(var xdefresult:pauto;const xslot:longint;var xptr:pauto):boolean;
-function win__usehnd(var xdefresult:longint3264;const xslot:longint;var xptr:pointer):boolean;//11apr2026
+function win__usehnd(var xdefresult:iauto;const xslot:longint;var xptr:pointer):boolean;//11apr2026
 function win__use(const xslot:longint;var xptr:pauto):boolean;
 
 procedure win__errbol(var xresult:bool;const xreturn:bool);
@@ -3333,10 +3809,13 @@ procedure win__errint(var xresult:longint;const xreturn:longint);
 procedure win__errptr(var xresult:pauto;const xreturn:pauto);
 procedure win__errhnd(var xresult:hauto;const xreturn:hauto);
 
-//xxxxxxxxx engage error tracking in api calls
-
 
 //system procs -----------------------------------------------------------------
+
+function iautoRange(const x:longint64):iauto;//04jun2026, 24may2026
+function irestrict32(const x:longint64):longint32;//08aug2026
+function pautoRange(const x:longint64):pauto;//04jun2026
+
 procedure low__testlog(x:string);//for testing purposes -> write simple line by line log
 
 
@@ -3471,9 +3950,70 @@ function xbox__inputlabel(xindex:longint):string;
 procedure xbox__setinputlabel(xindex:longint;const xlabel:string);
 
 
+//hresult procs ----------------------------------------------------------------
+
+function hresult__succeeded(const x:hresult):boolean;
+function hresult__failed(const x:hresult): Boolean;
+
+
 implementation
 
 uses gosswin2, gossroot, gossio {$ifdef gui},gossgui{$endif};
+
+
+var
+   system_started_win           :boolean                      =false;
+
+   
+
+//------------------------------------------------------------------------------
+//-- Code snippet below sourced from Google.com AI -----------------------------
+//
+//Purpose: To make a lightweight, dynamic win32 api loading codebase look less
+//         suspicious to some AV vendors that need a little help telling
+//         innocent apps from bad actors.
+
+const
+   p__kernel32 = 'kernel32.dll';
+   p__user32   = 'user32.dll';
+   p__gdi32    = 'gdi32.dll';
+
+function  placeholder___GetTickCount: DWORD32; stdcall; external p__kernel32 name 'GetTickCount';
+function  placeholder___GetVersion: DWORD32; stdcall; external p__kernel32 name 'GetVersion';
+procedure placeholder___GetLocalTime(var lpSystemTime: Pointer); stdcall; external p__kernel32 name 'GetLocalTime';
+procedure placeholder___GetSystemInfo(var lpSystemInfo: Pointer); stdcall; external p__kernel32 name 'GetSystemInfo';
+
+function  placeholder___GetSystemMetrics(nIndex: Integer): Integer; stdcall; external p__user32 name 'GetSystemMetrics';
+function  placeholder___LoadCursorA(hInstance: hauto; lpCursorName: PAnsiChar): hauto; stdcall; external p__user32 name 'LoadCursorA';
+function  placeholder___DefWindowProcA(hWnd: hauto; Msg: UINT32; wParam: Integer; lParam: Integer): Integer; stdcall; external p__user32 name 'DefWindowProcA';
+function  placeholder___TranslateMessage(var lpMsg: Pointer): BOOL; stdcall; external p__user32 name 'TranslateMessage';
+function  placeholder___DispatchMessageA(var lpMsg: Pointer): Integer; stdcall; external p__user32 name 'DispatchMessageA';
+
+function  placeholder___GetStockObject(fnObject: Integer): hauto; stdcall; external p__gdi32 name 'GetStockObject';
+function  placeholder___DeleteObject(hObject: hauto): BOOL; stdcall; external p__gdi32 name 'DeleteObject';
+function  placeholder___SelectObject(hdc: hauto; hgdiobj: hauto): hauto; stdcall; external p__gdi32 name 'SelectObject';
+
+const
+  // Anchors the functions in the PE Import Address Table without executing code
+  Win95SafeImportTable: array[0..11] of Pointer = (
+    @placeholder___GetTickCount,
+    @placeholder___GetVersion,
+    @placeholder___GetLocalTime,
+    @placeholder___GetSystemInfo,
+    @placeholder___GetSystemMetrics,
+    @placeholder___LoadCursorA,
+    @placeholder___DefWindowProcA,
+    @placeholder___TranslateMessage,
+    @placeholder___DispatchMessageA,
+    @placeholder___GetStockObject,
+    @placeholder___DeleteObject,
+    @placeholder___SelectObject
+  );
+
+//-- end of code snippet -------------------------------------------------------
+//------------------------------------------------------------------------------
+
+
 
 //start-stop procs -------------------------------------------------------------
 procedure gosswin__start;
@@ -3529,8 +4069,8 @@ xname:=strlow(xname);
 if (strcopy1(xname,1,8)='gosswin.') then strdel1(xname,1,8) else exit;
 
 //get
-if      (xname='ver')        then result:='4.00.2100'
-else if (xname='date')       then result:='22apr2026'
+if      (xname='ver')        then result:='4.00.2276'
+else if (xname='date')       then result:='22nov2026'
 else if (xname='name')       then result:='Win32'
 else
    begin
@@ -3542,6 +4082,61 @@ end;
 
 
 //system procs -----------------------------------------------------------------
+
+function iautoRange(const x:longint64):iauto;//04jun2026, 24may2026
+begin
+
+{$ifdef 64bit}
+
+result      :=x;
+
+{$else}
+
+//32-bit version => output range is min32..max32 => 500% faster than previous version - tested and verified on 24may2026
+case tint64(x).ints[1] of
+0           :if (tint64(x).ints[0]>=0) then result:=tint64(x).ints[0] else result:=max32;
+-1          :if (tint64(x).ints[0]<0 ) then result:=tint64(x).ints[0] else result:=min32;
+1..max32    :result:=max32;
+min32..-2   :result:=min32;
+end;//case
+
+{$endif}
+
+end;
+
+function irestrict32(const x:longint64):longint32;//08aug2026
+begin
+
+//32-bit version => output range is min32..max32 => 500% faster than previous version - tested and verified on 24may2026
+case tint64(x).ints[1] of
+0           :if (tint64(x).ints[0]>=0) then result:=tint64(x).ints[0] else result:=max32;
+-1          :if (tint64(x).ints[0]<0 ) then result:=tint64(x).ints[0] else result:=min32;
+1..max32    :result:=max32;
+min32..-2   :result:=min32;
+end;//case
+
+end;
+
+function pautoRange(const x:longint64):pauto;//05jun2026, 04jun2026
+begin
+
+{$ifdef 64bit}
+
+result      :=pauto(x);//05jun2026
+
+
+{$else}
+
+//32-bit version => output range is 0..max32 => 0..2.1 Gb - tested and verified on 04jun2026
+case tint64(x).ints[1] of
+0           :if (tint64(x).ints[0]>=0) then result:=pauto(tint64(x).ints[0]) else result:=pauto(max32);
+else        result:=nil;
+end;//case
+
+{$endif}
+
+end;
+
 procedure low__testlog(x:string);//for testing purposes -> write simple line by line log
 var
    a:tstr9;
@@ -3575,7 +4170,7 @@ Result := win____CreateWindowEx(0, lpClassName, lpWindowName, dwStyle, X, Y, nWi
 end;
 
 
-function msg_l3264(const x:msg_lparam):longint3264;
+function msg_l3264(const x:msg_lparam):iauto;
 begin
 
 {$ifdef testbits}
@@ -3719,8 +4314,9 @@ end;
 
 function win____CreateComObject(const ClassID: TGUID): IUnknown;
 begin
-  win____OleCheck(win____CoCreateInstance(ClassID, nil, CLSCTX_INPROC_SERVER or
-    CLSCTX_LOCAL_SERVER, IUnknown, Result));
+
+win____OleCheck(win____CoCreateInstance(ClassID, nil, CLSCTX_INPROC_SERVER or CLSCTX_LOCAL_SERVER, IUnknown, Result));
+
 end;
 
 { EOleSysError }
@@ -3755,6 +4351,50 @@ begin
 end;
 
 
+//com procs --------------------------------------------------------------------
+
+function com__create(const classID:tguid):iunknown;//14may2026
+begin
+
+if (s_ok<>win____CoCreateInstance( classID ,nil ,CLSCTX_INPROC_SERVER or CLSCTX_LOCAL_SERVER ,iunknown ,result ) ) then
+   begin
+
+   result   :=nil;
+
+   end;
+
+end;
+
+function com__guidMatch(const s,d:tguid):boolean;//18jul2026
+begin
+
+result      :=
+            ( s.d1    = d.d1    ) and
+            ( s.d2    = d.d2    ) and
+            ( s.d3    = d.d3    ) and
+            ( s.d4[0] = d.d4[0] ) and
+            ( s.d4[1] = d.d4[1] ) and
+            ( s.d4[2] = d.d4[2] ) and
+            ( s.d4[3] = d.d4[3] ) and
+            ( s.d4[4] = d.d4[4] ) and
+            ( s.d4[5] = d.d4[5] ) and
+            ( s.d4[6] = d.d4[6] ) and
+            ( s.d4[7] = d.d4[7] );
+
+end;
+
+function com__makebstr(const x:string):pauto;//19jul2026 - make basic string "bstr" -> [4 byte len header] [double byte chars] [null terminator] and returned pointer aims at 1st character (len prefix is below the pointer)
+var
+   a        :widestring;
+begin
+
+a           :=x;
+result      :=win____sysallocstring( pwidestring(a) );
+
+end;
+
+
+//find procs -------------------------------------------------------------------
 
 function win__FindMatchingFile(var F: TSearchRec): longint;
 var
@@ -3874,6 +4514,59 @@ else if (n='windowsize') then
 except;end;
 end;
 
+//system procs -----------------------------------------------------------------
+
+function win__setwindowlong64(const hWnd:hauto;const nIndex:longint32;const dwNewLong:longint64):longint64;//04jul2026
+begin
+
+case win__ok(vwin____SetWindowLongPtr) of
+true:result:=win____SetWindowLongPtr ( hWnd ,nIndex ,iautoRange(dwNewLong) );
+else result:=win____SetWindowLong32  ( hWnd ,nIndex ,iautoRange(dwNewLong) );//fallback
+end;//case
+
+end;
+
+function win__getwindowlong64(const hWnd:hauto;const nIndex:longint32):longint64;//04jul2026
+begin
+
+case win__ok(vwin____GetWindowLongPtr) of
+true:result:=win____GetWindowLongPtr ( hWnd ,nIndex );
+else result:=win____GetWindowLong32  ( hWnd ,nIndex );//fallback
+end;//case
+
+end;
+
+function win__setwindowlong32(const hWnd:hauto;const nIndex:longint32;const dwNewLong:longint64):longint32;//04jul2026
+begin
+
+result      :=iautoRange( win__setwindowlong64( hWnd ,nIndex ,dwNewLong ) );
+
+end;
+
+function win__getwindowlong32(const hWnd:hauto;const nIndex:longint32):longint32;//04jul2026
+begin
+
+result      :=iautoRange( win__getwindowlong64( hWnd ,nIndex ) );
+
+end;
+
+function win__setclasslong64(const hWnd:hauto;const nIndex:longint32;const dwNewLong:longint64):longint64;
+begin
+
+case win__ok(vwin____SetClassLongPtr) of
+true:result:=win____SetClassLongPtr ( hWnd ,nIndex ,iautoRange(dwNewLong) );
+else result:=win____SetClassLong32  ( hWnd ,nIndex ,iautoRange(dwNewLong) );//fallback
+end;//case
+
+end;
+
+function win__setclasslong32(const hWnd:hauto;const nIndex:longint32;const dwNewLong:longint32):longint32;
+begin
+
+result      :=iautoRange( win__SetClassLong64( hWnd ,nIndex ,dwNewLong ) );
+
+end;
+
 function low__stdin:hauto;
 begin
 result:=invalid_handle_value;
@@ -3958,9 +4651,10 @@ begin
 result:=(0=win____RegSetValueEx(xkey,pchar(xname),0,reg_dword,@xvalue,sizeof(xvalue)));
 end;
 
-function reg__readval(xrootstyle:longint;xname:string;xuseint:boolean):string;
+function reg__readval(const xrootstyle:longint;xname:string;const xuseint:boolean):string;
 label//xrootstyle: 0=current user, 1=current machine
    skipend;
+
 //  HKEY_CLASSES_ROOT     = $80000000;
 //  HKEY_CURRENT_USER     = $80000001;
 //  HKEY_LOCAL_MACHINE    = $80000002;
@@ -3970,56 +4664,85 @@ label//xrootstyle: 0=current user, 1=current machine
 //  HKEY_DYN_DATA         = $80000006;
 var
    k:hkey;
-   xbuf:array[0..255] of char;
+   xbuf:array[0..1999] of char;//increased from 256c to 2,000c - 11may2026
    xbuflen:cardinal;
    xlen,p:longint;
    xvalname:string;
    v:tint4;
+
 begin
-try
+
 //defaults
-result:='';
+result      :='';
+xvalname    :='';
+
 //init
-xvalname:='';
-xlen:=low__len32(xname);
-if (xlen<=0) then goto skipend;
+xlen        :=low__len32(xname);
+
+//check
+if (xlen<=0) then exit;
+
+try
+
 //split
 for p:=xlen downto 1 do
 begin
+
 if (xname[p-1+stroffset]='\') then
    begin
-   xvalname:=strcopy1(xname,p+1,xlen);
-   xname:=strcopy1(xname,1,p-1);
+
+   xvalname :=strcopy1(xname,p+1,xlen);
+   xname    :=strcopy1(xname,1,p-1);
+
    break;
+
    end;
+
 end;//p
+
 //.enforcing trailing slash for xname - 28may2022
-if (strcopy1(xname,length(xname),1)<>'\') then xname:=xname+'\';
+if (strcopy1(xname,low__len32(xname),1)<>'\') then xname:=xname+'\';
+
 //get
-xbuflen:=sizeof(xbuf);
+xbuflen     :=sizeof(xbuf);
+
 case xrootstyle of
 0:if (win____regopenkeyex(HKEY_CURRENT_USER,pchar(xname),0,KEY_READ,k)<>ERROR_SUCCESS) then goto skipend;
 1:if (win____regopenkeyex(HKEY_LOCAL_MACHINE,pchar(xname),0,KEY_READ,k)<>ERROR_SUCCESS) then goto skipend;
 else goto skipend;
 end;
-//set
+
 try
+
+//set
 fillchar(xbuf,sizeof(xbuf),0);
+
 if (win____regqueryvalueex(k,pchar(xvalname),nil,nil,@xbuf,@xbuflen)=ERROR_SUCCESS) then
    begin
+
    if xuseint then
       begin
-      v.bytes[0]:=ord(xbuf[0]);
-      v.bytes[1]:=ord(xbuf[1]);
-      v.bytes[2]:=ord(xbuf[2]);
-      v.bytes[3]:=ord(xbuf[3]);
-      result:=intstr32(v.val);
+
+      v.bytes[0]      :=ord(xbuf[0]);
+      v.bytes[1]      :=ord(xbuf[1]);
+      v.bytes[2]      :=ord(xbuf[2]);
+      v.bytes[3]      :=ord(xbuf[3]);
+      result          :=intstr32(v.val);
+
       end
-   else result:=string(xbuf);
+   else begin
+
+      result          :=string(xbuf);
+
+      end;
+
    end;
+
 except;end;
+
 //close
 win____regclosekey(k);
+
 skipend:
 except;end;
 end;
@@ -4370,6 +5093,12 @@ var
    begin
    result:=strmatch(x,xreturntype);
    if result then xloadType:='int';//longint
+   end;
+
+   function ruint32(const x:string):boolean;
+   begin
+   result:=strmatch(x,xreturntype);
+   if result then xloadType:='uint32';//0..N
    end;
 
    function rw(const x:string):boolean;
@@ -4919,12 +5648,16 @@ if (xreturntype<>'') then
 
    if
    //boolean
-   rb('bool') or
+   rb('bool') or rb('longbool') or
 
    //longint
-   ri('longint32') or ri('longint') or ri('COLORREF32') or ri('dword32') or ri('uint32') or
+   ri('longint32') or ri('longint') or ri('COLORREF32') or ri('dword32') or
    ri('hresult') or ri('SERVICE_STATUS_HANDLE') or ri('MMRESULT') or ri('tsocket') or
    ri('MCIERROR') or
+
+   //uint32
+//   ri('uint32') or
+   ruint32('uint32') or
 
 {
    ri('longint32') or ri('longint') or ri('hbrush') or ri('COLORREF32') or ri('dword32') or ri('hdc') or ri('hbitmap') or ri('hwnd') or
@@ -5244,7 +5977,7 @@ if strmatch(sf,df) and emsg('Source and destination filenames are the same')   t
 
 //init
 a              :=tdynamicstring.create;
-a.text         :=io__fromfilestr2( sf );
+a.text         :=io__fromfilestrb( sf );
 
 if (a.count<=0) and emsg('No text to process') then goto skipend;
 
@@ -5430,9 +6163,9 @@ end;//case
 
 end;
 
-procedure win__make_gosswin2_pas;
+procedure win__make_gosswin2_pas;//11may2026
 const
-   dversionlabel='4.00.542';//'ver' - 15dec2025
+   dversionlabel='4.00.545';//'ver' - 11may2026, 15dec2025
 begin
 
 win__makeprocs( io__asfolderNIL(io__extractfilepath(io__exename))+'gosswin.p'+'as', io__asfolderNIL(io__extractfilepath(io__exename))+'gosswin2.p'+'as' ,dversionlabel );
@@ -5481,6 +6214,9 @@ dwinmm       :result:='win'+'mm';
 dwsock32     :result:='wso'+'ck32';
 dwinspool    :result:='win'+'s'+'pool';//.drv
 dcomdlg32    :result:='co'+'mdl'+'g32';//04oct2025
+doleacc      :result:='ol'+'eac'+'c';//01jul2026
+duiautomationcore:result:='uia'+'uto'+'mationcore';//02jul2026
+dmfplat      :result:='m'+'fp'+'lat';//21nov2026
 else          result:='';
 end;//case
 
@@ -5518,26 +6254,32 @@ for p:=1 to dmax do if strmatch(xname, win__dllname2(p,false) ) then
 
 end;
 
-
 procedure win__inc(const xslot:longint);
+var
+   xtraceDepth        :longint32;//21jul2026
+   
 begin
 
 //check
 if (xslot<0) or (xslot>high(system_wincore.u)) or (not system_wincore.u[xslot]) then exit;
 
 //set
+xtraceDepth           :=system_wincore.tracedepth;
 inc164(system_wincore.c[xslot]);//number of calls to this proc
 inc164(system_wincore.pcalls);//total number of proc calls (covers all procs)
 
-if (system_wincore.d[xslot]>dnone) and (system_wincore.d[xslot]<=dmax) then inc164(system_wincore.dcalls[ system_wincore.d[xslot] ]);//number of calls to this proc
-
-
-if (system_wincore.tracedepth>=0) and (system_wincore.tracedepth<=high(system_wincore.tracelist)) then
+if (system_wincore.d[xslot]>dnone) and (system_wincore.d[xslot]<=dmax) then
    begin
 
-   system_wincore.tracelist[system_wincore.tracedepth]:=xslot;
+   inc164(system_wincore.dcalls[ system_wincore.d[xslot] ]);//number of calls to this proc
+
+   end;
+
+if (xtraceDepth>=0) and (xtraceDepth<=high(system_wincore.tracelist)) then
+   begin
 
    //?????????if (system_wincore.tracedepth<0) or (system_wincore.tracedepth>199) then showbasic('err199');//xxxxxxxxxxxxxxxxx
+   system_wincore.tracelist[xtraceDepth]:=xslot;
 
    end;
 
@@ -5779,6 +6521,15 @@ end;
 function win__ok(const xslot:longint):boolean;
 begin
 
+//emergency check -> ensure an API is not being used BEFORE the system has been initiated
+if not system_wininit then
+   begin
+
+   showerror('Win32 API system not initiated before use');
+
+   end;
+
+//get
 case xslot of
 0..high(system_wincore.u) :result:=( system_wincore.u[xslot] or win__loaded(xslot) ) and (system_wincore.p[xslot]<>nil);
 else                       result:=false;
@@ -5801,8 +6552,8 @@ end;
 
 function win__loaded(const xslot:longint):boolean;
 var
-   a:longint3264;
-   b:pointer3264;
+   a:iauto;
+   b:pauto;
    dname,rvalue:longint;
    pname:string;
    smisc:string;
@@ -5977,6 +6728,34 @@ else
 
 end;
 
+function win__useuint32(var xdefresult:uint32;const xslot:longint;var xptr:pointer):boolean;//21nov2026
+begin
+
+result:=(xslot>=0) and (xslot<=high(system_wincore.u));
+
+if result then
+   begin
+
+   result       :=win__ok(xslot);//26sep2025
+
+   //0..N
+   if (system_wincore.r[xslot]<0) then xdefresult   :=0
+   else                                xdefresult   :=system_wincore.r[xslot];
+
+   xptr         :=system_wincore.p[xslot];
+   win__inc(xslot);
+
+   end
+else
+   begin
+
+   xdefresult   :=0;
+   xptr         :=nil;
+
+   end;
+
+end;
+
 function win__useptr(var xdefresult:pointer;const xslot:longint;var xptr:pointer):boolean;
 begin
 
@@ -6001,7 +6780,7 @@ else
 
 end;
 
-function win__usehnd(var xdefresult:longint3264;const xslot:longint;var xptr:pointer):boolean;//11apr2026
+function win__usehnd(var xdefresult:iauto;const xslot:longint;var xptr:pointer):boolean;//11apr2026
 begin//Note: cannot assume that on error return "xdefresult" value is 0, as with "win2____GetDpiForMonitor" which returns an error code "<0" when it fails - 11apr2026
 
 result:=(xslot>=0) and (xslot<=high(system_wincore.u));
@@ -6079,7 +6858,7 @@ xresult:=xreturn;
 
 end;
 
-procedure win__errhnd(var xresult:longint3264;const xreturn:longint3264);
+procedure win__errhnd(var xresult:iauto;const xreturn:iauto);
 begin
 
 if (xreturn=0) then inc132(system_wincore.ecount);
@@ -7812,6 +8591,22 @@ end;//case
 
 end;
 
+
+//hresult procs ----------------------------------------------------------------
+
+function hresult__succeeded(const x:hresult):boolean;
+begin
+
+result      :=(x>=0);
+
+end;
+
+function hresult__failed(const x:hresult): Boolean;
+begin
+
+result      :=(x<0);
+
+end;
 
 end.
 

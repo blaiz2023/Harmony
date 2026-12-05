@@ -6,7 +6,7 @@ interface
 {$ifdef gui2} {$define gui}  {$define jpeg} {$endif}
 {$ifdef gui} {$define snd} {$endif}
 {$ifdef con3} {$define con2} {$define net} {$define ipsec} {$endif}
-{$ifdef con2} {$define jpeg} {$endif}
+{$ifdef con2} {$define con} {$define jpeg} {$endif}//09oct2026
 {$ifdef WIN64}{$define 64bit}{$endif}
 {$ifdef fpc} {$mode delphi}{$define laz} {$define d3laz} {$undef d3} {$else} {$define d3} {$define d3laz} {$undef laz} {$endif}
 uses {$ifdef laz}classes, {$endif} sysutils, gosswin2, gosswin, gossteps;
@@ -32,21 +32,26 @@ uses {$ifdef laz}classes, {$endif} sysutils, gosswin2, gosswin, gossteps;
 //##
 //## ==========================================================================================================================================================================================================================
 //## Library.................. Root (gossroot.pas)
-//## Version.................. 4.00.6850 (+870)
-//## Items.................... 49
-//## Last Updated ............ 20apr2026, 11apr2026, 09apr2026, 02apr2026, 26mar2026, 18mar2026, 10mar2026, 07mar2026, 20feb2026, 17feb2026, 05feb2026, 01feb2026, 31jan2026, 05jan2026, 23dec2025, 19dec2025, 18dec2025, 15dec2025, 13dec2025, 10dec2025, 08dec2025, 04dec2025, 06nov2025, 02nov2025, 24oct2025, 10oct2025, 08oct2025, 03oct2025, 29sep2025, 26sep2025, 18sep2025, 14sep2025, 13sep2025, 07sep2025, 10aug2025, 09aug2025, 29jul2025, 19jul2025, 15jul2025, 07jul2025, 03jul2025, 19jun2025, 11jun2025, 28may2025, 26apr2025, 11apr2025, 31mar2025, 21mar2025, 08mar2025, 20feb2025, 29jan2025, 11jan2025, 17dec2024, 06dec2024, 27nov2024, 15nov2024, 11nov2024, 01nov2024, 31oct2024, 12oct2024, 24aug2024: images extensions fix, 26jul2024: str__write, 20jul2024: zip_* procs updated, 18jun2024: GUI support added, 02may2024: low__ref256/U, 28apr2024: low__uptime(), 17apr2024
-//## Lines of Code............ 34,800+
+//## Version.................. 4.00.7213 (+960)
+//## Items.................... 48
+//## Last Updated ............ 21nov2026, 18nov2026, 14nov2026, 06nov2026, 29oct2026, 25oct2025, 20oct2026, 09oct2026, 08oct2026, 10aug2026, 08aug2026, 04aug2026, 23jul2026, 01jul2026, 19jun2026, 14jun2026, 04jun2026, 29may2026, 27may2026, 26may2026, 24may2026, 09may2026, 06may2026, 04may2026,
+//##                           03may2026, 20apr2026, 11apr2026, 09apr2026, 02apr2026, 26mar2026, 18mar2026, 10mar2026, 07mar2026, 20feb2026, 17feb2026, 05feb2026, 01feb2026, 31jan2026, 05jan2026, 23dec2025, 19dec2025, 18dec2025, 15dec2025, 13dec2025, 10dec2025, 08dec2025, 04dec2025, 06nov2025, 02nov2025, 24oct2025, 10oct2025, 08oct2025, 03oct2025, 29sep2025, 26sep2025, 18sep2025, 14sep2025, 13sep2025, 07sep2025, 10aug2025, 09aug2025, 29jul2025, 19jul2025, 15jul2025, 07jul2025, 03jul2025, 19jun2025, 11jun2025, 28may2025, 26apr2025, 11apr2025, 31mar2025, 21mar2025, 08mar2025, 20feb2025, 29jan2025, 11jan2025, 17dec2024, 06dec2024, 27nov2024, 15nov2024, 11nov2024, 01nov2024, 31oct2024, 12oct2024, 24aug2024: images extensions fix, 26jul2024: str__write, 20jul2024: zip_* procs updated, 18jun2024: GUI support added, 02may2024: low__ref256/U, 28apr2024: low__uptime(), 17apr2024
+//## Lines of Code............ 35,100+
 //## Origin .................. Human generated and maintained
 //##
 //## main.pas ................ App specific code
 //## gossdat.pas ............. App specific icons and help documents
+//## gossdoc.pas ............. Multi-format document procs for decoding/encoding document formats
+//## gossepub.pas ............ EPUB generator
 //## gossfast.pas ............ FastDraw - rapid render graphic procs
-//## gossgame.pas ............ GameCore - 2D game engine with integrated menu handler, xbox controller + mouse + keyboard support and window integration
 //## gamefiles.pas ........... Built-in file(s) for GameCore (optional)
+//## gossfold.pas ............ Virtual folder(s) and file viewer(s) for interactive archive support
+//## gossgame.pas ............ GameCore - 2D game engine with integrated menu handler, xbox controller + mouse + keyboard support and window integration
 //## gossgui.pas ............. GUI management and controls
 //## gossimg.pas ............. Multi-format graphic procs for 8, 24 and 32 bit images with IO support
 //## gossio.pas .............. File IO and low level file/folder/disk/data format procs
 //## gossjpg.pas ............. JPEG IO (read/write jpeg image data via third party libraries)
+//## gossmake.pas ............ Dynamic content generators for interactive archive support
 //## gossnet.pas ............. Networking - ip filtering, socket management etc
 //## gossroot.pas ............ App startup and control (GUI, console and service)
 //## gosssnd.pas ............. Sound, audio, midi and midi based chimes
@@ -59,20 +64,18 @@ uses {$ifdef laz}classes, {$endif} sysutils, gosswin2, gosswin, gossteps;
 //## ==========================================================================================================================================================================================================================
 //## | Name                   | Hierarchy         | Version   | Date        | Update history / brief description of function
 //## |------------------------|-------------------|-----------|-------------|--------------------------------------------------------
-//## | app__*                 | family of procs   | 1.00.490  | 02apr2026   | App related procs - 10mar2026, 05mar2026, 13dec2025, 23oct2025, 28sep2025, 07sep2025, 19aug2025, 15jul2025, 19jun2025, 18feb2025, 29jan2025, 27nov2024
+//## | app__*                 | family of procs   | 1.00.522  | 09oct2026   | App related procs - 27may2026, 09may2026, 06may2026, 02apr2026, 10mar2026, 05mar2026, 13dec2025, 23oct2025, 28sep2025, 07sep2025, 19aug2025, 15jul2025, 19jun2025, 18feb2025, 29jan2025, 27nov2024
 //## | dialog__*              | family of procs   | 1.00.070  | 10oct2025   | MS Dialogs
 //## | printer__*             | family of procs   | 1.00.050  | 26apr2025   | Printer related procs
 //## | font__*                | family of procs   | 1.00.070  | 26apr2025   | Font related procs
-//## | mail__*                | family of procs   | 1.00.172  | 07apr2025   | Mail related procs (email) - 21nov2024
 //## | new__*                 | family of procs   | 1.00.010  | 30apr2024   | Creation procs -> create objects using less source code
 //## | track__*               | family of procs   | 1.00.025  | 20feb2026   | Type instance tracking - 07sep2025, 28aug2025, 17apr2024
 //## | monitors__*            | family of procs   | 1.00.432  | 26sep2025   | Multi-monitor support - 18feb2025, 06jan2025, 05dec2024
-//## | low__*                 | low level procs   | 1.00.186  | 04dec2025   | Support procs - 29sep2025, 03sep2025, 25jul2025, 01apr2025, 06jan2025, 01may2024
-//## | float__*, int__*       | family of procs   | 1.00.052  | 12dec2024   | Float and longint32 string-to-number and number-to-string conversion routines - 12dec2024: float__tostr_divby(),  01nov2024
-//## | block__*               | family of procs   | 1.00.095  | 17apr2024   | Block based memory management procs
-//## | str__*                 | family of procs   | 1.00.280  | 18mar2026   | Procs for working with both tstr8 and tstr9 objects - 30aug2025, 04may2025, 17apr2025, 16mar2025, 22nov2024, 11aug2024: str__pbytes0 and str__setpbytes0, 25jul2024: str__tob64/fromb64, 17apr2024
+//## | low__*                 | low level procs   | 1.00.190  | 03may2026   | Support procs - 04dec2025, 29sep2025, 03sep2025, 25jul2025, 01apr2025, 06jan2025, 01may2024
+//## | float__*, int__*       | family of procs   | 1.00.054  | 19jun2026   | Float and longint32 string-to-number and number-to-string conversion routines - 12dec2024, 12dec2024: float__tostr_divby(),  01nov2024
+//## | block64__*             | family of procs   | 1.00.095  | 17apr2024   | Block based memory management procs
+//## | str__*                 | family of procs   | 1.00.297  | 06nov2026   | Procs for working with both tstr8 and tstr9 objects - 29oct2026, 26oct2026, 08oct2026, 19jun2026, 18mar2026, 30aug2025, 04may2025, 17apr2025, 16mar2025, 22nov2024, 11aug2024: str__pbytes0 and str__setpbytes0, 25jul2024: str__tob64/fromb64, 17apr2024
 //## | mem__*                 | family of procs   | 1.00.052  | 01sep2025   | Heap based management procs - 27aug2025, 27aug2025, 17apr2024
-//## | utf8__*                | family of procs   | 1.00.117  | 16feb2026   | UTF-8 decoding support, 21apr2025, 16mar2025, 15apr2024: created
 //## | mundo__*               | family of procs   | 1.00.075  | 28jun2024   | Data stream based multi-undo redo/undo slot tracking and management for simple and reliable multi-undo implementation
 //## | res__*                 | family of procs   | 1.00.020  | 14sep2025   | resource support procs - 26aug2026
 //## | zip__*                 | family of procs   | 1.00.072  | 24aug2025   | ZIP archive creation procs - 18apr2025, 19jul2024
@@ -83,11 +86,11 @@ uses {$ifdef laz}classes, {$endif} sysutils, gosswin2, gosswin, gossteps;
 //## | tbasictimer            | tbasicthread      | 1.00.021  | 15aug2025   | High speed timer
 //## | tbasictimer2           | tbasicthread      | 1.00.011  | 15aug2025   | High speed timer with integrated thread level oncreate/ontimer/ondestroy events
 //## | twproc                 | tobject           | 1.00.022  | 18dec2025   | Window based window message handler - 18dec2025: 32/64 bit support, 04may2024, 09feb2024: fixed destroy(), 23dec2023
-//## | tstr8                  | tobjectex         | 1.00.791  | 23oct2025   | 8bit binary memory handler - memory as one chunk - 29aug2025, 28may2025, 15may2025, 25feb2024: splice() proc, 26dec2023, 27dec2022, 20mar2022, 27dec2021, 28jul2021, 30apr2021, 14feb2021, 28jan2021, 21aug2020
+//## | tstr8                  | tobjectex         | 1.00.865  | 29oct2026   | 8bit binary memory handler - memory as one chunk - 04jun2026, 26may2026, 23oct2025, 29aug2025, 28may2025, 15may2025, 25feb2024: splice() proc, 26dec2023, 27dec2022, 20mar2022, 27dec2021, 28jul2021, 30apr2021, 14feb2021, 28jan2021, 21aug2020
 //## | tstr9                  | tobjectex         | 1.00.268  | 15mar2025   | 8bit binary memory handler - memory as a stream of randomly allocated memory blocks - 07mar2024: softclear2(), 25feb2024: splice() proc, 07feb2024: Optimised for speed, 04feb2024: Created
 //## | tvars8                 | tobject           | 1.00.245  | 12may2025   | 8bit binary replacement for "tdynamicvars" and "tdynamictext" -> simple, fast, and lighter with full binary support (no string used) - 28jun2024, 26jun2024: updated, 15jan2024, 31jan2022, 02jan2022, 16aug2020
-//## | tfastvars              | tobject           | 1.00.112  | 19aug2025   | Faster version of tvars8 (10x faster) and simpler - 12oct2024, 12oct2024: dedicated getdata/setdata procs for IN ORDER processing of items, 24aug2024, 24mar2024: fixed ilimit (was: max-1 => now: max+1) 07feb2024: updated, 12jan2024: support for tstr9 in sfoundB() proc, 25dec2023
-//## | tfastvars2             | tobject           | 1.00.010  | 20apr2026   | Faster version of tvars8 (10x faster) and simpler with dynamic limit
+//## | tfastvars              | tobject           | 1.00.115  | 03may2026   | Faster version of tvars8 (10x faster) and simpler - 19aug2025, 12oct2024, 12oct2024: dedicated getdata/setdata procs for IN ORDER processing of items, 24aug2024, 24mar2024: fixed ilimit (was: max-1 => now: max+1) 07feb2024: updated, 12jan2024: support for tstr9 in sfoundB() proc, 25dec2023
+//## | tfastvars2             | tobject           | 1.00.030  | 14nov2026   | Faster version of tvars8 (10x faster) and simpler with dynamic limit - 03may2026, 20apr2026
 //## | tmask8                 | tobject           | 1.00.360  | 07jul2021   | 10may2020, Rapid 8bit graphic mask for tracking onscreen window areas (square and rounded) at speed: WRITE: 101x[1920x1080] mask redraws in under 500ms ~ 5ms/mask and READ: 101x[1920x1080] mask scans in under 1,100ms ~11ms/mask on Intel Atom 1.1Ghz
 //## | tdynamiclist           | tobject           | 1.00.120  | 25jul2024   | Base class for dynamic arrays/lists of differing structures: byte, word, longint, currency, pointer etc. - 25jul2024: forcesize() proc, 09feb2024: removed "protected" for "public", 08aug2017
 //## | tdynamicbyte           | tdynamiclist      | 1.00.010  | 09feb2024   | Dynamic array of byte (1b/item) - 09feb2024: removed "protected" for "public", 21jun2006
@@ -106,6 +109,7 @@ uses {$ifdef laz}classes, {$endif} sysutils, gosswin2, gosswin, gossteps;
 //## | tdynamicstr9           | tobjectex         | 1.00.156  | 18dec2025   | Dynamic array of tstr9 using memory blocks, 18dec2025: 32/64 support,17feb2024: created
 //## | tintlist32             | tobjectex         | 1.00.160  | 18dec2025   | Dynamic array of longint using memory blocks, 18dec2025: removed "pointer" support inline with 32/64 bit support, 20feb2024, 20feb2024: mincount() fixed, 17feb2024: created
 //## | tintlist64             | tobjectex         | 1.00.060  | 18dec2025   | Dynamic array of pointer/comp/double/datetime using memory blocks, 18dec2025: 32/64 bit support, 18jun2025: fixed index tracking, 20feb2024, 20feb2024: mincount() fixed, 17feb2024: created
+//## | tvarlist               | tobject           | 1.00.060  | 08aug2026   | Dynamic array of mixed-values of: empty, boolean, longint32, longint64, double, or string
 //## | tmemstr                | tstream           | 1.00.032  | 01feb2026   | tstringstream replacement - accepts tstr8 and tstr9 handlers -> for compatibility with Lazarus stream based handlers - 25jul2024
 //## | tflowcontrol           | tobjectex         | 1.00.172  | 06apr2025   | Helper object for switching through modular code blocks for running in a non-threaded enviroment
 //## ==========================================================================================================================================================================================================================
@@ -169,11 +173,20 @@ const
    system_debugFASTSTAT =false;
    {$endif}
 
+
+   //core app names ------------------------------------------------------------
+
+   prg_settings              ='prg-settings';
+   sys_settings              ='sys-settings';
+
+   //---------------------------------------------------------------------------
+
+
    //memory block size
    system_blocksize          =8192;//do not set below 4096 -> required by tintlist32/tintlist64/tstr9 for a large data range
 
    //message loop sleep delay in milliseconds
-   system_timerinterval    =15;//15 ms - 28apr2024
+   system_timerinterval      =15;//15 ms - 28apr2024
 
    //empty custom tep
    tep_none             :array[0..0] of byte=(0);
@@ -227,7 +240,9 @@ const
    power_disabled       =128;//0=not visible, 128=half visible, 255=fully visible
    rcode                =#13#10;
    r10                  =#10;
+
    maxcore              =999;//number of GUI controls the tbasicsystem can handle - 28jun2022
+
    minwinsize           =32;//32px
    pcRefsep             ='_';
    pcSymSafe            ='-';//used to replace unsafe filename characters
@@ -263,6 +278,13 @@ const
    {$else}
    min64                =-999999999999999999;//Laz2.2+
    max64                = 999999999999999999;
+   {$endif}
+
+   //.auto max range
+   {$ifdef 64bit}
+   iautomax                     =max64;
+   {$else}
+   iautomax                     =max32;
    {$endif}
 
    //.misc slot ranges
@@ -357,6 +379,13 @@ const
    msixMIDI             ='M';//31jan2026
 
 
+   //must codes
+   mc_none            =0;
+   mc_nextFile        =1;
+   mc_prevFile        =2;
+   mc_max             =2;
+
+
    //.colors
    clTopLeft      =-1;
    clBotLeft      =-2;
@@ -397,6 +426,7 @@ const
    wm_onmessage_wave      =WM_USER + $0003;//wave message -> route to snd unit
    wm_onmessage_netraw    =WM_USER + $0004;//raw/unmanaged networking - 04apr2025
    wm_onmessage_nn        =WM_USER + $0005;//route window message for socket based communications to the nn__* subsystem - 01oct2025
+   wm_onmessage_me        =WM_USER + $0006;//multimedia message -> route to snd unit - 22jun2024
 
    background_speed_limit =60;//07jan2026
 
@@ -405,114 +435,123 @@ const
    track_limit           =200;
 
    track_Overview_start   =1;
-   track_Overview_finish  =30+track_Overview_start;//10dec2025
+   track_Overview_finish  =32+track_Overview_start;//10dec2025
 
    track_Core_start       =track_Overview_finish+3;//allow for blank line and title
    track_Core_finish      =59+track_Core_start;
 
    track_GUI_start        =track_Core_finish+3;//allow for blank line and title
-   track_GUI_finish       =32+track_GUI_start;
+   track_GUI_finish       =31+track_GUI_start;
 
    track_endof_overview  =track_Overview_finish;
    track_endof_core      =track_Core_finish;
    track_endof_gui       =track_GUI_finish;
 
    //.overview -> use "track__inc()" proc
-   satUpTime           =0+track_Overview_start;
-   satVer              =1+track_Overview_start;
-   satCodebase         =2+track_Overview_start;
-   satScale            =3+track_Overview_start;
-   satDPIawareV2       =4+track_Overview_start;
-   satMSIXmode         =5+track_Overview_start;
-   satMSIXtags         =6+track_Overview_start;
-   satGUIresources     =7+track_Overview_start;
-   satDLLload          =8+track_Overview_start;
-   satAPIload          =9+track_Overview_start;
-   satAPIcalls         =10+track_Overview_start;
-   satResourceLoad     =11+track_Overview_start;//20feb2026
-   satRenderRate       =12+track_Overview_start;
-   satFrameRate        =13+track_Overview_start;
-   satMemory           =14+track_Overview_start;
-   satMemoryCount      =15+track_Overview_start;
-   satMemoryCreateCount=16+track_Overview_start;
-   satMemoryFreeCount  =17+track_Overview_start;
+   satUpTime             =0+track_Overview_start;
+   satVer                =1+track_Overview_start;
+   satCodebase           =2+track_Overview_start;
+   satAccessibility      =3+track_Overview_start;
+{//????????????????
+   satAccessibilitySC    =4+track_Overview_start;//slot count
+   satAccessibilityMC    =5+track_Overview_start;//message count
+   satAccessibilityQC    =6+track_Overview_start;//count number of calls to "query interface"
+   satAccessibilityUC    =7+track_Overview_start;//count number of proc calls to iunknown
+   satAccessibilityDC    =8+track_Overview_start;//count number of proc calls to idispatch
+   satAccessibilityAC    =9+track_Overview_start;//count number of proc calls to iaccessible
+{}//????????????????????
+   satScale              =4+track_Overview_start;
+   satDPIawareV2         =5+track_Overview_start;
+   satMSIXmode           =6+track_Overview_start;
+   satMSIXtags           =7+track_Overview_start;
+   satGUIresources       =8+track_Overview_start;
+   satDLLload            =9+track_Overview_start;
+   satAPIload            =10+track_Overview_start;
+   satAPIcalls           =11+track_Overview_start;
+   satResourceLoad       =12+track_Overview_start;//20feb2026
+   satRenderRate         =13+track_Overview_start;
+   satFrameRate          =14+track_Overview_start;
+   satMemory             =15+track_Overview_start;
+   satMemoryCount        =16+track_Overview_start;
+   satMemoryCreateCount  =17+track_Overview_start;
+   satMemoryFreeCount    =18+track_Overview_start;
 
-   satErrors           =18+track_Overview_start;
-   satThreadFixes      =19+track_Overview_start;//02nov2025
-   satMaskcapture      =20+track_Overview_start;
-   satPartpaint        =21+track_Overview_start;
-   satFullpaint        =22+track_Overview_start;
-   satPartalign        =23+track_Overview_start;
-   satFullalign        =24+track_Overview_start;
-   satDragcount        =25+track_Overview_start;
-   satDragcapture      =26+track_Overview_start;
-   satDragpaint        =27+track_Overview_start;
-   satSizecount        =28+track_Overview_start;
-   satSysFont          =29+track_Overview_start;
-   satTotalCore        =30+track_Overview_start;//sources value from "satCoreTotal"
-   satTotalGUI         =31+track_Overview_start;//sources value from "satGUITotal"
+   satErrors             =19+track_Overview_start;
+   satThreadFixes        =20+track_Overview_start;//02nov2025
+   satMaskcapture        =21+track_Overview_start;
+   satPartpaint          =22+track_Overview_start;
+   satFullpaint          =23+track_Overview_start;
+   satPartalign          =24+track_Overview_start;
+   satFullalign          =25+track_Overview_start;
+   satDragcount          =26+track_Overview_start;
+   satDragcapture        =27+track_Overview_start;
+   satDragpaint          =28+track_Overview_start;
+   satSizecount          =29+track_Overview_start;
+   satSysFont            =30+track_Overview_start;
+   satTotalCore          =31+track_Overview_start;//sources value from "satCoreTotal"
+   satTotalGUI           =32+track_Overview_start;//sources value from "satGUITotal"
 
    //.core
-   satCoreTotal        =0+track_Core_start;
-   satObjectex         =1+track_Core_start;
-   satSmall8           =2+track_Core_start;
-   satStr8             =3+track_Core_start;
-   satMask8            =4+track_Core_start;
-   satBmp              =5+track_Core_start;
-   satWinbmp           =6+track_Core_start;
-   satBasicimage       =7+track_Core_start;
-   satBWP              =8+track_Core_start;
-   satDynlist          =9+track_Core_start;
-   satDynbyte          =10+track_Core_start;
-   satDynint           =11+track_Core_start;
-   satDynstr           =12+track_Core_start;
-   satFrame            =13+track_Core_start;//31jan2021
-   satMidi             =14+track_Core_start;//07feb2021
-   satMidiopen         =15+track_Core_start;//07feb2021
-   satMidiblocks       =16+track_Core_start;
-   satThread           =17+track_Core_start;
-   satTimer            =18+track_Core_start;//19feb2021
-   satVars8            =19+track_Core_start;//01may2021
-   satJpegimage        =20+track_Core_start;//01may2021
-   satFile             =21+track_Core_start;//was tfilestream - 24dec2023
-   satPstring          =22+track_Core_start;
-   satWave             =23+track_Core_start;
-   satWaveopen         =24+track_Core_start;
-   satDyndate          =25+track_Core_start;
-   satDynstr8          =26+track_Core_start;//28dec2023
-   satDyncur           =27+track_Core_start;
-   satDyncomp          =28+track_Core_start;
-   satDynptr           =29+track_Core_start;//04feb2024
-   satStr9             =30+track_Core_start;//04feb2024
-   satDynstr9          =31+track_Core_start;//07feb2024
-   satBlock            =32+track_Core_start;//17feb2024
-   satDynname          =33+track_Core_start;//31mar2024
-   satDynnamelist      =34+track_Core_start;//31mar2024
-   satDynvars          =35+track_Core_start;//09apr2024
-   satNV               =36+track_Core_start;//09apr2024
-   satAudio            =37+track_Core_start;//22jun2024
-   satMM               =38+track_Core_start;//22jun2024
-   satChimes           =39+track_Core_start;//22jun2024
-   satSnd32            =40+track_Core_start;//22jun2024
-   satFastvars         =41+track_Core_start;//28jun2024
-   satNetmore          =42+track_Core_start;//28jun2024
-   satRawimage         =43+track_Core_start;//25jul2024
-   satRegion           =44+track_Core_start;//01aug2024
-   satGifsupport       =45+track_Core_start;//04aug2024
-   satDynword          =46+track_Core_start;//10aug2024
-   satSpell            =47+track_Core_start;
-   satPlaylist         =48+track_Core_start;
-   satHashtable        =49+track_Core_start;
-   satNetbasic         =50+track_Core_start;
-   satWproc            =51+track_Core_start;
-   satIntlist32        =52+track_Core_start;
-   satIntlist64        =53+track_Core_start;
-   satTBT              =54+track_Core_start;
-   satBasicapp         =55+track_Core_start;
-   satImageexts        =56+track_Core_start;
-   satRLE6             =57+track_Core_start;
-   satRLE8             =58+track_Core_start;
-   satRLE32            =59+track_Core_start;
+   satCoreTotal          =0+track_Core_start;
+   satObjectex           =1+track_Core_start;
+   satSmall8             =2+track_Core_start;
+   satStr8               =3+track_Core_start;
+   satMask8              =4+track_Core_start;
+   satBmp                =5+track_Core_start;
+   satWinbmp             =6+track_Core_start;
+   satBasicimage         =7+track_Core_start;
+   satBWP                =8+track_Core_start;
+   satDynlist            =9+track_Core_start;
+   satDynbyte            =10+track_Core_start;
+   satDynint             =11+track_Core_start;
+   satDynstr             =12+track_Core_start;
+   satFrame              =13+track_Core_start;//31jan2021
+   satMidi               =14+track_Core_start;//07feb2021
+   satMidiopen           =15+track_Core_start;//07feb2021
+   satMidiblocks         =16+track_Core_start;
+   satThread             =17+track_Core_start;
+   satTimer              =18+track_Core_start;//19feb2021
+   satVars8              =19+track_Core_start;//01may2021
+   satJpegimage          =20+track_Core_start;//01may2021
+   satFile               =21+track_Core_start;//was tfilestream - 24dec2023
+   satPstring            =22+track_Core_start;
+   satWave               =23+track_Core_start;
+   satWaveopen           =24+track_Core_start;
+   satDyndate            =25+track_Core_start;
+   satDynstr8            =26+track_Core_start;//28dec2023
+   satDyncur             =27+track_Core_start;
+   satDyncomp            =28+track_Core_start;
+   satDynptr             =29+track_Core_start;//04feb2024
+   satStr9               =30+track_Core_start;//04feb2024
+   satDynstr9            =31+track_Core_start;//07feb2024
+   satBlock              =32+track_Core_start;//17feb2024
+   satDynname            =33+track_Core_start;//31mar2024
+   satDynnamelist        =34+track_Core_start;//31mar2024
+   satDynvars            =35+track_Core_start;//09apr2024
+   satNV                 =36+track_Core_start;//09apr2024
+   satAudio              =37+track_Core_start;//22jun2024
+   satMM                 =38+track_Core_start;//22jun2024
+   satChimes             =39+track_Core_start;//22jun2024
+   satSnd32              =40+track_Core_start;//22jun2024
+   satFastvars           =41+track_Core_start;//28jun2024
+   satNetmore            =42+track_Core_start;//28jun2024
+   satRawimage           =43+track_Core_start;//25jul2024
+   satRegion             =44+track_Core_start;//01aug2024
+   satGifsupport         =45+track_Core_start;//04aug2024
+   satDynword            =46+track_Core_start;//10aug2024
+   satSpell              =47+track_Core_start;
+   satPlaylist           =48+track_Core_start;
+   satHashtable          =49+track_Core_start;
+   satNetbasic           =50+track_Core_start;
+   satWproc              =51+track_Core_start;
+   satIntlist32          =52+track_Core_start;
+   satIntlist64          =53+track_Core_start;
+   satTBT                =54+track_Core_start;
+   satBasicapp           =55+track_Core_start;
+   satImageexts          =56+track_Core_start;
+   satRLE6               =57+track_Core_start;
+   satRLE8               =58+track_Core_start;
+   satRLE32              =59+track_Core_start;
 
    //.gui
    satGuiTotal         =0+track_GUI_start;
@@ -746,6 +785,63 @@ const
    abcenter              =2;
    abright               =3;
 
+   //accessibility simple control types - 19jul2026
+   st_control                                                 ='control';
+   st_label                                                   ='label';
+   st_button                                                  ='button';
+   st_image                                                   ='image';
+   st_toolbar                                                 ='toolbar';
+   st_menu                                                    ='menu';
+   st_menuitem                                                ='menuitem';
+   st_list                                                    ='list';
+   st_listitem                                                ='listitem';
+   st_statusbar                                               ='statusbar';
+   st_panel                                                   ='panel';
+   st_panelitem                                               ='panelitem';
+   st_editbox                                                 ='editbox';
+   st_textbox                                                 ='textbox';
+   st_progress                                                ='progress';
+   st_scrollbar                                               ='scrollbar';
+   st_slider                                                  ='slider';
+   st_window                                                  ='window';
+   st_dialog                                                  ='dialog';
+   st_separator                                               ='separator';
+   st_none                                                    ='';
+
+   //accessibility value codes - 19jul2026
+   av_none                                                    =0;
+   av_support                                                 =1;
+   av_keyboard                                                =2;
+   av_class                                                   =3;
+   av_name                                                    =4;
+   av_value                                                   =5;
+   av_help                                                    =6;
+   av_area                                                    =7;
+   av_subindex                                                =8;//0..(subcount-1)
+   av_subcount                                                =9;//0..N, where 0=none and 1..N=1 or more child/sub options
+
+   av_click                                                   =10;
+
+   av_f6                                                      =11;
+   av_tabNext                                                 =12;
+   av_tabPrev                                                 =13;
+   av_tabEnter                                                =14;
+   av_tabExit                                                 =15;
+   av_f6Enter                                                 =16;
+   av_f6Exit                                                  =17;
+
+   av_first                                                   =18;
+   av_last                                                    =19;
+   av_next                                                    =20;
+   av_prev                                                    =21;
+
+   av_up                                                      =22;
+   av_down                                                    =23;
+   av_up2                                                     =24;//additional control specific version
+   av_down2                                                   =25;//additional control specific version
+
+
+
    //system links - 29mar2021
    syslink_none      =0;
    syslink_gossmm    =1;
@@ -823,14 +919,20 @@ const
    fec2v          ='c2v';//Claude 2 values - 24jan2022
    feini          ='ini';//24jan2022
    fetxt          ='txt';
+
+   feepub         ='epub';//15oct2026
+   fetpub         ='tpub';//15oct2026
+
    fertf          ='rtf';//17feb2026
    fedic          ='dic';//17feb2026
    febwd          ='bwd';
    febwp          ='bwp';
+   feudoc         ='udoc';//06nov2026
    fesfef         ='sfef';//small file encrypter file
    fehtm          ='htm';//20aug2024
    fehtml         ='html';
    fexml          ='xml';
+   fecodes        ='codes';//18nov2026
    fetep          ='tep';
    fetea          ='tea';
    febmp          ='bmp';
@@ -849,6 +951,8 @@ const
    fepbm          ='pbm';//02jan2025
    fepnm          ='pnm';//02jan2025
    fexbm          ='xbm';//02jan2025
+   fewmf          ='wmf';//29oct2026
+   feemf          ='emf';//29oct2026
    fejpg          ='jpg';
    fejif          ='jif';
    fejpeg         ='jpeg';
@@ -856,16 +960,46 @@ const
    feico          ='ico';//15feb2022
    fecur          ='cur';
    feani          ='ani';
+   feinf          ='inf';//18jun2026 - Cursor Scheme
    feres          ='res';//05may2025
    febcs          ='bcs';//blaiz color scheme
    febvid         ='bvid';//basic video
    feAU22         ='au22';//raw audio
    feAU44         ='au44';//raw audio
    feAU48         ='au48';//raw audio
+
+   //windows 10/11 native audio formats - 21nov2026
+   fem4a          ='m4a';
+   femp4          ='mp4';
+   femp3          ='mp3';
+   femp2          ='mp2';
+   fempa          ='mpa';
+   feaac          ='aac';
+   feadt          ='adt';
+   feadts         ='adts';
+   feflac         ='flac';
+   fealac         ='alac';
+   fewav          ='wav';
+   fewma          ='wma';
+   fe3gp          ='3gp';
+   fe3g2          ='3g2';
+   feamr          ='amr';
+   feaiff         ='aiff';
+   feaif          ='aif';
+   feaifc         ='aifc';
+   feau           ='au';
+   fesnd          ='snd';
+   fecda          ='cda';//CD
+   feogg          ='ogg';
+   feoga          ='oga';
+   feopus         ='opus';
+   fem4r          ='m4r';
+   feamb          ='amb';
+   feac3          ='ac3';
+
    fevmt          ='vmt';//video magic track - 06jul2021
    fevmp          ='vmp';//video magic project - 06jul2021
    femjpeg        ='mjpeg';//motion jpeg - supported by VLC - 20jun2021
-   femp4          ='mp4';
    fewebm         ='webm';
    feabr          ='abr';//Abra Cadabra project - 01aug2021
    feaccp         ='accp';//Animated Cursor Creator Project - 07feb2022
@@ -893,12 +1027,13 @@ const
 
    //.combinations
    feallfiles     =feany;
-   fealldocs      =fetxt+fesepX+febwd+fesepX+febwp+fesepX+fertf+fesepX+fedic;
+   fealldocs      =fetxt+fesepX+febwd+fesepX+febwp+fesepX+feudoc+fesepX+fertf+fesepX+fedic;
    feallimgs      =fepng+fesepX+
                    fegif+fesepX+
                    {$ifdef jpeg}fejpg+fesepX+fejif+fesepX+fejpeg+fesepX+{$endif}
                    febmp+fesepX+
                    fedib+fesepX+
+                   feemf+fesepX+//29oct2026
                    feico+fesepX+fecur+fesepX+feani+fesepX+
                    fetga+fesepX+
                    feppm+fesepX+
@@ -913,6 +1048,7 @@ const
                    ferle6+fesepX+
                    ferle8+fesepX+
                    ferle32+fesepX+
+                   fewmf+fesepX+//29oct2026
                    {$ifdef jpeg}fetj32+{$endif} '';
    feallcurs      =fecur+fesepX+feani;
    feallcurs2     =fecur+fesepX+feani+fesepX+feico+fesepX+fepng+fesepX+fegif+fesepX+fesan+fesepX+fetea+fesepX+feimg32{$ifdef gamecore}+fesepX+fepic8{$endif};//29may2025, 22may2022
@@ -947,12 +1083,18 @@ const
    peini          =feini+fesep;
    petxt          =fetxt+fesep;
    pedic          =fedic+fesep;
+
+   peepub         =feepub+fesep;
+   petpub         =fetpub+fesep;
+
    pertf          =fertf+fesep;
    pebwd          =febwd+fesep;
    pebwp          =febwp+fesep;
+   peudoc         =feudoc+fesep;
    pesfef         =fesfef+fesep;
    pexml          =fexml+fesep;
    pehtml         =fehtml+fesep;
+   pecodes        =fecodes+fesep;
    petep          =fetep+fesep;
    petea          =fetea+fesep;
    pebmp          =febmp+fesep;
@@ -971,6 +1113,8 @@ const
    pepbm          =fepbm+fesep;
    pepnm          =fepnm+fesep;
    pexbm          =fexbm+fesep;
+   pewmf          =fewmf+fesep;
+   peemf          =feemf+fesep;
    pejpg          =fejpg+fesep;
    pejif          =fejif+fesep;
    pejpeg         =fejpeg+fesep;
@@ -978,9 +1122,39 @@ const
    peico          =feico+fesep;
    pecur          =fecur+fesep;
    peani          =feani+fesep;
+   peinf          =feinf+fesep;
    peres          =feres+fesep;
    pebvid         =febvid+fesep;
    peAU44_48_22   =feAU44+fesep+feAU48+fesep+feAU22;
+
+   //windows 10/11 native audio formats - 21nov2026
+   pem4a          =fem4a+fesep;
+   pemp3          =femp3+fesep;
+   pemp2          =femp2+fesep;
+   pempa          =fempa+fesep;
+   peaac          =feaac+fesep;
+   peadt          =feadt+fesep;
+   peadts         =feadts+fesep;
+   peflac         =feflac+fesep;
+   pealac         =fealac+fesep;
+   pewav          =fewav+fesep;
+   pewma          =fewma+fesep;
+   pe3gp          =fe3gp+fesep;
+   pe3g2          =fe3g2+fesep;
+   peamr          =feamr+fesep;
+   peaiff         =feaiff+fesep;
+   peaif          =feaif+fesep;
+   peaifc         =feaifc+fesep;
+   peau           =feau+fesep;
+   pesnd          =fesnd+fesep;
+   pecda          =fecda+fesep;//CD
+   peogg          =feogg+fesep;
+   peoga          =feoga+fesep;
+   peopus         =feopus+fesep;
+   pem4r          =fem4r+fesep;
+   peamb          =feamb+fesep;
+   peac3          =feac3+fesep;
+
    pevmt          =fevmt+fesep;
    pevmp          =fevmp+fesep;
    peabr          =feabr+fesep;
@@ -1110,54 +1284,69 @@ const
    llz = 122;
 
    //special values
-   vvUppertolower = llA-uuA;//difference to shift an uppercase char to a lowercase one
+   vvUppertolower     = llA-uuA;//difference to shift an uppercase char to a lowercase one
 
    //common symbols
-   ssdollar = 36;//"$" - 10jan2023
-   sspipe = 124;//"|"
-   sshash = 35;
-   sspert = 37;//"%" - 01apr2024
-   ssasterisk = 42;
-   ssdash =45;
-   ssslash = 47;
-   ssbackslash = 92;
-   sscolon = 58;
-   sssemicolon = 59;
-   ssplus = 43;
-   sscomma = 44;
-   ssminus = 45;//06jul2022
-   ssat = 64;
-   ssdot = 46;
-   ssexclaim = 33;
-   ssmorethan = 62;
-   sslessthan = 60;
-   ssequal    = 61;
-   ssquestion = 63;
-   ssunderscore =  95;
-   ssspace = 32;
-   ssspace2 = 160;//05feb2023
-   ss10 = 10;
-   ss13 = 13;
-   ss9 = 9;
-   ssTab = 9;
-   sspower=94;//"^"
-   ssdoublequote=34;
-   sspercentage=37;//"%"
-   ssampersand=38;//"&"
-   sssinglequote=39;
-   sssinglequotefancy=96;
-   ssLSquarebracket=91;//"["
-   ssRSquarebracket=93;//"]"
-   ssLRoundbracket=40;//"("
-   ssRRoundbracket=41;//")"
-   ssLCurlyBracket=123;//"{"
-   ssRCurlyBracket=125;//"}"
-   ssSquiggle=126;//"~"
-   ssCopyright=169;
-   ssRegistered=174;
+   ssdollar           =36;//"$" - 10jan2023
+   sspipe             =124;//"|"
+   ssbullet           =149;
+   sshash             =35;
+   sspert             =37;//"%" - 01apr2024
+   ssasterisk         =42;
+   ssdash             =45;
+   ssslash            =47;
+   ssbackslash        =92;
+   sscolon            =58;
+   sssemicolon        =59;
+   ssplus             =43;
+   sscomma            =44;
+   ssminus            =45;//06jul2022
+   ssat               =64;
+   ssdot              =46;
+   ssexclaim          =33;
+   ssmorethan         =62;
+   sslessthan         =60;
+   ssequal            =61;
+   ssquestion         =63;
+   ssunderscore       =95;
+   ssspace            =32;
+   ssspace2           =160;//aka non-breaking space - 05feb2023
+   ss10               =10;
+   ss13               =13;
+   ss9                =9;
+   ssTab              =9;
+   sspower            =94;//"^" aka hat
+   ssdoublequote      =34;
+   sspercentage       =37;//"%"
+   ssampersand        =38;//"&"
+   sssinglequote      =39;
+   sssinglequotefancy =96;
+   ssLSquarebracket   =91;//"["
+   ssRSquarebracket   =93;//"]"
+   ssLRoundbracket    =40;//"("
+   ssRRoundbracket    =41;//")"
+   ssLCurlyBracket    =123;//"{"
+   ssRCurlyBracket    =125;//"}"
+   ssSquiggle         =126;//"~"
+   ssCopyright        =169;
+   ssRegistered       =174;
+
+   //unicode character
+   u_leftSingleQuote            =8216;
+   u_rightSingleQuote           =8217;
+   u_leftDoubleQuote            =8220;
+   u_rightDoubleQuote           =8221;
+   u_bullet                     =8226;
+
+
+   //character used for unsupported characters during ascii/unicode conversion - 11nov2026
+   bad_char                     =ssQuestion;//10nov2026
+   short_string_len             =200;//for dual mode procs
+
+
 
    //G.E.C. -->> General Error Codes v1.00.028, 22jun2005
-   gecFeaturedisabled        ='Feature disabled';  
+   gecFeaturedisabled        ='Feature disabled';
    gecFailedtoencrypt        ='Failed to encrypt';//20jun2016
    gecFileInUse              ='File in use / access denied';//translate('File in use / access denied')
    gecFolderInUse            ='Folder in use / access denied';//translate('Folder in use / access denied');//20par2025
@@ -1266,6 +1455,7 @@ const
 type
    TValueType        = (vaNull, vaList, vaInt8, vaInt16, vaInt32, vaExtended, vaString, vaIdent, vaFalse, vaTrue, vaBinary, vaSet, vaLString, vaNil, vaCollection);
    pobject           =^tobject;
+   tmustcodeevent    =procedure(sender:tobject;const xmustcode:longint32) of object;//29may2026
    tnotifyevent      =procedure(sender:tobject) of object;
    tthreadproc2      =function(sender:tobject;const xcode:longint;var xreplycode:longint;const xWithinThread:boolean):boolean of object;//01sep2025
    twinmsg           =function(m:msg_message;w:msg_wparam;l:msg_lparam):msg_result of object;//07jul2025
@@ -1341,8 +1531,8 @@ type
    pdldatetime   =^tdldatetime;  tdldatetime        =array[0..maxslot64]   of tdatetime;//8b
    pdlrect       =^tdlrect;      tdlrect            =array[0..maxslot128]  of twinrect;//16b
    pdlstring     =^tdlstring;    tdlstring          =array[0..maxslot3264] of pstring;//4 or 8b
-   pdlpointer    =^tdlpointer;   tdlpointer         =array[0..maxslot3264] of pointer3264;
-   pdlptr3264    =^tdlptr3264;   tdlptr3264         =array[0..maxslot3264] of pointer3264;//18dec2025
+   pdlpointer    =^tdlpointer;   tdlpointer         =array[0..maxslot3264] of pauto;
+   pdlptr3264    =^tdlptr3264;   tdlptr3264         =array[0..maxslot3264] of pauto;//18dec2025
    pdlobject     =^tdlobject;    tdlobject          =array[0..maxslot3264] of tobject;
    pdlstr8       =^tdlstr8;      tdlstr8            =array[0..maxslot3264] of tstr8;
    pdlstr9       =^tdlstr9;      tdlstr9            =array[0..maxslot3264] of tstr9;
@@ -1528,7 +1718,7 @@ type
    tstophere=class(tobject)//stop-start code execution at a point in code via a high-speed multimedia timer
    private
 
-    ihandle     :longint3264;
+    ihandle     :iauto;
     ifixtime64  :comp;//02nov2025
     itimerid    :longint;
     ilastms     :longint;
@@ -1551,7 +1741,7 @@ type
     destructor destroy; override;
 
     //information
-    property handle   :longint3264 read ihandle;
+    property handle   :iauto       read ihandle;
     property halted   :boolean     read ihalt;
     property errorcode:longint     read ierrorcode;//0=OK, 1=FAIL: Multimedia Timer, 2=FAIL: Event
 
@@ -1560,7 +1750,7 @@ type
     procedure stop2(xms:longint);
     procedure stop3(xms:longint;xuseSleep:boolean);
     procedure start;
-    procedure safecall__start2(const x:longint3264);
+    procedure safecall__start2(const x:iauto);
     procedure halt;//discontinue operations
 
    end;
@@ -1570,7 +1760,7 @@ type
    tstoprun=class(tobject)//stop or run for controlling thread activity
    private
 
-    ihandle      :longint3264;
+    ihandle      :iauto;
     ihalt        :boolean;
     irunning     :boolean;
     ipushcode    :longint;
@@ -1593,7 +1783,7 @@ type
     destructor destroy; override;
 
     //information
-    property handle     :longint3264 read ihandle;
+    property handle     :iauto       read ihandle;
     property halted     :boolean     read ihalt;
     property running    :boolean     read getrunning;
 
@@ -1635,7 +1825,7 @@ type
     ithread__proccount,ithread__procid,ithread__mspeaklag,istopid,ipcount,iprocms,ims:longint;
     imsrate,imspert:double;
     ithreadid      :dword32;
-    ithreadhandle  :longint3264;
+    ithreadhandle  :iauto;
     iprocok        :boolean;
     iprocidle0     :boolean;
 
@@ -1673,8 +1863,8 @@ type
     property msrate          :double       read imsrate;//achieved ms interval
     property mspert100       :double       read imspert;
     property pcount          :longint      read ipcount;//number of times per second proc is fired
-    property threadhandle    :longint3264  read ithreadhandle;
-    property threadid        :dword32        read ithreadid;
+    property threadhandle    :iauto        read ithreadhandle;
+    property threadid        :dword32      read ithreadid;
     function errorcode       :longint;//0=OK, 1=FAIL: Multimedia Timer, 2=FAIL: Event, 3=FAIL: Mutex
     function errormsg        :string;//07sep2025
 
@@ -2289,7 +2479,7 @@ type
 
     iroot:pdlpointer;
     igetmin,igetmax,isetmin,isetmax,iblocksize,irootcount,islotcount,irootlimit,iblocklimit,islotlimit:longint;
-    igetmem,isetmem:pointer3264;
+    igetmem,isetmem:pauto;
 
     procedure setslotcount(const x:longint32);
     function getint32(const xslot:longint32):longint32;
@@ -2310,8 +2500,8 @@ type
     property rootlimit   :longint32 read irootlimit;//tier 1 limit (iroot)
     property blocklimit  :longint32 read iblocklimit;//tier 2 limit (child of iroot)
 
-    function fastinfo32(const xslot:longint32;var xmem:pointer3264;var xmin,xmax:longint32):boolean;//18jun2025, 15feb2024
-    function fastinfo64(const xslot:longint64;var xmem:pointer3264;var xmin,xmax:longint64):boolean;
+    function fastinfo32(const xslot:longint32;var xmem:pauto;var xmin,xmax:longint32):boolean;//18jun2025, 15feb2024
+    function fastinfo64(const xslot:longint64;var xmem:pauto;var xmin,xmax:longint64):boolean;
 
     //workers
     procedure clear;
@@ -2330,7 +2520,7 @@ type
 
     iroot:pdlpointer;
     igetmin,igetmax,isetmin,isetmax,iblocksize,irootcount,islotcount,irootlimit,iblocklimit,islotlimit:longint;
-    igetmem,isetmem:pointer3264;
+    igetmem,isetmem:pauto;
 
     procedure setslotcount(const x:longint32);
     function getint64(const xslot:longint32):longint64;
@@ -2341,8 +2531,8 @@ type
     procedure setdbl(const xslot:longint;xval:double);
     function getdate(const xslot:longint):tdatetime;
     procedure setdate(const xslot:longint;xval:tdatetime);
-    function getptr3264(const xslot:longint):pointer3264;
-    procedure setptr3264(const xslot:longint;xval:pointer3264);
+    function getptr3264(const xslot:longint):pauto;
+    procedure setptr3264(const xslot:longint;xval:pauto);
 
    public
 
@@ -2361,8 +2551,8 @@ type
     property rootlimit   :longint32 read irootlimit;//tier 1 limit (iroot)
     property blocklimit  :longint32 read iblocklimit;//tier 2 limit (child of iroot)
 
-    function fastinfo32(const xslot:longint32;var xmem:pointer3264;var xmin,xmax:longint32):boolean;//18jun2025, 15feb2024
-    function fastinfo64(const xslot:longint64;var xmem:pointer3264;var xmin,xmax:longint64):boolean;
+    function fastinfo32(const xslot:longint32;var xmem:pauto;var xmin,xmax:longint32):boolean;//18jun2025, 15feb2024
+    function fastinfo64(const xslot:longint64;var xmem:pauto;var xmin,xmax:longint64):boolean;
 
     //workers
     procedure clear;
@@ -2373,20 +2563,82 @@ type
     property value   [const xslot:longint32]:longint64      read getint64      write setint64;
     property int32   [const xslot:longint32]:longint32      read getint32      write setint32;
     property int64   [const xslot:longint32]:longint64      read getint64      write setint64;
-    property ptr3264 [const xslot:longint32]:pointer3264    read getptr3264    write setptr3264;
-    property ptr     [const xslot:longint32]:pointer3264    read getptr3264    write setptr3264;
+    property ptr3264 [const xslot:longint32]:pauto          read getptr3264    write setptr3264;
+    property ptr     [const xslot:longint32]:pauto          read getptr3264    write setptr3264;
     property cmp     [const xslot:longint32]:comp           read getint64      write setint64;
     property dbl     [const xslot:longint32]:double         read getdbl        write setdbl;
     property date    [const xslot:longint32]:tdatetime      read getdate       write setdate;
 
    end;
 
+
+//555555555555555555555555555555
+{tvarlist}
+   tsimplevarstyle              =( sv_empty ,sv_bol ,sv_i32 ,sv_i64 ,sv_d64 ,sv_str );
+
+   tsimplevar                   =packed record
+
+    style                       :tsimplevarstyle;
+
+    case tsimplevarstyle of
+
+    sv_empty                    :(empty   :boolean);
+    sv_bol                      :(bol     :boolean);
+    sv_i32                      :(i32     :longint32);
+    sv_i64                      :(i64     :longint64);
+    sv_d64                      :(d64     :double);
+    sv_str                      :(str     :pstring);
+
+    end;
+
+   psimplevarlist               =^tsimplevarlist;
+   tsimplevarlist               =array[0..((max32-1000) div sizeof(tsimplevar))] of tsimplevar;
+
+   tvarlist                     =class(tobject)
+   private
+
+    v                           :psimplevarlist;
+    vcount                      :longint32;
+
+   public
+
+    //create
+    constructor create;
+    destructor  destroy;                                                          override;
+
+    //information
+    function  bytes                                                               :longint32;
+    function  count                                                               :longint32;
+    procedure setcount(xnewcount:longint32);
+
+    //values
+    function  style (const xslot:longint32)                                       :tsimplevarstyle;
+    function  empty (const xslot:longint32)                                       :boolean;
+    function  bol   (const xslot:longint32)                                       :boolean;
+    function  i32   (const xslot:longint32)                                       :longint32;
+    function  i64   (const xslot:longint32)                                       :longint64;
+    function  d64   (const xslot:longint32)                                       :double;
+    function  str   (const xslot:longint32)                                       :string;
+
+    procedure setempty(const xslot:longint32);
+    procedure setbol  (const xslot:longint32;const xval:boolean);
+    procedure seti32  (const xslot:longint32;const xval:longint32);
+    procedure seti64  (const xslot:longint32;const xval:longint64);
+    procedure setd64  (const xslot:longint32;const xval:double);
+    procedure setstr  (const xslot:longint32;const xval:string);
+
+    //workers
+    procedure copyfrom(const x:tvarlist);
+
+   end;
+
+
 {tstr8 - 8bit binary string -> replacement for Delphi 10's lack of 8bit native string - 29apr2020}
    tstr8=class(tobjectex)
    private
 
     iownmemory,iglobal:boolean;//default=false=local memory in use, true=global memory in use
-    idata:pointer3264;
+    idata:pauto;
     ilockcount:longint32;
     ifloatsize,idatalen,icount:longint64;//datalen=size of allocated memory | count=size of memory in use by user
     ichars   :pdlchar;
@@ -2435,8 +2687,8 @@ type
     procedure setc32(xpos:longint64;xval:tcolor32);
     procedure setc40(xpos:longint64;xval:tcolor40);
     procedure setcmp8(xpos:longint64;xval:comp);
-    procedure setcur8(xpos:longint64;xval:currency);
-    procedure setint4(xpos:longint64;xval:longint);
+    procedure setcur8(xpos:longint64;xval:currency);//10nov2026
+    procedure setint4(xpos:longint64;xval:longint32);//10nov2026
     procedure setint4i(xindex:longint64;xval:longint);
     procedure setint4R(xpos:longint64;xval:longint);
     procedure setint3(xpos:longint64;xval:longint);
@@ -2467,7 +2719,7 @@ type
 
     //.general support
     procedure xsyncvars;
-    function gelongint3264:hglobal;//19may2025: fixed reference to "nil"
+    function gethandle:hglobal;//19may2025: fixed reference to "nil"
     function getdatalen32:longint32;
     function getcount32:longint32;
 
@@ -2489,6 +2741,7 @@ type
     destructor destroy; override;
     function xresize(const x:longint64;const xsetcount:boolean):boolean;//29aug2025
     function copyfrom(const s:tstr8):boolean;//09feb2022
+    function copyfrom32(const s:tstr8):boolean;//fast - 24may2026
 
     //lock - disables "oautofree" whilst many layers are working on same object - 19aug2020
     procedure lock;
@@ -2496,8 +2749,8 @@ type
     property lockcount:longint read ilockcount;
 
     //information
-    property core:pointer3264           read idata;//read-only
-    property handle:hglobal             read gelongint3264;//for global memory only
+    property core:pauto                 read idata;//read-only
+    property handle:hglobal             read gethandle;//for global memory only
     property ownmemory:boolean          read iownmemory;
     property global:boolean             read iglobal;
     property datalen:longint64          read idatalen;//actual internal size of data buffer - 25sep2020
@@ -2506,6 +2759,13 @@ type
     property len:longint64              read icount;
     property len64:longint64            read icount;
     property len32:longint32            read getcount32;
+
+    {$ifdef 64bit}
+    property lenAuto:longint64          read icount;
+    {$else}
+    property lenAuto:longint32          read getcount32;
+    {$endif}
+
     property count:longint64            read icount;
     property count32:longint32          read getcount32;
 
@@ -2513,10 +2773,10 @@ type
     property chars[x:longint64]:char    read getchars write setchars;
     property bytes[x:longint64]:byte    read getbytes write setbytes;//0-based
     property bytes1[x:longint64]:byte   read getbytes1 write setbytes1;//1-based
-    function scanline(xfrom:longint64):pointer3264;
+    function scanline(xfrom:longint64):pauto;
 
     //.rapid access -> no range checking
-    property pbytes:pdlbyte             read ibytes;
+    property pbytes :pdlbyte            read ibytes;
     property pints4 :pdllongint         read iints4;
     property prows8 :pcolorrows8        read irows8;
     property prows16:pcolorrows16       read irows16;
@@ -2540,13 +2800,14 @@ type
     function ejectcore:boolean;
 
     //.object support
+    function addfast(const s:tstr8):boolean;//04jun2026, 24may2026
     function add(const x:tstr8):boolean;
     function add2(const x:tstr8;const xfrom,xto:longint64):boolean;
     function add3(const x:tstr8;const xfrom,xlen:longint64):boolean;
     function add31(const x:tstr8;const xfrom1,xlen:longint64):boolean;//28jul2021
     function ins(const x:tstr8;const xpos:longint64):boolean;
     function ins2(const x:tstr8;const xpos,xfrom,xto:longint64):boolean;//26apr2021
-    function _ins2(const x:pobject;xpos,xfrom,xto:longint64):boolean;//08feb2024: tstr9 support, 22apr2022, 27apr2021, 26apr2021
+    function _ins2(const x:pobject;xpos,xfrom,xto:longint64):boolean;////26may2026, 08feb2024: tstr9 support, 22apr2022, 27apr2021, 26apr2021
     function owr(const x:tstr8;const xpos:longint64):boolean;//overwrite -> enlarge if required - 01oct2020
     function owr2(const x:tstr8;xpos,xfrom,xto:longint64):boolean;
 
@@ -2577,7 +2838,7 @@ type
     function addbol1(const xval:boolean):boolean;
     function addchr1(const xval:char):boolean;
     function addstr(const xval:string):boolean;
-    function addrec(const a:pointer3264;const asize:longint64):boolean;//07feb2022
+    function addrec(const a:pauto;const asize:longint64):boolean;//07feb2022
 
     //.insert number support -> insert at specified position (0-based)
     function insbyt1(const xval:byte;const xpos:longint64):boolean;
@@ -2641,8 +2902,8 @@ type
     property replacestr:string write setreplacestr;
 
     //.writeto structures - 28jul2021
-    function writeto1(const a:pointer3264;const asize,xfrom1,xlen:longint64):boolean;
-    function writeto1b(const a:pointer3264;const asize:longint64;var xfrom1:longint64;xlen:longint64):boolean;
+    function writeto1(const a:pauto;const asize,xfrom1,xlen:longint64):boolean;
+    function writeto1b(const a:pauto;const asize:longint64;var xfrom1:longint64;xlen:longint64):boolean;
     function writeto(const a:pointer;const asize,xfrom0:longint64;xlen:longint64):boolean;//28jul2021
 
     //.logic support
@@ -2833,9 +3094,9 @@ type
     function sins2(const x:string;xpos,xfrom,xto:longint64):boolean;
 
     //.writeto structures - 26jul2024
-    function writeto1(const a:pointer3264;const asize,xfrom1,xlen:longint64):boolean;
-    function writeto1b(const a:pointer3264;const asize:longint64;var xfrom1:longint64;xlen:longint64):boolean;
-    function writeto(const a:pointer3264;const asize,xfrom0:longint64;xlen:longint64):boolean;//14dec2025, 26jul2024
+    function writeto1(const a:pauto;const asize,xfrom1,xlen:longint64):boolean;
+    function writeto1b(const a:pauto;const asize:longint64;var xfrom1:longint64;xlen:longint64):boolean;
+    function writeto(const a:pauto;const asize,xfrom0:longint64;xlen:longint64):boolean;//14dec2025, 26jul2024
 
     //.logic support
     function empty:boolean;
@@ -3051,7 +3312,7 @@ type
     procedure setdata(xdata:tstr8);//20aug2024: upgraded to handle more data variations, e.g. "name: value" or "name:value" or "name   " -> originally only the first instance was accepted, now all 3 are
     function getdata:tstr8;
     procedure settext(const x:string);
-    function gettext:string;
+    function gettext:string;//03may2026
     procedure setnettext(x:string);
     function getv(xindex:longint):string;
     procedure setv(xindex:longint;x:string);//22aug2024
@@ -3132,79 +3393,81 @@ type
     vs                :pdlstring;
     vm                :pdlbyte;
 
-    function xmakename(xname:string;var xindex:longint):boolean;
-    function getb(xname:string):boolean;
-    function geti(xname:string):longint;
-    function getc(xname:string):comp;
-    function gets(xname:string):string;
-    function getdt(xname:string):tdatetime;
-    procedure setb(xname:string;x:boolean);
-    procedure seti(xname:string;x:longint);
-    procedure setc(xname:string;x:comp);
-    procedure sets(xname:string;x:string);
-    procedure setdt(xname:string;xval:tdatetime);//20aug2024
-    function getchecked(xname:string):boolean;//12jan2024
-    procedure setchecked(xname:string;x:boolean);
-    function getn(xindex:longint):string;
-    procedure setdata(xdata:tstr8);//20aug2024: upgraded to handle more data variations, e.g. "name: value" or "name:value" or "name   " -> originally only the first instance was accepted, now all 3 are
-    function getdata:tstr8;
-    procedure settext(const x:string);
-    function gettext:string;
-    procedure setnettext(x:string);
-    function getv(xindex:longint):string;
-    procedure setv(xindex:longint;x:string);//22aug2024
-    procedure setlimit(x:longint32);
+    function  xmakename         (xname:string;var xindex:longint32):boolean;
+    function  getb              (xname:string):boolean;
+    function  geti              (xname:string):longint32;
+    function  getc              (xname:string):comp;
+    function  gets              (xname:string):string;
+    function  getdt             (xname:string):tdatetime;
+    procedure setb              (xname:string;x:boolean);
+    procedure seti              (xname:string;x:longint32);
+    procedure setc              (xname:string;x:longint64);
+    procedure sets              (xname:string;x:string);//14nov2026
+    procedure setdt             (xname:string;xval:tdatetime);//20aug2024
+    function  getchecked        (xname:string):boolean;//12jan2024
+    procedure setchecked        (xname:string;x:boolean);
+    function  getn              (xindex:longint32):string;
+    procedure setdata           (xdata:tstr8);//14nov2026, 20aug2024: upgraded to handle more data variations, e.g. "name: value" or "name:value" or "name   " -> originally only the first instance was accepted, now all 3 are
+    function  getdata           :tstr8;
+    procedure settext           (const x:string);
+    function  gettext           :string;
+    procedure setnettext        (x:string);
+    function  getv              (xindex:longint32):string;
+    procedure setv              (xindex:longint32;x:string);//22aug2024
+    procedure setlimit          (x:longint32);
 
    public
 
     //options
-    ofullcompatibility:boolean;//defaults=true
-    oincludecomments:boolean;//defaults=true
+    ofullcompatibility          :boolean;//defaults=true
+    oincludecomments            :boolean;//defaults=true
+    oremovewhitespaceSLOW       :boolean;//default=false - reads lines of "name:value" pairs where white space may be present on the left and/or right side of the colon and auto removes it - 14nov2026
 
     //create
-    constructor create2(const xlimit:longint32); virtual;
-    constructor create; virtual;
-    destructor destroy; override;
+    constructor create2         (const xlimit:longint32); virtual;
+    constructor create;         virtual;
+    destructor  destroy;        override;
 
     //information
-    property limit:longint read ilimit;
-    property count:longint read icount;
+    property limit              :longint32 read ilimit;
+    property count              :longint32 read icount;
 
     //workers
     procedure clear;
-    function find(xname:string;var xindex:longint):boolean;
+    function find               (xname:string;var xindex:longint):boolean;
 
     //found
-    function found(xname:string):boolean;
-    function sfound(xname:string;var x:string):boolean;
-    function sfound8(xname:string;x:pobject;xappend:boolean;var xlen:longint):boolean;
+    function found              (xname:string):boolean;
+    function sfound             (xname:string;var x:string):boolean;
+    function sfound8            (xname:string;x:pobject;xappend:boolean;var xlen:longint):boolean;
 
     //values
-    property b[x:string]:boolean read getb write setb;
-    property i[x:string]:longint read geti write seti;
-    property c[x:string]:comp read getc write setc;
-    property s[x:string]:string read gets write sets;
-    property dt[xname:string]:tdatetime read getdt write setdt;//20aug2024
-    property n[x:longint]:string read getn;//name
-    property v[x:longint]:string read getv write setv;//value
+    property b                  [x:string]:boolean            read getb write setb;
+    property i                  [x:string]:longint32          read geti write seti;
+    property c                  [x:string]:longint64          read getc write setc;
+    property s                  [x:string]:string             read gets write sets;
+    property dt                 [xname:string]:tdatetime      read getdt write setdt;//20aug2024
+    property n                  [x:longint32]:string          read getn;//name
+    property v                  [x:longint32]:string          read getv write setv;//value
 
     //.html support
-    property checked[x:string]:boolean read getchecked write setchecked;//uses string storage "s[x]"
+    property checked            [x:string]:boolean            read getchecked write setchecked;//uses string storage "s[x]"
 
     //inc
     //.32bit longint
     procedure iinc(xname:string);
-    procedure iinc2(xname:string;xval:longint);
+    procedure iinc2(xname:string;xval:longint32);
+
     //.64bit comp
     procedure cinc(xname:string);
-    procedure cinc2(xname:string;xval:comp);
+    procedure cinc2(xname:string;xval:longint64);
 
     //io
-    property nettext:string write setnettext;//reads in POST data from a web stream
-    property text:string read gettext write settext;
-    property data:tstr8 read getdata write setdata;
-    function tofile(x:string;var e:string):boolean;
-    function fromfile(x:string;var e:string):boolean;
+    property nettext            :string                       write setnettext;//reads in POST data from a web stream
+    property text               :string                       read gettext write settext;
+    property data               :tstr8                        read getdata write setdata;
+    function tofile             (x:string;var e:string):boolean;
+    function fromfile           (x:string;var e:string):boolean;
 
    end;
 
@@ -3294,16 +3557,19 @@ type
      end;
 
 var
-   //.started
-   system_started_root    :boolean=false;
    system_program         :tobject=nil;//used by GUI related procs for debugging etc
    gui__initing           :boolean=false;//01jan2021
    gui__running           :boolean=false;
    gui__closing           :boolean=false;
+   con__running           :boolean=false;
+
+   //false=program does not write settings to folder - read only mode
+   viMaster               :boolean=true;
 
    //.detect and control shutdown of app - 14jul2025
    app__closeinited       :boolean=false;//app is in the process of closing (all prompts are done) only "app__closepaused=true" prevents shutdown
    app__closepaused       :boolean=false;//used by an app to control the shutdown process - 07jul2025
+   app__cleanuponclose    :boolean=false;//optional - 09may2026
 
    //.info support
    info_mode              :longint=0;//0=unset, 1=console app, 2=console app as a service, 3=gui app
@@ -3355,8 +3621,8 @@ var
    sys_initcrc32         :boolean=false;
 
    //.ref support
-   p4INT32               :array[0..32] of longint;
-   p8CMP256              :array[0..256] of comp;
+   p4INT32               :array[0.. 32] of longint32;
+   p8CMP256              :array[0..256] of longint64;
 
    //.system values
    system_newnameid    :longint=0;//unique system wide -> general purpose NAME BASED id -> range: 0..N -> used with "io__tempfile__nameid()" proc - 25jun2022
@@ -3430,7 +3696,7 @@ var
    system_scn_mustpaint:boolean=false;//true=must update console screen
    system_scn_visible  :boolean=false;//true=take control of console screen and paint from "system_scn_lines", false=paint line by line in traditional mode
    system_scn_ref1     :boolean=false;
-   system_stdin        :longint3264;
+   system_stdin        :iauto;
    system_line_str     :string='';
    system_timeperiod   :longint=0;//not set -> adjusts main thread's timing accuracy -> see the proc "root__settimeperiod()" - 14mar2024
 
@@ -3506,14 +3772,14 @@ procedure gossroot__stop;
 
 
 //info procs -------------------------------------------------------------------
-function app__info(xname:string):string;
-function app__bol(xname:string):boolean;
-function app____netmore:tobject;//optional - return a custom "tnetmore" object for a custom helper object for each network record -> once assigned to a network record, the object remains active and ".clear()" proc is used to reduce memory/clear state info when record is reset/reused
-function info__root(xname:string):string;//information specific to this unit of code
-function info__rootfind(xname:string):string;//central point from which to find the requested information - 05feb2026, 08aug2025, 09apr2024
-function info__mode:longint;
-function splash__findvalue(const x:longint;var xname,xvalue:string):boolean;//14jul2025
-function splash__findvalue2(const x:longint;const xnameORvalue:boolean):string;//17dec2025
+function  app__info(const xname:string):string;
+function  app__bol(const xname:string):boolean;
+function  app____netmore:tobject;//optional - return a custom "tnetmore" object for a custom helper object for each network record -> once assigned to a network record, the object remains active and ".clear()" proc is used to reduce memory/clear state info when record is reset/reused
+function  info__root(xname:string):string;//information specific to this unit of code
+function  info__rootfind(xname:string):string;//central point from which to find the requested information - 05feb2026, 08aug2025, 09apr2024
+function  info__mode:longint32;
+function  splash__findvalue(const x:longint;var xname,xvalue:string):boolean;//14jul2025
+function  splash__findvalue2(const x:longint;const xnameORvalue:boolean):string;//17dec2025
 
 
 //msix procs -------------------------------------------------------------------
@@ -3539,11 +3805,10 @@ function programnewinstance:boolean;
 function programslogan:string;
 function programpaid:longint;//desktop paid status -> 0=free, 1..N=paid - also works inconjunction with "system_storeapp" and it's cost value to determine PAID status is used within help etc - 30mar2022
 function programpaid_store:longint;//store paid status
-function programcheck_mode:longint;
 
 //pointer procs ----------------------------------------------------------------
-function ptr__shift(const xstart:pointer3264;xshift:longint64):pointer3264;
-function ptr__copy(const s:pointer3264;var d):boolean;
+function ptr__shift(const xstart:pauto;const xshift:longint64):pauto;//04jun2026
+function ptr__copy(const s:pauto;var d):boolean;
 
 //nil procs --------------------------------------------------------------------
 procedure nil__1(x1:pobject);
@@ -3563,7 +3828,9 @@ procedure free__5(x1,x2,x3,x4,x5:pobject);
 procedure free__6(x1,x2,x3,x4,x5,x6:pobject);
 procedure free__7(x1,x2,x3,x4,x5,x6,x7:pobject);
 
+
 //new procs --------------------------------------------------------------------
+
 function new__str:tdynamicstring;
 function new__byte:tdynamicbyte;
 function new__word:tdynamicword;
@@ -3573,7 +3840,17 @@ function new__comp:tdynamiccomp;
 function new__date:tdynamicdatetime;
 function new__fastvars:tfastvars;
 
+
+//timer proces -----------------------------------------------------------------
+
+procedure timer__init(var xtimerVAR:longint64);
+procedure timer__initFAST(var xtimerVAR:longint64);
+procedure timer__reset(var xtimerVAR:longint64;const xnewDelayMS:longint32);
+procedure timer__resetFAST(var xtimerVAR:longint64;const xnewDelayMS:longint32);
+
+
 //idle trackers ----------------------------------------------------------------
+
 function low__inputidle:comp;
 function low__inputidle_nomove:comp;
 function low__inputidle_nomove_nodown:comp;
@@ -3616,8 +3893,8 @@ procedure track__inc(xindex,xcreate:longint);
 function track__count(xindex:longint):longint;//same as "track__val"
 function track__val(xindex:longint):longint;//17dec2024
 function track__create(xindex:longint;xcreate:boolean):longint;//29aug2025
-function track__str(xindex:longint):string;
-function track__label(x:longint):string;
+function track__str(const xindex:longint):string;
+function track__label(const x:longint):string;
 function track__sum:string;
 function track__findvalue_count:longint;
 function track__findvalue(xindex:longint;xnumber:boolean;var xcount:longint;var xname,xvalue,xcreateval,xdestroyval:string;var xtitle:boolean):boolean;//28aug2025, 24aug2025, 17dec2024
@@ -3627,63 +3904,32 @@ function track__findvalue(xindex:longint;xnumber:boolean;var xcount:longint;var 
 procedure leak__hunt(x:longint;xlabel:string);
 function leak__info(x:longint;var xdata:string):boolean;
 
-//utf-8 procs ------------------------------------------------------------------
-function utf8__charlen(x:byte):longint;
-function utf8__charpoint0(x:pobject;var xpos:longint):longint;
-function utf8__encodetohtml(s,d:pobject;dappend,dasfilename,dnoslashes:boolean):boolean;
-function utf8__encodetohtmlstr(x:string;xasfilename,xnoslashes:boolean):string;
-
-function utf8__toascii(s,d:pobject;const xhaltonunsupportedchar:boolean):boolean;
-function utf8__toascii2(s,d:pobject;const xhaltonunsupportedchar,xMarkUnknownChars:boolean):boolean;//16feb2026
-function utf8__toasciib(const xtext:string;const xhaltonunsupportedchar,xMarkUnknownChars:boolean):string;//31mar2025
-
-function utf8__to7bitText(s,d:pobject;const xhaltonunsupportedchar,xMarkUnknownChars:boolean):boolean;//16feb2026
-function utf8__to7bitTextb(const xtext:string;const xhaltonunsupportedchar,xMarkUnknownChars:boolean):string;//16feb2026
-procedure utf8__to7bitTextb2(var xtext:string;const xhaltonunsupportedchar,xMarkUnknownChars:boolean);//16feb2026
-procedure utf8__to7bitTextb3(var xtext:string);//16feb2026
-
-//mail procs -------------------------------------------------------------------
-function mail__date(x:tdatetime):string;
-function mail__fromqp(_s:string):string;//quoted-printable, 22mar2024: updated "_" as a space
-function mail__encodefield(x:string;xencode:boolean):string;//like subject etc
-function mail__extractaddress(x:string):string;//03apr2025
-function mail__filteraddresses(x:string;xaddressesonly,xwraponlines:boolean):string;//06apr2025
-function mail__diskname(xdate:tdatetime;xsubject:string;xtrycount:longint):string;//21nov2024: fixed ":" oversight
-function mail__makemsg(x:pobject;xsenderip,xfrom,xto,xsubject,xmsg:string;xdate:tdatetime;var e:string):boolean;//06apr2025, 09feb2024
-function mail__makemsg2(x:pobject;xserverdomain,xuseragent,xsenderip,xfrom,xto,xcc,xbcc,xsubject,xmsg:string;xdate:tdatetime;xattachments:tfastvars;var e:string):boolean;//07apr2025
-function mail__writemsg(x:pobject;xsubject,xdestfolder:string):boolean;
-function mail__findfield(x:pobject;const xfieldname:string;xoutput:pobject):boolean;
-function mail__findfield2(x:pobject;const xfieldname:string;xdecodelines:boolean;xoutput:pobject):boolean;
-
 
 //memory management procs ------------------------------------------------------
 
 //heap based memory
-function mem__create(const xsize:longint64):pointer3264;
-function mem__free(var xptr:pointer3264):boolean;//thread safe
-function mem__free2(xptr:pointer3264):longint64;
-function mem__size(const xptr:pointer3264):longint64;//get size of memory
-function mem__resize(const xptr:pointer3264;const xnewsize:longint64):pointer3264;//thread safe - 26aug2026
-function mem__resize2(const xptr:pointer3264;const xnewsize:longint64;var xoutptr:pointer3264):boolean;//thread safe - 26aug2026
-function mem__resize3(xptr:pointer3264;const xnewsize:longint64;const xclearnewbytes:boolean;var xoutptr:pointer3264):boolean;//thread safe - 26aug2026
+function mem__create(const xsize:longint64):pauto;
+function mem__free(var xptr:pauto):boolean;//thread safe
+function mem__free2(xptr:pauto):longint64;
+function mem__size(const xptr:pauto):longint64;//get size of memory
+function mem__resize(const xptr:pauto;const xnewsize:longint64):pauto;//thread safe - 26aug2026
+function mem__resize2(const xptr:pauto;const xnewsize:longint64;var xoutptr:pauto):boolean;//thread safe - 26aug2026
+function mem__resize3(xptr:pauto;const xnewsize:longint64;const xclearnewbytes:boolean;var xoutptr:pauto):boolean;//thread safe - 26aug2026
 
 //global memory
-function global__handle(const x:pointer3264):hglobal;//14dec2025, 19may2025: fixed reference to "nil"
-function global__create(const xsize:comp):pointer3264;//19may2025
-procedure global__free(var xptr:pointer3264);//01sep2025
-function global__size(const xptr:pointer3264):comp;
-function global__resize(const xptr:pointer3264;const xnewsize:comp):pointer;//19may2025: fixed
-function global__resize2(xptr:pointer3264;const xnewsize:comp;var xoutptr:pointer3264):boolean;//26aug2025
+function global__handle(const x:pauto):hglobal;//14dec2025, 19may2025: fixed reference to "nil"
+function global__create(const xsize:comp):pauto;//19may2025
+procedure global__free(var xptr:pauto);//01sep2025
+function global__size(const xptr:pauto):comp;
+function global__resize(const xptr:pauto;const xnewsize:comp):pointer;//19may2025: fixed
+function global__resize2(xptr:pauto;const xnewsize:comp;var xoutptr:pauto):boolean;//26aug2025
 
 //other
 procedure mem__newpstring(var z:pstring);//29NOV2011
 procedure mem__despstring(var z:pstring);//29NOV2011
 
-
-//pointer procs ----------------------------------------------------------------
-
-function pointer__make64(const x:pointer):pointer64;//force pointer to 64 bits
-function pointer__from64(const x:pointer64):pointer3264;//convert 64bit pointer to system bit depth: 64 -> 32 or 64 -> 64
+function  pstring__new                                                            :pstring;//08aug2026
+procedure pstring__free(var x:pstring);//08aug2026
 
 
 //64bit block procs ------------------------------------------------------------
@@ -3693,12 +3939,12 @@ function pointer__from64(const x:pointer64):pointer3264;//convert 64bit pointer 
 //      scalability by reducing/almost elmininating memory fragmentation.
 
 function block64__size:longint;//returns the system block size as defined by "system_blocksize"
-procedure block64__cls(const x:pointer3264);//*** Warning ***: assumes memory is sized to "block64__size" - 12dec2025
-procedure block64__cls2(const x:pointer3264;const xlen:longint);
-function block64__new:pointer3264;
-function block64__new2(const xlen:longint):pointer3264;
-procedure block64__free(var x:pointer3264);
-procedure block64__freeb(x:pointer3264);
+procedure block64__cls(const x:pauto);//*** Warning ***: assumes memory is sized to "block64__size" - 12dec2025
+procedure block64__cls2(const x:pauto;const xlen:longint);
+function block64__new:pauto;
+function block64__new2(const xlen:longint):pauto;
+procedure block64__free(var x:pauto);
+procedure block64__freeb(x:pauto);
 function block64__fastinfo32(x:pobject;const xpos:longint32;var xmem:pdlbyte;var xmin,xmax:longint32):boolean;
 function block64__fastinfo64(x:pobject;const xpos:longint64;var xmem:pdlbyte;var xmin,xmax:longint64):boolean;
 
@@ -3720,7 +3966,6 @@ procedure wait__fortrue2(var xvar,xhalted:boolean;xfast:boolean);//13sep2025
 
 function filter__sort(const xfilterlist:string):string;
 function filter__match(const xline,xmask:string):boolean;//16sep2025, 04nov2019
-function filter__matchb(const xline,xmask:string):boolean;//16sep2025, 04nov2019
 function filter__matchlist(const xline,xmasklist:string):boolean;//04oct2020
 
 
@@ -3766,9 +4011,11 @@ function str__datalen32(const x:pobject):longint32;
 function str__len(const x:pobject):longint64;
 function str__len64(const x:pobject):longint64;
 function str__len32(const x:pobject):longint32;
+procedure str__nearest4(const x:pobject);//19jun2026
 function str__minlen(const x:pobject;const xnewlen:longint64):boolean;//29feb2024: created
 function str__setlen(const x:pobject;const xnewlen:longint64):boolean;
 function str__splice(const x:pobject;const xpos,xlen:longint64;var xoutmem:pdlbyte;var xoutlen:longint64):boolean;
+function str__splice32(const x:pobject;const xpos,xlen:longint64;var xoutmem:pdlbyte;var xoutlen:longint32):boolean;//06oct2026
 procedure str__clear(const x:pobject);
 procedure str__softclear(const x:pobject);//retain data block but reset len to 0
 procedure str__softclear2(const x:pobject;const xmaxlen:longint64);
@@ -3780,11 +4027,11 @@ procedure str__free3(const x,x2,x3:pobject);
 function str__multipart_nextitem(x:pobject;var xpos:longint;var xboundary,xname,xfilename,xcontenttype:string;xoutdata:pobject):boolean;//03apr2025
 
 //.object support
-function str__add(const x,xadd:pobject):boolean;
+function str__add(const x,xadd:pobject):boolean;//29oct2026
 function str__add2(const x,xadd:pobject;const xfrom,xto:longint64):boolean;
 function str__add3(const x,xadd:pobject;const xfrom,xlen:longint64):boolean;
 function str__add31(const x,xadd:pobject;const xfrom1,xlen:longint64):boolean;
-function str__addrec(const x:pobject;const xrec:pointer3264;const xrecsize:longint64):boolean;//20feb2024, 07feb2022
+function str__addrec(const x:pobject;const xrec:pauto;const xrecsize:longint64):boolean;//20feb2024, 07feb2022
 function str__insstr(const x:pobject;const xadd:string;const xpos:longint64):boolean;//18aug2024
 function str__ins(const x,xadd:pobject;const xpos:longint64):boolean;
 function str__ins2(const x,xadd:pobject;const xpos,xfrom,xto:longint64):boolean;
@@ -3792,6 +4039,7 @@ function str__del3(const x:pobject;const xfrom,xlen:longint64):boolean;//06feb20
 function str__del(const x:pobject;xfrom,xto:longint64):boolean;//06feb2024
 function str__is8(const x:pobject):boolean;//x is tstr8
 function str__is9(const x:pobject):boolean;//x is tstr9
+function str__as89(const s:pobject;var s8:tstr8;var s9:tstr9):boolean;//06nov2026
 function str__as8(const x:pobject):tstr8;//use with care
 function str__as9(const x:pobject):tstr9;//use with care
 function str__as8f(const x:pobject):tstr8;//uses fallback var instead of failure - 30aug2025
@@ -3802,22 +4050,22 @@ function str__asame2(const x:pobject;const xfrom:longint64;const xlist:array of 
 function str__asame3(const x:pobject;xfrom:longint64;const xlist:array of byte;const xcasesensitive:boolean):boolean;//20jul2024
 
 function str__aadd(x:pobject;const xlist:array of byte):boolean;//20jul2024
-function str__addbyt1(x:pobject;xval:longint):boolean;
-function str__addbol1(x:pobject;xval:boolean):boolean;
-function str__addchr1(x:pobject;xval:char):boolean;
-function str__addsmi2(x:pobject;xval:smallint):boolean;
-function str__addwrd2(x:pobject;xval:word):boolean;
-function str__addint4(x:pobject;xval:longint):boolean;
+function str__addbyt1(const x:pobject;const xval:longint):boolean;
+function str__addbol1(const x:pobject;const xval:boolean):boolean;
+function str__addchr1(const x:pobject;const xval:char):boolean;
+function str__addsmi2(const x:pobject;const xval:smallint):boolean;
+function str__addwrd2(const x:pobject;const xval:word):boolean;
+function str__addint4(const x:pobject;const xval:longint):boolean;
 
 //..pdl support -> direct memory support
 function str__padd(const s:pobject;const x:pdlbyte;const xsize:longint64):boolean;//15feb2024
 function str__pins2(const s:pobject;const x:pdlbyte;const xcount,xpos,xfrom,xto:longint64):boolean;
 
 //.write to structure procs
-function str__writeto1(const x:pobject;const a:pointer3264;const asize,xfrom1,xlen:longint64):boolean;
-function str__writeto1b(const x:pobject;const a:pointer3264;const asize:longint64;var xfrom1:longint64;const xlen:longint64):boolean;
-function str__writeto1b32(const x:pobject;const a:pointer3264;const asize:longint64;var xfrom1:longint32;const xlen:longint64):boolean;
-function str__writeto(const x:pobject;const a:pointer3264;const asize,xfrom0,xlen:longint64):boolean;
+function str__writeto1(const x:pobject;const a:pauto;const asize,xfrom1,xlen:longint64):boolean;
+function str__writeto1b(const x:pobject;const a:pauto;const asize:longint64;var xfrom1:longint64;const xlen:longint64):boolean;
+function str__writeto1b32(const x:pobject;const a:pauto;const asize:longint64;var xfrom1:longint32;const xlen:longint64):boolean;
+function str__writeto(const x:pobject;const a:pauto;const asize,xfrom0,xlen:longint64):boolean;
 
 //.string procs
 function str__nullstr(x:pobject):string;//07oct2025
@@ -4005,22 +4253,31 @@ function low__date0(xyear,xmonth,xday:longint;xformat:longint;xfullname:boolean)
 function low__time0(xhour,xminute:longint;xsep,xsep2:string;xuppercase,xshow24:boolean):string;
 function low__hour0(xhour:longint;xsep:string;xuppercase,xshowAMPM,xshow24:boolean):string;
 
-function date__date:tdatetime;
-function date__time:tdatetime;
-function date__now:tdatetime;
-function date__filedatetodatetime(xfiledate:longint):tdatetime;
-function date__isleapyear(year:word):boolean;
-function date__encodedate(xyear,xmonth,xday:longint):tdatetime;//05may2025
-function date__encodetime(xhour,xmin,xsec,xmsec:longint):tdatetime;
+function  date__date:tdatetime;
+function  date__time:tdatetime;
+function  date__now:tdatetime;
+function  date__filedatetodatetime(xfiledate:longint):tdatetime;
+function  date__isleapyear(year:word):boolean;
+function  date__encodedate(xyear,xmonth,xday:longint):tdatetime;//05may2025
+function  date__encodetime(xhour,xmin,xsec,xmsec:longint):tdatetime;
 procedure date__decodetime(time:tdatetime;var hour,min,sec,msec:word);
-function date__dayofweek(date:tdatetime):longint;
-function date__datetimetotimestamp(datetime:tdatetime):ttimestamp;
-function date__timestamptodatetime(const timestamp:ttimestamp):tdatetime;
+function  date__dayofweek(date:tdatetime):longint;
+function  date__datetimetotimestamp(datetime:tdatetime):ttimestamp;
+function  date__timestamptodatetime(const timestamp:ttimestamp):tdatetime;
 
 
 //string procs -----------------------------------------------------------------
+
 function low__lcolumn(const x:string;xmaxwidth:longint):string;//left aligned column - 09apr2024
 function low__rcolumn(const x:string;xmaxwidth:longint):string;//right aligned column - 09apr2024
+
+//.4bit
+function hex__char(const x:byte):char;//20oct2026
+function hex__charLow(const x:byte):char;//20oct2026
+
+//.8bit
+function int1__hex2(const x:longint32):string;//20oct2026
+function hex2__int1(const x:string):byte;//20oct2026
 
 //.16bit
 function hex4__int2(const x:string):word;//26aug2025
@@ -4040,16 +4297,12 @@ function hex16__int8(const x:string):comp;//26aug2025
 function int8__hex16RL(const x:comp):string;//26aug2025
 function hex16__int8RL(const x:string):comp;//26aug2025
 
-function low__hexchar(x:byte):char;
-function low__hex(x:byte):string;
-function low__hexchar_lowercase(x:byte):char;//02jan2025
-function low__hex_lowercase(x:byte):string;//02jan2025
-function low__hexint2(const x2:string):longint;//26dec2023
-function low__splitstr(const s:string;ssplitval:byte;var dn,dv:string):boolean;//02mar2025
+function low__splitstr(const s:string;const ssplitval:byte;var dn,dv:string):boolean;//03may2026, 02mar2025
+function low__splitstrSAFE(s:string;const ssplitval:byte;var dn,dv:string):boolean;//03may2026, 02mar2025
 function low__splitto(s:string;d:tfastvars;ssep:string):boolean;//13jan2024
-function low__ref32u(const x:string):longint;//1..32 - 25dec2023, 04feb2023
-function low__ref256(const x:string):comp;//01may2025: never 0 for valid input, 28dec2023
-function low__ref256U(const x:string):comp;//01may2025: never 0 for valid input, 28dec2023
+function low__ref32u(const x:string):longint32;//1..32 - 23oct2026, 25dec2023, 04feb2023
+function low__ref256(const x:string):longint64;//23oct2026, 01may2025: never 0 for valid input, 28dec2023
+function low__ref256U(const x:string):longint64;//23oct2026, 01may2025: never 0 for valid input, 28dec2023
 function low__nextline0(xdata,xlineout:tstr8;var xpos:longint):boolean;//31mar2025, 17oct2018
 function low__nextline1(const xdata:string;var xlineout:string;xdatalen:longint;var xpos:longint):boolean;//31mar2025, 20mar2025, 17oct2018
 //.size
@@ -4084,6 +4337,10 @@ function low__fromb64str(x:string):string;
 function low__tohex(s,d:tstr8;xlinelength:longint):boolean;//16feb2026
 function low__fromhex(s,d:tstr8):boolean;//19feb2026
 
+function str__tohex(const s,d:pobject;const dlinelength:longint32;duppercase:boolean):boolean;//06nov2026
+function str__hex(const v:string;const dlineLength:longint32;const duppercase:boolean):string;//06nov2026
+function hex__str(const v:string):string;//06nov2026
+
 
 //general procs ----------------------------------------------------------------
 function debugging:boolean;
@@ -4114,6 +4371,7 @@ procedure low__msb16(var s:word);//most significant bit first - 22JAN2011
 procedure low__msb32(var s:longint);//most significant bit first - 22JAN2011
 
 function strm(const sfullname,spartialname:string;var vs:string;var v:longint):boolean;//05oct2025
+function strpad(const x:string;const xpadsize:longint32):string;//pad to the right of "x" to xpadsize spaces - 14jun2026
 function strlow(const x:string):string;//make string lowercase - 26apr2025
 function strup(const x:string):string;//make string uppercase - 26apr2025
 function strmatch(const a,b:string):boolean;//01may2025, 26apr2025
@@ -4131,8 +4389,11 @@ function stripwhitespace_lt(const x:string):string;//strips leading and trailing
 function stripwhitespace(const x:string;xstriptrailing:boolean):string;
 procedure striptrailingrcodes(var x:string);
 function striptrailingrcodesb(const x:string):string;
-function freeobj(x:pobject):boolean;//01sep2025, 22jun2024: Updated for GUI support, 09feb2024: Added support for "._rtmp" & mustnil, 02feb2021, 05may2020, 05DEC2011, 14JAN2011, 15OCT2004
+function freeobj(const x:pobject):boolean;//01sep2025, 22jun2024: Updated for GUI support, 09feb2024: Added support for "._rtmp" & mustnil, 02feb2021, 05may2020, 05DEC2011, 14JAN2011, 15OCT2004
 
+function math__nan(const xval:double):boolean;//NaN = Not A Number
+function math__infinite(const xval:double):boolean;
+function math__nanORinfinite(const xval:double):boolean;
 function math__power32(xvalue:extended;xtothepowerof:longint):extended;
 function math_abs(const x:longint):longint;//05jan2026
 function math_absE(const x:extended):extended;//05jan2026
@@ -4158,7 +4419,7 @@ function pert32(const xval,xlimit:comp):longint;
 
 function text__tooneline(const s:string;xreturncodeASchar:char):string;
 function text__fromoneline(const s:string;xreturncodeASchar:char):string;
-procedure text__filterText(x:tstr8);
+procedure text__filterText(var x:tstr8);
 function guid__make(xname:string;xcompact:boolean):string;//11apr2025
 function guid__short_date(x:tdatetime;xcompact:boolean):string;//11apr2025
 function insstr(const x:string;y:boolean):string;
@@ -4197,12 +4458,11 @@ function low__setlen0(var x:string;const xlen:longint64):boolean;//clears memory
 function low__len(const x:string):longint64;//05dec2024
 function low__len32(const x:string):longint32;
 function pchar__strlen(str:pchar):cardinal;//01may2025
-function floattostrex2(x:extended):string;//19DEC2007
-function floattostrex(x:extended;dig:byte):string;//07NOV20210
-function strtofloatex(x:string):extended;//triggers less errors (x=nil now covered)
-function restrict32(x:comp):longint;//limit32 - 14dec2025, 24jul2025, 24jan2016
-function restrict3264(x:comp):comp;//03dec2025
-function restrict64(x:comp):comp;//24jan2016
+function floattostrex2(const x:extended):string;//19DEC2007
+function floattostrex(const x:extended;const dig:byte):string;//07NOV20210
+function strtofloatex(const x:string):extended;//triggers less errors (x=nil now covered)
+function restrict32(const x:longint64)                                            :longint32;//limit32 - 13jul2026, 14dec2025, 24jul2025, 24jan2016
+function restrict64(const x:longint64)                                            :longint64;//13jul2026, 24jan2016
 function fr64(x,xmin,xmax:extended):extended;
 function f64(x:extended):string;//25jan2025
 function f642(x:extended;xdigcount:longint):string;//25jan2025
@@ -4262,7 +4522,7 @@ function zzstr(x:tstr8;xid:longint):tstr8;
 //system procs -----------------------------------------------------------------
 //.need checkers
 procedure need_chimes;//02mar2022
-procedure need_mm;//31jan2026, 10dec2025
+procedure need_mm(const xmidi:boolean);//21nov2026, 31jan2026, 10dec2025
 procedure need_filecache;
 procedure need_net;//10dec2025
 procedure need_xbox;//10dec2025
@@ -4292,14 +4552,21 @@ function app__uptimegreater(x:comp):boolean;
 function app__uptimestr:string;
 
 //.folder
-function app__rootfolder:string;//14feb2025
 function app__folder:string;
 function app__folder2(xsubfolder:string;xcreate:boolean):string;
-function app__folder3(xsubfolder:string;xcreate,xalongsideexe:boolean):string;//15jan2024
+function app__folder3(xsubfolder:string;xcreate,xalongsideexe:boolean):string;//06may2026, 15jan2024
 function app__subfolder(xsubfolder:string):string;
 function app__subfolder2(xsubfolder:string;xalongsideexe:boolean):string;
 function app__settingsfile(xname:string):string;
 function app__settingsfile2(xname:string;xcreatefolder:boolean):string;//23oct2025
+
+function app__folderRoot(const xcreate:boolean):string;//06may2026
+function app__folderStorage(const xcreate:boolean):string;//06may2026
+function app__folderTemp(const xcreate:boolean):string;//06may2026
+function app__folderSettings(const xcreate:boolean):string;//06may2026
+function app__folderSchemes(const xcreate:boolean):string;//06may2026
+function app__folderCursors(const xcreate:boolean):string;//06may2026
+function app__folderImages(const xcreate:boolean):string;//06may2026
 
 //.settings
 //..load+save
@@ -4337,9 +4604,9 @@ procedure app__install_uninstall;
 function app__GUIresources:longint;//27aug2025
 procedure app__boot(xEventDriven,xFileCache,xGUImode:boolean);//28sep2025, 19aug2025
 procedure app__checkvars;//04may2025, 29jan2025
-function app__valuedefaults(xname:string):string;//08aug2025
-procedure app__checkCompilerOptionsForMaxSpeed;//15jul2025
-procedure app__run;//run - 30dec2025: better timing control and accuracy, 07sep2025, 17jun2025, 19aug2024: adjust GUI start position
+function app__valuedefaults(xname:string):string;//06may2026, 04may2026, 08aug2025
+procedure app__checkCompilerOptionsForMaxSpeed;//26may2026, 15jul2025
+procedure app__run;//run - 09oct2026: prevent console "cls" on halt, 30dec2025: better timing control and accuracy, 07sep2025, 17jun2025, 19aug2024: adjust GUI start position
 function app__running:boolean;
 procedure app__startclose;//07jul2025
 procedure app__halt;//25jul2025
@@ -4363,6 +4630,9 @@ function app__line2(var x:string;xecho:boolean):boolean;//non-stopping line read
 function app__firsttimer:boolean;//true the first time the timer events are called
 function app__lasttimer:boolean;//true when the timer events are called for the last time
 procedure app__timers;//should only be called from app__run
+
+//.cleanup
+procedure app__removeStorageFolderAndLinks;
 
 //.wait
 procedure app__rootWaitAndMessages;//01apr2026
@@ -4466,23 +4736,33 @@ function low__rword(x:word):word;
 //.32bit
 function low__sum32(const x:array of longint):longint;
 procedure low__orderint(var x,y:longint);
+
+function frcmin(const x,min:iauto):iauto;//07nov2026
+function frcmax(const x,max:iauto):iauto;//07nov2026
+function frcrange(const x,min,max:iauto):iauto;//07nov2026
+function frcrange2(var x:iauto;const xmin,xmax:iauto):boolean;//07nov2026
+
 function frcmin32(const x,min:longint):longint;
 function frcmax32(const x,max:longint):longint;
 function frcrange32(const x,min,max:longint):longint;
 function frcrange322(var x:longint32;const xmin,xmax:longint32):boolean;//14dec2025, 20dec2023, 29apr2020
+
 function frcminD64(const x,min:double):double;//05jul2025
 function frcmaxD64(const x,max:double):double;
 function frcrangeD64(const x,min,max:double):double;
+
 function str__to32(const x:string):longint;//02oct2025, 21jun2024, 29AUG2007
 function str__from32(const x:longint):string;//02oct2025, 21jun2024, 29AUG2007
 function smallest32(const a,b:longint):longint;
 function largest32(const a,b:longint):longint;
 function smallestD64(const a,b:double):double;//21jul2025
 function largestD64(const a,b:double):double;
-function largestarea32(const s,d:twinrect):twinrect;//25dec2024
-function cfrcrange32(const x,min,max:currency):currency;//date: 02-APR-2004
-function strbol(const x:string):boolean;//27aug2024, 02aug2024
-function bolstr(const x:boolean):string;
+function largestarea32(const s,d:twinrect)                                        :twinrect;//25dec2024
+function cfrcrange32(const x,min,max:currency)                                    :currency;//date: 02-APR-2004
+function strbol(const x:string)                                                   :boolean;//27aug2024, 02aug2024
+function bolstr(const x:boolean)                                                  :string;
+function bolint(const x:boolean)                                                  :longint32;//10aug2026
+function intbol(const x:longint32)                                                :boolean;
 
 //.64bit
 function frcmin64(const x,min:comp):comp;//24jan2016
@@ -4495,7 +4775,6 @@ function strint32(const x:string):longint;//01nov2024
 function intstr32(const x:longint):string;//01nov2024
 function strint64(const x:string):comp;//v1.00.035 - 05jun2021, v1.00.033 - 28jan2017
 function intstr64(const x:comp):string;//30jan2017
-function int64__3264(const x:longint64):longint3264;//14dec2025
 function sign32(const xpositive:boolean):longint;//29jul2025
 function or32(const v1,v2:comp):longint;//safe 32bit OR handler for Lazarus, which complains when v1 or v2 reaches max32 and does NOT roll the value over to the minus range using the upper level of the 32bit longint32 as Delphi 3 does - 03dec2025
 function int32(const v:comp):longint;//03dec2025
@@ -4522,6 +4801,7 @@ function int__byte1(const x:longint):byte;
 function int__byte2(const x:longint):byte;
 function int__byte3(const x:longint):byte;
 function int__round4(const x:longint):longint;//round X up to nearest 4 - 26apr2025
+function int64__round4(const x:longint64):longint64;//round X up to nearest 4 - 19jun2026
 function float__tostr_divby(const xvalue,xdivby:extended):string;//12dec2024
 function float__tostr(const x:extended):string;//31oct2024: system independent
 function float__tostr2(const x:extended;const xsep:byte):string;//31oct2024: system independent
@@ -4620,13 +4900,13 @@ procedure low__swapvars8(var x,y:tvars8);//07dec2023
 //logic helpers support -------------------------------------------------------
 //special note: low__true* and low__or* designed to execute ALL input values fully
 //note: force predictable logic and proc execution by forcing ALL supplied inbound values to be fully processed BEFORE a result is returned, thus allowing for muiltiple and combined dynamic value processing and yet yeilding stable and consistent output
-function low__true1(v1:boolean):boolean;
-function low__true2(v1,v2:boolean):boolean;//all must be TRUE to return TRUE
-function low__true3(v1,v2,v3:boolean):boolean;
-function low__true4(v1,v2,v3,v4:boolean):boolean;
-function low__true5(v1,v2,v3,v4,v5:boolean):boolean;
-function low__or2(v1,v2:boolean):boolean;//only one must be TRUE to return TRUE
-function low__or3(v1,v2,v3:boolean):boolean;//only one must be TRUE to return TRUE
+function low__true1(const v1:boolean):boolean;
+function low__true2(const v1,v2:boolean):boolean;//all must be TRUE to return TRUE
+function low__true3(const v1,v2,v3:boolean):boolean;
+function low__true4(const v1,v2,v3,v4:boolean):boolean;
+function low__true5(const v1,v2,v3,v4,v5:boolean):boolean;
+function low__or2(const v1,v2:boolean):boolean;//only one must be TRUE to return TRUE
+function low__or3(const v1,v2,v3:boolean):boolean;//only one must be TRUE to return TRUE
 
 
 //crc32 support ----------------------------------------------------------------
@@ -4713,46 +4993,32 @@ function low__cdmix(x:tstr8):boolean;//critical-decoder dual layer
 function low__cdmixb(x:tstr8):tstr8;//critical-decoder dual layer
 
 
-//check procs ------------------------------------------------------------------
-//requires "check" compiler option otherwise defaults to "OK - all checks pass"
-procedure acheck(const x:array of byte;xuserval:longint);
-function  tcheck(x:string;xuserval:longint):string;
-function  scheck(x:string;xuserval:longint):boolean;
-procedure icheck(x,xuserval:longint);
-function  xcheck(x:tstr8;xuserval:longint):boolean;
-//.check code generators
-function amakecheck(const x:array of byte):longint;
-function tmakecheck(x:string):longint;
-function smakecheck(x:string):longint;
-function imakecheck(x:longint):longint;
-function xmakecheck(x:tstr8):longint;
-//.code checker
-procedure xcodecheck;//10aug2024, 14nov2023, 11oct2022
-procedure low__makecodecheck(xfilename:string);
-
-
 //multi-undo procs - 25jun2022 -------------------------------------------------
-function mundo__init(x:tstr8;xlimit:longint):boolean;
-function mundo__startsplit(x:tstr8;var u,r,f:tstr8):boolean;
+
+function mundo__slotLimit:longint32;
+function mundo__init(const x:tstr8;xlimit:longint32):boolean;
+function mundo__startsplit(const x:tstr8;var u,r,f:tstr8):boolean;
 function mundo__start(var u,r,f:tstr8):boolean;
 function mundo__finish(var x,u,r,f:tstr8):boolean;
-function mundo__make(x,u,r,f:tstr8):boolean;
-function mundo__split(x,u,r,f:tstr8):boolean;
+function mundo__make(const x,u,r,f:tstr8):boolean;
+function mundo__split(const x,u,r,f:tstr8):boolean;
 function mundo__clear(x:tstr8):boolean;
-function mundo__newslot(x:tstr8):longint;
-function mundo__insertslotREDO(x:tstr8):longint;//02jul2022
-function mundo__canundo(x:tstr8):boolean;
-function mundo__undo(x:tstr8;var xslot:longint):boolean;
-function mundo__canredo(x:tstr8):boolean;
+function mundo__newslot(x:tstr8):longint32;
+function mundo__insertslotREDO(x:tstr8):longint32;//02jul2022
+function mundo__canundo(const x:tstr8):boolean;
+function mundo__undo(x:tstr8;var xslot:longint32):boolean;
+function mundo__canredo(const x:tstr8):boolean;
 function mundo__redoflush(x:tstr8):boolean;//true=did something, false=nothing changed - 02may2023
-function mundo__redo(x:tstr8;var xslot:longint):boolean;
+function mundo__redo(x:tstr8;var xslot:longint32):boolean;
 function mundo__debug(x:tstr8):string;
+
 //.redo support
-function mundo__redocount(x:tstr8):longint;
-function mundo__redofind(x:tstr8;xindex:longint;var xslot:longint):boolean;//
+function mundo__redocount(x:tstr8):longint32;
+function mundo__redofind(x:tstr8;const xindex:longint32;var xslot:longint32):boolean;
+
 //.undo support
-function mundo__undocount(x:tstr8):longint;
-function mundo__undofind(x:tstr8;xindex:longint;var xslot:longint):boolean;//
+function mundo__undocount(x:tstr8):longint32;
+function mundo__undofind(x:tstr8;const xindex:longint32;var xslot:longint32):boolean;
 
 
 //background mask support -------------------------------------------------------
@@ -4786,15 +5052,15 @@ function dialog__updateFilterList(var xfilterlist:string;const dindex:longint):b
 
 implementation
 
-uses main, gossio {$ifdef gui},gossdat ,gossgui{$endif} {$ifdef snd},gosssnd{$endif} ,gossimg, gossnet,
+uses main, gossdoc, gossio {$ifdef gui},gossdat ,gossgui{$endif} {$ifdef snd},gosssnd{$endif} ,gossimg, gossnet,
      gossfast, gosszip{$ifdef jpeg},gossjpg{$endif} {$ifdef gamecore},gossgame{$endif}, gosstext;
 
-const
-   //security checkid 2 of 2 -> put it here to space it out inside the EXE - harder to track - 11oct2022
-   programcode_checkid2:array[0..76] of byte=(142,88,4,180,254,35,190,243,149,89,240,162,42,159,186,115,112,51,195,169,123,246,172,72,78,167,82,63,140,200,151,89,174,17,183,190,78,100,87,69,110,170,215,252,216,5,164,152,230,55,114,169,90,83,181,216,30,229,196,128,11,62,102,94,8,148,192,71,51,30,243,253,210,91,204,166,71);
+
+var
+   system_started_root          :boolean                      =false;
 
 
-//background mask support -------------------------------------------------------
+//background mask support ------------------------------------------------------
 procedure backmask__exclude(var s:byte);
 begin
 if      (s=1)   then s:=0//hide
@@ -5596,6 +5862,37 @@ if (str1<>'') and (system_fontlist_printer.count=0) or (not strmatch(str1,system
 end;
 
 
+//timer proces -----------------------------------------------------------------
+
+procedure timer__init(var xtimerVAR:longint64);
+begin
+
+xtimerVAR             :=slowms64;
+
+end;
+
+procedure timer__initFAST(var xtimerVAR:longint64);
+begin
+
+xtimerVAR             :=fastms64;
+
+end;
+
+procedure timer__reset(var xtimerVAR:longint64;const xnewDelayMS:longint32);
+begin
+
+xtimerVAR             :=add64( slowms64 ,xnewDelayMS );
+
+end;
+
+procedure timer__resetFAST(var xtimerVAR:longint64;const xnewDelayMS:longint32);
+begin
+
+xtimerVAR             :=add64( fastms64 ,xnewDelayMS );
+
+end;
+
+
 //idle trackers ----------------------------------------------------------------
 function low__inputidle:comp;
 var
@@ -5938,46 +6235,55 @@ end;
 
 
 //info procs -------------------------------------------------------------------
-function app__info(xname:string):string;
+
+function app__info(const xname:string):string;
 begin
-result:=info__rootfind(xname);
+
+result                :=info__rootfind(xname);
+
 end;
 
-function app__bol(xname:string):boolean;
+function app__bol(const xname:string):boolean;
 begin
-result:=strbol(app__info(xname));
+
+result                :=strbol(app__info(xname));
+
 end;
 
 function app____netmore:tobject;//optional - return a custom "tnetmore" object for a custom helper object for each network record -> once assigned to a network record, the object remains active and ".clear()" proc is used to reduce memory/clear state info when record is reset/reused
 begin
-result:=app__netmore;
+
+result                :=app__netmore;
+
 end;
 
 function info__root(xname:string):string;//information specific to this unit of code
 begin
-//defaults
-result:='';
 
-try
+//defaults
+result                :='';
+
 //init
-xname:=strlow(xname);
+xname                 :=strlow(xname);
 
 //check -> xname must be "gossroot.*"
 if (strcopy1(xname,1,9)='gossroot.') then strdel1(xname,1,9) else exit;
 
 //get
-if      (xname='ver')        then result:='4.00.6850'
-else if (xname='date')       then result:='20apr2026'
+if      (xname='ver')        then result:='4.00.7213'
+else if (xname='date')       then result:='21nov2026'
 else if (xname='name')       then result:='Root'
 else if (xname='mode.int')   then result:=intstr32(info__mode)
 else if (xname='mode')       then
    begin
 
    case info__mode of
-   1    :result:='Console App';
-   2    :result:='Windows Service';
-   3    :result:='GUI App';
-   else  result:='Unknown';
+
+   1    :result       :='Console App';
+   2    :result       :='Windows Service';
+   3    :result       :='GUI App';
+   else  result       :='Unknown';
+
    end;//case
 
    end
@@ -5986,40 +6292,57 @@ else
    //nil
    end;
 
-except;end;
 end;
 
 function info__rootfind(xname:string):string;//central point from which to find the requested information - 05feb2026, 08aug2025, 09apr2024
 var
-   v:longint;
+   v                  :longint32;
 
-   function vbuildno(x:string):longint;//add build number
+   function vbuildno(const x:string):longint32;//add build number
    var
-      p:longint;
+      p               :longint32;
    begin
-   result:=0;
+
+   //defaults
+   result             :=0;
 
    if (x<>'') then
       begin
+
       for p:=low__len32(x) downto 1 do if (x[p-1+stroffset]='.') then
          begin
-         result:=strint32(strcopy1(x,p+1,low__len32(x)));
+
+         result       :=frcmin32(strint32(  strcopy1( x ,succ(p) ,low__len32(x) )  ),0);
+
          break;
+
          end;//p
+
       end;
+
    end;
+
 begin
+
 //defaults
-result:='';
+result                :='';
 
 //get
+
 //.app
 if (result='') then
    begin
-   result:=info__app(xname);
+
+   result             :=info__app(xname);
 
    //.fallback to internal defaults for key values - 08aug2025
-   if (result='') then result:=app__valuedefaults(xname);
+   if (result='') then
+      begin
+
+      result          :=app__valuedefaults(xname);
+
+      end;
+
    end;
 
 if (result='') then result:=info__root(xname);
@@ -6049,23 +6372,39 @@ if (result='') then result:=info__game(xname);//08aug2025
 {$endif}
 
 if (result='') then result:=info__text(xname);//13feb2026
+if (result='') then result:=info__doc (xname);//29oct2026
 
 
 //global values
 if (result='') then
    begin
+
    //init
-   xname:=strlow(xname);
+   xname              :=strlow(xname);
 
    //get
-   if      (xname='mode.int')         then result:=info__rootfind('gossroot.'+xname)
-   else if (xname='mode')             then result:=info__rootfind('gossroot.'+xname)
+   if      (xname='mode.int')         then
+      begin
+
+      result          :=info__rootfind('gossroot.'+xname);
+
+      end
+
+   else if (xname='mode')             then
+      begin
+
+      result          :=info__rootfind('gossroot.'+xname);
+
+      end
+
    else if (xname='gossamer.build')   then
       begin
+
       v:=
       vbuildno(app__info('gossroot.ver'))+
       vbuildno(app__info('gossio.ver'))+
       vbuildno(app__info('gossimg.ver'))+
+      vbuildno(app__info('gossdoc.ver'))+//29oct2026
       vbuildno(app__info('gossteps.ver'))+//10mar2026
       vbuildno(app__info('gossnet.ver'))+
       vbuildno(app__info('gosswin.ver'))+
@@ -6078,77 +6417,109 @@ if (result='') then
       vbuildno(app__info('gossfast.ver'))+//05feb2026
       vbuildno(app__info('gossgame.ver'))+//05feb2026
       0;
+
       //set
-      result:=intstr64(v);
+      result          :=intstr64(v);
+
       end
-   else if (xname='gossamer.ver')     then result:='4.00.'+app__info('gossamer.build');
+
+   else if (xname='gossamer.ver')     then
+      begin
+
+      result          :='4.00.'+app__info('gossamer.build');
+
+      end;
+
    end;
+
 end;
 
-function info__mode:longint;
+function info__mode:longint32;
 begin
+
 //get
 if (info_mode<=0) then
    begin
-   info_mode:=1;
+
+   info_mode          :=1;
 
    end;
+
 //set
-result:=info_mode;
+result                :=info_mode;
+
 end;
 
 function splash__findvalue2(const x:longint;const xnameORvalue:boolean):string;//17dec2025
 var
-   xname,xvalue:string;
+   xname              :string;
+   xvalue             :string;
+
 begin
 
 splash__findvalue(x,xname,xvalue);
-result:=low__aorbstr(xname,xvalue,xnameORvalue);
+
+result                :=low__aorbstr(xname,xvalue,xnameORvalue);
 
 end;
 
 function splash__findvalue(const x:longint;var xname,xvalue:string):boolean;//14jul2025
 var
-   v:string;
+   v                  :string;
 
-   procedure xset(dname,dvalue:string);
+   procedure xset(const dname,dvalue:string);
    begin
-   xname:=dname;
-   xvalue:=dvalue;
+
+   xname              :=dname;
+   xvalue             :=dvalue;
+
    end;
 begin
+
 //defaults
-result:=false;
-xname:='';
-xvalue:='';
+result                :=false;
+xname                 :='';
+xvalue                :='';
 
 //get
 case x of
+
 0:xset('Version',app__info('ver')+'  ( '+k64(app__bits)+' bit )');
+
 1:xset('License',strdefb(app__info('license'),low__aorbstr('Free','Paid',system_paid)));
+
 2:begin
 
    case app__guimode of
-   true:v:=low__aorbstr('Desktop App','Microsoft Store App',system_msix);//10dec2025
-   else v:='Console App';
+
+   true:v             :=low__aorbstr('Desktop App','Microsoft Store App',system_msix);//10dec2025
+   else v             :='Console App';
+
    end;//case
 
-   v:=v+' ('+low__aorbstr('Standard','Multi-Panel Plus',programplus)+' Edition)';
+   v                  :=v + ' ('+low__aorbstr('Standard','Multi-Panel Plus',programplus)+' Edition)';
+
    xset('Type',v);
 
    end;
+
 3:xset('Codebase','Gossamer v'+app__info('gossamer.ver'));
+
 4:if (app__info('splash.infoname')<>'') then xset( app__info('splash.infoname'), app__info('splash.infoline') );//14jul2025
+
 5:begin
 
-   v:=app__info('nocopyright');
+   v                  :=app__info('nocopyright');
+
    if (v<>'') then xset('',v) else xset('Copyright',strdefb(app__info('copyright'),'© '+low__yearstr(2025)));
 
    end;
+
 end;//case
 
 //successful
-result:=(xname<>'') or (xvalue<>'');
+result                :=(xname<>'') or (xvalue<>'');
+
 end;
 
 
@@ -6157,14 +6528,14 @@ end;
 function msix__active:boolean;//10dec2025
 begin
 
-result:=system_msix;
+result                :=system_msix;
 
 end;
 
 function msix__tags:string;//12dec2025
 begin
 
-result:=strup( app__info('msix.tags') );
+result                :=strup( app__info('msix.tags') );
 
 end;
 
@@ -6288,17 +6659,20 @@ end;
 
 
 //pointer procs ----------------------------------------------------------------
-function ptr__shift(const xstart:pointer3264;xshift:longint64):pointer3264;
+
+function ptr__shift(const xstart:pauto;const xshift:longint64):pauto;//04jun2026
 begin
 
 {$ifdef 64bit}
 
-result:=pointer3264( longint64(xstart) + xshift );
+result:=pauto( longint64(xstart) + xshift );
 
 {$else}
 
-//32bit only -> cardinal only supports 0..2.1 Gb
-result:=pointer3264( cardinal(xstart) + restrict32( xshift ) );
+//previous 32-bit version: result:=pauto( cardinal(xstart) + restrict32( xshift ) );
+
+//32-bit version => output range is 0..max32 => 0..2.1 Gb => 300% faster than previous version - 04jun2026
+result:=pautoRange( cardinal(xstart) + xshift );
 
 {$endif}
 
@@ -6308,7 +6682,7 @@ function ptr__copy(const s:pauto;var d):boolean;
 begin
 
 result           :=true;
-tpointer3264(d)  :=tpointer3264(s);
+tpointer(d)      :=tpointer(s);
 
 end;
 
@@ -6373,11 +6747,6 @@ end;
 function programpaid_store:longint;//store paid status
 begin
 result:=strint32(info__app('paid.store'));
-end;
-
-function programcheck_mode:longint;
-begin
-result:=strint32(info__app('check.mode'));
 end;
 
 
@@ -6650,154 +7019,171 @@ else result:=-1;
 
 end;
 
-function track__str(xindex:longint):string;
+function track__str(const xindex:longint):string;
 begin
 result:=k64(track__val(xindex));
 end;
 
-function track__label(x:longint):string;
+function track__label(const x:longint):string;
 
-   procedure r(x:string);
+   procedure r(const x:string);
    begin
-   result:=x;
+
+   result             :=x;
+
    end;
+
 begin
+
 case x of
+
 //.overview
-satPartpaint        :r('Paint Partial');
-satFullpaint        :r('Paint Full');
-satPartalign        :r('Align Partial');
-satFullalign        :r('Align Full');
-satDragcount        :r('Drag Count');
-satDragcapture      :r('Drag Capture');
-satDragpaint        :r('Drag Paint');
-satSizecount        :r('Size Count');
-satMaskcapture      :r('Mask Capture');
-satUpTime           :r('Up Time');
-satVer              :r( splash__findvalue2(0,false) );//17dec2025
-satCodebase         :r( splash__findvalue2(3,false) );//17dec2025
-satMSIXmode         :r('OS.MSIX.Active');//10dec2025
-satMSIXtags         :r('OS.MSIX.Tags');//01feb2026, 10dec2025
-satDPIawareV2       :r('OS.Dpi.Aware.v2');
-satScale            :r('Active Scaling');//10dec2025
-satGUIresources     :r('OS.GUI.Resources');
-satDLLload          :r('OS.DLL.Load');
-satAPIload          :r('OS.Api.Load');
-satAPIcalls         :r('OS.Api.Calls');
-satResourceLoad     :r('Resource Load');//20feb2026
-satRenderRate       :r('Render Rate');
-satFrameRate        :r('Frame Rate');
-satMemory           :r('Memory In Use');
-satMemorycount      :r('Memory Pointers');
-satMemoryFreeCount  :r('Memory Free Calls');
-satMemoryCreateCount:r('Memory Create Calls');
-satErrors           :r('Errors');
-satThreadFixes      :r('Thread Corrections');
-satSysFont          :r('Font Load');
-satTotalCore        :r('Core Load');
-satTotalGUI         :r('GUI Load');
+satPartpaint          :r('Paint Partial');
+satFullpaint          :r('Paint Full');
+satPartalign          :r('Align Partial');
+satFullalign          :r('Align Full');
+satDragcount          :r('Drag Count');
+satDragcapture        :r('Drag Capture');
+satDragpaint          :r('Drag Paint');
+satSizecount          :r('Size Count');
+satMaskcapture        :r('Mask Capture');
+satUpTime             :r('Up Time');
+satVer                :r( splash__findvalue2(0,false) );//17dec2025
+satCodebase           :r( splash__findvalue2(3,false) );//17dec2025
+satMSIXmode           :r('OS.MSIX.Active');//10dec2025
+satMSIXtags           :r('OS.MSIX.Tags');//01feb2026, 10dec2025
+satDPIawareV2         :r('OS.Dpi.Aware.v2');
+satAccessibility      :r('Accessibility');//23jul2026, 10jul2026
+{//????????
+satAccessibilitySC    :r(' + slot count');
+satAccessibilityMC    :r(' + messages');
+satAccessibilityQC    :r(' + query interface');
+satAccessibilityUC    :r(' + iunknown');
+satAccessibilityDC    :r(' + idispatch');
+satAccessibilityAC    :r(' + iaccessible');
+{}//???????????????
+satScale              :r('Active Scaling');//10dec2025
+satGUIresources       :r('OS.GUI.Resources');
+satDLLload            :r('OS.DLL.Load');
+satAPIload            :r('OS.Api.Load');
+satAPIcalls           :r('OS.Api.Calls');
+satResourceLoad       :r('Resource Load');//20feb2026
+satRenderRate         :r('Render Rate');
+satFrameRate          :r('Frame Rate');
+satMemory             :r('Memory In Use');
+satMemorycount        :r('Memory Pointers');
+satMemoryFreeCount    :r('Memory Free Calls');
+satMemoryCreateCount  :r('Memory Create Calls');
+satErrors             :r('Errors');
+satThreadFixes        :r('Thread Corrections');
+satSysFont            :r('Font Load');
+satTotalCore          :r('Core Load');
+satTotalGUI           :r('GUI Load');
 //.core
-satCoreTotal        :r('Total');
-satBasicapp         :r('basicapp');
-satObjectex         :r('objectex');
-satSmall8           :r('Small Str8');
-satStr8             :r('str8');
-satMask8            :r('mask8');
-satBmp              :r('bmp');
-satWinbmp           :r('winbmp');
-satBasicimage       :r('image');
-satMidi             :r('midi');
-satMidiopen         :r('midi open');
-satMidiblocks       :r('midi blocks');
-satBWP              :r('bwp');
-satDynlist          :r('dynlist');
-satDynbyte          :r('dynbyte');
-satDynint           :r('dynint');
-satDynstr           :r('dynstr');
-satFrame            :r('frame');
+satCoreTotal          :r('Total');
+satBasicapp           :r('basicapp');
+satObjectex           :r('objectex');
+satSmall8             :r('Small Str8');
+satStr8               :r('str8');
+satMask8              :r('mask8');
+satBmp                :r('bmp');
+satWinbmp             :r('winbmp');
+satBasicimage         :r('image');
+satMidi               :r('midi');
+satMidiopen           :r('midi open');
+satMidiblocks         :r('midi blocks');
+satBWP                :r('bwp');
+satDynlist            :r('dynlist');
+satDynbyte            :r('dynbyte');
+satDynint             :r('dynint');
+satDynstr             :r('dynstr');
+satFrame              :r('frame');
 //
-satThread           :r('thread');
-satTimer            :r('timer');
-satVars8            :r('vars8');
-satJpegimage        :r('jpegimage');
-satFile             :r('file');
-satHashtable        :r('hashtable');
-satNetbasic         :r('netbasic');
-satWproc            :r('wproc');
-satIntlist32       :r('intlist32');
-satIntlist64       :r('intlist64');
+satThread             :r('thread');
+satTimer              :r('timer');
+satVars8              :r('vars8');
+satJpegimage          :r('jpegimage');
+satFile               :r('file');
+satHashtable          :r('hashtable');
+satNetbasic           :r('netbasic');
+satWproc              :r('wproc');
+satIntlist32          :r('intlist32');
+satIntlist64          :r('intlist64');
 //
 //
-satTBT              :r('tbt');
+satTBT                :r('tbt');
 //satFilestream       :r('filestream');
-satPstring          :r('pstring');//05may2021
-satWave             :r('wave');
-satWaveopen         :r('wave open');
+satPstring            :r('pstring');//05may2021
+satWave               :r('wave');
+satWaveopen           :r('wave open');
 //satAny              :r('any');
-satDyndate          :r('dyndate');
-satDynstr8          :r('dynstr8');
-satDyncur           :r('dyncur');
-satDyncomp          :r('dyncomp');
-satDynptr           :r('dynptr');
-satStr9             :r('str9');
-satDynstr9          :r('dynstr9');
-satBlock            :r('block');
-satDynname          :r('dynname');
-satDynnamelist      :r('dynnamelist');
-satDynvars          :r('dynvars');
-satNV               :r('nv');
-satAudio            :r('audio');
-satMM               :r('mm');
-satChimes           :r('chimes');
-satSnd32            :r('snd32');
-satFastvars         :r('fastvars');
-satNetmore          :r('netmore');
-satRawimage         :r('rawimage');
-satGifsupport       :r('gifsupport');
-satImgview          :r('imageview');//17dec2024
-satRegion           :r('region');
-satDynword          :r('dynword');
-satSpell            :r('spell');
-satBwpbar           :r('bwpbar');
-satCells            :r('cells');
-satJump             :r('jump');
-satGrad             :r('grad');
-satStatus           :r('status');
-satBreak            :r('break');
-satInt              :r('int');
-satSet              :r('set');
-satSel              :r('sel');
-satTEA              :r('tea');
-satColors           :r('colors');
-satMainhelp         :r('mainhelp');
-satPlaylist         :r('playlist');
-satImageexts        :r('imageexts');
-satRLE6             :r('RLE6');//06mar2026
-satRLE8             :r('RLE8');//26feb2025
-satRLE32            :r('RLE32');//05mar2026
+satDyndate            :r('dyndate');
+satDynstr8            :r('dynstr8');
+satDyncur             :r('dyncur');
+satDyncomp            :r('dyncomp');
+satDynptr             :r('dynptr');
+satStr9               :r('str9');
+satDynstr9            :r('dynstr9');
+satBlock              :r('block');
+satDynname            :r('dynname');
+satDynnamelist        :r('dynnamelist');
+satDynvars            :r('dynvars');
+satNV                 :r('nv');
+satAudio              :r('audio');
+satMM                 :r('mm');
+satChimes             :r('chimes');
+satSnd32              :r('snd32');
+satFastvars           :r('fastvars');
+satNetmore            :r('netmore');
+satRawimage           :r('rawimage');
+satGifsupport         :r('gifsupport');
+satImgview            :r('imageview');//17dec2024
+satRegion             :r('region');
+satDynword            :r('dynword');
+satSpell              :r('spell');
+satBwpbar             :r('bwpbar');
+satCells              :r('cells');
+satJump               :r('jump');
+satGrad               :r('grad');
+satStatus             :r('status');
+satBreak              :r('break');
+satInt                :r('int');
+satSet                :r('set');
+satSel                :r('sel');
+satTEA                :r('tea');
+satColors             :r('colors');
+satMainhelp           :r('mainhelp');
+satPlaylist           :r('playlist');
+satImageexts          :r('imageexts');
+satRLE6               :r('RLE6');//06mar2026
+satRLE8               :r('RLE8');//26feb2025
+satRLE32              :r('RLE32');//05mar2026
 
 //.gui
-satGUITotal         :r('Total');
-satSystem           :r('system');
-satControl          :r('control');
-satTitle            :r('title');
-satEdit             :r('edit');
-satTick             :r('tick');
-satToolbar          :r('toolbar');
-satScroll           :r('scroll');
-satNav              :r('nav');
-satSplash           :r('splash');
-satHelp             :r('help');
-satColmatrix        :r('colmatrix');
-satColor            :r('color');
-satInfo             :r('info');
-satMenu             :r('menu');
-satCols             :r('columns');
-satSetcolor         :r('setcolor');
-satScrollbar        :r('scrollbar');
-satOther            :r('other');//16nov2023
-else                 r('');//nil
+satGUITotal           :r('Total');
+satSystem             :r('system');
+satControl            :r('control');
+satTitle              :r('title');
+satEdit               :r('edit');
+satTick               :r('tick');
+satToolbar            :r('toolbar');
+satScroll             :r('scroll');
+satNav                :r('nav');
+satSplash             :r('splash');
+satHelp               :r('help');
+satColmatrix          :r('colmatrix');
+satColor              :r('color');
+satInfo               :r('info');
+satMenu               :r('menu');
+satCols               :r('columns');
+satSetcolor           :r('setcolor');
+satScrollbar          :r('scrollbar');
+satOther              :r('other');//16nov2023
+
+else                   r('');//nil
+
 end;//case
+
 end;
 
 function track__sum:string;
@@ -7005,6 +7391,13 @@ satCodebase           :xset0( splash__findvalue2(3,true) );//17dec2025
 satMSIXmode           :xset0(low__yes(msix__active));//10dec2025
 satMSIXtags           :xset0(strdefb(msix__tagsLabel,'<none>'));//12dec2025
 satDPIawareV2         :xset0(low__yes(system_monitors_dpiAwareV2));
+satAccessibility      :{$ifdef gui}xset0( auto__status(true) );{$else}xset0('Offline');{$endif}
+//????satAccessibilitySC    :{$ifdef gui}xset0( k64(auto__info.slotCount) );{$else}xset0('0');{$endif}
+//????satAccessibilityMC    :{$ifdef gui}xset0( k64(auto__info.mcount) );{$else}xset0('0');{$endif}
+//????satAccessibilityQC    :{$ifdef gui}xset0( k64(auto__info.qcount) );{$else}xset0('0');{$endif}
+//????satAccessibilityUC    :{$ifdef gui}xset0( k64(auto__info.ucount) );{$else}xset0('0');{$endif}
+//????satAccessibilityDC    :{$ifdef gui}xset0( k64(auto__info.dcount) );{$else}xset0('0');{$endif}
+//????satAccessibilityAC    :{$ifdef gui}xset0( k64(auto__info.acount) );{$else}xset0('0');{$endif}
 satScale              :{$ifdef gui}xset0( k64(round( viscale*100 )) +'%');{$else}xset0('?');{$endif}
 satGUIresources       :xset0( low__aorbstr('-',k64(app__guiresources),app__guiresources>=0) );
 satDLLload            :xset0(k64(win__dllload)+' / '+k64(dllcount));//07sep2025
@@ -7131,1221 +7524,10 @@ except;end;
 end;
 
 
-//utf-8 procs ------------------------------------------------------------------
-function utf8__charlen(x:byte):longint;
-begin
-if      (x>=240) then result:=4//4 byte character
-else if (x>=224) then result:=3//3 byte
-else if (x>=192) then result:=2//2 byte
-else                  result:=1;//1 byte -> pure ascii (0..127)
-end;
-
-function utf8__charpoint0(x:pobject;var xpos:longint):longint;
-const
-   vm=64;
-var
-   v1,v2,v3,v4:longint;
-begin
-//defaults
-result:=0;
-
-//get
-case utf8__charlen(str__bytes0(x,xpos)) of
-1:begin
-   result:=str__bytes0(x,xpos+0);
-   inc(xpos,1);
-   end;
-2:begin
-   v1:=str__bytes0(x,xpos+0)-192;
-   v2:=str__bytes0(x,xpos+1)-128;
-   if (v1>=0) and (v2>=0) then result:=(v1*vm)+v2;
-   inc(xpos,2);
-   end;
-3:begin
-   v1:=str__bytes0(x,xpos+0)-224;
-   v2:=str__bytes0(x,xpos+1)-128;
-   v3:=str__bytes0(x,xpos+2)-128;
-   if (v1>=0) and (v2>=0) and (v3>=0) then result:=(v1*vm*vm)+(v2*vm)+v3;
-   inc(xpos,3);
-   end;
-4:begin
-   v1:=str__bytes0(x,xpos+0)-240;
-   v2:=str__bytes0(x,xpos+1)-128;
-   v3:=str__bytes0(x,xpos+2)-128;
-   v4:=str__bytes0(x,xpos+3)-128;
-   if (v1>=0) and (v2>=0) and (v3>=0) and (v4>=0) then result:=(v1*vm*vm*vm)+(v2*vm*vm)+(v3*vm)+v4;
-   inc(xpos,4);
-   end
-else
-   begin
-   inc(xpos,1);
-   end;
-end;//case
-end;
-
-function utf8__encodetohtml(s,d:pobject;dappend,dasfilename,dnoslashes:boolean):boolean;
-label
-   redo,skipend;
-var
-   v,spos,slen:longint;
-
-   procedure xadd(x:string);
-   begin
-   str__sadd(d,x);
-   end;
-
-   procedure xaddcode(x:longint);
-   begin
-   str__sadd(d,'&#'+intstr32(x)+';');
-   end;
-begin
-//defaults
-result:=false;
-
-//check
-if (not str__ok(s)) or (not str__ok(d)) then exit;
-
-//init
-if not dappend then str__clear(d);
-
-//get
-spos:=0;
-slen:=str__len32(s);
-if (slen<=0) then goto skipend;
-
-redo:
-v:=utf8__charpoint0(s,spos);
-if (v=ssmorethan) or (v=sslessthan) or (v=ssampersand) or (v=ssdoublequote) then xaddcode(v)//absolute minimum to make it html safe
-else if dasfilename and ((v=sssemicolon) or (v=ssasterisk) or (v=ssquestion) or (v=ssdoublequote) or (v=sslessthan) or (v=ssmorethan) or (v=sspipe) or (v=ssdollar)) then xaddcode(v)
-else if dnoslashes and ((v=ssslash) or (v=ssbackslash)) then xaddcode(v)
-else if (v>=32) and (v<=127) then xadd(char(v))//visible ascii
-else xaddcode(v);
-
-//loop
-if (spos<slen) then goto redo;
-
-//successful
-result:=true;
-skipend:
-end;
-
-function utf8__encodetohtmlstr(x:string;xasfilename,xnoslashes:boolean):string;
-var
-   s,d:tobject;
-begin
-//defaults
-result:='';
-
-try
-//init
-s:=str__new9;
-str__settext(@s,x);
-d:=str__new9;
-//get
-utf8__encodetohtml(@s,@d,false,xasfilename,xnoslashes);
-//set
-result:=str__text(@d);
-except;end;
-try
-str__free(@s);
-str__free(@d);
-except;end;
-end;
-
-function utf8__toasciib(const xtext:string;const xhaltonunsupportedchar,xMarkUnknownChars:boolean):string;
-var
-   s,d:tstr8;
-begin
-
-//defaults
-result:='';
-s     :=nil;
-d     :=nil;
-
-try
-
-//init
-s     :=str__new8;
-d     :=str__new8;
-
-//get
-s.text:=xtext;
-utf8__toascii2(@s,@d,xhaltonunsupportedchar,xMarkUnknownChars);
-
-//reduce ram
-str__clear(@s);
-
-//set
-result:=d.text;
-
-except;end;
-
-//free
-str__free(@s);
-str__free(@d);
-
-end;
-
-function utf8__toascii(s,d:pobject;const xhaltonunsupportedchar:boolean):boolean;
-begin
-result:=utf8__toascii2(s,d,xhaltonunsupportedchar,true);
-end;
-
-function utf8__toascii2(s,d:pobject;const xhaltonunsupportedchar,xMarkUnknownChars:boolean):boolean;//16feb2026
-label
-   redo,skipend;
-var
-   v,slen,spos:longint;
-   d8:tstr8;//pointer only
-
-   procedure dadd(x:byte);
-   begin
-
-   if (d8<>nil) then d8.addbyt1(x) else str__addbyt1(d,x);
-
-   end;
-
-begin
-
-//defaults
-result:=false;
-
-try
-
-//check
-if not str__lock2(s,d) then goto skipend;
-if (s=d)               then goto skipend;
-
-//init
-str__clear(d);
-spos :=0;
-slen :=str__len32(s);
-
-if str__is8(d) then d8:=(d^ as tstr8) else d8:=nil;
-
-//check
-if (slen<=0) then
-   begin
-   result:=true;
-   goto skipend;
-   end;
-
-//get
-redo:
-if (spos<slen) then
-   begin
-
-   v:=utf8__charpoint0(s,spos);
-
-   case v of
-   0..255:dadd(v);
-   8212  :begin//long dash
-      dadd(ssdash);
-      dadd(ssdash);
-      end;
-   8216  :dadd(sssinglequote);//left single quote
-   8217  :dadd(sssinglequote);//right single quote
-   8220  :dadd(ssdoublequote);//left double quote
-   8221  :dadd(ssdoublequote);//right double quote
-   8230  :begin//eclipse "..."
-      dadd(ssdot);
-      dadd(ssdot);
-      dadd(ssdot);
-      end;
-   65279 :dadd(ssspace);//non-breaking-space
-
-   else
-      begin
-
-      if xhaltonunsupportedchar then goto skipend
-      else if xMarkUnknownChars then dadd(ssQuestion);//16feb2026
-
-      end;
-
-   end;//case
-
-   goto redo;
-   end;
-
-//successful
-result:=true;
-
-skipend:
-except;end;
-
-//free
-str__uaf2(s,d);
-
-end;
-
-function utf8__to7bitText(s,d:pobject;const xhaltonunsupportedchar,xMarkUnknownChars:boolean):boolean;//16feb2026
-label
-   redo,skipend;
-var
-   v,slen,spos:longint;
-   d8:tstr8;//pointer only
-
-   procedure dadd(x:byte);
-   begin
-
-   if (d8<>nil) then d8.addbyt1(x) else str__addbyt1(d,x);
-
-   end;
-
-begin
-
-//defaults
-result:=false;
-
-try
-
-//check
-if not str__lock2(s,d) then goto skipend;
-if (s=d)               then goto skipend;
-
-//init
-str__clear(d);
-spos :=0;
-slen :=str__len32(s);
-
-if str__is8(d) then d8:=(d^ as tstr8) else d8:=nil;
-
-//check
-if (slen<=0) then
-   begin
-   result:=true;
-   goto skipend;
-   end;
-
-//get
-redo:
-
-if (spos<slen) then
-   begin
-
-   v:=utf8__charpoint0(s,spos);
-
-   case v of
-   9,10,13,32..127:dadd(v);//OK
-   160            :dadd(32);
-   8212  :begin//long dash
-      dadd(ssdash);
-      dadd(ssdash);
-      end;
-   8216  :dadd(sssinglequote);//left single quote
-   8217  :dadd(sssinglequote);//right single quote
-   8220  :dadd(ssdoublequote);//left double quote
-   8221  :dadd(ssdoublequote);//right double quote
-   8230  :begin//eclipse "..."
-      dadd(ssdot);
-      dadd(ssdot);
-      dadd(ssdot);
-      end;
-   65279 :dadd(ssspace);//non-breaking-space
-
-   else
-      begin
-
-      if      xhaltonunsupportedchar then goto skipend
-      else if xMarkUnknownChars      then dadd(ssQuestion);//16feb2026
-
-      end;
-
-   end;//case
-
-   goto redo;
-   end;
-
-//successful
-result:=true;
-
-skipend:
-except;end;
-
-//free
-str__uaf2(s,d);
-
-end;
-
-function utf8__to7bitTextb(const xtext:string;const xhaltonunsupportedchar,xMarkUnknownChars:boolean):string;//16feb2026
-var
-   s,d:tstr8;
-begin
-
-//defaults
-result:='';
-s     :=nil;
-d     :=nil;
-
-try
-
-//init
-s     :=str__new8;
-d     :=str__new8;
-
-//get
-s.text:=xtext;
-
-utf8__to7bitText(@s,@d,xhaltonunsupportedchar,xMarkUnknownChars);
-
-//reduce ram
-str__clear(@s);
-
-//set
-result:=d.text;
-
-except;end;
-
-//free
-str__free(@s);
-str__free(@d);
-
-end;
-
-procedure utf8__to7bitTextb2(var xtext:string;const xhaltonunsupportedchar,xMarkUnknownChars:boolean);//16feb2026
-begin
-try;xtext:=utf8__to7bitTextb(xtext,xhaltonunsupportedchar,xMarkUnknownChars);except;end;
-end;
-
-procedure utf8__to7bitTextb3(var xtext:string);//16feb2026
-begin
-try;xtext:=utf8__to7bitTextb(xtext,false,true);except;end;
-end;
-
-
-//mail procs -------------------------------------------------------------------
-function mail__date(x:tdatetime):string;
-var
-   y,m,d,hr,min,sec,msec:word;
-   oh,om,ox:longint;
-   oxstr:string;
-begin
-//defaults
-result:='';
-
-try
-//init
-low__decodedate2(x,y,m,d);
-low__decodetime2(x,hr,min,sec,msec);
-low__gmtOFFSET(oh,om,ox);
-oxstr:=low__aorbstr('-','+',ox>=0);
-//get
-result:=
- low__dayofweekstr(x,false)+', '+low__digpad11(d,2)+#32+low__month1(m,false)+#32+low__digpad11(y,4)+#32+
- low__digpad11(hr,2)+':'+low__digpad11(min,2)+':'+low__digpad11(sec,2)+#32+oxstr+low__digpad11(oh,2)+low__digpad11(om,2);
-except;end;
-end;
-
-function mail__fromqp(_s:string):string;//quoted-printable, 22mar2024: updated "_" as a space
-label
-   redo;
-var
-   s,sline,d:tstr8;
-   int1,p,spos:longint;
-
-   procedure xdecode;
-   label
-      redo;
-   var
-      rcodeok:boolean;
-      p:longint;
-   begin
-   //defaults
-   rcodeok:=false;
-   try
-   //init
-   if (sline.len<1) or (sline.pbytes[sline.len32-1]<>ssEqual) then rcodeok:=true;//line has a return code
-   if (sline.len>=1) and (sline.pbytes[sline.len32-1]=ssEqual) then sline.setlen(sline.len-1);//strip trailing "="
-   //get
-   p:=0;
-   redo:
-   inc(p);
-   if (p<=sline.len) then
-      begin
-      //get
-      if (sline.pbytes[p-1]=ssEqual) then
-         begin
-         d.sadd(char(low__hexint2(sline.str1[p+1,2])));
-         inc(p,2);
-         end
-      else if (sline.pbytes[p-1]=ssUnderscore) then d.aadd([ssSpace])//22mar2024
-      else d.sadd(sline.str1[p,1]);
-      //loop
-      goto redo;
-      end;
-   except;end;
-   try
-   //.append return code
-   if rcodeok then d.sadd(#10);
-   except;end;
-   end;
-begin
-//defaults
-result:='';
-
-try
-s:=nil;
-sline:=nil;
-d:=nil;
-//init
-s:=str__new8;
-s.sadd(_s);
-sline:=str__new8;
-d:=str__new8;//22mar2024
-spos:=0;
-//get
-redo:
-if low__nextline0(s,sline,spos) then
-   begin
-   //strip trailing white space "#32/#9"
-   int1:=0;
-   if (sline.len>=1) then for p:=sline.len32 downto 1 do if (sline.pbytes[p-1]<>9) and (sline.pbytes[p-1]<>32) then
-      begin
-      int1:=p;
-      break;
-      end;
-   if (int1<>sline.len) then sline.setlen(int1);
-   //decode
-   xdecode;
-   goto redo;
-   end;
-//set
-result:=d.text;
-except;end;
-try
-str__free(@s);
-str__free(@sline);
-str__free(@d);
-except;end;
-end;
-
-function mail__encodefield(x:string;xencode:boolean):string;//like subject etc
-label
-   encode1,decode2,redo1,redo2,skipend;
-var
-   xmustencode:boolean;
-   p:longint;
-   str2,str1,z:string;
-
-   function xextractline(var xresult,x,xtype,xline:string):boolean;
-   var
-      int1,p:longint;
-   begin
-   //defaults
-   result:=false;
-
-   try
-   xline:='';
-   xtype:='';//raw
-   //check
-   if (x='') then exit;
-   //start
-   if (x<>'') then for p:=1 to low__len32(x) do if (x[p-1+stroffset]='=') then
-      begin
-      if strmatch(strcopy1(x,p,8),'=?UTF-8?') then
-         begin
-         if (p>=2) and ((x[p-1-1+stroffset]=#32) or (x[p-1-1+stroffset]=#9)) then int1:=1 else int1:=0;
-         if (xresult='') then xresult:=strcopy1(x,1,p-1-int1);
-         xtype:=strlow(strcopy1(x,p+8,1));
-         strdel1(x,1,p+9);
-         break;
-         end
-      else if strmatch(strcopy1(x,p,13),'=?iso-8859-1?') then
-         begin
-         if (p>=2) and ((x[p-1-1+stroffset]=#32) or (x[p-1-1+stroffset]=#9)) then int1:=1 else int1:=0;
-         if (xresult='') then xresult:=strcopy1(x,1,p-1-int1);
-         xtype:=strlow(strcopy1(x,p+13,1));
-         strdel1(x,1,p+14);
-         break;
-         end;
-      end;
-   //finish
-   if (x<>'') and (xtype<>'') then for p:=1 to low__len32(x) do if (x[p-1+stroffset]='?') and strmatch(strcopy1(x,p,2),'?=') then
-      begin
-      result:=true;
-      xline:=strcopy1(x,1,p-1);
-      strdel1(x,1,p+1);
-      break;
-      end;
-   //raw
-   if (xtype='') then
-      begin
-      xline:=x;
-      result:=(x<>'');
-      x:='';
-      end;
-   except;end;
-   end;
-
-   function hascode(xn:string;var x:string):boolean;
-   begin
-   result:=false;
-
-   try
-   result:=
-    strmatch(strcopy1(x,1,low__len32(xn)),xn) or
-    strmatch(strcopy1(x,1,low__len32(xn)+1),#32+xn) or
-    strmatch(strcopy1(x,1,low__len32(xn)+1),#9+xn);//Old Netscape Mail 3.0 compatible - they used leading tabs instead of spaces back then
-   except;end;
-   end;
-begin
-//defaults
-result:='';
-
-try
-result:=x;
-xmustencode:=false;
-//check
-if xencode then goto encode1 else goto decode2;
-//-- Encode --
-encode1:
-if (not xmustencode) and (hascode('=?iso-8859-1?',x) or hascode('=?UTF-8?',x)) then xmustencode:=true;
-if (not xmustencode) and (low__len32(result)>60) then xmustencode:=true;//allows for 16c field name, e.g. "Subject: " = 9c
-if (not xmustencode) and (result<>'') then for p:=1 to low__len32(result) do
-   begin
-   case byte(result[p-1+stroffset]) of
-   32..126:;//OK - 7bit
-   else
-      begin
-      xmustencode:=true;
-      break;
-      end;
-   end;//case
-   end;//p
-if not xmustencode then goto skipend;
-//.encode - special note: last line of encoded content HAS NO trailing return code - 30oct2018
-z:=low__tob64bstr(result,0);
-result:='';
-redo1:
-str1:=strcopy1(z,1,44);
-if (str1<>'') then
-   begin
-   result:=result+insstr(#10+#32,result<>'')+'=?iso-8859-1?B?'+str1+'?=';//15c + base64 data
-   strdel1(z,1,44);
-   goto redo1;
-   end;
-goto skipend;
-
-//-- Decode --
-decode2:
-//init
-z:=stripwhitespace_lt(result);
-result:='';
-low__remchar(z,#10);
-low__remchar(z,#13);
-redo2:
-if xextractline(result,z,str1,str2) then
-   begin
-   //.base64
-   if (str1='b') then
-      begin
-      if (str2<>'') then result:=result+low__fromb64str(str2);
-      end
-   //.quoted-printable encoded chunk
-   else if (str1='q') then
-      begin
-      if (str2<>'') then result:=result+mail__fromqp(str2);
-      end
-   //.other
-   else result:=result+str2;
-   //loop
-   goto redo2;
-   end;
-goto skipend;
-
-skipend:
-//remove trailing return codes
-if (result<>'') then striptrailingrcodes(result);
-except;end;
-end;
-
-function mail__extractaddress(x:string):string;//03apr2025
-var
-   a:tfastvars;
-   p2,p:longint;
-   bol1:boolean;
-begin
-//defaults
-result:='';
-
-try
-a:=nil;
-//init
-a:=tfastvars.create;
-//get
-x:=x+'<';
-swapchars(x,#13,'<');
-swapchars(x,#10,'<');
-swapchars(x,'>','<');
-//.split multiple entries into a list of vars "v0..vN" within "a"
-low__splitto(x,a,'<');
-if (a.s['v0']<>'')      then result:=a.s['v0']
-else if (a.s['v1']<>'') then result:=a.s['v1']
-else if (a.s['v2']<>'') then result:=a.s['v2']
-else                         result:=a.s['v3'];
-//filter to raw email address only
-if (result<>'') then
-   begin
-   //.detect an invalid address (one without @ symbol)
-   bol1:=false;
-   if (result<>'') then for p:=1 to low__len32(result) do if (result[p-1+stroffset]='@') then
-      begin
-      bol1:=true;
-      break;
-      end;//p
-   if not bol1 then result:='';
-
-   //.remove leading labels
-   if (result<>'') then for p:=1 to low__len32(result) do if (result[p-1+stroffset]='@') then
-      begin
-      for p2:=p downto 1 do if (result[p2-1+stroffset]=#32) or (result[p2-1+stroffset]='<') or (result[p2-1+stroffset]='>') or (result[p2-1+stroffset]=';') or (result[p2-1+stroffset]=',') then
-         begin
-         result:=strcopy1(result,p2+1,low__len32(result));
-         break;
-         end;//p2
-      break;
-      end;
-
-   //.remove trailing labels
-   if (result<>'') then for p:=1 to low__len32(result) do if (result[p-1+stroffset]='@') then
-      begin
-      for p2:=p to low__len32(result) do if (result[p2-1+stroffset]=#32) or (result[p2-1+stroffset]='<') or (result[p2-1+stroffset]='>') or (result[p2-1+stroffset]=';') or (result[p2-1+stroffset]=',')  then
-         begin
-         result:=strcopy1(result,1,p2-1);
-         break;
-         end;//p2
-      break;
-      end;
-
-   //.filter content -- 03apr2025
-   low__remchar(result,'"');
-   end;
-except;end;
-
-//free
-freeobj(@a);
-
-end;
-
-function mail__filteraddresses(x:string;xaddressesonly,xwraponlines:boolean):string;//06apr2025
-var
-   a:tdynamicstring;
-   d:tstr8;
-   p:longint;
-   xline,v:string;
-begin
-//defaults
-result:='';
-
-try
-result:=x;
-a:=nil;
-d:=nil;
-//check
-if (x='') then exit;
-//init
-a:=tdynamicstring.create;
-d:=str__new8;
-swapchars(x,#13,#10);
-swapchars(x,';',#10);
-swapchars(x,',',#10);//28oct2018
-swapstrs(x,'<',#10+'<');
-swapstrs(x,'>','>'+#10);
-a.text:=x;
-xline:='';
-//get
-if (a.count>=1) then for p:=0 to (a.count-1) do if (a.value[p]<>'') then
-   begin
-   //filter
-   v:=a.value[p];
-   if xaddressesonly then v:=mail__extractaddress(v);
-   //get
-   if (v<>'') then
-      begin
-      case xwraponlines of
-      true:begin
-         if ((low__len32(xline)+low__len32(v))<=74) then xline:=xline+v+', '//76c line length limit
-         else
-            begin
-            if (xline<>'') then d.sadd(xline+#10);//let NO accidental blank lines through - 04nov2018
-            xline:=#32+v+', ';//enforce leading space for next line
-            end;
-         end;//begin
-      else d.sadd(insstr(', ',d.len>=1)+v);//06apr2025: fixed
-      end;//case
-      end;//if
-   end;//p
-//.finalise
-if (xline<>'') then d.sadd(xline+#10);//let NO accidental blank lines through - 04nov2018
-//set
-result:=striptrailingrcodesb(d.text);//no trailing RCODE
-if (low__len32(result)>=2) and (strcopy1(result,low__len32(result)-1,2)=', ') then strdel1(result,low__len32(result)-1,2);//remove trailing ", "
-except;end;
-try
-freeobj(@a);
-str__free(@d);
-except;end;
-end;
-
-function mail__diskname(xdate:tdatetime;xsubject:string;xtrycount:longint):string;//21nov2024: fixed ":" oversight
-
-   function xsafename80(x:string):string;//21nov2024: fixed ":' oversight
-   var//Special Note: forces "_" to "&#95;", allowing "_" to be used for other purposes
-      lp,p,len:longint;
-      xwithin:boolean;
-   begin
-   //defaults
-   if (x='') then x:='(no subject)';
-   //strip leading/trailing white space
-   result:=stripwhitespace_lt(x);
-   //convert from utf-8 binary to html using disk safe name convention
-   result:=utf8__encodetohtmlstr(result,true,true);
-   //force "_" to html code "&#95;" so the "_" can be used internally for filename importance -> do after ABOVE html conversion so the "&" is preserved - 15apr2024
-   swapstrs(result,'_','&#95;');
-   swapchars(result,':','-');//21nov2024
-   //check length, trim to last whoe "&#...;" code
-   len:=low__len32(result);
-   if (len>80) then
-      begin
-      lp:=1;
-      xwithin:=false;
-      for p:=1 to len do
-      begin
-      if (result[p-1+stroffset]='&') then
-         begin
-         lp:=p-1;
-         xwithin:=true;
-         end
-      else if (result[p-1+stroffset]=';') then xwithin:=false
-      else if not xwithin then lp:=p;
-      //trim
-      if (p>=80) then
-         begin
-         result:=strcopy1(result,1,lp);
-         break;
-         end;
-      end;//p
-      end;
-   end;
-begin
-result:=low__dateascode(xdate)+'_'+xsafename80(xsubject)+insstr('_'+intstr32(xtrycount),xtrycount>=1)+'.eml';
-end;
-
-function mail__makemsg(x:pobject;xsenderip,xfrom,xto,xsubject,xmsg:string;xdate:tdatetime;var e:string):boolean;//06apr2025, 09feb2024
-
-   function xmsgfilter(x:string):string;
-   label
-      redo;
-   var
-      b:tstr8;
-      xline:string;
-      xlen,xpos:longint;
-   begin
-   //defaults
-   result:='';
-
-   try
-   b:=nil;
-   //check
-   if (x='') then exit;
-   //init
-   b:=str__new8;
-   xlen:=low__len32(x);
-   xpos:=1;
-   //get
-   redo:
-   if low__nextline1(x,xline,xlen,xpos) then
-      begin
-      if (xline='.') then b.sadd(#32+xline+#10) else b.sadd(xline+#10);
-      goto redo;
-      end;
-   //set
-   result:=b.text;
-   except;end;
-
-   //free
-   str__free(@b);
-   
-   end;
-
-   procedure ladd(xline:string);
-   begin
-   str__sadd(x,xline+rcode);//must be #13#10 as per RFC1035
-   end;
-begin
-//defaults
-result:=false;
-e:=gecTaskfailed;
-
-//check
-if not str__lock(x) then exit;
-
-try
-//init
-str__clear(x);
-
-//get
-ladd('From: '+mail__filteraddresses(xfrom,true,true));
-ladd('To: '+mail__filteraddresses(xto,true,true));
-ladd('Subject: '+xsubject);
-ladd('Date: '+mail__date(xdate));
-ladd('Content-Type: text/plain; charset=windows-1252; format=flowed');
-ladd('Content-Transfer-Encoding: 7bit');
-ladd('Content-Language: en-US');
-ladd('');
-ladd(xmsg);
-
-//successful
-result:=true;
-except;end;
-//free
-str__uaf(x);
-end;
-
-function mail__findfield(x:pobject;const xfieldname:string;xoutput:pobject):boolean;
-begin
-result:=mail__findfield2(x,xfieldname,true,xoutput);
-end;
-
-function mail__findfield2(x:pobject;const xfieldname:string;xdecodelines:boolean;xoutput:pobject):boolean;
-label
-   skipend;
-var
-   xline:tstr8;
-   xpos,nlen:longint;
-   xwithin:boolean;
-   v,lc,uc:byte;
-begin
-//defaults
-result     :=false;
-xline      :=nil;
-nlen       :=low__len32(xfieldname);
-xwithin    :=false;
-
-try
-//check
-if not str__lock2(x,xoutput) then goto skipend;
-if (nlen<=0)                 then goto skipend;
-
-//init
-xline:=str__new8;
-xpos :=0;
-lc   :=byte(strlow(xfieldname[1])[1]);
-uc   :=byte(strup (xfieldname[1])[1]);
-
-//find
-while str__nextline0(x,@xline,xpos) do
-begin
-v:=xline.bytes[0];
-
-//stop
-if xwithin and (v<>ssSpace) then break;
-
-//start
-if (not xwithin) and ((v=lc) or (v=uc)) and strmatch(xfieldname,xline.str1[1,nlen]) then xwithin:=true;
-
-//add line to output
-if xwithin then
-   begin
-
-   if xdecodelines then//unwrap lines into one long line
-      begin
-      if (v=ssSpace) then str__add3(xoutput,@xline,1,xline.len-1)//exclude leading space
-      else                str__add (xoutput,@xline);
-      end
-   else
-      begin//retain raw format
-      str__add(xoutput,@xline);
-      str__sadd(xoutput,rcode);//must be CRLF for mail
-      end;
-
-   result:=true;//mark as found
-   end;
-
-end;//loop
-
-skipend:
-except;end;
-//clear on error
-if not result then str__clear(xoutput);
-//free
-str__free(@xline);
-str__uaf(x);
-str__uaf(xoutput);
-end;
-
-function mail__makemsg2(x:pobject;xserverdomain,xuseragent,xsenderip,xfrom,xto,xcc,xbcc,xsubject,xmsg:string;xdate:tdatetime;xattachments:tfastvars;var e:string):boolean;//07apr2025
-var//Note: xattachments=optional, but when supplied this proc looks for files with name of "file.name1..N" and file data "file.data1..N":
-   ///RFC5322 -> max line limit is 998c + CRLF = total 1,000c hard line length limit -> not to be exceeded
-   xboundary,xname:string;
-   xdata:tstr8;
-   xcount,xdatalen,p:longint;
-   xneedboundary:boolean;
-
-   function xpullandshrink(var x:string):string;
-   begin
-   result:=strcopy1(x,1,200);
-   strdel1(x,1,low__len32(result));
-   end;
-
-   function xmakemsgid36:string;
-   var
-      p:longint;
-
-      function rc:char;
-      var
-         v:longint;
-      begin
-      v:=frcrange32(random(36),0,35);
-      case v of
-      0..25:result:=char(v+llA);
-      else  result:=char(v+nn0-26);
-      end;//case
-
-      end;
-   begin
-   low__setlen(result,36);
-   for p:=1 to low__len32(result) do result[p-1+stroffset]:=rc;
-   end;
-
-   function xmakeboundary36:string;
-   begin
-   result:='------------'+strup(strcopy1(xmakemsgid36,1,24))+result;
-   end;
-
-   procedure ladd(xline:string);
-   const
-      xlimit=990;
-
-      procedure xaddpart(const xpartline:string);
-      begin
-      case (xpartline='.') of
-      true:str__sadd(x,#32+xpartline+rcode);//avoid lines with only a dot ".'
-      else str__sadd(x,    xpartline+rcode);
-      end;//case
-      end;
-   begin
-   //expected blank line -> only point a blank line is allowed
-   if (xline='') then
-      begin
-      str__sadd(x,rcode);
-      exit;
-      end;
-
-   //no blank lines from this point on -> break long line into sub-lines and avoid RFC limit of 998c + CRLF
-   while (low__len32(xline)>xlimit) do//greater than avoids creating any "unexpected blank line/s"
-   begin
-   xaddpart(strcopy1(xline,1,xlimit));
-   strdel1(xline,1,xlimit);//remainder should never be "nil"
-   end;
-
-   //strictly enforce the no "unexpected blank line" policy
-   if (xline<>'') then xaddpart(xline);
-   end;
-
-   function laddmsg(const x:string):string;//longish lines permitted - 03apr2025
-   var
-      xline:string;
-      xlen,xpos:longint;
-   begin
-   try
-   //check
-   if (x='') then exit;
-
-   //init
-   xlen :=low__len32(x);
-   xpos :=1;
-
-   //get
-   while low__nextline1(x,xline,xlen,xpos) do ladd(xline);
-   except;end;
-   end;
-
-   function xsafefilename64(const x:string):string;
-   begin
-   //defaults
-   result:=x;
-
-   //filter
-   low__remchar(result,'"');
-
-   //get
-   result:=strcopy1(result,1, frcmax32(low__len32(result),64) );
-   end;
-begin
-//defaults
-result   :=false;
-e        :=gecTaskfailed;
-xdata    :=nil;
-xcount   :=0;
-
-//check
-if not str__lock(x) then exit;
-
-
-try
-//init
-str__clear(x);
-xdata     :=str__new8;
-
-
-//filter
-//.subject
-swapchars(xsubject,#10,#32);
-low__remchar(xsubject,#13);
-utf8__to7bitTextb3(xsubject);
-utf8__to7bitTextb3(xuseragent);
-
-//.xserverdomain
-low__remchar(xserverdomain,#32);
-utf8__to7bitTextb3(xserverdomain);
-
-//.message
-utf8__to7bitTextb3(xmsg);
-
-
-//find attachment count
-if (xattachments<>nil) and (xattachments.count>=2) then for p:=1 to (max32-1) do if xattachments.found('file.name'+intstr32(p)) then xcount:=p else break;
-
-
-//generate boundary marker
-xneedboundary:=(xcount>=1);
-if xneedboundary then xboundary:=xmakeboundary36;//create a unique boundary that does not appear within the message and is 76-2-2-12=60 chars long at most
-
-
-//message headers --------------------------------------------------------------
-//.to - required
-ladd('To: '+mail__filteraddresses(xto,true,true));//wrap over multiple lines
-
-//.cc
-if (xcc<>'')  then ladd('Cc: '+mail__filteraddresses(xcc,true,true));//wrap over multiple lines
-
-//.bcc
-if (xbcc<>'') then ladd('Bcc: '+mail__filteraddresses(xbcc,true,true));//wrap over multiple lines
-
-//.from -> single address only (multiple not permitted
-ladd('From: '+mail__filteraddresses(xfrom,true,true));//wrap over multiple lines
-
-//.subject -> wrap over multiple lines
-ladd('Subject: '+xpullandshrink(xsubject));
-while (xsubject<>'') do ladd(#32+xpullandshrink(xsubject));
-
-//.message-id
-ladd('Message-ID: <'+xmakemsgid36+'@'+strdefb(xserverdomain,'localhost')+'>');//36c + @ + domain - 07apr2025
-
-//.date
-ladd('Date: '+mail__date(xdate));
-
-//.user-agent - optional
-if (xuseragent<>'') then ladd('User-Agent: '+xuseragent);
-
-//.mime version
-ladd('Mime-Version: 1.0');
-
-//.multi-part indicating attachments etc - optional
-if xneedboundary then
-   begin
-   ladd('Content-Type: multipart/mixed;');
-   ladd(' boundary="'+xboundary+'"');
-   ladd('');
-   ladd('This is a multi-part message in MIME format.');
-   ladd('--'+xboundary);
-   end;
-
-
-//message
-ladd('Content-Type: text/plain; charset=UTF-8');
-ladd('Content-Transfer-Encoding: 7bit');
-ladd('');
-laddmsg(xmsg);
-ladd('');
-
-
-//attachments - optional
-if (xcount>=1) then for p:=1 to xcount do if xattachments.sfound('file.name'+intstr32(p),xname) then
-   begin
-   //start
-   ladd('--'+xboundary);
-
-   //file name
-   xname:=xsafefilename64(xname);
-   ladd('Content-Type: '+net__mimefind(io__lastext(xname))+';');
-   ladd(' name="'+xname+'"');//68c name max
-   ladd('Content-Transfer-Encoding: base64');
-   ladd('Content-Disposition: attachment;');
-   ladd(' filename="'+xname+'"');//64c name max
-   ladd('');
-   //.file data - base64 format
-   str__clear(@xdata);
-   xattachments.sfound8('file.data'+intstr32(p),@xdata,false,xdatalen);
-
-   str__tob643(@xdata,@xdata,1,72,true,true,true);
-   str__add(x,@xdata);
-   str__clear(@xdata);
-   end;//p
-
-
-//last boundary trails with "--" -> not required for a simple message
-if xneedboundary then ladd('--'+xboundary + '--');
-
-
-//successful
-result:=true;
-except;end;
-//free
-str__uaf(x);
-end;
-
-function mail__writemsg(x:pobject;xsubject,xdestfolder:string):boolean;
-label
-   skipend,redo;
-var
-   df,e:string;
-   xtrycount:longint;
-begin
-//defaults
-result:=false;
-
-//check
-if not str__lock(x) then exit;
-
-try
-//get -> write as .tmp first (so remote client won't download until FULL file is written) then rename full file as a non-tmp
-xtrycount:=0;
-redo:
-
-case (xdestfolder<>'') of
-true:begin
-   xdestfolder:=io__asfolder(xdestfolder);
-   io__makefolder(xdestfolder);
-   df:=xdestfolder+mail__diskname(date__now,xsubject,xtrycount);
-   end;
-else df:=app__subfolder('inbox')+mail__diskname(date__now,xsubject,xtrycount);
-end;
-
-if io__fileexists(df+'.tmp') or io__fileexists(df) then
-   begin
-   inc(xtrycount);
-   if (xtrycount>=500) then goto skipend;
-   app__waitms(10);
-   goto redo;
-   end;
-
-//set
-if not io__tofile64(df+'.tmp',x,e) then goto skipend;
-if not io__renamefile(df+'.tmp',df) then goto skipend;
-
-//successful
-result:=true;
-skipend:
-except;end;
-try;str__unlockautofree(x);except;end;
-end;
-
 
 //global memory procs ----------------------------------------------------------
 
-function global__handle(const x:pointer3264):hglobal;//14dec2025, 19may2025: fixed reference to "nil"
+function global__handle(const x:pauto):hglobal;//14dec2025, 19may2025: fixed reference to "nil"
 begin
 
 if (x<>nil) then
@@ -8362,7 +7544,7 @@ else result:=0;
 
 end;
 
-function global__create(const xsize:longint64):pointer3264;//14dec2025, 19may2025
+function global__create(const xsize:longint64):pauto;//14dec2025, 19may2025
 var
    h:hglobal;
 begin
@@ -8396,7 +7578,7 @@ if (xsize>=1) then
 
 end;
 
-procedure global__free(var xptr:pointer3264);//01sep2025
+procedure global__free(var xptr:pauto);//01sep2025
 var
    h:hglobal;
 begin
@@ -8429,13 +7611,13 @@ if (xptr<>nil) then
 
 end;
 
-function global__resize(const xptr:pointer3264;const xnewsize:longint64):pointer3264;
+function global__resize(const xptr:pauto;const xnewsize:longint64):pauto;
 begin
 global__resize2(xptr,xnewsize,result);
 end;
 
-function global__resize2(xptr:pointer3264;const xnewsize:longint64;var xoutptr:pointer3264):boolean;//14dec2025, 26aug2025
-var
+function global__resize2(xptr:pauto;const xnewsize:longint64;var xoutptr:pauto):boolean;//14dec2025, 26aug2025
+var//note: pointer aligned memory
    h:hglobal;
    xoldsize:longint64;
 begin
@@ -8516,7 +7698,7 @@ else
 
 end;
 
-function global__size(const xptr:pointer3264):longint64;
+function global__size(const xptr:pauto):longint64;
 var
    h:hglobal;
 begin
@@ -8534,7 +7716,7 @@ end;
 
 //memory management procs ------------------------------------------------------
 
-function mem__create(const xsize:longint64):pointer3264;
+function mem__create(const xsize:longint64):pauto;
 begin
 
 if (xsize>=1) then
@@ -8566,7 +7748,7 @@ else result:=nil;
 
 end;
 
-function mem__free(var xptr:pointer3264):boolean;//thread safe
+function mem__free(var xptr:pauto):boolean;//thread safe
 var
    xoldsize:longint64;
 begin
@@ -8608,20 +7790,20 @@ end;//case
 
 end;
 
-function mem__resize(const xptr:pointer3264;const xnewsize:longint64):pointer3264;//thread safe - 26aug2026
+function mem__resize(const xptr:pauto;const xnewsize:longint64):pauto;//thread safe - 26aug2026
 begin
 mem__resize3(xptr,xnewsize,false,result);
 end;
 
-function mem__resize2(const xptr:pointer3264;const xnewsize:longint64;var xoutptr:pointer3264):boolean;//thread safe - 26aug2026
+function mem__resize2(const xptr:pauto;const xnewsize:longint64;var xoutptr:pauto):boolean;//thread safe - 26aug2026
 begin
 result:=mem__resize3(xptr,xnewsize,false,xoutptr);
 end;
 
-function mem__resize3(xptr:pointer3264;const xnewsize:longint64;const xclearnewbytes:boolean;var xoutptr:pointer3264):boolean;//thread safe - 26aug2026
-var
+function mem__resize3(xptr:pauto;const xnewsize:longint64;const xclearnewbytes:boolean;var xoutptr:pauto):boolean;//thread safe - 26aug2026
+var//note: pointer aligned memory
    xoldsize:longint64;
-   p:longint3264;
+   p:iauto;
 begin
 
 //reallocate existing memory
@@ -8634,22 +7816,22 @@ if (xptr<>nil) and (xnewsize>=1) then
    {$ifdef 64bit}
    xoutptr:=win____HeapReAlloc( win____getprocessheap, 0, xptr, xnewsize );
    {$else}
-   xoutptr:=win____HeapReAlloc( win____getprocessheap, 0, xptr, int64__3264(xnewsize) );
+   xoutptr:=win____HeapReAlloc( win____getprocessheap, 0, xptr, iautoRange(xnewsize) );
    {$endif}
 
    if (xoutptr<>nil) then
       begin
 
       //clear newly allocated bytes
-      if xclearnewbytes and (int64__3264(xnewsize)>xoldsize) then
+      if xclearnewbytes and (iautoRange(xnewsize)>xoldsize) then
          begin
 
-         for p:=int64__3264(xoldsize) to (int64__3264(xnewsize)-1) do pdlbyte(xoutptr)[p]:=0;
+         for p:=iautoRange(xoldsize) to (iautoRange(xnewsize)-1) do pdlbyte(xoutptr)[p]:=0;
 
          end;//p
 
       //track
-      system_memory_bytes:=add64( system_memory_bytes, int64__3264(xnewsize) );
+      system_memory_bytes:=add64( system_memory_bytes, iautoRange(xnewsize) );
       system_memory_bytes:=sub64( system_memory_bytes, xoldsize );
 
       result:=true;
@@ -8708,37 +7890,24 @@ system.dispose(z);
 track__inc(satPstring,-1);
 end;
 
+function pstring__new:pstring;//08aug2026
+begin//no tracking for max speed
 
-//pointer procs ----------------------------------------------------------------
-
-function pointer__make64(const x:pointer3264):pointer64;
-begin
-
-{$ifdef 64bit}
-
-result:=x;
-
-{$else}
-
-tcmp8(result^).ints[0]:=longint( x );
-tcmp8(result^).ints[1]:=0;
-
-{$endif}
+system.new(result);
 
 end;
 
-function pointer__from64(const x:pointer64):pointer3264;
-begin
+procedure pstring__free(var x:pstring);//08aug2026
+begin//no tracking for max speed
 
-{$ifdef 64bit}
+if (x<>nil) then
+   begin
 
-result:=x;
+   system.dispose(x);
 
-{$else}
+   x        :=nil;
 
-result:=pointer3264( tint64(x^).ints[0] );
-
-{$endif}
+   end;
 
 end;
 
@@ -8750,19 +7919,19 @@ begin
 result:=system_blocksize;
 end;
 
-procedure block64__cls(const x:pointer3264);//Warning: assumes memory is sized to "block64__size" - 12dec2025
+procedure block64__cls(const x:pauto);//Warning: assumes memory is sized to "block64__size" - 12dec2025
 begin
 block64__cls2(x,system_blocksize);
 end;
 
-procedure block64__cls2(const x:pointer3264;const xlen:longint);
+procedure block64__cls2(const x:pauto;const xlen:longint);
 begin
 if (x<>nil) then low__cls(x,xlen);
 end;
 
 function block64__fastinfo32(x:pobject;const xpos:longint32;var xmem:pdlbyte;var xmin,xmax:longint32):boolean;
 var
-   pmem:pointer3264;
+   pmem:pauto;
 begin
 
 //defaults
@@ -8815,7 +7984,7 @@ end;
 
 function block64__fastinfo64(x:pobject;const xpos:longint64;var xmem:pdlbyte;var xmin,xmax:longint64):boolean;
 var
-   pmem:pointer3264;
+   pmem:pauto;
 begin
 
 //defaults
@@ -8866,12 +8035,12 @@ if (x<>nil) and (x^<>nil) then
 
 end;
 
-function block64__new:pointer3264;
+function block64__new:pauto;
 begin
 result:=block64__new2( block64__size );
 end;
 
-function block64__new2(const xlen:longint):pointer3264;
+function block64__new2(const xlen:longint):pauto;
 begin
 
 case (xlen>=1) of
@@ -8884,7 +8053,7 @@ if (result<>nil) then track__inc(satBlock,1);
 
 end;
 
-procedure block64__free(var x:pointer3264);
+procedure block64__free(var x:pauto);
 begin
 
 if (x<>nil) then
@@ -8902,7 +8071,7 @@ x:=nil;
 
 end;
 
-procedure block64__freeb(x:pointer3264);
+procedure block64__freeb(x:pauto);
 begin
 if (x<>nil) then block64__free(x);
 end;
@@ -9138,6 +8307,43 @@ str__uaf(x);
 
 end;
 
+procedure str__nearest4(const x:pobject);//19jun2026
+var
+   slen               :longint64;
+   dlen               :longint64;
+   p                  :longint32;
+
+begin
+
+//check
+if not str__lock(x) then exit;
+
+//get
+slen                  :=str__len( x );
+dlen                  :=int64__round4( slen );
+
+if (dlen<>slen) then
+   begin
+
+   if (x^ is tstr8) then
+      begin
+
+      for p:=1 to sub32(dlen,slen) do tstr8(x^).addbyt1(0)
+
+      end
+   else begin
+
+      for p:=1 to sub32(dlen,slen) do str__addbyt1( x ,0 );
+
+      end;
+
+   end;
+
+//free
+str__uaf(x);
+
+end;
+
 function str__len32(const x:pobject):longint32;
 begin
 result:=restrict32(str__len64(x));
@@ -9174,7 +8380,7 @@ function str__equal(const s,s2:pobject):boolean;
 label
    skipend;
 var
-   p:longint3264;
+   p:iauto;
    smin,smax,smin2,smax2,slen,slen2:longint64;
    smem,smem2:pdlbyte;
 begin
@@ -9205,7 +8411,7 @@ smax   :=-2;
 smax2  :=-2;
 
 
-for p:=0 to int64__3264(slen-1) do
+for p:=0 to iautoRange(slen-1) do
 begin
 
 if (p>smax)  and (not block64__fastinfo64(s,p,smem,smin,smax)) then goto skipend;
@@ -9240,13 +8446,9 @@ result:=false;
 //check
 if not str__lock(x) then exit;
 
-try
-
 //get
 if      (x^ is tstr8) then result:=(x^ as tstr8).minlen(xnewlen)
 else if (x^ is tstr9) then result:=(x^ as tstr9).minlen(xnewlen);
-
-except;end;
 
 //free
 str__uaf(x);
@@ -9381,6 +8583,39 @@ str__uaf(x);
 
 end;
 
+function str__splice32(const x:pobject;const xpos,xlen:longint64;var xoutmem:pdlbyte;var xoutlen:longint32):boolean;
+var
+   xval     :longint64;
+
+begin
+
+//defaults
+result:=false;
+
+//check
+if not str__lock(x) then exit;
+
+try
+
+//get
+if      (x^ is tstr8) then result:=(x^ as tstr8).splice( xpos,xlen,xoutmem,xval )
+else if (x^ is tstr9) then result:=(x^ as tstr9).splice( xpos,xlen,xoutmem,xval );
+
+//set
+if result then
+   begin
+
+   xoutlen  :=irestrict32( xval );//08oct2026
+
+   end;
+
+except;end;
+
+//free
+str__uaf(x);
+
+end;
+
 procedure str__clear(const x:pobject);
 begin
 
@@ -9434,14 +8669,47 @@ end;
 
 
 //string procs -----------------------------------------------------------------
-function str__addrec(const x:pobject;const xrec:pointer3264;const xrecsize:longint64):boolean;//20feb2024, 07feb2022
+function str__addrec(const x:pobject;const xrec:pauto;const xrecsize:longint64):boolean;//20feb2024, 07feb2022
 begin
+
 result:=str__pins2(x,pdlbyte(xrec),xrecsize,str__len(x),0,xrecsize-1);
+
 end;
 
-function str__add(const x,xadd:pobject):boolean;
+function str__add(const x,xadd:pobject):boolean;//29oct2026
 begin
-result:=str__ins2(x,xadd,str__len(x),0,max32);
+
+if (x<>nil) and (xadd<>nil) and (x^ is tstr8) and (xadd^ is tstr8) then
+   begin
+
+   if (not tstr8(x^).oautofree) and (not tstr8(xadd^).oautofree) then
+      begin
+
+      //add -> upto 600% faster
+      result:=tstr8(x^).addFAST( tstr8(xadd^) );
+
+      end
+
+   else begin
+
+      //add -> upto 300% faster
+      result   :=low__true2( str__lock(x), str__lock(xadd) ) and (x^ as tstr8).addFAST( (xadd^ as tstr8) );
+
+      //free
+      str__uaf( x    );
+      str__uaf( xadd );
+
+      end;
+
+   end
+
+else begin
+
+   //standard
+   result   :=str__ins2(x,xadd,str__len(x),0,max32);
+
+   end;
+
 end;
 
 function str__add2(const x,xadd:pobject;const xfrom,xto:longint64):boolean;
@@ -9521,6 +8789,7 @@ if low__true2(str__lock(x),str__lock(xadd)) then
    if      (x^ is tstr9) then result:=(x^ as tstr9).ins2(xadd,xpos,xfrom,xto)//79% native speed of tstr8.ins2 which uses a single block of memory
    else if (x^ is tstr8) then result:=(x^ as tstr8)._ins2(xadd,xpos,xfrom,xto)
    else                       result:=false;
+
    end
 else result:=false;
 
@@ -9559,6 +8828,39 @@ end;
 function str__is9(const x:pobject):boolean;//x is tstr9
 begin
 result:=str__ok(x) and (x^ is tstr9);
+end;
+
+function str__as89(const s:pobject;var s8:tstr8;var s9:tstr9):boolean;//06nov2026
+begin
+
+//defaults
+result                :=false;
+s8                    :=nil;
+s9                    :=nil;
+
+//get
+
+if (s<>nil) and (s^<>nil) then
+   begin
+
+   if (s^ is tstr8) then
+      begin
+
+      result          :=true;
+      s8              :=tstr8(s^);
+
+      end
+
+   else if (s^ is tstr9) then
+      begin
+
+      result          :=true;
+      s9              :=tstr9(s^);
+
+      end;
+
+   end;
+
 end;
 
 function str__as8(const x:pobject):tstr8;
@@ -9641,40 +8943,53 @@ except;end;
 try;str__uaf(x);except;end;
 end;
 
-function str__addbyt1(x:pobject;xval:longint):boolean;
+function str__addbyt1(const x:pobject;const xval:longint32):boolean;
 begin
-result:=str__aadd(x,[xval]);
+
+result                :=str__aadd( x ,[xval] );
+
 end;
 
-function str__addbol1(x:pobject;xval:boolean):boolean;
+function str__addbol1(const x:pobject;const xval:boolean):boolean;
 begin
-if xval then result:=str__aadd(x,[1]) else result:=str__aadd(x,[0]);
+
+if xval then result   :=str__aadd( x ,[1] )
+else         result   :=str__aadd( x ,[0] );
+
 end;
 
-function str__addchr1(x:pobject;xval:char):boolean;
+function str__addchr1(const x:pobject;const xval:char):boolean;
 begin
-result:=str__aadd(x,[byte(xval)]);
+
+result                :=str__aadd( x ,[byte(xval)] );
+
 end;
 
-function str__addsmi2(x:pobject;xval:smallint):boolean;
+function str__addsmi2(const x:pobject;const xval:smallint):boolean;
 var
-   a:twrd2;
+   a                  :twrd2;
 begin
-a.si:=xval;
-result:=str__aadd(x,[a.bytes[0],a.bytes[1]]);
+
+a.si                  :=xval;
+result                :=str__aadd( x ,[  a.bytes[0] ,a.bytes[1]  ] );
+
 end;
 
-function str__addwrd2(x:pobject;xval:word):boolean;
+function str__addwrd2(const x:pobject;const xval:word):boolean;
 begin
-result:=str__aadd(x,twrd2(xval).bytes);
+
+result                :=str__aadd( x ,twrd2(xval).bytes );
+
 end;
 
-function str__addint4(x:pobject;xval:longint):boolean;
+function str__addint4(const x:pobject;const xval:longint32):boolean;
 begin
-result:=str__aadd(x,tint4(xval).bytes);
+
+result                :=str__aadd( x ,tint4(xval).bytes );
+
 end;
 
-function str__writeto1(const x:pobject;const a:pointer3264;const asize,xfrom1,xlen:longint64):boolean;
+function str__writeto1(const x:pobject;const a:pauto;const asize,xfrom1,xlen:longint64):boolean;
 begin
 
 //get
@@ -9692,7 +9007,7 @@ str__uaf(x);
 
 end;
 
-function str__writeto1b32(const x:pobject;const a:pointer3264;const asize:longint64;var xfrom1:longint32;const xlen:longint64):boolean;
+function str__writeto1b32(const x:pobject;const a:pauto;const asize:longint64;var xfrom1:longint32;const xlen:longint64):boolean;
 var
    xfrom64:longint64;
 begin
@@ -9703,7 +9018,7 @@ xfrom1   :=restrict32(xfrom64);
 
 end;
 
-function str__writeto1b(const x:pobject;const a:pointer3264;const asize:longint64;var xfrom1:longint64;const xlen:longint64):boolean;
+function str__writeto1b(const x:pobject;const a:pauto;const asize:longint64;var xfrom1:longint64;const xlen:longint64):boolean;
 begin
 
 //get
@@ -9766,7 +9081,7 @@ function str__remchar(const x:pobject;const y:byte):boolean;//29feb2024: created
 label
    skipend;
 var
-   p:longint3264;
+   p:iauto;
    smin,smax,dmin,dmax,slen,dlen:longint64;
    smem,dmem:pdlbyte;
    v:byte;
@@ -9791,7 +9106,7 @@ dmax    :=-2;
 dmin    :=-1;
 
 //get
-for p:=0 to int64__3264(slen-1) do
+for p:=0 to iautoRange(slen-1) do
 begin
 
 if (p>smax) and (not block64__fastinfo64(x,p,smem,smin,smax)) then goto skipend;
@@ -9799,7 +9114,7 @@ if (p>smax) and (not block64__fastinfo64(x,p,smem,smin,smax)) then goto skipend;
 {$ifdef 64bit}
 v:=smem[p-smin];
 {$else}
-v:=smem[ int64__3264(p-smin) ];
+v:=smem[ iautoRange(p-smin) ];
 {$endif}
 
 if (v<>y) then
@@ -9810,7 +9125,7 @@ if (v<>y) then
    {$ifdef 64bit}
    dmem[ dlen-dmin ]              :=v;
    {$else}
-   dmem[ int64__3264(dlen-dmin) ] :=v;
+   dmem[ iautoRange(dlen-dmin) ] :=v;
    {$endif}
 
    inc64(dlen,1);
@@ -10161,8 +9476,8 @@ begin
 if str__ok(x) then
    begin
 
-   if      (x^ is tstr8) then result:=(x^ as tstr8).pbytes[ int64__3264(xpos) ]
-   else if (x^ is tstr9) then result:=(x^ as tstr9).pbytes[ int64__3264(xpos) ]
+   if      (x^ is tstr8) then result:=(x^ as tstr8).pbytes[ iautoRange(xpos) ]
+   else if (x^ is tstr9) then result:=(x^ as tstr9).pbytes[ iautoRange(xpos) ]
    else                       result:=0;
 
    end
@@ -10176,8 +9491,8 @@ begin
 if str__ok(x) then
    begin
 
-   if      (x^ is tstr8) then result:=(x^ as tstr8).bytes[ int64__3264(xpos) ]
-   else if (x^ is tstr9) then result:=(x^ as tstr9).bytes[ int64__3264(xpos) ]
+   if      (x^ is tstr8) then result:=(x^ as tstr8).bytes[ iautoRange(xpos) ]
+   else if (x^ is tstr9) then result:=(x^ as tstr9).bytes[ iautoRange(xpos) ]
    else                       result:=0;
 
    end
@@ -10191,8 +9506,8 @@ begin
 if str__ok(x) then
    begin
 
-   if      (x^ is tstr8) then result:=(x^ as tstr8).bytes[ int64__3264(xpos-1) ]
-   else if (x^ is tstr9) then result:=(x^ as tstr9).bytes[ int64__3264(xpos-1) ]
+   if      (x^ is tstr8) then result:=(x^ as tstr8).bytes[ iautoRange(xpos-1) ]
+   else if (x^ is tstr9) then result:=(x^ as tstr9).bytes[ iautoRange(xpos-1) ]
    else                       result:=0;
 
    end
@@ -10206,8 +9521,8 @@ begin
 if str__ok(x) then
    begin
 
-   if      (x^ is tstr8) then (x^ as tstr8).pbytes[ int64__3264(xpos) ]:=xval
-   else if (x^ is tstr9) then (x^ as tstr9).pbytes[ int64__3264(xpos) ]:=xval;
+   if      (x^ is tstr8) then (x^ as tstr8).pbytes[ iautoRange(xpos) ]:=xval
+   else if (x^ is tstr9) then (x^ as tstr9).pbytes[ iautoRange(xpos) ]:=xval;
 
    end;
 
@@ -10250,7 +9565,7 @@ function str__moveto(const s:pobject;var d;spos:longint64;const ssize:longint64)
 var
    s8   :tstr8;//pointer only
    slist:pdlbyte;
-   p    :longint3264;
+   p    :iauto;
 begin
 
 //defaults
@@ -10265,7 +9580,7 @@ if str__ok(s) then
    begin
 
    //init
-   result:=int64__3264( frcmin64( frcmax64(ssize,str__len(s)-spos) ,0) );
+   result:=iautoRange( frcmin64( frcmax64(ssize,str__len(s)-spos) ,0) );
 
    //get
    if (result>=1) then
@@ -10276,7 +9591,7 @@ if str__ok(s) then
 
       try
 
-      getmem(slist, int64__3264(result) );
+      getmem(slist, iautoRange(result) );
 
 
       {$ifdef 64bit}
@@ -10291,11 +9606,11 @@ if str__ok(s) then
       {$else}
 
       case (s8<>nil) of
-      true:for p:=0 to int64__3264(result-1) do slist[p]:=s8.bytes[ int64__3264(p+spos) ];
-      else for p:=0 to int64__3264(result-1) do slist[p]:=str__bytes0(s,p+spos);
+      true:for p:=0 to iautoRange(result-1) do slist[p]:=s8.bytes[ iautoRange(p+spos) ];
+      else for p:=0 to iautoRange(result-1) do slist[p]:=str__bytes0(s,p+spos);
       end;//case
 
-      move(slist^, d ,int64__3264(result) );
+      move(slist^, d ,iautoRange(result) );
 
       {$endif}
 
@@ -10338,10 +9653,10 @@ if (result>=1) and str__ok(s) then
 
    try
 
-   getmem(slist, int64__3264(result) );
+   getmem(slist, iautoRange(result) );
 
    //get
-   move(d,slist^, int64__3264(result) );
+   move(d,slist^, iautoRange(result) );
 
    //set
    if (result>=1) then
@@ -12384,6 +11699,75 @@ begin
 result:=strcopy1(xcolwidth,1,frcmax32(low__len32(xcolwidth),xmaxwidth)-low__len32(x))+x;
 end;
 
+function hex__char(const x:byte):char;//20oct2026
+begin
+
+case x of
+
+0.. 9   :result   :=chr(48+x);
+10..15   :result   :=chr(55+x);
+else      result   :=chr(70);//55+15
+
+end;//case
+
+end;
+
+function hex__charLow(const x:byte):char;//20oct2026,02jan2025
+begin
+
+case x of
+
+ 0.. 9   :result   :=chr(48+x);
+10..15   :result   :=chr(87+x);
+else      result   :=chr(102);//87+15
+
+end;//case
+
+end;
+
+function int1__hex2(const x:longint32):string;//20oct2026
+var
+   v        :byte;
+   v1       :byte;
+   v2       :byte;
+
+begin
+
+//defaults
+result      :='00';
+
+//range
+if      (x<0)   then v:=0
+else if (x>255) then v:=255
+else                 v:=byte( x );
+
+//get
+v1          :=v div 16;
+v2          :=v - (v1*16);
+
+if (v1<=9) then result[0+stroffset]:=char(v1+48) else result[0+stroffset]:=char(v1+55);
+if (v2<=9) then result[1+stroffset]:=char(v2+48) else result[1+stroffset]:=char(v2+55);
+
+end;
+
+function hex2__int1(const x:string):byte;//20oct2026
+
+   function xval(const x:byte):longint;
+   begin
+   case x of
+   48..57: result:=x-48;
+   65..70: result:=x-55;
+   97..102:result:=x-87;
+   else    result:=0;
+   end;//case
+   end;
+
+begin
+
+result                :=( xval(strbyte1(x,1)) * 16 ) + xval(strbyte1(x,2));
+
+end;
+
 function hex4__int2(const x:string):word;//26aug2025
 
    function xval(x:byte):longint;
@@ -12398,12 +11782,16 @@ function hex4__int2(const x:string):word;//26aug2025
 
    function v1(xpos:longint):byte;
    begin
+
    result:=(xval(strbyte1(x,xpos))*16) + xval(strbyte1(x,xpos+1));
+
    end;
 
 begin
+
 twrd2(result).bytes[0]:=v1(1);
 twrd2(result).bytes[1]:=v1(3);
+
 end;
 
 function int2__hex4(const x:longint):string;//26aug2025
@@ -12433,7 +11821,7 @@ end;
 
 function hex4__int2RL(const x:string):word;//26aug2025
 
-   function xval(x:byte):longint;
+   function xval(const x:byte):longint;
    begin
    case x of
    48..57: result:=x-48;
@@ -12443,14 +11831,18 @@ function hex4__int2RL(const x:string):word;//26aug2025
    end;//case
    end;
 
-   function v1(xpos:longint):byte;
+   function v1(const xpos:longint):byte;
    begin
+
    result:=(xval(strbyte1(x,xpos))*16) + xval(strbyte1(x,xpos+1));
+
    end;
 
 begin
+
 twrd2(result).bytes[0]:=v1(3);
 twrd2(result).bytes[1]:=v1(1);
+
 end;
 
 function int2__hex4RL(const x:longint):string;//26aug2025
@@ -12480,7 +11872,7 @@ end;
 
 function hex8__int4(const x:string):longint;//26aug2025
 
-   function xval(x:byte):longint;
+   function xval(const x:byte):longint;
    begin
    case x of
    48..57: result:=x-48;
@@ -12490,15 +11882,19 @@ function hex8__int4(const x:string):longint;//26aug2025
    end;//case
    end;
 
-   function v1(xpos:longint):byte;
+   function v1(const xpos:longint):byte;
    begin
+
    result:=(xval(strbyte1(x,xpos))*16) + xval(strbyte1(x,xpos+1));
+
    end;
 begin
+
 tint4(result).bytes[0]:=v1(1);
 tint4(result).bytes[1]:=v1(3);
 tint4(result).bytes[2]:=v1(5);
 tint4(result).bytes[3]:=v1(7);
+
 end;
 
 function int4__hex8(const x:longint):string;//26aug2025
@@ -12540,7 +11936,7 @@ end;
 
 function hex8__int4RL(const x:string):longint;//26aug2025
 
-   function xval(x:byte):longint;
+   function xval(const x:byte):longint;
    begin
    case x of
    48..57: result:=x-48;
@@ -12550,15 +11946,20 @@ function hex8__int4RL(const x:string):longint;//26aug2025
    end;//case
    end;
 
-   function v1(xpos:longint):byte;
+   function v1(const xpos:longint):byte;
    begin
+
    result:=(xval(strbyte1(x,xpos))*16) + xval(strbyte1(x,xpos+1));
+
    end;
+
 begin
+
 tint4(result).bytes[0]:=v1(7);
 tint4(result).bytes[1]:=v1(5);
 tint4(result).bytes[2]:=v1(3);
 tint4(result).bytes[3]:=v1(1);
+
 end;
 
 function int4__hex8RL(const x:longint):string;//26aug2025
@@ -12600,104 +12001,103 @@ end;
 
 function int8__hex16(const x:comp):string;//26aug2025
 begin
+
 result:=int4__hex8(tcmp8(x).ints[0]) + int4__hex8(tcmp8(x).ints[1]);
+
 end;
 
 function hex16__int8(const x:string):comp;//26aug2025
 begin
+
 tcmp8(result).ints[0]:=hex8__int4( strcopy1(x,1,8) );
 tcmp8(result).ints[1]:=hex8__int4( strcopy1(x,9,8) );
+
 end;
 
 function int8__hex16RL(const x:comp):string;//26aug2025
 begin
+
 result:=int4__hex8RL(tcmp8(x).ints[1]) + int4__hex8RL(tcmp8(x).ints[0]);
+
 end;
 
 function hex16__int8RL(const x:string):comp;//26aug2025
 begin
+
 tcmp8(result).ints[0]:=hex8__int4RL( strcopy1(x,9,8) );
 tcmp8(result).ints[1]:=hex8__int4RL( strcopy1(x,1,8) );
+
 end;
 
-function low__hexchar(x:byte):char;
-begin
-//range
-if (x>15) then x:=15;
-//get
-case x of
-0..9   :result:=chr(48+x);
-10..15 :result:=chr(55+x);
-else    result:='?';
-end;//case
-end;
-
-function low__hex(x:byte):string;
+function low__splitstr(const s:string;const ssplitval:byte;var dn,dv:string):boolean;//03may2026, 02mar2025
 var
-   a,b:byte;
+   slen,p:longint32;
+
 begin
-a:=x div 16;
-b:=x-(a*16);
-result:=low__hexchar(a)+low__hexchar(b);
-end;
 
-function low__hexchar_lowercase(x:byte):char;//02jan2025
-begin
-//range
-if (x>15) then x:=15;
-//get
-case x of
-0..9   :result:=chr(48+x);
-10..15 :result:=chr(87+x);
-else    result:='?';
-end;//case
-end;
-
-function low__hex_lowercase(x:byte):string;
-var
-   a,b:byte;
-begin
-a:=x div 16;
-b:=x-(a*16);
-result:=low__hexchar_lowercase(a)+low__hexchar_lowercase(b);
-end;
-
-function low__hexint2(const x2:string):longint;//26dec2023
-
-   function xval(x:byte):longint;
+//check -> if "@s=@dn" or "@s=@dv" we are modifying the const "s" -> raises an error -> switch to safe version
+if (pchar(s)=pchar(dn)) or (pchar(s)=pchar(dv)) then
    begin
-   case x of
-   48..57: result:=x-48;
-   65..70: result:=x-55;
-   97..102:result:=x-87;
-   else    result:=0;
-   end;//case
+
+   low__splitstrSAFE( s ,ssplitval ,dn ,dv );
+   exit;
+
    end;
-begin
-result:=(xval(strbyte1(x2,1))*16)+xval(strbyte1(x2,2));
+
+//defaults
+result      :=false;
+dn          :='';
+dv          :=s;
+
+//get
+slen        :=low__len32(s);
+
+if (slen>=1) then
+   begin
+
+   for p:=1 to slen do if (byte(s[p-1+stroffset])=ssplitval) then
+      begin
+
+      dn    :=strcopy1(s,1,p-1);
+      dv    :=strcopy1(s,p+1,slen);
+      result:=true;
+
+      break;
+
+      end;//p
+
+   end;
+
 end;
 
-function low__splitstr(const s:string;ssplitval:byte;var dn,dv:string):boolean;//02mar2025
+function low__splitstrSAFE(s:string;const ssplitval:byte;var dn,dv:string):boolean;//03may2026, 02mar2025
 var
-   slen,p:longint;
+   slen,p:longint32;
+
 begin
 
 //defaults
-result:=false;
-dn:='';
-dv:=s;
+result      :=false;
+dn          :='';
+dv          :=s;
 
 //get
-slen:=low__len32(s);
+slen        :=low__len32(s);
+
 if (slen>=1) then
    begin
+
    for p:=1 to slen do if (byte(s[p-1+stroffset])=ssplitval) then
       begin
-      dn:=strcopy1(s,1,p-1);
-      dv:=strcopy1(s,p+1,slen);
+
+      dn    :=strcopy1(s,1,p-1);
+      dv    :=strcopy1(s,p+1,slen);
       result:=true;
+
       break;
+
       end;//p
+
    end;
 
 end;
@@ -12732,77 +12132,103 @@ if (low__len32(s)>=2) then for p:=1 to low__len32(s) do if (s[p-1+stroffset]=sse
 except;end;
 end;
 
-function low__ref32u(const x:string):longint;//1..32 - 25dec2023, 04feb2023
-var//Fast: 180% faster
-   v:byte;
-   p,xlen:longint;
-begin
-//default
-result:=0;
+function low__ref32u(const x:string):longint32;//1..32 - 23oct2026, 25dec2023, 04feb2023
+var//203% faster - 23oct2026
+   v                                      :byte;
+   p                                      :longint32;
+   xlen                                   :longint32;
 
-try
-//init
-xlen:=low__len32(x);
-if (xlen<=0) then exit;
-if (xlen>high(p4INT32)) then xlen:=high(p4INT32);
-//get
-for p:=0 to (xlen-1) do
 begin
-//2-stage - prevent math error
-v:=byte(x[p+stroffset]);
-if (v>=97) and (v<=122) then dec(v,32);
-//inc
-result:=result+p4INT32[p+1]*v;//fixed - 25dec2023
+
+//default
+result                                    :=0;
+
+//init
+xlen                                      :=low__len32(x);
+
+if      (xlen<=0)            then exit
+else if (xlen>high(p4INT32)) then xlen    :=high(p4INT32);
+
+//get
+for p:=0 to pred(xlen) do
+begin
+
+v                                         :=byte(x[p+stroffset]);
+
+case v of
+97..122:dec(v,32);
+end;//case
+
+inc( result ,p4INT32[succ(p)] * v );
+
 end;//p
+
 //check
-if (result=0) then result:=1;//never zero - 04feb2023
-except;end;
+if (result=0) then result                 :=1;//never zero - 04feb2023
+
 end;
 
-function low__ref256(const x:string):comp;//01may2025: never 0 for valid input, 28dec2023
-var//Fast: 300% faster
-   p,xlen:longint;
-begin
-//default
-result:=0;
+function low__ref256(const x:string):longint64;//23oct2026, 01may2025: never 0 for valid input, 28dec2023
+var
+   p                                      :longint32;
+   xlen                                   :longint32;
 
-try
+begin
+
+//default
+result                                    :=0;
+
 //init
-xlen:=low__len32(x);
-if (xlen<=0) then exit;
-if (xlen>high(p8CMP256)) then xlen:=high(p8CMP256);
+xlen                                      :=low__len32(x);
+
+if      (xlen<=0)  then exit
+else if (xlen>high(p8CMP256)) then xlen   :=high(p8CMP256);
+
 //get
-for p:=0 to (xlen-1) do result:=result+p8CMP256[p+1]*byte(x[p+stroffset]);//fixed - 25dec2023
+for p:=0 to pred(xlen) do
+begin
+
+result                                    :=result + ( p8CMP256[succ(p)] * byte( x[p+stroffset] ) );//fixed - 25dec2023
+
+end;//p
+
 //check
-if (result=0) then result:=1;//never zero - 01may2024
-except;end;
+if (result=0) then result                 :=1;//never zero - 01may2024
+
 end;
 
-function low__ref256U(const x:string):comp;//01may2025: never 0 for valid input, 28dec2023
+function low__ref256U(const x:string):longint64;//23oct2026, 01may2025: never 0 for valid input, 28dec2023
 var//Fast: 300% faster
-   v:byte;
-   p,xlen:longint;
-begin
-//default
-result:=0;
+   v                                      :byte;
+   p                                      :longint32;
+   xlen                                   :longint32;
 
-try
-//init
-xlen:=low__len32(x);
-if (xlen<=0) then exit;
-if (xlen>high(p8CMP256)) then xlen:=high(p8CMP256);
-//get
-for p:=0 to (xlen-1) do
 begin
-//lowercase
-v:=byte(x[p+stroffset]);
-if (v>=97) and (v<=122) then dec(v,32);
-//add
-result:=result+p8CMP256[p+1]*v;//fixed - 25dec2023
+
+//default
+result                                    :=0;
+
+//init
+xlen                                      :=low__len32(x);
+
+if      (xlen<=0)             then exit
+else if (xlen>high(p8CMP256)) then xlen   :=high(p8CMP256);
+
+//get
+for p:=0 to pred(xlen) do
+begin
+
+v                                         :=byte( x[ p + stroffset ] );
+
+if (v>=97) and (v<=122) then v            :=v-32;//convert lowercase to uppercase
+
+result                                    :=result + (p8CMP256[succ(p)] * v      ) ;//fixed - 25dec2023
+
 end;//p
+
 //check
-if (result=0) then result:=1;//never zero - 01may2024
-except;end;
+if (result=0) then result                 :=1;//never zero - 01may2024
+
 end;
 
 {//code left for reference purposes
@@ -13031,11 +12457,6 @@ if (fm<>'') then
 result:=true;
 skipend:
 except;end;
-end;
-
-function filter__matchb(const xline,xmask:string):boolean;//18sep2025, 04nov2019
-begin
-result:=filter__match(xline,xmask);
 end;
 
 function filter__matchlist(const xline,xmasklist:string):boolean;//18sep2025, 04oct2020
@@ -13467,6 +12888,230 @@ str__uaf2(@s,@d);
 
 end;
 
+function str__tohex(const s,d:pobject;const dlinelength:longint32;duppercase:boolean):boolean;//06nov2026
+label
+   skipend;
+
+var
+   a                  :longint32;
+   b                  :longint32;
+   llen               :longint32;
+   p                  :longint32;
+   s8                 :tstr8;
+   s9                 :tstr9;
+   d8                 :tstr8;
+   d9                 :tstr9;
+   v                  :longint32;
+   voff               :longint32;
+
+   procedure sa(const x:byte);
+   begin
+
+   if (d8<>nil) then
+      begin
+
+      case x of
+      0..9   :d8.addbyt1( nn0 + x );
+      10..15 :d8.addbyt1( voff + x );
+      end;//case
+
+      end
+
+   else if (d9<>nil) then
+      begin
+
+      case x of
+      0..9   :d9.addbyt1( nn0 + x );
+      10..15 :d9.addbyt1( voff + x );
+      end;//case
+
+      end
+
+   else begin
+
+      case x of
+      0..9   :str__addbyt1( d, nn0 + x );
+      10..15 :str__addbyt1( d, voff + x );
+      end;//case
+
+      end;
+
+   end;
+
+begin
+
+//defaults
+result                :=false;
+
+try
+
+//check
+if not str__lock2(s,d) then goto skipend;
+
+//init
+str__as89( s ,s8 ,s9 );
+str__as89( d ,d8 ,d9 );
+
+str__clear( d );
+
+llen        :=0;
+
+if duppercase then voff:=uuA - 10
+else               voff:=lla - 10;
+
+//get
+for p:=0 to pred(str__len32(s)) do
+begin
+
+if (s8<>nil) then//fast
+   begin
+
+   a                  :=s8.pbytes[p] div 16;
+   b                  :=s8.pbytes[p] - (a*16);
+
+   end
+
+else if (s9<>nil) then//semi-fast
+   begin
+
+   v                  :=s9.bytes[p];
+   a                  :=v div 16;
+   b                  :=v - (a*16);
+
+   end
+
+else begin//slow
+
+   v                  :=str__bytes0( s ,p );
+   a                  :=v div 16;
+   b                  :=v - (a*16);
+
+   end;
+
+sa(a);
+sa(b);
+
+inc(llen,2);
+
+if (dlinelength=0) then
+   begin
+
+   //nil
+
+   end
+
+else if (llen>=dlinelength) then
+   begin
+
+   llen               :=0;
+
+   if (d8<>nil) then
+      begin
+
+      d8.addbyt1(13);
+      d8.addbyt1(10);
+
+      end
+
+   else if (d9<>nil) then
+      begin
+
+      d9.addbyt1(13);
+      d9.addbyt1(10);
+
+      end
+
+   else begin
+
+      str__addbyt1( d ,13 );
+      str__addbyt1( d ,10 );
+
+      end;
+
+   end;
+
+end;//p
+
+//successful
+result                :=true;
+
+skipend:
+
+except;end;
+
+//free
+str__uaf2(s,d);
+
+end;
+
+function str__hex(const v:string;const dlineLength:longint32;const duppercase:boolean):string;//06nov2026
+var
+   s                  :tstr8;
+   d                  :tstr8;
+
+begin
+
+//defaults
+result                :='';
+s                     :=nil;
+d                     :=nil;
+
+try
+
+//get
+s                     :=faststr__new8;
+s.text                :=v;
+d                     :=faststr__new8;
+
+if str__tohex( @s ,@d ,dlineLength ,duppercase ) then
+   begin
+
+   result            :=d.text;
+
+   end;
+
+except;end;
+
+//free
+if (s<>nil) then faststr__free(@s);
+if (d<>nil) then faststr__free(@d);
+
+end;
+
+function hex__str(const v:string):string;//06nov2026
+var
+   s                  :tstr8;
+   d                  :tstr8;
+
+begin
+
+//defaults
+result                :='';
+s                     :=nil;
+d                     :=nil;
+
+try
+
+//get
+s                     :=faststr__new8;
+s.text                :=v;
+d                     :=faststr__new8;
+
+if low__fromhex( s ,d ) then
+   begin
+
+   result            :=d.text;
+
+   end;
+
+except;end;
+
+//free
+if (s<>nil) then faststr__free(@s);
+if (d<>nil) then faststr__free(@d);
+
+end;
+
 
 //general procs ----------------------------------------------------------------
 function debugging:boolean;
@@ -13714,6 +13359,7 @@ function strm(const sfullname,spartialname:string;var vs:string;var v:longint):b
 begin
 
 result:=strmatch( spartialname, strcopy1(sfullname,1,low__len32(spartialname)) );
+
 if result then
    begin
 
@@ -13728,6 +13374,25 @@ else
    v :=0;
 
    end;
+
+end;
+
+function strpad(const x:string;const xpadsize:longint32):string;//pad to the right of "x" to xpadsize spaces - 14jun2026
+var
+   p     :longint32;
+
+begin
+
+//get
+result   :=x;
+
+//add padding
+for p:=succ( low__len32( x ) ) to xpadsize do
+begin
+
+result   :=result + #32;
+
+end;//p
 
 end;
 
@@ -14098,15 +13763,17 @@ striptrailingrcodes(result);
 except;end;
 end;
 
-function freeobj(x:pobject):boolean;//01sep2025, 22jun2024: Updated for GUI support, 09feb2024: Added support for "._rtmp" & mustnil, 02feb2021, 05may2020, 05DEC2011, 14JAN2011, 15OCT2004
+function freeobj(const x:pobject):boolean;//01sep2025, 22jun2024: Updated for GUI support, 09feb2024: Added support for "._rtmp" & mustnil, 02feb2021, 05may2020, 05DEC2011, 14JAN2011, 15OCT2004
 var
-   xmustnil:boolean;
+   xmustnil :boolean;
+
 begin//Note: as a function this proc supports inline processing -> e.g. if a and b and freeobj() and d then -> which uses LESS code
 
 //pass-thru
-result:=true;
+result      :=true;
 
 try
+
 //check
 if (x=nil) or (x^=nil)  then exit;
 
@@ -14117,15 +13784,26 @@ if (x=nil) or (x^=nil)  then exit;
 //          A call to "vars8.data" returns a tstr8 object with data, which must be destroyed by the proc it's passed to, in this case low__tofile64.
 //          It is not safe to pass this directly, so tstr__ptr() stores it in "_rtmp" on the object in question - 09feb2024
 
-xmustnil:=true;
-if (x^ is tobjectex) and (x=@(x^ as tobjectex).__cacheptr) then xmustnil:=false;
+xmustnil    :=true;
+
+if (x^ is tobjectex) and (x=@(x^ as tobjectex).__cacheptr) then
+   begin
+
+   xmustnil :=false;
+
+   end;
 
 //free the object
 x^.free;
 zzdel(x^);//Note: Must immediately follow the object's "free" proc - 04may2021
 
 //safe to set the owner var to nil
-if xmustnil then x^:=nil;
+if xmustnil then
+   begin
+
+   x^:=nil;
+
+   end;
 
 except;end;
 end;
@@ -14148,6 +13826,29 @@ true:result:=abs(x);
 else result:=abs(-x);
 end;//case
 
+end;
+
+function math__nan(const xval:double):boolean;//NaN = Not A Number
+begin
+
+//requires $133F set in app__boot (on by default) - 21nov2026
+result      :=(not (xval>=0.0)) and (not (xval<1E30));//1E30 => scientific notation
+
+end;
+
+function math__infinite(const xval:double):boolean;
+begin
+
+//requires $133F set in app__boot (on by default) - 21nov2026
+result      :=(xval>=1E30);
+
+end;
+
+function math__nanORinfinite(const xval:double):boolean;
+begin
+
+//requires $133F set in app__boot (on by default) - 21nov2026
+result      :=not ((xval>-1E30) and (xval<1E30));
 end;
 
 function math__power32(xvalue:extended;xtothepowerof:longint):extended;
@@ -14329,9 +14030,11 @@ var
    p:longint;
    a:tstr8;
 
-   function h(x:byte):string;
+   function h(const x:byte):char;
    begin
-   result:=low__hex_lowercase(x);
+
+   result:=hex__charLow(x);
+
    end;
 begin
 //defaults
@@ -14398,9 +14101,11 @@ var
    w,w2:twrd2;
    vsep:string;
 
-   function a(v:byte):string;
+   function a(const v:byte):char;
    begin
-   result:=low__hex_lowercase(v);
+
+   result:=hex__charLow(v);
+
    end;
 begin
 //init
@@ -14472,20 +14177,24 @@ swapchars(result,xreturncodeASchar,#10);
 except;end;
 end;
 
-procedure text__filterText(x:tstr8);
+procedure text__filterText(var x:tstr8);
 label
    skipend;
+
 var
-   xlen,dlen,p:longint;
-   v:byte;
+   xlen               :longint32;
+   dlen               :longint32;
+   p                  :longint32;
+   v                  :byte;
+
 begin
 
 //lock
 if not str__lock(@x) then exit;
 
 //check
-dlen        :=0;
-xlen        :=blen32(x);
+dlen                  :=0;
+xlen                  :=_blen32(x);
 
 if (xlen<=0) then goto skipend;
 
@@ -14493,12 +14202,13 @@ if (xlen<=0) then goto skipend;
 for p:=1 to xlen do
 begin
 
-v:=x.byt1[p-1];
+v                     :=x.byt1[p-1];
 
 if (v=9) or (v=10) or (v>=32) then
    begin
 
    inc(dlen);
+
    if (dlen<p) then x.byt1[dlen-1]:=v;//16feb2026
 
    end;
@@ -14999,7 +14709,7 @@ result:=false;
 
 try
 
-if (xlen<=0) then x:='' else setlength( x ,int64__3264(xlen) );
+if (xlen<=0) then x:='' else setlength( x ,iautoRange(xlen) );
 result:=true;
 
 except;end;
@@ -15007,7 +14717,7 @@ end;
 
 function low__setlen0(var x:string;const xlen:longint64):boolean;//clears memory to #0
 var
-   p:longint3264;
+   p:iauto;
 begin
 
 result:=false;
@@ -15017,9 +14727,9 @@ try
 if (xlen>=1) then
    begin
 
-   setlength(x, int64__3264(xlen) );
+   setlength(x, iautoRange(xlen) );
 
-   for p:=1 to int64__3264(xlen) do x[p-1+stroffset]:=#0;
+   for p:=1 to iautoRange(xlen) do x[p-1+stroffset]:=#0;
 
    end
 else x:='';
@@ -15045,76 +14755,96 @@ begin
 result:=sysutils.strlen(str);
 end;
 
-function floattostrex2(x:extended):string;//19DEC2007
+function floattostrex2(const x:extended):string;//19DEC2007
 begin
+
 result:=floattostrex(x,18);
+
 end;
 
-function floattostrex(x:extended;dig:byte):string;//07NOV20210
+function floattostrex(const x:extended;const dig:byte):string;//07NOV20210
 var//dig: 0=longint32 part only, 1-18=include partial content if present
-   p:longint;
-   a,b,c:string;
+   p                  :longint32;
+   a                  :string;
+   b                  :string;
+   c                  :string;
+
 begin
+
 //defaults
-result:='0';
+result                :='0';
 
 //get
 //was: a:=floattostrf(x,ffFixed,18,18);
-a:=float__tostr(x);//31oct2024
-b:='';
-c:='';
+a                     :=float__tostr(x);//31oct2024
+b                     :='';
+c                     :='';
+
 if (a<>'') then
    begin
+
    for p:=0 to (low__len32(a)-1) do if (a[p+stroffset]='.') then
-   begin
-   if (dig>=1) then b:=strcopy0(a,p+1,dig);
-   a:=strcopy0(a,0,p);
-   break;
+      begin
+
+      if (dig>=1) then
+         begin
+
+         b            :=strcopy0(a,p+1,dig);
+
+         end;
+
+      a               :=strcopy0(a,0,p);
+
+      break;
+
+      end;//p
+
    end;
-   end;
+
 //scan
 if (b<>'') then
    begin
+
    for p:=(low__len32(b)-1) downto 0 do if (b[p+stroffset]<>'0') then
-   begin
-   c:=strcopy0(b,0,p+1);//strip off excess zeros - 07NOV2010
-   break;
+      begin
+
+      c               :=strcopy0(b,0,p+1);//strip off excess zeros - 07NOV2010
+
+      break;
+
+      end;//p
+
    end;
-   end;
+
 //set
-result:=a+insstr('.'+c,c<>'');
+result                :=a+insstr('.'+c,c<>'');
+
 end;
 
-function strtofloatex(x:string):extended;//triggers less errors (x=nil now covered)
+function strtofloatex(const x:string):extended;//triggers less errors (x=nil now covered)
 begin
+
 //was: result:=0;try;if (x<>'') then result:=strtofloat(x);except;end;
 result:=float__fromstr(x);//31oct2024
-end;
-
-function restrict64(x:comp):comp;//24jan2016
-begin
-result:=x;
-
-try
-if (result>max64) then result:=max64;
-if (result<min64) then result:=min64;
-except;end;
-end;
-
-function restrict32(x:comp):longint;//limit32 - 14dec2025, 24jul2025, 24jan2016
-begin
-
-if (x>max32) then x:=max32;
-if (x<min32) then x:=min32;
-
-result:=tint64(x).ints[0];
-//was: result:=round(x);
 
 end;
 
-function restrict3264(x:comp):comp;//03dec2025
+function restrict64(const x:longint64):longint64;//13jul2026, 24jan2016
 begin
-result:=restrict32(x);
+
+if      (x>max64) then result:=max64
+else if (x<min64) then result:=min64
+else                   result:=x;
+
+end;
+
+function restrict32(const x:longint64):longint32;//limit32 - 13jul2026, 14dec2025, 24jul2025, 24jan2016
+begin
+
+if      (x>max32) then result:=max32
+else if (x<min32) then result:=min32
+else                   result:=tint64(x).ints[0];
+
 end;
 
 function fr64(x,xmin,xmax:extended):extended;
@@ -15802,27 +15532,36 @@ end;
 
 function app__adminlevel:boolean;
 begin
+
 result:=root__adminlevel;
+
 end;
 
 function app__folder:string;
 begin
+
 result:=app__folder2('',true);
+
 end;
 
 function app__folder2(xsubfolder:string;xcreate:boolean):string;
 begin
+
 result:=app__folder3(xsubfolder,xcreate,false);
+
 end;
 
-function app__folder3(xsubfolder:string;xcreate,xalongsideexe:boolean):string;//15jan2024
+function app__folder3(xsubfolder:string;xcreate,xalongsideexe:boolean):string;//06may2026, 15jan2024
 begin
 
 case system_msix of
-//.a MSIX app cannot use its own root folder for file stoage -> switch to "app data" - 08dec2025
+//.a MSIX app cannot use its own root folder for file storage -> switch to "app data" - 08dec2025
 true:begin
 
    result:=io__asfolder(io__appdata+io__extractfilename(io__exename)+'_storage');
+
+   //create storage folder
+   if xcreate then io__makefolder(result);
 
    end;
 
@@ -15831,42 +15570,109 @@ else begin
 
    //xalongsideexe=false="exe path\", true="exe path\<exe name>_storage\"
    result:=io__asfolder(io__extractfilepath(io__exename));
-   if not xalongsideexe then result:=io__asfolder(result+io__extractfilename(io__exename)+'_storage');
+
+   if not xalongsideexe then
+      begin
+
+      result:=io__asfolder(result+io__extractfilename(io__exename)+'_storage');
+
+      //create storage folder
+      if xcreate then io__makefolder(result);
+
+      end;
 
    end;
 end;//case
 
-//subfolder
-if (xsubfolder<>'') then result:=io__asfolder(result+xsubfolder);
+//sub-folder
+if (xsubfolder<>'') then
+   begin
 
-//create
-if xcreate then io__makefolder(result);
+   //get
+   result:=io__asfolder(result+xsubfolder);
 
-end;
+   //create sub-folder
+   if xcreate then io__makefolder(result);
 
-function app__rootfolder:string;//14feb2025
-begin
-result:=io__asfolder(io__extractfilepath(io__exename));
+   end;
+
 end;
 
 function app__subfolder(xsubfolder:string):string;
 begin
+
 result:=app__subfolder2(xsubfolder,false);
+
 end;
 
 function app__subfolder2(xsubfolder:string;xalongsideexe:boolean):string;
 begin
+
 result:=app__folder3(xsubfolder,true,xalongsideexe);
+
 end;
 
 function app__settingsfile(xname:string):string;
 begin
+
 result:=app__settingsfile2(xname,true);
+
 end;
 
 function app__settingsfile2(xname:string;xcreatefolder:boolean):string;//23oct2025
 begin
-result:=app__folder3('settings',xcreatefolder,false)+io__extractfilename(xname);
+
+result:=app__folderSettings(xcreatefolder)+io__extractfilename(xname);
+
+end;
+
+function app__folderRoot(const xcreate:boolean):string;//06may2026
+begin
+
+result:=io__asfolder(io__extractfilepath(io__exename));
+
+end;
+
+function app__folderStorage(const xcreate:boolean):string;//06may2026
+begin
+
+result:=app__folder3('',xcreate,false);
+
+end;
+
+function app__folderTemp(const xcreate:boolean):string;//06may2026
+begin
+
+result:=app__folder3('temp',xcreate,false);
+
+end;
+
+function app__folderSettings(const xcreate:boolean):string;//06may2026
+begin
+
+result:=app__folder3('settings',xcreate,false);
+
+end;
+
+function app__folderSchemes(const xcreate:boolean):string;//06may2026
+begin
+
+result:=app__folder3('schemes',xcreate,false);
+
+end;
+
+function app__folderCursors(const xcreate:boolean):string;//06may2026
+begin
+
+result:=app__folder3('cursors',xcreate,false);
+
+end;
+
+function app__folderImages(const xcreate:boolean):string;//06may2026
+begin
+
+result:=app__folder3('images',xcreate,false);
+
 end;
 
 procedure app__breg(xname:string;xdefval:boolean);//register boolean for settings
@@ -16141,7 +15947,7 @@ xonce:=true;
 c('ver');
 c('date');
 c('name');
-c('check.mode');
+//was: c('check.mode');//discontinued - 06may2026
 
 {$ifdef gui}
 c('width');
@@ -16173,7 +15979,7 @@ c('help.maxwidth');
 except;end;
 end;
 
-function app__valuedefaults(xname:string):string;//08aug2025
+function app__valuedefaults(xname:string):string;//06may2026, 04may2026, 08aug2025
 begin
 
 //init
@@ -16223,6 +16029,7 @@ else if (xname='color.name')          then result:='black 8'//white 5'//default 
 else if (xname='back.name')           then result:=''//default background name
 else if (xname='frame.name')          then result:='narrow'//default frame name
 else if (xname='frame.max')           then result:='1'//0=no frame when maximised, 1=frame when maximised
+else if (xname='splash.show')         then result:='1'//1=show splash by default, 0=turn it off - 04may2026
 //.font
 else if (xname='font.name')           then result:='Arial'//default GUI font name
 else if (xname='font.size')           then result:='10'//default GUI font size
@@ -16236,16 +16043,17 @@ else if (xname='help.maxwidth')       then result:='500'//pixels - right column 
 //.paid/store support
 else if (xname='paid')                then result:='0'//desktop paid status ->  programpaid -> 0=free, 1..N=paid - also works inconjunction with "system_storeapp" and it's cost value to determine PAID status is used within help etc
 else if (xname='paid.store')          then result:='0'//store paid status
-//.anti-tamper programcode checker - updated dual version (program EXE must be secured using "Blaiz Tools") - 11oct2022
-else if (xname='check.mode')          then result:='-91234356'//disable check
-//else if (xname='check.mode')          then result:='234897'//enable check
+
+//.fallback
 else                                       result:='';
 
 end;
 
 function app__running:boolean;
 begin
-result:=(system_state=ssRunning);
+
+result      :=(system_state=ssRunning);
+
 end;
 
 procedure app__paintnow;//flicker free paint
@@ -16346,6 +16154,10 @@ if (system_runstyle>rsBooting) then exit else system_runstyle:=rsUnknown;
 //------------------------------------------------------------------------------
 //-- Thread Safe Memory --------------------------------------------------------
 
+
+//floating point math -> disable NaN and Infinity exception raising in D3 -> modern frameworks use these codes for specific feedback, whereas D3 normally triggers an error - 21nov2026
+set8087CW($133F);
+
 //init dynamic loading for Win32 api calls
 win__init;
 
@@ -16368,8 +16180,8 @@ if win____emergencyfallback_engaged then
 //------------------------------------------------------------------------------
 
 
-//critical - make app DPI aware per monitor V2 - for Win10 (late) and Win 11 - 27nov2024
-if win__ok(vwin2____SetProcessDpiAwarenessContext) then system_monitors_dpiAwareV2:=(0<>win2____SetProcessDpiAwarenessContext(-4));
+//critical - make app DPI aware per monitor V2 - for Win10 (late) and Win 11 - 22nov2026, 27nov2024
+if win__ok(vwin2____SetProcessDpiAwarenessContext) then system_monitors_dpiAwareV2:=win2____SetProcessDpiAwarenessContext(-4);
 
 //init
 system_eventdriven:=xeventdriven;
@@ -16411,7 +16223,7 @@ win____CoUninitialize;
 except;end;
 end;
 
-procedure app__checkCompilerOptionsForMaxSpeed;//15jul2025
+procedure app__checkCompilerOptionsForMaxSpeed;//26may2026, 15jul2025
 type
    ttestalign=record
     a:byte;
@@ -16423,8 +16235,18 @@ var
 
    procedure xadd(xtick:boolean;xlabel:string);
    begin
-   str1:=str1+'['+low__aorbstr('untick','tick',xtick)+'] => '+xlabel+rcode;
+
+   str1     :=str1+'['+low__aorbstr('untick','tick',xtick)+'] => '+xlabel+rcode;
+
    end;
+
+   procedure sc(const m:string);
+   begin
+
+   showerror('-- Critical Warning --'+rcode+rcode+m);
+
+   end;
+
 begin
 try
 //defaults
@@ -16483,14 +16305,50 @@ if (str1<>'') then
 if (not ismultithread) then
    begin
 
-   showerror('-- Critical Warning --'+rcode+rcode+'Condition for stable multi-threading is not set. The IsMultiThread option must be set to TRUE within app__boot() proc to avoid memory leaks and corruption.'+rcode+rcode+'Example:'+rcode+'IsMultiThread:=true;');
+   sc('Condition for stable multi-threading is not set. The IsMultiThread option must be set to TRUE within app__boot() proc to avoid memory leaks and corruption.'+rcode+rcode+'Example:'+rcode+'IsMultiThread:=true;');
 
    end;
+
+
+//fixed bit checkers -----------------------------------------------------------
+
+if (sizeof(longint32)<>4) then sc('Longint32 is not 32-bit');
+if (sizeof(longint64)<>8) then sc('Longint64 is not 64-bit');
+
+
+//auto-bit checkers ------------------------------------------------------------
+
+{$ifdef 64bit}
+
+if (sizeof(pointer)<>8) then sc('pointer is not 64-bit');
+if (sizeof(pauto  )<>8) then sc('pauto is not 64-bit');
+if (sizeof(fauto  )<>8) then sc('fauto is not 64-bit');
+if (sizeof(iauto  )<>8) then sc('iauto is not 64-bit');
+if (sizeof(hauto  )<>8) then sc('hauto is not 64-bit');
+
+{$else}
+
+if (sizeof(pointer)<>4) then sc('pointer is not 32-bit');
+if (sizeof(pauto  )<>4) then sc('pauto is not 32-bit');
+if (sizeof(fauto  )<>4) then sc('fauto is not 32-bit');
+if (sizeof(iauto  )<>4) then sc('iauto is not 32-bit');
+if (sizeof(hauto  )<>4) then sc('hauto is not 32-bit');
+
+{$endif}
+
+
+//constant value checkers ------------------------------------------------------
+
+//check these haven't accidentally been overridden
+
+if (cf_text   <>1) then sc('CF_TEXT not set to 1');
+if (cf_bitmap <>2) then sc('CF_BITMAP not set to 2');
+
 
 except;end;
 end;
 
-procedure app__run;//run - 30dec2025: better timing control and accuracy, 07sep2025, 17jun2025, 19aug2024: adjust GUI start position
+procedure app__run;//run - 09oct2026: prevent console "cls" on halt, 30dec2025: better timing control and accuracy, 07sep2025, 17jun2025, 19aug2024: adjust GUI start position
 label
    redo,loop,skipremove,shutdown;
 var
@@ -16641,6 +16499,7 @@ try
 for p:=0 to high(p4INT32) do p4INT32[p]:=p*p*p*p;
 //.cmp256
 for p:=0 to high(p8CMP256) do p8CMP256[p]:=mult64(p*p,p*p);
+
 except;end;
 
 
@@ -16683,6 +16542,10 @@ xlastvisible       :=scn__visible;
 //.std in/out
 system_stdin       :=low__stdin;
 
+{$ifdef con}
+con__running       :=true;//console app is running
+{$endif}
+
 
 //------------------------------------------------------------------------------
 //------------------------------------------------------------------------------
@@ -16693,10 +16556,10 @@ gossimg__start;
 gossio__start;
 gossnet__start;
 {$ifdef snd}gosssnd__start;{$endif}
+
 gossfast__start;//05mar2026
 gossteps__start;//10mar2026
 gosstext__start;//13feb2026
-
 
 //------------------------------------------------------------------------------
 //------------------------------------------------------------------------------
@@ -16709,9 +16572,20 @@ if not xlogicCheck then goto shutdown;
 //system blocksize min size check
 if (system_blocksize<4096) then
    begin
+
    showerror2('System memory block size set to '+k64(system_blocksize)+'.  Should be atleast 4096.',10);
+
    goto shutdown;
+
    end;
+
+
+//------------------------------------------------------------------------------
+//------------------------------------------------------------------------------
+
+//.compiler check - 27may2026, 15jul2025
+
+app__checkCompilerOptionsForMaxSpeed;
 
 
 //------------------------------------------------------------------------------
@@ -16767,6 +16641,7 @@ if not xremove then app__create;//create the app
 //remove -> command line option "/remove" invoked - 04may2025
 if xremove then
    begin
+
    app__remove;
 
    {$ifdef gui}
@@ -16774,7 +16649,7 @@ if xremove then
    if xguimode then
       begin
 
-      app__savecursor('default',nil);
+      cursor__save('default',nil);
       siLoadsyssettingsfrom(nil);
       viSyncandsave2(true);
 
@@ -16782,6 +16657,7 @@ if xremove then
    {$endif}
 
    goto skipremove;
+
    end;
 
    
@@ -16840,13 +16716,6 @@ if (app__gui<>nil) then
 
 
 //------------------------------------------------------------------------------
-//------------------------------------------------------------------------------
-
-//.compiler check - 15jul2025
-app__checkCompilerOptionsForMaxSpeed;
-
-
-//------------------------------------------------------------------------------
 //app is now running -----------------------------------------------------------
 
 //.first timer
@@ -16878,13 +16747,14 @@ if system_pause then
 
    end;
 
-//.paint screen
-if (not xguimode) and ((system_scn_visible<>system_scn_ref1) or system_scn_mustpaint) and msok(painttimer) then
+//.console app -> paint screen (managed) -> ignore if closing down (con__running=false), for cases where app runs->outputs text - 09oct2026
+if (not xguimode) and con__running and ((system_scn_visible<>system_scn_ref1) or system_scn_mustpaint) and msok(painttimer) then
    begin
 
    //get
-   system_scn_mustpaint:=false;
+   system_scn_mustpaint         :=false;
    app__paintnow;
+
    if low__setbol(xlastvisible,system_scn_visible) and (not system_scn_visible) then app__onpaintOFF;
 
    //reset
@@ -16894,19 +16764,27 @@ if (not xguimode) and ((system_scn_visible<>system_scn_ref1) or system_scn_mustp
 
 //.1000ms
 {$ifdef debug}
+
 if msok(timer1000) then
    begin
+
    //track stats
    for p:=0 to (track_limit-1) do
    begin
-   if (track_ratec[p]=0) then track_ratec[p]:=track_create[p]  else track_ratec[p]:=(track_ratec[p]+track_create[p]) div 2;
+
+   if (track_ratec[p]=0) then track_ratec[p]:=track_create[p]  else track_ratec[p]:=(track_ratec[p]+track_create[p] ) div 2;
    if (track_rated[p]=0) then track_rated[p]:=track_destroy[p] else track_rated[p]:=(track_rated[p]+track_destroy[p]) div 2;
-   track_create[p]:=0;
-   track_destroy[p]:=0;
+
+   track_create[p]    :=0;
+   track_destroy[p]   :=0;
+
    end;//p
+
    //reset
    msset(timer1000,1000);
+
    end;
+
 {$endif}
 
 
@@ -16931,22 +16809,33 @@ app__rootWaitAndMessages;//01apr2026
 //.increase processing priority during turbo mode
 if (system_turbo<>xlastturbo) then
    begin
-   xlastturbo:=system_turbo;
-   if system_turbo then root__settimeperiod(1) else root__stoptimeperiod;
+
+   xlastturbo         :=system_turbo;
+
+   if system_turbo then root__settimeperiod(1)
+   else                 root__stoptimeperiod;
+
    if (xlastturbo<>root__priority) then root__setpriority(xlastturbo);
+
    end;
 
 //.app is closing
 if app__closeinited and (not app__closepaused) then app__halt;
 
 loop:
-if {$ifdef gui}gui__running and{$endif} (system_state=ssRunning) and (not system_musthalt) then goto redo;
+
+{$ifdef gui}
+if gui__running and (system_state=ssRunning) and (not system_musthalt) then goto redo;
+{$else}
+if con__running and (system_state=ssRunning) and (not system_musthalt) then goto redo;
+{$endif}
 
 
 //------------------------------------------------------------------------------
 //------------------------------------------------------------------------------
 //--< stopping >----------------------------------------------------------------
-system_state:=ssStopping;
+
+system_state                    :=ssStopping;
 
 //.stop timing handler - 30dec2025
 //was: if system_eventdriven and (system_wproc<>nil) then win____killtimer(app__wproc.window,1);
@@ -16954,9 +16843,9 @@ freeobj(@system_stophere);
 
 
 //.last timer
-system_lasttimer:=true;
+system_lasttimer                :=true;
 app__timers;
-system_lasttimer:=false;
+system_lasttimer                :=false;
 
 
 //.destroy the app - 14jul2025, 23jan2025
@@ -16971,12 +16860,12 @@ skipremove:
 low__handlenone(system_stdin);
 
 //.stopped
-system_state:=ssStopped;
+system_state                    :=ssStopped;
+con__running                    :=false;//09oct2026
 
 //.shutdown
 shutdown:
-system_state:=ssShutdown;
-
+system_state                    :=ssShutdown;
 
 //finalise ---------------------------------------------------------------------
 
@@ -16985,9 +16874,6 @@ app__savesettings;
 
 //finish logs (if active) and close vars
 log__writenow;
-
-//clear the console screen//??????????????????????
-//scn__windowcls;
 
 //windows message proc
 if (system_wproc<>nil) then freeobj(@system_wproc);
@@ -17035,20 +16921,105 @@ gossroot__stop;
 //------------------------------------------------------------------------------
 
 //finished -> app has now shutdown
-system_state:=ssFinished;
+system_state                    :=ssFinished;
 
 //free controls
 freeobj(@system_settings);
 freeobj(@system_settings_ref);
 str__free(@system_log_cache);
 
+//remove settings - 09may2026 --------------------------------------------------
+
+if app__cleanuponclose and vimaster then
+   begin
+
+   app__removeStorageFolderAndLinks;
+
+   end;
+
 except;end;
+end;
+
+procedure app__removeStorageFolderAndLinks;//09may2026
+label
+   skipend;
+   
+var
+   flist:tdynamicstring;
+   afolder,sfolder:string;
+   p:longint;
+
+begin
+
+//defaults
+flist       :=nil;
+afolder     :=app__folderRoot( false );
+sfolder     :=app__folderStorage( false );//storage folder
+
+try
+
+//remove start menu, desktop, and start up links -------------------------------
+
+{$ifdef gui}
+link__startmenu( la_delete );
+link__desktop  ( la_delete );
+link__startup  ( la_delete );
+{$endif}
+
+
+//remove ALL content from app storage folder and the folder --------------------
+
+//check storage folder is unique
+if strmatch( afolder ,sfolder ) then
+   begin
+
+   //app folder IS the storage folder -> cannot delete folder as it is NOT unique,
+   //and therefore unsafe to delete its contents or the folder itself - 09may2026
+   goto skipend;
+
+   end;
+
+//init
+flist       :=tdynamicstring.create;
+
+
+//remove files
+io__filelist1( flist ,false ,true ,sfolder ,'*' ,'' );
+
+for p:=0 to pred(flist.count) do
+begin
+
+io__remfile( sfolder + flist.value[p] );
+
+end;//p
+
+//remove folders
+io__folderlist2( flist ,false ,true ,sfolder ,'*' ,'' );
+
+for p:=0 to pred(flist.count) do
+begin
+
+io__deletefolder( sfolder + flist.value[p] );
+
+end;//p
+
+//storage folder itself
+io__deletefolder( sfolder );
+
+
+skipend:
+except;end;
+
+//free
+freeobj(@flist);
+
 end;
 
 procedure app__rootWaitAndMessages;//01apr2026
 begin
 
 case system_eventdriven of
+
 true:if (not app__processmessages) and (system_state=ssRunning) and (not system_musthalt) then
    begin
 
@@ -17061,10 +17032,13 @@ true:if (not app__processmessages) and (system_state=ssRunning) and (not system_
       end;//case
 
       end
+
    else win____waitmessage;//don't switch to wait mode if we're not running, e.g. shuting down etc - 28apr2024
 
    end;
+
 else app__processmessages;//time sliced - custom ms/processing
+
 end;//case
 
 //.timers
@@ -17081,7 +17055,9 @@ end;
 //app__* procs -----------------------------------------------------------------
 procedure app__startclose;
 begin
+
 app__closeinited:=true;
+
 end;
 
 procedure app__halt;//25jul2025
@@ -17089,9 +17065,13 @@ begin
 
 if (system_state=ssRunning) then
    begin
+
    app__startclose;
-   gui__closing:=true;
-   gui__running:=false;//23jun2024
+
+   gui__closing       :=true;
+   gui__running       :=false;//23jun2024
+   con__running       :=false;//09oct2026
+
    end;
 
 end;
@@ -17175,14 +17155,19 @@ end;
 
 function app__wproc:twproc;//auto makes the windows message handler
 begin
-result:=system_wproc;
+
+result                :=system_wproc;
 
 try
+
 if (result=nil) then
    begin
-   system_wproc:=twproc.create;
-   result:=system_wproc;
+
+   system_wproc       :=twproc.create;
+   result             :=system_wproc;
+
    end;
+
 except;end;
 end;
 
@@ -17294,17 +17279,23 @@ begin
 //app info
 if msok(system_timer500) then
    begin
+
    system_turbo:=mswaiting(system_turboref);
+
    //screen changed
    if (not app__guimode) and scn__changed(false) then scn__paint;
+
    //fileache - 12apr2024
    filecache__managementevent;
+
    //reset
    msset(system_timer500,500);
+
    end;
 
 //timers
 app__ontimer;
+
 if assigned(system_timer1) then system_timer1(nil);
 if assigned(system_timer2) then system_timer2(nil);
 if assigned(system_timer3) then system_timer3(nil);
@@ -17347,7 +17338,9 @@ end;
 
 function app__cansetwindowalpha:boolean;
 begin
+
 result:=win__ok(vwin2____SetLayeredWindowAttributes);
+
 end;
 
 function app__setwindowalpha(xwindow:hauto;xalpha:longint):boolean;//27nov2024: sets the alpha level of window, also automatically upgrades window's extended style to support alpha values
@@ -17371,12 +17364,12 @@ if app__cansetwindowalpha then
    begin
 
    //ensure window has "WS_EX_LAYERED" in its extended window style
-   v:=win____GetWindowLong(xwindow,GWL_EXSTYLE);
+   v:=win__GetWindowLong32(xwindow,GWL_EXSTYLE);
    if not bit__hasval32(v,WS_EX_LAYERED) then
       begin
 
       v:=v or WS_EX_LAYERED;
-      if (0=win____SetWindowLong(xwindow,GWL_EXSTYLE,v)) then goto skipend;//?????????????????????
+      if (0=win__SetWindowLong64(xwindow,GWL_EXSTYLE,v)) then goto skipend;//?????????????????????
 
       end;
 
@@ -17394,9 +17387,10 @@ end;
 
 function app__monitorProc(unnamedParam1:HMONITOR;unnamedParam2:HDC;unnamedParam3:pwinrect;unnamedParam4:msg_LPARAM):msg_result; stdcall;//26sep2025, 26nov2024
 var
-   m:tmonitorinfoex;
-   i:longint;
-   v,v2:dword32;
+   m                            :tmonitorinfoex;
+   i                            :longint32;
+   v                            :uint32;
+   v2                           :uint32;
 
    function mprimary:boolean;
    begin
@@ -17832,12 +17826,12 @@ begin
 {$ifdef snd} {$else}showerror('CHIMES support required');{$endif}
 end;
 
-procedure need_mm;//31jan2026, 10dec2025
+procedure need_mm(const xmidi:boolean);//21nov2026, 31jan2026, 10dec2025
 begin
 
 {$ifdef snd}
 //.ensure the correct tags are specified for MSIX support - 31jan2026, 10dec2025
-if not msix__hastag('M') then msix__showTagError('Midi','M');//required to include MIDI dependency within MSIX to enable "Microsoft GS Wavetable Synth" to load due to a long standing system bug - 31jan2026
+if xmidi and (not msix__hastag('M')) then msix__showTagError('Midi','M');//required to include MIDI dependency within MSIX to enable "Microsoft GS Wavetable Synth" to load due to a long standing system bug - 31jan2026
 //if not msix__hastag('W') then msix__showTagError('Wave','W');
 
 {$else}
@@ -18416,6 +18410,42 @@ if (result<min) then result:=min;
 if (result>max) then result:=max;
 end;
 
+function frcmin(const x,min:iauto):iauto;//07nov2026
+begin
+
+if (x<min) then result:=min
+else            result:=x;
+
+end;
+
+function frcmax(const x,max:iauto):iauto;//07nov2026
+begin
+
+if (x>max) then result:=max
+else            result:=x;
+
+end;
+
+function frcrange(const x,min,max:iauto):iauto;//07nov2026
+begin
+
+result                          :=x;
+
+if (result<min) then result     :=min;
+if (result>max) then result     :=max;
+
+end;
+
+function frcrange2(var x:iauto;const xmin,xmax:iauto):boolean;//07nov2026
+begin
+
+result                          :=true;//pass-thru
+
+if (x<xmin) then x              :=xmin;
+if (x>xmax) then x              :=xmax;
+
+end;
+
 function frcminD64(const x,min:double):double;//05jul2025
 begin
 if (x<min) then result:=min else result:=x;
@@ -18514,12 +18544,32 @@ end;
 
 function strbol(const x:string):boolean;//27aug2024, 02aug2024
 begin
-result:=(x<>'') and (strint32(x)<>0);
+
+result                :=(x<>'') and (strint32(x)<>0);
+
 end;
 
 function bolstr(const x:boolean):string;
 begin
-if x then result:='1' else result:='0';
+
+if x then result      :='1'
+else      result      :='0';
+
+end;
+
+function bolint(const x:boolean):longint32;//10aug2026
+begin
+
+if x then result      :=1
+else      result      :=0;
+
+end;
+
+function intbol(const x:longint32):boolean;
+begin
+
+result                :=(x<>0);
+
 end;
 
 function frcmin64(const x,min:comp):comp;//24jan2016
@@ -18684,17 +18734,6 @@ begin
 result:=int__tostr(x);
 end;
 
-function int64__3264(const x:longint64):longint3264;//14dec2025
-begin
-
-{$ifdef 64bit}
-result:=x;
-{$else}
-result:=restrict32(x);
-{$endif}
-
-end;
-
 function int__tostr(const x:extended):string;
 begin
 result:=float__tostr3(x,ssdot,false);
@@ -18739,6 +18778,20 @@ result:=x;
 if (result<>((result div 4)*4)) then result:=((result div 4)+1)*4;
 end;
 
+function int64__round4(const x:longint64):longint64;//round X up to nearest 4 - 19jun2026
+begin
+
+result      :=x;
+
+if ( result <> mult64( div64(result,4) ,4) ) then
+   begin
+
+   result   :=mult64( add64( div64(result,4) ,1 ) ,4 );
+
+   end;
+
+end;
+
 function float__tostr_divby(const xvalue,xdivby:extended):string;//12dec2024
 var//performs a nice division, e.g. 500/1000 = 0.5, and not 0.999999 when values passed in directly without first being converted to a double
    v,v2:double;
@@ -18752,12 +18805,16 @@ end;
 
 function float__tostr(const x:extended):string;//31oct2024: system independent
 begin
+
 result:=float__tostr3(x,ssdot,true);
+
 end;
 
 function float__tostr2(const x:extended;const xsep:byte):string;//31oct2024: system independent
 begin
+
 result:=float__tostr3(x,xsep,true);
+
 end;
 
 function float__tostr3(x:extended;const xsep:byte;const xallowdecimal:boolean):string;//15dec2025, 31oct2024: system independent
@@ -18766,29 +18823,40 @@ var//Speed   : ~1.07 million cycles/sec vs "floattostrf" ~2.66 million cycles/se
    //Range   : -999999999999999999.0 to 999999999999999999.0 (min64..max64)
    //Format  : System independent decimal point/formatting
    //Note    : Replaces "floattostrf()"
-   sv:extended;
-   slen,rlen,rlastnonzero,rseplen,alen,blen:longint;
-   rok,sforce0:boolean;
+   sv                 :extended;
+   slen               :longint32;
+   rlen               :longint32;
+   rlastnonzero       :longint32;
+   rseplen            :longint32;
+   alen               :longint32;
+   blen               :longint32;
+   rok                :boolean;
+   sforce0            :boolean;
 
-   procedure radd(x:char);
+   procedure radd(const x:char);
    begin
 
    if not rok then
       begin
-      result:='000000000000000000000';//21 -> space for 18 digits + "-" symbol + "." decimal point + plus extra space for safety
-      rok:=true;
+
+      result          :='000000000000000000000';//21 -> space for 18 digits + "-" symbol + "." decimal point + plus extra space for safety
+      rok             :=true;
+
       end;
 
    inc(rlen);
+
    result[rlen-1+stroffset]:=x;
+
    if sforce0 and (x<>'0') then rlastnonzero:=rlen;
 
    end;
 
    procedure xscan(const xmin:extended);
    var
-      p:longint;
+      p               :longint32;
    begin
+
    if (sv>=xmin) then
       begin
 
@@ -18797,40 +18865,52 @@ var//Speed   : ~1.07 million cycles/sec vs "floattostrf" ~2.66 million cycles/se
 
       if (sv>=(p*xmin)) then
          begin
-         sv:=sv-(p*xmin);
+
+         sv           :=sv-(p*xmin);
+
          inc(slen);
+
          radd(char(48+p));
+
          break;
+
          end
-      else
-         begin
+
+      else begin
+
          if (p<=1) and ((slen>=1) or sforce0) then
             begin
+
             inc(slen);
             inc(rlen);
+
             end;
+
          end;
 
       end;//p
 
       end
+
    else if (slen>=1) or sforce0 then
       begin
+
       inc(slen);
       inc(rlen);
+
       end;
    end;
 
 begin
 
 //defaults
-result       :='0';
-rok          :=false;
-rlen         :=0;
-alen         :=0;
-blen         :=0;
-rlastnonzero :=0;
-rseplen      :=0;
+result                :='0';
+rok                   :=false;
+rlen                  :=0;
+alen                  :=0;
+blen                  :=0;
+rlastnonzero          :=0;
+rseplen               :=0;
 
 //check
 if (x=0) then exit;
@@ -18838,15 +18918,18 @@ if (x=0) then exit;
 //init
 if (x<0) then
    begin
-   x:=-x;
+
+   x                  :=-x;
+
    radd('-');
+
    end;
 
 //get
 //.whole number -> left of decimal point, stored in "astr" -> 1-18 digits
-sv      :=x;
-slen    :=0;
-sforce0 :=false;
+sv                    :=x;
+slen                  :=0;
+sforce0               :=false;
 
 xscan(100000000000000000.0);
 xscan(10000000000000000.0);
@@ -18869,11 +18952,13 @@ xscan(1.0);
 alen:=slen;
 
 //.fraction -> right of decimal point, stored in "bstr" -> 1-18 digits
-slen    :=0;
-sforce0 :=true;
+slen                  :=0;
+sforce0               :=true;
+
 if xallowdecimal then blen:=18-alen;
 
 case blen of
+
  0:sv:=0;
  1:sv:=frac(x)*10;
  2:sv:=frac(x)*100;
@@ -18894,16 +18979,20 @@ case blen of
 17:sv:=frac(x)*mult64(100000000,1000000000);
 18:sv:=frac(x)*mult64(mult64(100000000,1000000000),10);
 else sv:=0;
-end;
+
+end;//case
+
 
 //.insert decimal point
 if (blen>=1) then
    begin
 
    if (alen<=0) then radd('0');
+
    radd(char(xsep));
-   rseplen      :=rlen;
-   rlastnonzero :=rlen;
+
+   rseplen            :=rlen;
+   rlastnonzero       :=rlen;
 
    if (blen>=18) then xscan(100000000000000000.0);
    if (blen>=17) then xscan(10000000000000000.0);
@@ -18930,27 +19019,35 @@ if (blen>=1) then
 if (rlen>=1) then
    begin
 
+
    if (blen>=1) then
       begin
 
       if (rseplen=rlastnonzero) then result:=strcopy1(result,1,rseplen-1) else result:=strcopy1(result,1,rlastnonzero);
 
       end
+
    else result:=strcopy1(result,1,rlen);
 
+
    end
+
 else result:='0';//should never be required -> but here just in case
 
 end;
 
 function float__fromstr(const x:string):extended;//31oct2024: system independent
 begin
+
 result:=float__fromstr3(x,ssDot,true);
+
 end;
 
 function float__fromstr2(const x:string;const xsep:byte):extended;//31oct2024: system independent
 begin
+
 result:=float__fromstr3(x,xsep,true);
+
 end;
 
 function float__fromstr3(const x:string;const xsep:byte;const xallowdecimal:boolean):extended;//01nov2024, 31oct2024: system independent
@@ -19875,39 +19972,53 @@ end;
 
 //general procs ----------------------------------------------------------------
 
-function low__true1(v1:boolean):boolean;
+function low__true1(const v1:boolean):boolean;
 begin
+
 result:=v1;
+
 end;
 
-function low__true2(v1,v2:boolean):boolean;
+function low__true2(const v1,v2:boolean):boolean;
 begin
+
 result:=v1 and v2;
+
 end;
 
-function low__true3(v1,v2,v3:boolean):boolean;
+function low__true3(const v1,v2,v3:boolean):boolean;
 begin
+
 result:=v1 and v2 and v3;
+
 end;
 
-function low__true4(v1,v2,v3,v4:boolean):boolean;
+function low__true4(const v1,v2,v3,v4:boolean):boolean;
 begin
+
 result:=v1 and v2 and v3 and v4;
+
 end;
 
-function low__true5(v1,v2,v3,v4,v5:boolean):boolean;
+function low__true5(const v1,v2,v3,v4,v5:boolean):boolean;
 begin
+
 result:=v1 and v2 and v3 and v4 and v5;
+
 end;
 
-function low__or2(v1,v2:boolean):boolean;
+function low__or2(const v1,v2:boolean):boolean;
 begin
+
 result:=v1 or v2;
+
 end;
 
-function low__or3(v1,v2,v3:boolean):boolean;
+function low__or3(const v1,v2,v3:boolean):boolean;
 begin
+
 result:=v1 or v2 or v3;
+
 end;
 
 procedure low__swapbol(var x,y:boolean);//05oct2018
@@ -20512,7 +20623,7 @@ safecall__start2(ihandle);
 
 end;
 
-procedure tstophere.safecall__start2(const x:longint3264);
+procedure tstophere.safecall__start2(const x:iauto);
 begin//Note: This proc can be used even if the object itself is no longer valid, e.g "tstophere(nil).safecall__start2(some value)"
      //      will function safely without error.  Do NOT refer to any object based variables here -> will raise an exception.
 
@@ -21361,13 +21472,12 @@ end;
 
 
 //## twproc ####################################################################
-function wproc__windowproc(h:hauto;m:msg_message;w:msg_wparam;l:msg_lparam):msg_result; stdcall;//07jul2025, 17jun2025
+
+function wproc__windowproc(h:hauto;m:msg_message;w:msg_wparam;l:msg_lparam):msg_result; stdcall;//04aug2026, 07jul2025, 17jun2025
 begin
+
 //defaults
-result:=0;
-
-
-try
+result      :=0;
 
 //track the number of inbound messages
 if (system_message_count<max32) then inc(system_message_count) else system_message_count:=0;
@@ -21376,14 +21486,22 @@ if (system_message_count<max32) then inc(system_message_count) else system_messa
 //--------------------------------------------------------------------------------
 //-- system messages -------------------------------------------------------------
 
-//permit these message links even while app is shutting down - 07jul2025
+//permit these message links even while app is shutting down - 04aug2026, 07jul2025
 case m of
-MM_WOM_DONE:if assigned(systemmessage__mm_wom_done) then result:=systemmessage__mm_wom_done(m,w,l);
-end;
+
+MM_WOM_DONE:if assigned(systemmessage__mm_wom_done) then
+   begin
+
+   result   :=systemmessage__mm_wom_done(m,w,l);
+   exit;
+
+   end;
+
+end;//case
+
 
 //--------------------------------------------------------------------------------
 //--------------------------------------------------------------------------------
-
 
 //check
 if (system_state>=ssStopping) then exit;//when "state=ssStopped" it must be assumed the app has already destroyed it's core support structure, e.g. vars/object and references
@@ -21398,7 +21516,9 @@ else if (m=wm_onmessage_nn)     and system_net_session then
    end
 
 else if (m=wm_onmessage_netraw) and system_net_session then result:=app__onmessage(m,w,l)//04apr2025
-{$ifdef snd}//17jun2025
+
+{$ifdef snd}//21nov2026, 17jun2025
+else if (m=wm_onmessage_me)                    then result:=gosssnd__onmessage_me(m,w,l)//21nov2026
 else if (m=wm_onmessage_mm)                    then result:=gosssnd__onmessage_mm(m,w,l)
 else if (m=wm_onmessage_wave)                  then result:=gosssnd__onmessage_wave(m,w,l)
 {$endif}
@@ -21410,18 +21530,19 @@ else
    if monitors__mustsync(m) then monitors__sync;//01feb2026
 
    //pass message onto subsystem
-   result:=win____defwindowproc(h,m,w,l);//app__onmessage(msg,wparam,lparam);
+   result   :=win____defwindowproc(h,m,w,l);//app__onmessage(msg,wparam,lparam);
 
    end;
 
-except;end;
 end;
 
 constructor twproc.create;
 const
-   xclassname='wproc';//22dec2023
+   xclassname         ='wproc';//22dec2023
+
 var
-   a:twndclass;
+   a                  :twndclass;
+
 begin
 try
 
@@ -21435,15 +21556,17 @@ low__cls(@a,sizeof(a));
 
 with a do
 begin
-lpfnWndProc     :=@wproc__windowproc;
-lpszClassName   :=pchar(xclassname);
+
+lpfnWndProc           :=@wproc__windowproc;
+lpszClassName         :=pchar(xclassname);
+
 end;
 
 //register class
 win____registerclassa(a);
 
 //make window
-//iwindow:=win____createwindow(pchar(xclassname),'',0,0,0,0,0,0,0,hinstance,nil);
+iwindow               :=win____createwindow(pchar(xclassname),'',0,0,0,0,0,0,0,hinstance,nil);
 
 except;end;
 end;
@@ -21464,6 +21587,7 @@ if classnameis('twproc') then track__inc(satWproc,-1);
 
 except;end;
 end;
+
 
 //## tdynamiclist ##############################################################
 constructor tdynamiclist.create;
@@ -22745,7 +22869,7 @@ end;
 
 procedure tdynamicpointer._init;
 begin
-_setparams(0,0,sizeof(pointer3264),false);//18dec2025
+_setparams(0,0,sizeof(pauto),false);//18dec2025
 ilockedBPI:=true;
 itextsupported:=true;
 end;
@@ -22929,7 +23053,7 @@ end;
 
 procedure tdynamicstring._init;
 begin
-_setparams(0,0,sizeof(pointer3264),false);//18dec2025
+_setparams(0,0,sizeof(pauto),false);//18dec2025
 ilockedBPI:=true;
 end;
 
@@ -24421,6 +24545,107 @@ str__uaf(@s);
 
 end;
 
+function tstr8.copyfrom32(const s:tstr8):boolean;//24may2026
+var
+   p,slen:longint32;
+
+begin
+
+//defaults
+result      :=false;
+
+//check
+if (s=self) then
+   begin
+
+   result:=true;
+   exit;
+
+   end;
+
+if (s=nil) or (not str__lock(@s)) then exit;
+
+//init
+oautofree   :=s.oautofree;
+otestlock1  :=s.otestlock1;
+slen        :=s.len32;
+result      :=setlen( slen );//return result
+
+//get
+if result then
+   begin
+
+   for p:=0 to pred(slen) do
+   begin
+
+   pbytes[ p ]:=s.pbytes[ p ];
+
+   end;//p
+
+   end;
+
+//free
+str__uaf(@s);
+
+end;
+
+function tstr8.addfast(const s:tstr8):boolean;//29oct2026, 04jun2026, 24may2026
+var
+   p                  :iauto;
+   xfrom              :iauto;
+   slen               :iauto;
+
+begin
+
+//defaults
+result                :=false;
+
+//check
+if (s=nil) then
+   begin
+
+   exit;
+
+   end
+
+else if (s=self) then
+   begin
+
+   result            :=true;
+
+   exit;
+
+   end;
+
+//init
+slen                 :=s.lenAuto;
+
+if (slen>=1) then
+   begin
+
+   xfrom             :=lenAuto;
+   result            :=minlen( xfrom + slen );//return result
+
+   //get
+   if result then
+      begin
+
+      for p:=0 to pred(slen) do
+      begin
+
+      pbytes[ xfrom + p ]:=s.pbytes[ p ];
+
+      end;//p
+
+      end;
+
+   end;
+
+//free
+if s.oautofree and (s.lockcount=0) then freeobj(@s)
+
+end;
+
 function tstr8.maplist:tlistptr;//26apr2021, 07apr2021
 begin
 
@@ -24466,7 +24691,7 @@ end;
 
 function tstr8.writeto(const a:pointer;const asize,xfrom0:longint64;xlen:longint64):boolean;//28jul2021
 var
-   slen,sp,p:longint3264;
+   slen,sp,p:iauto;
 begin
 
 //defaults
@@ -24477,7 +24702,7 @@ if not iownmemory then exit;
 if (a=nil)        then exit;
 
 //init
-slen      :=int64__3264(len);//our length
+slen      :=iautoRange(len);//our length
 xlen      :=frcmax64(xlen,asize);
 low__cls(a,asize);
 
@@ -24490,9 +24715,9 @@ if (xlen<=0) then
    end;
 
 //get
-sp        :=int64__3264(xfrom0);
+sp        :=iautoRange(xfrom0);
 
-for p:=0 to int64__3264(xlen-1) do
+for p:=0 to iautoRange(xlen-1) do
 begin
 
 if (sp>=0) then
@@ -24619,7 +24844,7 @@ end;
 
 function tstr8.uppercase1(const xpos1:longint64;xlen:longint64):boolean;
 var
-   p:longint3264;
+   p:iauto;
 begin
 
 //defaults
@@ -24635,7 +24860,7 @@ xlen:=frcmax64(xlen,len);
 if (xpos1>=1) and (xpos1<=xlen) and (xlen>=1) and (ibytes<>nil) then
    begin
 
-   for p:=int64__3264(xpos1) to int64__3264(xlen) do if (ibytes[p-1]>=97) and (ibytes[p-1]<=122) then
+   for p:=iautoRange(xpos1) to iautoRange(xlen) do if (ibytes[p-1]>=97) and (ibytes[p-1]<=122) then
       begin
 
       ibytes[p-1]:=byte(ibytes[p-1]-32);
@@ -24654,7 +24879,7 @@ end;
 
 function tstr8.lowercase1(const xpos1:longint64;xlen:longint64):boolean;
 var
-   p:longint3264;
+   p:iauto;
 begin
 
 //defaults
@@ -24670,7 +24895,7 @@ xlen:=frcmax64(xlen,len);
 if (xpos1>=1) and (xpos1<=xlen) and (xlen>=1) and (ibytes<>nil) then
    begin
 
-   for p:=int64__3264(xpos1) to int64__3264(xlen) do if (ibytes[p-1]>=65) and (ibytes[p-1]<=90) then
+   for p:=iautoRange(xpos1) to iautoRange(xlen) do if (ibytes[p-1]>=65) and (ibytes[p-1]<=90) then
       begin
 
       ibytes[p-1]:=byte(ibytes[p-1]+32);
@@ -24730,7 +24955,7 @@ function tstr8.same2(xfrom:longint64;const x:tstr8):boolean;
 label
    skipend;
 var
-   p:longint3264;
+   p:iauto;
    i:longint64;
 begin
 
@@ -24757,7 +24982,7 @@ if (xfrom<0) then xfrom:=0;
 if (x.count>=1) and (x.pbytes<>nil) then
    begin
 
-   for p:=0 to int64__3264(x.count-1) do
+   for p:=0 to iautoRange(x.count-1) do
    begin
 
    i:=xfrom+p;
@@ -24765,7 +24990,7 @@ if (x.count>=1) and (x.pbytes<>nil) then
    {$ifdef 64bit}
    if (i>=icount) or (ibytes[i]<>x.pbytes[p])                then goto skipend;
    {$else}
-   if (i>=icount) or (ibytes[ int64__3264(i) ]<>x.pbytes[p]) then goto skipend;
+   if (i>=icount) or (ibytes[ iautoRange(i) ]<>x.pbytes[p]) then goto skipend;
    {$endif}
 
    end;//p
@@ -24800,7 +25025,7 @@ function tstr8.asame4(xfrom,xmin,xmax:longint64;const x:array of byte;const xcas
 label
    skipend;
 var
-   i,p:longint3264;
+   i,p:iauto;
    sv,v:byte;
 begin
 
@@ -24819,7 +25044,7 @@ xmax   :=frcrange64(xmax,low(x),high(x));
 if (xmin>xmax) then exit;
 
 //get
-for p:=int64__3264(xmin) to int64__3264(xmax) do
+for p:=iautoRange(xmin) to iautoRange(xmax) do
 begin
 
 {$ifdef 64bit}
@@ -24850,7 +25075,7 @@ skipend:
 
 end;
 
-function tstr8.gelongint3264:hglobal;//19may2025: fixed reference to "nil"
+function tstr8.gethandle:hglobal;//19may2025: fixed reference to "nil"
 begin
 if iglobal and (idata<>nil) then result:=global__handle(idata) else result:=0;
 end;
@@ -24969,7 +25194,7 @@ if (dnew<>xold) then
 
    //get - 26aug2025
    case iglobal of
-   true:if not global__resize2(idata,dnew,idata) then
+   true:if not global__resize2(idata,dnew,idata) then//pointer-aligned memory - 02jul2026
       begin
 
       dnew:=xold;
@@ -24977,7 +25202,7 @@ if (dnew<>xold) then
 
       end;
 
-   else if not mem__resize2(idata,dnew,idata) then
+   else if not mem__resize2(idata,dnew,idata) then//pointer-aligned memory - 02jul2026
       begin
 
       dnew:=xold;//revert back to previous size if allocation fails - 27apr2021
@@ -25076,7 +25301,7 @@ end;
 
 function tstr8.fill(xfrom,xto:longint64;const xval:byte):boolean;
 var
-   p:longint3264;
+   p:iauto;
 begin
 
 //defaults
@@ -25085,7 +25310,7 @@ result:=(ibytes<>nil) and iownmemory;
 if result and (xfrom<=xto) and (icount>=1) and frcrange642(xfrom,0,icount-1) and frcrange642(xto,xfrom,icount-1) then
    begin
 
-   for p:=int64__3264(xfrom) to int64__3264(xto) do ibytes[p]:=xval;
+   for p:=iautoRange(xfrom) to iautoRange(xto) do ibytes[p]:=xval;
 
    end;
 
@@ -25098,7 +25323,7 @@ end;
 
 function tstr8.del(xfrom,xto:longint64):boolean;//27apr2021
 var
-   p:longint3264;
+   p:iauto;
    int1:longint64;
 begin
 
@@ -25131,7 +25356,7 @@ if frcrange642(xfrom,0,icount-1) and frcrange642(xto,xfrom,icount-1) then
       {$ifdef 64bit}
       for p:=int1 to (icount-1) do ibytes[xfrom+p-int1] :=ibytes[p]
       {$else}
-      for p:=int64__3264(int1) to int64__3264(icount-1) do ibytes[ int64__3264(xfrom+p-int1) ] :=ibytes[p]
+      for p:=iautoRange(int1) to iautoRange(icount-1) do ibytes[ iautoRange(xfrom+p-int1) ] :=ibytes[p]
       {$endif}
 
       end;
@@ -25174,17 +25399,21 @@ begin
 result:=_ins2(@x,xpos,xfrom,xto);
 end;
 
-function tstr8._ins2(const x:pobject;xpos,xfrom,xto:longint64):boolean;//08feb2024: tstr9 support, 22apr2022, 27apr2021, 26apr2021
+function tstr8._ins2(const x:pobject;xpos,xfrom,xto:longint64):boolean;//26may2026, 08feb2024: tstr9 support, 22apr2022, 27apr2021, 26apr2021
 label
    skipend;
+
 var
-   p:longint3264;
+   p:iauto;
    smin,smax,dcount,int1:longint64;
    smem:pdlbyte;
+
+   slen32,spos32,xpos32:longint32;
+
 begin
 
 //defaults
-result:=false;
+result      :=false;
 
 //check
 if not iownmemory then exit;
@@ -25193,31 +25422,37 @@ if not iownmemory then exit;
 if (not str__ok(x)) or (x=@self) then
    begin
 
-   result:=true;
+   result   :=true;
+
    exit;
 
    end;
 
 //init
-xpos:=frcrange64(xpos,0,icount);//allow to write past end
+xpos        :=frcrange64( xpos ,0 ,icount );//allow to write past end
 
 //check
-int1:=str__len(x);
+int1        :=str__len(x);
 
 if (int1=0) then//06jul2021
    begin
 
-   result:=true;
+   result   :=true;
    goto skipend;
 
    end;
 
-if (int1<=0) or (xfrom>xto) or (xto<0) or (xfrom>=int1) then goto skipend;
+if (int1<=0) or (xfrom>xto) or (xto<0) or (xfrom>=int1) then
+   begin
+
+   goto skipend;
+
+   end;
 
 //init
-xfrom    :=frcrange64(xfrom,0,int1-1);
-xto      :=frcrange64(xto,xfrom,int1-1);
-dcount   :=icount+(xto-xfrom+1);//always means to increase the size - 26apr2021
+xfrom       :=frcrange64(xfrom    ,0      ,int1-1 );
+xto         :=frcrange64(xto      ,xfrom  ,int1-1 );
+dcount      :=icount + ( xto - xfrom + 1 );//always means to increase the size - 26apr2021
 
 //check
 if not minlen(dcount) then goto skipend;//27apr2021
@@ -25226,14 +25461,31 @@ if not minlen(dcount) then goto skipend;//27apr2021
 if (xpos<icount) and (ibytes<>nil) then//27apr2021
    begin
 
-   int1:=xto-xfrom+1;
+   int1     :=xto-xfrom+1;
    //was: for p:=(dcount-1) downto (xpos+int1) do ibytes[p]:=ibytes[p-int1];
    //assigning value indirectly using "v" SPEEDS things up drastically - 22apr2022
 
    {$ifdef 64bit}
+
    for p:=(dcount-1) downto (xpos+int1) do ibytes[p]:=ibytes[p-int1];
+
    {$else}
-   for p:=int64__3264(dcount-1) downto int64__3264(xpos+int1) do ibytes[p]:=ibytes[ int64__3264(p-int1) ];
+
+   //was: for p:=iautoRange(dcount-1) downto iautoRange(xpos+int1) do ibytes[p]:=ibytes[ iautoRange(p-int1) ];
+
+   spos32   :=iautoRange( iautoRange(dcount-1) - int1 );
+
+   for p:=iautoRange(dcount-1) downto iautoRange(xpos+int1) do
+   begin
+
+   ibytes[p]:=ibytes[ spos32 ];
+
+   if (spos32<=0) then break;
+
+   dec(spos32);
+
+   end;//p
+
    {$endif}
 
    end;
@@ -25248,9 +25500,32 @@ if (ibytes<>nil) then//27apr2021
       begin
 
       {$ifdef 64bit}
+
       for p:=xfrom to xto do ibytes[xpos+p-xfrom]:=(x^ as tstr8).pbytes[p];
+
       {$else}
-      for p:=int64__3264(xfrom) to int64__3264(xto) do ibytes[ int64__3264(xpos+p-xfrom) ]:=(x^ as tstr8).pbytes[p];
+
+      //was: for p:=iautoRange(xfrom) to iautoRange(xto) do ibytes[ iautoRange(xpos+p-xfrom) ]:=(x^ as tstr8).pbytes[p];
+
+      if (xpos<max32) then
+         begin
+
+         slen32       :=iautoRange( frcmax64( xto-xfrom+1, frcmin64(max32-1-xpos,0) ) );
+         spos32       :=iautoRange( xfrom );
+         xpos32       :=iautoRange( xpos );
+
+         for p:=0 to pred(slen32) do
+         begin
+
+         ibytes[ xpos32 ]:=(x^ as tstr8).pbytes[ spos32 ];
+
+         inc(spos32);
+         inc(xpos32);
+
+         end;//p
+
+         end;
+
       {$endif}
 
       end
@@ -25259,26 +25534,31 @@ if (ibytes<>nil) then//27apr2021
 
       smax:=-2;
 
-      for p:=int64__3264(xfrom) to int64__3264(xto) do
+      for p:=iautoRange(xfrom) to iautoRange(xto) do
       begin
 
       if (p>smax) and (not block64__fastinfo64(x,p,smem,smin,smax)) then goto skipend;
 
       {$ifdef 64bit}
+
       ibytes[xpos+p-xfrom]:=smem[p-smin];
+
       {$else}
-      ibytes[ int64__3264(xpos+p-xfrom) ]:=smem[ int64__3264(p-smin) ];
+
+      ibytes[ iautoRange(xpos+p-xfrom) ]:=smem[ iautoRange(p-smin) ];
+
       {$endif}
 
       end;//p
 
       end;
+
    end;
 
-icount:=dcount;
+icount      :=dcount;
 
 //successful
-result:=true;
+result      :=true;
 skipend:
 
 //free
@@ -25295,7 +25575,7 @@ function tstr8.owr2(const x:tstr8;xpos,xfrom,xto:longint64):boolean;//22apr2022
 label
    skipend;
 var
-   p:longint3264;
+   p:iauto;
    dcount,int1:longint64;
 begin
 
@@ -25343,7 +25623,7 @@ if (ibytes<>nil) and (x.pbytes<>nil) then//27apr2021
    {$ifdef 64bit}
    for p:=xfrom to xto do ibytes[xpos+p-xfrom]:=x.pbytes[p];
    {$else}
-   for p:=int64__3264(xfrom) to int64__3264(xto) do ibytes[ int64__3264(xpos+p-xfrom) ]:=x.pbytes[p];
+   for p:=iautoRange(xfrom) to iautoRange(xto) do ibytes[ iautoRange(xpos+p-xfrom) ]:=x.pbytes[p];
    {$endif}
 
    end;
@@ -25383,7 +25663,7 @@ end;
 
 function tstr8.ains2(const x:array of byte;xpos,xfrom,xto:longint64):boolean;//26apr2021
 var
-   p:longint3264;
+   p:iauto;
    dcount,int1:longint64;
 begin
 
@@ -25413,7 +25693,7 @@ if (xpos<icount) and (ibytes<>nil) then//27apr2021
    {$ifdef 64bit}
    for p:=(dcount-1) downto (xpos+int1) do ibytes[p]:=ibytes[p-int1];
    {$else}
-   for p:=int64__3264(dcount-1) downto int64__3264(xpos+int1) do ibytes[p]:=ibytes[ int64__3264(p-int1) ];
+   for p:=iautoRange(dcount-1) downto iautoRange(xpos+int1) do ibytes[p]:=ibytes[ iautoRange(p-int1) ];
    {$endif}
 
    end;
@@ -25425,7 +25705,7 @@ if (ibytes<>nil) then//27apr2021
    {$ifdef 64bit}
    for p:=xfrom to xto do ibytes[xpos+p-xfrom]:=x[p];
    {$else}
-   for p:=int64__3264(xfrom) to int64__3264(xto) do ibytes[ int64__3264(xpos+p-xfrom) ]:=x[p];
+   for p:=iautoRange(xfrom) to iautoRange(xto) do ibytes[ iautoRange(xpos+p-xfrom) ]:=x[p];
    {$endif}
 
    end;
@@ -25444,7 +25724,7 @@ end;
 
 function tstr8.pins2(const x:pdlbyte;xcount,xpos,xfrom,xto:longint64):boolean;//07feb2022
 var
-   p:longint3264;
+   p:iauto;
    dcount,int1:longint64;
 begin
 
@@ -25479,7 +25759,7 @@ if (xpos<icount) and (ibytes<>nil) then//27apr2021
    {$ifdef 64bit}
    for p:=(dcount-1) downto (xpos+int1) do ibytes[p]:=ibytes[p-int1];
    {$else}
-   for p:=int64__3264(dcount-1) downto int64__3264(xpos+int1) do ibytes[p]:=ibytes[ int64__3264(p-int1) ];
+   for p:=iautoRange(dcount-1) downto iautoRange(xpos+int1) do ibytes[p]:=ibytes[ iautoRange(p-int1) ];
    {$endif}
 
    end;
@@ -25491,7 +25771,7 @@ if (ibytes<>nil) then//27apr2021
    {$ifdef 64bit}
    for p:=xfrom to xto do ibytes[xpos+p-xfrom]:=x[p];
    {$else}
-   for p:=int64__3264(xfrom) to int64__3264(xto) do ibytes[ int64__3264(xpos+p-xfrom) ]:=x[p];
+   for p:=iautoRange(xfrom) to iautoRange(xto) do ibytes[ iautoRange(xpos+p-xfrom) ]:=x[p];
    {$endif}
 
    end;
@@ -25545,7 +25825,7 @@ function tstr8.sins2(const x:string;xpos,xfrom,xto:longint64):boolean;
 label
    skipend;
 var//Always zero based for "xfrom" and "xto"
-   p:longint3264;
+   p:iauto;
    xlen,dcount,int1:longint64;
 begin
 
@@ -25585,7 +25865,7 @@ if (xpos<icount) and (ibytes<>nil) then//27apr2021
    {$ifdef 64bit}
    for p:=(dcount-1) downto (xpos+int1) do ibytes[p]:=ibytes[p-int1];
    {$else}
-   for p:=int64__3264(dcount-1) downto int64__3264(xpos+int1) do ibytes[p]:=ibytes[ int64__3264(p-int1) ];
+   for p:=iautoRange(dcount-1) downto iautoRange(xpos+int1) do ibytes[p]:=ibytes[ iautoRange(p-int1) ];
    {$endif}
 
    end;
@@ -25597,7 +25877,7 @@ if (ibytes<>nil) then//27apr2021
    {$ifdef 64bit}
    for p:=xfrom to xto do ibytes[xpos+p-xfrom]:=byte(x[p+stroffset]);
    {$else}
-   for p:=int64__3264(xfrom) to int64__3264(xto) do ibytes[ int64__3264(xpos+p-xfrom) ]:=byte(x[ p+stroffset ]);
+   for p:=iautoRange(xfrom) to iautoRange(xto) do ibytes[ iautoRange(xpos+p-xfrom) ]:=byte(x[ p+stroffset ]);
    {$endif}
 
    end;
@@ -25769,16 +26049,16 @@ end;
 //get support ------------------------------------------------------------------
 function tstr8.getc8(xpos:longint64):tcolor8;
 begin
-if (xpos>=0) and (xpos<icount) and (ibytes<>nil) then result:=ibytes[ int64__3264(xpos) ] else result:=0;
+if (xpos>=0) and (xpos<icount) and (ibytes<>nil) then result:=ibytes[ iautoRange(xpos) ] else result:=0;
 end;
 
 function tstr8.getc24(xpos:longint64):tcolor24;
 begin
 if (xpos>=0) and ((xpos+2)<icount) and (ibytes<>nil) then
    begin
-   result.b:=ibytes[int64__3264(xpos+0)];
-   result.g:=ibytes[int64__3264(xpos+1)];
-   result.r:=ibytes[int64__3264(xpos+2)];
+   result.b:=ibytes[iautoRange(xpos+0)];
+   result.g:=ibytes[iautoRange(xpos+1)];
+   result.r:=ibytes[iautoRange(xpos+2)];
    end
 else
    begin
@@ -25792,10 +26072,10 @@ function tstr8.getc32(xpos:longint64):tcolor32;
 begin
 if (xpos>=0) and ((xpos+3)<icount) and (ibytes<>nil) then
    begin
-   result.b:=ibytes[int64__3264(xpos+0)];
-   result.g:=ibytes[int64__3264(xpos+1)];
-   result.r:=ibytes[int64__3264(xpos+2)];
-   result.a:=ibytes[int64__3264(xpos+3)];
+   result.b:=ibytes[iautoRange(xpos+0)];
+   result.g:=ibytes[iautoRange(xpos+1)];
+   result.r:=ibytes[iautoRange(xpos+2)];
+   result.a:=ibytes[iautoRange(xpos+3)];
    end
 else
    begin
@@ -25810,11 +26090,11 @@ function tstr8.getc40(xpos:longint64):tcolor40;
 begin
 if (xpos>=0) and ((xpos+4)<icount) and (ibytes<>nil) then
    begin
-   result.b:=ibytes[int64__3264(xpos+0)];
-   result.g:=ibytes[int64__3264(xpos+1)];
-   result.r:=ibytes[int64__3264(xpos+2)];
-   result.a:=ibytes[int64__3264(xpos+3)];
-   result.c:=ibytes[int64__3264(xpos+4)];
+   result.b:=ibytes[iautoRange(xpos+0)];
+   result.g:=ibytes[iautoRange(xpos+1)];
+   result.r:=ibytes[iautoRange(xpos+2)];
+   result.a:=ibytes[iautoRange(xpos+3)];
+   result.c:=ibytes[iautoRange(xpos+4)];
    end
 else
    begin
@@ -25832,14 +26112,14 @@ var
 begin
 if (xpos>=0) and ((xpos+7)<icount) and (ibytes<>nil) then
    begin
-   a.bytes[0]:=ibytes[int64__3264(xpos+0)];
-   a.bytes[1]:=ibytes[int64__3264(xpos+1)];
-   a.bytes[2]:=ibytes[int64__3264(xpos+2)];
-   a.bytes[3]:=ibytes[int64__3264(xpos+3)];
-   a.bytes[4]:=ibytes[int64__3264(xpos+4)];
-   a.bytes[5]:=ibytes[int64__3264(xpos+5)];
-   a.bytes[6]:=ibytes[int64__3264(xpos+6)];
-   a.bytes[7]:=ibytes[int64__3264(xpos+7)];
+   a.bytes[0]:=ibytes[iautoRange(xpos+0)];
+   a.bytes[1]:=ibytes[iautoRange(xpos+1)];
+   a.bytes[2]:=ibytes[iautoRange(xpos+2)];
+   a.bytes[3]:=ibytes[iautoRange(xpos+3)];
+   a.bytes[4]:=ibytes[iautoRange(xpos+4)];
+   a.bytes[5]:=ibytes[iautoRange(xpos+5)];
+   a.bytes[6]:=ibytes[iautoRange(xpos+6)];
+   a.bytes[7]:=ibytes[iautoRange(xpos+7)];
    result:=a.val;
    end
 else result:=0;
@@ -25862,14 +26142,14 @@ if (xpos>=0) and ((xpos+7)<icount) and (ibytes<>nil) then
    a.bytes[6]:=ibytes[xpos+6];
    a.bytes[7]:=ibytes[xpos+7];
    {$else}
-   a.bytes[0]:=ibytes[int64__3264(xpos+0)];
-   a.bytes[1]:=ibytes[int64__3264(xpos+1)];
-   a.bytes[2]:=ibytes[int64__3264(xpos+2)];
-   a.bytes[3]:=ibytes[int64__3264(xpos+3)];
-   a.bytes[4]:=ibytes[int64__3264(xpos+4)];
-   a.bytes[5]:=ibytes[int64__3264(xpos+5)];
-   a.bytes[6]:=ibytes[int64__3264(xpos+6)];
-   a.bytes[7]:=ibytes[int64__3264(xpos+7)];
+   a.bytes[0]:=ibytes[iautoRange(xpos+0)];
+   a.bytes[1]:=ibytes[iautoRange(xpos+1)];
+   a.bytes[2]:=ibytes[iautoRange(xpos+2)];
+   a.bytes[3]:=ibytes[iautoRange(xpos+3)];
+   a.bytes[4]:=ibytes[iautoRange(xpos+4)];
+   a.bytes[5]:=ibytes[iautoRange(xpos+5)];
+   a.bytes[6]:=ibytes[iautoRange(xpos+6)];
+   a.bytes[7]:=ibytes[iautoRange(xpos+7)];
    {$endif}
 
    result:=a.val;
@@ -25891,10 +26171,10 @@ if (xpos>=0) and ((xpos+3)<icount) and (ibytes<>nil) then
    a.bytes[2]:=ibytes[xpos+2];
    a.bytes[3]:=ibytes[xpos+3];
    {$else}
-   a.bytes[0]:=ibytes[int64__3264(xpos+0)];
-   a.bytes[1]:=ibytes[int64__3264(xpos+1)];
-   a.bytes[2]:=ibytes[int64__3264(xpos+2)];
-   a.bytes[3]:=ibytes[int64__3264(xpos+3)];
+   a.bytes[0]:=ibytes[iautoRange(xpos+0)];
+   a.bytes[1]:=ibytes[iautoRange(xpos+1)];
+   a.bytes[2]:=ibytes[iautoRange(xpos+2)];
+   a.bytes[3]:=ibytes[iautoRange(xpos+3)];
    {$endif}
 
    result:=a.val;
@@ -25916,10 +26196,10 @@ begin
 if (xpos>=0) and ((xpos+3)<icount) and (ibytes<>nil) then
    begin
 
-   a.bytes[0]:=ibytes[int64__3264(xpos+3)];//swap round
-   a.bytes[1]:=ibytes[int64__3264(xpos+2)];
-   a.bytes[2]:=ibytes[int64__3264(xpos+1)];
-   a.bytes[3]:=ibytes[int64__3264(xpos+0)];
+   a.bytes[0]:=ibytes[iautoRange(xpos+3)];//swap round
+   a.bytes[1]:=ibytes[iautoRange(xpos+2)];
+   a.bytes[2]:=ibytes[iautoRange(xpos+1)];
+   a.bytes[3]:=ibytes[iautoRange(xpos+0)];
 
    result:=a.val;
 
@@ -25932,7 +26212,7 @@ function tstr8.getint3(xpos:longint64):longint;
 begin
 
 case (xpos>=0) and ((xpos+2)<icount) and (ibytes<>nil) of
-true:result:=ibytes[int64__3264(xpos+0)] + (ibytes[int64__3264(xpos+1)]*256) + (ibytes[int64__3264(xpos+2)]*256*256);
+true:result:=ibytes[iautoRange(xpos+0)] + (ibytes[iautoRange(xpos+1)]*256) + (ibytes[iautoRange(xpos+2)]*256*256);
 else result:=0;
 end;//case
 
@@ -25946,8 +26226,8 @@ begin
 if (xpos>=0) and ((xpos+1)<icount) and (ibytes<>nil) then
    begin
 
-   a.bytes[0]:=ibytes[int64__3264(xpos+0)];
-   a.bytes[1]:=ibytes[int64__3264(xpos+1)];
+   a.bytes[0]:=ibytes[iautoRange(xpos+0)];
+   a.bytes[1]:=ibytes[iautoRange(xpos+1)];
 
    result:=a.si;
 
@@ -25968,8 +26248,8 @@ if (xpos>=0) and ((xpos+1)<icount) and (ibytes<>nil) then
    a.bytes[0]:=ibytes[xpos+0];
    a.bytes[1]:=ibytes[xpos+1];
    {$else}
-   a.bytes[0]:=ibytes[int64__3264(xpos+0)];
-   a.bytes[1]:=ibytes[int64__3264(xpos+1)];
+   a.bytes[0]:=ibytes[iautoRange(xpos+0)];
+   a.bytes[1]:=ibytes[iautoRange(xpos+1)];
    {$endif}
 
    result:=a.val;
@@ -25987,8 +26267,8 @@ begin
 if (xpos>=0) and ((xpos+1)<icount) and (ibytes<>nil) then
    begin
 
-   a.bytes[0]:=ibytes[int64__3264(xpos+1)];//swap round
-   a.bytes[1]:=ibytes[int64__3264(xpos+0)];
+   a.bytes[0]:=ibytes[iautoRange(xpos+1)];//swap round
+   a.bytes[1]:=ibytes[iautoRange(xpos+0)];
 
    result:=a.val;
 
@@ -26006,7 +26286,7 @@ if (xpos>=0) and (xpos<icount) and (ibytes<>nil) then
    {$ifdef 64bit}
    result:=ibytes[xpos];
    {$else}
-   result:=ibytes[ int64__3264(xpos) ];
+   result:=ibytes[ iautoRange(xpos) ];
    {$endif}
 
    end
@@ -26016,7 +26296,7 @@ end;
 
 function tstr8.getbol1(xpos:longint64):boolean;
 begin
-if (xpos>=0) and (xpos<icount) and (ibytes<>nil) then result:=(ibytes[int64__3264(xpos)]<>0) else result:=false;
+if (xpos>=0) and (xpos<icount) and (ibytes<>nil) then result:=(ibytes[iautoRange(xpos)]<>0) else result:=false;
 end;
 
 function tstr8.getchr1(xpos:longint64):char;
@@ -26028,7 +26308,7 @@ if (xpos>=0) and (xpos<icount) and (ibytes<>nil) then
    {$ifdef 64bit}
    result:=char(ibytes[xpos]);
    {$else}
-   result:=char(ibytes[int64__3264(xpos)]);
+   result:=char(ibytes[iautoRange(xpos)]);
    {$endif}
 
    end
@@ -26038,7 +26318,7 @@ end;
 
 function tstr8.getstr(xpos,xlen:longint64):string;//fixed - 16aug2020
 var
-   p:longint3264;
+   p:iauto;
    dlen:longint64;
 begin
 
@@ -26061,7 +26341,7 @@ if (xlen>=1) and (xpos>=0) and (xpos<icount) and (ibytes<>nil) then
       {$ifdef 64bit}
       for p:=xpos to (xpos+dlen-1) do result[p-xpos+stroffset]:=char(ibytes[p]);
       {$else}
-      for p:=int64__3264(xpos) to int64__3264(xpos+dlen-1) do result[ int64__3264(p-xpos+stroffset) ]:=char(ibytes[p]);
+      for p:=iautoRange(xpos) to iautoRange(xpos+dlen-1) do result[ iautoRange(p-xpos+stroffset) ]:=char(ibytes[p]);
       {$endif}
 
       end;
@@ -26078,7 +26358,7 @@ end;
 
 function tstr8.getnullstr(xpos,xlen:longint64):string;//20mar2022
 var
-   p:longint3264;
+   p:iauto;
    dcount,dlen:longint64;
 begin
 
@@ -26099,7 +26379,7 @@ if (xlen>=1) and (xpos>=0) and (xpos<icount) and (ibytes<>nil) then
       low__setlen(result,dlen);
       dcount:=0;
 
-      for p:=int64__3264(xpos) to int64__3264(xpos+dlen-1) do
+      for p:=iautoRange(xpos) to iautoRange(xpos+dlen-1) do
       begin
 
       if (ibytes[p]=0) then
@@ -26113,7 +26393,7 @@ if (xlen>=1) and (xpos>=0) and (xpos<icount) and (ibytes<>nil) then
       {$ifdef 64bit}
       result[p-xpos+stroffset]:=char(ibytes[p]);
       {$else}
-      result[ int64__3264(p-xpos+stroffset) ]:=char(ibytes[p]);
+      result[ iautoRange(p-xpos+stroffset) ]:=char(ibytes[p]);
       {$endif}
 
       inc64(dcount,1);
@@ -26134,7 +26414,7 @@ end;
 
 function tstr8.gettext:string;
 var
-   p:longint3264;
+   p:iauto;
 begin
 
 //defaults
@@ -26150,7 +26430,7 @@ if (icount>=1) and (ibytes<>nil) then//27apr2021
    {$ifdef 64bit}
    for p:=0 to (icount-1) do result[p+stroffset]:=char(ibytes[p]);
    {$else}
-   for p:=0 to int64__3264(icount-1) do result[ int64__3264(p+stroffset) ]:=char(ibytes[p]);
+   for p:=0 to iautoRange(icount-1) do result[ iautoRange(p+stroffset) ]:=char(ibytes[p]);
    {$endif}
 
    end;
@@ -26189,7 +26469,7 @@ label
    skipend;
 var
    a,aline:tstr8;
-   p:longint3264;
+   p:iauto;
    xmax:longint64;
 begin
 
@@ -26208,7 +26488,7 @@ aline  :=str__new8;
 xmax   :=icount-1;
 
 //get
-for p:=0 to int64__3264(xmax) do
+for p:=0 to iautoRange(xmax) do
 begin
 
 aline.sadd(intstr32(ibytes[p])+insstr(',',p<xmax));
@@ -26265,7 +26545,7 @@ ibytes[xpos+7]:=a.bytes[7];
 
 {$else}
 
-v:=int64__3264(xpos);
+v:=iautoRange(xpos);
 
 ibytes[v+0]:=a.bytes[0];
 ibytes[v+1]:=a.bytes[1];
@@ -26282,55 +26562,53 @@ icount:=frcmin64(icount,xpos+8);//10may2020
 
 end;
 
-procedure tstr8.setcur8(xpos:longint64;xval:currency);
-var
-   a:tcur8;
+procedure tstr8.setcur8(xpos:longint64;xval:currency);//10nov2026
 begin
 
-if (xpos<0) then xpos:=0;
+if (xpos<0)                             then xpos:=0;
 if (not minlen(xpos+8)) or (ibytes=nil) then exit;
-a.val:=xval;
-ibytes[int64__3264(xpos+0)]:=a.bytes[0];
-ibytes[int64__3264(xpos+1)]:=a.bytes[1];
-ibytes[int64__3264(xpos+2)]:=a.bytes[2];
-ibytes[int64__3264(xpos+3)]:=a.bytes[3];
-ibytes[int64__3264(xpos+4)]:=a.bytes[4];
-ibytes[int64__3264(xpos+5)]:=a.bytes[5];
-ibytes[int64__3264(xpos+6)]:=a.bytes[6];
-ibytes[int64__3264(xpos+7)]:=a.bytes[7];
-icount:=frcmin64(icount,xpos+8);//10may2020
+
+ibytes[iautoRange(xpos+0)]      :=tcur8(xval).bytes[0];
+ibytes[iautoRange(xpos+1)]      :=tcur8(xval).bytes[1];
+ibytes[iautoRange(xpos+2)]      :=tcur8(xval).bytes[2];
+ibytes[iautoRange(xpos+3)]      :=tcur8(xval).bytes[3];
+ibytes[iautoRange(xpos+4)]      :=tcur8(xval).bytes[4];
+ibytes[iautoRange(xpos+5)]      :=tcur8(xval).bytes[5];
+ibytes[iautoRange(xpos+6)]      :=tcur8(xval).bytes[6];
+ibytes[iautoRange(xpos+7)]      :=tcur8(xval).bytes[7];
+
+icount                          :=frcmin64(icount,xpos+8);//10may2020
 
 end;
 
-procedure tstr8.setint4(xpos:longint64;xval:longint);
+procedure tstr8.setint4(xpos:longint64;xval:longint32);//10nov2026
 var
-   a:tint4;
-   v:longint32;
+   v                  :longint32;
+
 begin
 
-if (xpos<0) then xpos:=0;
+if (xpos<0)                             then xpos:=0;
 if (not minlen(xpos+4)) or (ibytes=nil) then exit;
-a.val:=xval;
 
 {$ifdef 64bit}
 
-ibytes[xpos+0]:=a.bytes[0];
-ibytes[xpos+1]:=a.bytes[1];
-ibytes[xpos+2]:=a.bytes[2];
-ibytes[xpos+3]:=a.bytes[3];
+ibytes[xpos+0]        :=tint4(xval).bytes[0];
+ibytes[xpos+1]        :=tint4(xval).bytes[1];
+ibytes[xpos+2]        :=tint4(xval).bytes[2];
+ibytes[xpos+3]        :=tint4(xval).bytes[3];
 
 {$else}
 
-v:=int64__3264(xpos);
+v                     :=iautoRange(xpos);
 
-ibytes[v+0]:=a.bytes[0];
-ibytes[v+1]:=a.bytes[1];
-ibytes[v+2]:=a.bytes[2];
-ibytes[v+3]:=a.bytes[3];
+ibytes[v+0]           :=tint4(xval).bytes[0];
+ibytes[v+1]           :=tint4(xval).bytes[1];
+ibytes[v+2]           :=tint4(xval).bytes[2];
+ibytes[v+3]           :=tint4(xval).bytes[3];
 
 {$endif}
 
-icount:=frcmin64(icount,xpos+4);//10may2020
+icount                :=frcmin64(icount,xpos+4);//10may2020
 
 end;
 
@@ -26339,7 +26617,7 @@ begin
 
 if (xpos<0) then xpos:=0;
 if (not minlen(xpos+1)) or (ibytes=nil) then exit;
-ibytes[int64__3264(xpos+0)]:=xval;
+ibytes[iautoRange(xpos+0)]:=xval;
 icount:=frcmin64(icount,xpos+1);
 
 end;
@@ -26349,9 +26627,9 @@ begin
 
 if (xpos<0) then xpos:=0;
 if (not minlen(xpos+3)) or (ibytes=nil) then exit;
-ibytes[int64__3264(xpos+0)]:=xval.b;
-ibytes[int64__3264(xpos+1)]:=xval.g;
-ibytes[int64__3264(xpos+2)]:=xval.r;
+ibytes[iautoRange(xpos+0)]:=xval.b;
+ibytes[iautoRange(xpos+1)]:=xval.g;
+ibytes[iautoRange(xpos+2)]:=xval.r;
 icount:=frcmin64(icount,xpos+3);
 
 end;
@@ -26368,10 +26646,10 @@ ibytes[xpos+1]:=xval.g;
 ibytes[xpos+2]:=xval.r;
 ibytes[xpos+3]:=xval.a;
 {$else}
-ibytes[int64__3264(xpos+0)]:=xval.b;
-ibytes[int64__3264(xpos+1)]:=xval.g;
-ibytes[int64__3264(xpos+2)]:=xval.r;
-ibytes[int64__3264(xpos+3)]:=xval.a;
+ibytes[iautoRange(xpos+0)]:=xval.b;
+ibytes[iautoRange(xpos+1)]:=xval.g;
+ibytes[iautoRange(xpos+2)]:=xval.r;
+ibytes[iautoRange(xpos+3)]:=xval.a;
 {$endif}
 
 icount:=frcmin64(icount,xpos+4);
@@ -26383,11 +26661,11 @@ begin
 
 if (xpos<0) then xpos:=0;
 if (not minlen(xpos+5)) or (ibytes=nil) then exit;
-ibytes[int64__3264(xpos+0)]:=xval.b;
-ibytes[int64__3264(xpos+1)]:=xval.g;
-ibytes[int64__3264(xpos+2)]:=xval.r;
-ibytes[int64__3264(xpos+3)]:=xval.a;
-ibytes[int64__3264(xpos+4)]:=xval.c;
+ibytes[iautoRange(xpos+0)]:=xval.b;
+ibytes[iautoRange(xpos+1)]:=xval.g;
+ibytes[iautoRange(xpos+2)]:=xval.r;
+ibytes[iautoRange(xpos+3)]:=xval.a;
+ibytes[iautoRange(xpos+4)]:=xval.c;
 icount:=frcmin64(icount,xpos+5);
 
 end;
@@ -26407,10 +26685,10 @@ begin
 if (xpos<0) then xpos:=0;
 if (not minlen(xpos+4)) or (ibytes=nil) then exit;
 a.val:=xval;
-ibytes[int64__3264(xpos+0)]:=a.bytes[3];//swap round
-ibytes[int64__3264(xpos+1)]:=a.bytes[2];
-ibytes[int64__3264(xpos+2)]:=a.bytes[1];
-ibytes[int64__3264(xpos+3)]:=a.bytes[0];
+ibytes[iautoRange(xpos+0)]:=a.bytes[3];//swap round
+ibytes[iautoRange(xpos+1)]:=a.bytes[2];
+ibytes[iautoRange(xpos+2)]:=a.bytes[1];
+ibytes[iautoRange(xpos+3)]:=a.bytes[0];
 icount:=frcmin64(icount,xpos+4);//10may2020
 
 end;
@@ -26423,9 +26701,9 @@ begin
 if (xpos<0) then xpos:=0;
 if (not minlen(xpos+3)) or (ibytes=nil) then exit;
 low__int3toRGB(xval,r,g,b);
-ibytes[int64__3264(xpos+0)]:=r;
-ibytes[int64__3264(xpos+1)]:=g;
-ibytes[int64__3264(xpos+2)]:=b;
+ibytes[iautoRange(xpos+0)]:=r;
+ibytes[iautoRange(xpos+1)]:=g;
+ibytes[iautoRange(xpos+2)]:=b;
 icount:=frcmin64(icount,xpos+3);//10may2020
 
 end;
@@ -26438,8 +26716,8 @@ begin
 if (xpos<0) then xpos:=0;
 if (not minlen(xpos+2)) or (ibytes=nil) then exit;
 a.si:=xval;
-ibytes[int64__3264(xpos+0)]:=a.bytes[0];
-ibytes[int64__3264(xpos+1)]:=a.bytes[1];
+ibytes[iautoRange(xpos+0)]:=a.bytes[0];
+ibytes[iautoRange(xpos+1)]:=a.bytes[1];
 icount:=frcmin64(icount,xpos+2);//10may2020
 
 end;
@@ -26457,8 +26735,8 @@ a.val:=xval;
 ibytes[xpos+0]:=a.bytes[0];
 ibytes[xpos+1]:=a.bytes[1];
 {$else}
-ibytes[int64__3264(xpos+0)]:=a.bytes[0];
-ibytes[int64__3264(xpos+1)]:=a.bytes[1];
+ibytes[iautoRange(xpos+0)]:=a.bytes[0];
+ibytes[iautoRange(xpos+1)]:=a.bytes[1];
 {$endif}
 
 icount:=frcmin64(icount,xpos+2);//10may2020
@@ -26473,8 +26751,8 @@ begin
 if (xpos<0) then xpos:=0;
 if (not minlen(xpos+2)) or (ibytes=nil) then exit;
 a.val:=xval;
-ibytes[int64__3264(xpos+0)]:=a.bytes[1];//swap round
-ibytes[int64__3264(xpos+1)]:=a.bytes[0];
+ibytes[iautoRange(xpos+0)]:=a.bytes[1];//swap round
+ibytes[iautoRange(xpos+1)]:=a.bytes[0];
 icount:=frcmin64(icount,xpos+2);//10may2020
 
 end;
@@ -26488,7 +26766,7 @@ if (not minlen(xpos+1)) or (ibytes=nil) then exit;
 {$ifdef 64bit}
 ibytes[xpos]:=xval;
 {$else}
-ibytes[int64__3264(xpos)]:=xval;
+ibytes[iautoRange(xpos)]:=xval;
 {$endif}
 
 icount:=frcmin64(icount,xpos+1);//10may2020
@@ -26502,8 +26780,8 @@ if (xpos<0) then xpos:=0;
 if (not minlen(xpos+1)) or (ibytes=nil) then exit;
 
 case xval of
-true:ibytes[int64__3264(xpos)]:=1;
-else ibytes[int64__3264(xpos)]:=0;
+true:ibytes[iautoRange(xpos)]:=1;
+else ibytes[iautoRange(xpos)]:=0;
 end;//case
 
 icount:=frcmin64(icount,xpos+1);//10may2020
@@ -26519,7 +26797,7 @@ if (not minlen(xpos+1)) or (ibytes=nil) then exit;
 {$ifdef 64bit}
 ibytes[xpos]:=byte(xval);
 {$else}
-ibytes[int64__3264(xpos)]:=byte(xval);
+ibytes[iautoRange(xpos)]:=byte(xval);
 {$endif}
 
 icount:=frcmin64(icount,xpos+1);//10may2020
@@ -26528,7 +26806,7 @@ end;
 
 procedure tstr8.setstr(xpos:longint64;xlen:longint64;xval:string);
 var
-   p:longint3264;
+   p:iauto;
    xminlen:longint64;
 begin
 try
@@ -26546,7 +26824,7 @@ if (not minlen(xminlen)) or (ibytes=nil) then exit;
 {$ifdef 64bit}
 for p:=0 to (xlen-1) do ibytes[xpos+p]:=ord(xval[p+stroffset]);
 {$else}
-for p:=0 to int64__3264(xlen-1) do ibytes[int64__3264(xpos+p)]:=ord(xval[p+stroffset]);
+for p:=0 to iautoRange(xlen-1) do ibytes[iautoRange(xpos+p)]:=ord(xval[p+stroffset]);
 {$endif}
 
 icount:=frcmin64(icount,xminlen);//10may2020
@@ -26561,7 +26839,7 @@ end;
 
 function tstr8.setarray(xpos:longint64;const xval:array of byte):boolean;
 var
-   p:longint3264;
+   p:iauto;
    xminlen,xmin,xmax:longint64;
 begin
 
@@ -26579,7 +26857,7 @@ if (not minlen(xminlen)) or (ibytes=nil) then exit;
 {$ifdef 64bit}
 for p:=xmin to xmax do ibytes[xpos+(p-xmin)]:=xval[p];
 {$else}
-for p:=int64__3264(xmin) to int64__3264(xmax) do ibytes[ int64__3264( xpos+(p-xmin) ) ]:=xval[p];
+for p:=iautoRange(xmin) to iautoRange(xmax) do ibytes[ iautoRange( xpos+(p-xmin) ) ]:=xval[p];
 {$endif}
 
 icount:=frcmin64(icount,xminlen);//10may2020
@@ -26589,7 +26867,7 @@ result:=true;
 except;end;
 end;
 
-function tstr8.scanline(xfrom:longint64):pointer3264;
+function tstr8.scanline(xfrom:longint64):pauto;
 begin
 
 //defaults
@@ -26600,7 +26878,7 @@ if (icount<=0) then exit;
 
 //get
 if (xfrom<0) then xfrom:=0 else if (xfrom>=icount) then xfrom:=icount-1;
-if (ibytes<>nil) then result:=tpointer3264(@ibytes[ int64__3264(xfrom) ]);
+if (ibytes<>nil) then result:=tpointer(@ibytes[ iautoRange(xfrom) ]);
 
 end;
 
@@ -26613,7 +26891,7 @@ if (x>=0) and (x<icount) and (ibytes<>nil) then
    {$ifdef 64bit}
    result:=ibytes[x];
    {$else}
-   result:=ibytes[ int64__3264(x) ];
+   result:=ibytes[ iautoRange(x) ];
    {$endif}
 
    end
@@ -26630,7 +26908,7 @@ if (x>=0) and (x<icount) and (ibytes<>nil) then
    {$ifdef 64bit}
    ibytes[x]:=xval;
    {$else}
-   ibytes[ int64__3264(x) ]:=xval;
+   ibytes[ iautoRange(x) ]:=xval;
    {$endif}
 
    end;
@@ -26646,7 +26924,7 @@ if (x>=1) and (x<=icount) and (ibytes<>nil) then
    {$ifdef 64bit}
    result:=ibytes[x-1];
    {$else}
-   result:=ibytes[ int64__3264(x-1) ];
+   result:=ibytes[ iautoRange(x-1) ];
    {$endif}
 
    end
@@ -26663,7 +26941,7 @@ if (x>=1) and (x<=icount) and (ibytes<>nil) then
    {$ifdef 64bit}
    ibytes[x-1]:=xval;
    {$else}
-   ibytes[ int64__3264(x-1) ]:=xval;
+   ibytes[ iautoRange(x-1) ]:=xval;
    {$endif}
 
    end;
@@ -26679,7 +26957,7 @@ if (x>=0) and (x<icount) and (ibytes<>nil) then
    {$ifdef 64bit}
    result:=char(ibytes[x]);
    {$else}
-   result:=char(ibytes[ int64__3264(x) ]);
+   result:=char(ibytes[ iautoRange(x) ]);
    {$endif}
 
    end
@@ -26696,7 +26974,7 @@ if (x>=0) and (x<icount) and (ibytes<>nil) then
    {$ifdef 64bit}
    ibytes[x]:=byte(xval);
    {$else}
-   ibytes[ int64__3264(x) ]:=byte(xval);
+   ibytes[ iautoRange(x) ]:=byte(xval);
    {$endif}
 
    end;
@@ -26837,12 +27115,12 @@ begin
 ilockcount:=frcmin32(ilockcount-1,0);
 end;
 
-function tstr9.writeto1(const a:pointer3264;const asize,xfrom1,xlen:longint64):boolean;
+function tstr9.writeto1(const a:pauto;const asize,xfrom1,xlen:longint64):boolean;
 begin
 result:=writeto(a,asize,xfrom1-1,xlen);
 end;
 
-function tstr9.writeto1b(const a:pointer3264;const asize:longint64;var xfrom1:longint64;xlen:longint64):boolean;
+function tstr9.writeto1b(const a:pauto;const asize:longint64;var xfrom1:longint64;xlen:longint64):boolean;
 begin
 
 xlen     :=frcrange64(xlen,0, frcmin64(asize,0) );
@@ -26851,9 +27129,9 @@ if result then inc64(xfrom1,xlen)
 
 end;
 
-function tstr9.writeto(const a:pointer3264;const asize,xfrom0:longint64;xlen:longint64):boolean;//14dec2025, 26jul2024
+function tstr9.writeto(const a:pauto;const asize,xfrom0:longint64;xlen:longint64):boolean;//14dec2025, 26jul2024
 var
-   slen,sp,p:longint3264;
+   slen,sp,p:iauto;
 begin
 
 //defaults
@@ -26863,7 +27141,7 @@ result   :=false;
 if (a=nil) then exit;
 
 //init
-slen     :=int64__3264(len);//our length
+slen     :=iautoRange(len);//our length
 xlen     :=frcmax64(xlen,asize);
 low__cls(a,asize);
 
@@ -26876,9 +27154,9 @@ if (xlen<=0) then
    end;
 
 //get
-sp       :=int64__3264(xfrom0);
+sp       :=iautoRange(xfrom0);
 
-for p:=0 to int64__3264(xlen-1) do
+for p:=0 to iautoRange(xlen-1) do
 begin
 
 if (sp>=0) then
@@ -26981,7 +27259,7 @@ if (xpos>=0) and (xpos<ilen) then
    {$else}
 
    i     :=div64(xpos,iblocksize);
-   xmem  :=ilist.ptr[ int64__3264(i) ];
+   xmem  :=ilist.ptr[ iautoRange(i) ];
 
    {$endif}
 
@@ -27038,7 +27316,7 @@ if (xpos>vmax) and (not fastinfo64(xpos,vmem,vmin,vmax)) then goto skipend;
 {$ifdef 64bit}
 vmem[xpos-vmin]:=x[i];
 {$else}
-vmem[ int64__3264(xpos-vmin) ]:=x[i];
+vmem[ iautoRange(xpos-vmin) ]:=x[i];
 {$endif}
 
 //.inc
@@ -27083,7 +27361,7 @@ if (xpos<ilen) then
    {$ifdef 64bit}
    x[i]:=vmem[xpos-vmin];
    {$else}
-   x[i]:=vmem[ int64__3264(xpos-vmin) ];
+   x[i]:=vmem[ iautoRange(xpos-vmin) ];
    {$endif}
 
    inc(result);
@@ -27109,7 +27387,7 @@ if (xpos<=igetmax) and (xpos>=igetmin) then
    {$ifdef 64bit}
    result:=igetmem[xpos-igetmin];
    {$else}
-   result:=igetmem[ int64__3264(xpos-igetmin) ];
+   result:=igetmem[ iautoRange(xpos-igetmin) ];
    {$endif}
 
    end
@@ -27119,7 +27397,7 @@ else if fastinfo64(xpos,igetmem,igetmin,igetmax) then
    {$ifdef 64bit}
    result:=igetmem[xpos-igetmin];
    {$else}
-   result:=igetmem[ int64__3264(xpos-igetmin) ];
+   result:=igetmem[ iautoRange(xpos-igetmin) ];
    {$endif}
 
    end
@@ -27140,7 +27418,7 @@ if (xpos<=isetmax) and (xpos>=isetmin) then
    {$ifdef 64bit}
    isetmem[xpos-isetmin]:=v;
    {$else}
-   isetmem[ int64__3264(xpos-isetmin) ]:=v;
+   isetmem[ iautoRange(xpos-isetmin) ]:=v;
    {$endif}
 
    end
@@ -27150,7 +27428,7 @@ else if fastinfo64(xpos,isetmem,isetmin,isetmax) then
    {$ifdef 64bit}
    isetmem[xpos-isetmin]:=v;
    {$else}
-   isetmem[ int64__3264(xpos-isetmin) ]:=v;
+   isetmem[ iautoRange(xpos-isetmin) ]:=v;
    {$endif}
 
    end
@@ -27202,8 +27480,8 @@ end;
 
 function tstr9.setlen(x:longint64):boolean;
 var//Note: x is new length
-   a:pointer3264;
-   p:longint3264;
+   a:pauto;
+   p:iauto;
    xnewlen:longint64;
 begin
 
@@ -27235,7 +27513,7 @@ try
 if (xnewlen<=0) and ((ilen2>=1) or (ilist.count>=1)) then
    begin
 
-   for p:=int64__3264(ilist.count-1) downto 0 do if (ilist.ptr[p]<>nil) then
+   for p:=iautoRange(ilist.count-1) downto 0 do if (ilist.ptr[p]<>nil) then
       begin
 
       a             :=ilist.ptr[p];
@@ -27254,14 +27532,14 @@ else if (xnewlen>=1) and (xnewlen>ilen2) then
 
    ilist.minSlotcount(  restrict32( div64(xnewlen,iblocksize) + 1 ) );
 
-   for p:=int64__3264( div64(ilen2,iblocksize) ) to int64__3264( div64(xnewlen,iblocksize) ) do if (ilist.ptr[p]=nil) then ilist.ptr[p]:=block64__new;//keep going even if out-of-memory
+   for p:=iautoRange( div64(ilen2,iblocksize) ) to iautoRange( div64(xnewlen,iblocksize) ) do if (ilist.ptr[p]=nil) then ilist.ptr[p]:=block64__new;//keep going even if out-of-memory
 
    end
 //less
 else if (ilen2>=1) and (xnewlen<ilen2) then
    begin
 
-   for p:=int64__3264( div64(ilen2,iblocksize) ) downto int64__3264( div64(xnewlen,iblocksize) + 1 ) do if (ilist.ptr[p]<>nil) then
+   for p:=iautoRange( div64(ilen2,iblocksize) ) downto iautoRange( div64(xnewlen,iblocksize) + 1 ) do if (ilist.ptr[p]<>nil) then
       begin
 
       a             :=ilist.ptr[p];
@@ -27324,7 +27602,7 @@ function tstr9.xshiftup(spos,slen:longint64):boolean;//29feb2024: fixed min rang
 label
    skipend;
 var
-   p:longint3264;
+   p:iauto;
    smin,dmin,smax,dmax,xlen:longint64;
    smem,dmem:pdlbyte;
 begin
@@ -27354,7 +27632,7 @@ dmax:=-2;
 dmin:=-1;
 
 //get
-for p:=int64__3264(xlen-1) downto int64__3264(spos+slen) do
+for p:=iautoRange(xlen-1) downto iautoRange(spos+slen) do
 begin
 
 if (((p-slen)<smin) or ((p-slen)>smax)) and (not block64__fastinfo64(@self,p-slen,smem,smin,smax)) then goto skipend;
@@ -27363,7 +27641,7 @@ if ((p<dmin) or (p>dmax))               and (not block64__fastinfo64(@self,p,   
 {$ifdef 64bit}
 dmem[p-dmin]:=smem[p-slen-smin];
 {$else}
-dmem[ int64__3264(p-dmin) ]:=smem[ int64__3264(p-slen-smin) ];
+dmem[ iautoRange(p-dmin) ]:=smem[ iautoRange(p-slen-smin) ];
 {$endif}
 
 end;//p
@@ -27409,7 +27687,7 @@ function tstr9.ins2(const x:pobject;xpos,xfrom,xto:longint64):boolean;//79% nati
 label
    skipend;
 var
-   p:longint3264;
+   p:iauto;
    smin,dmin,smax,dmax,slen,dlen,int1:longint64;
    smem,dmem:pdlbyte;
    v:byte;
@@ -27462,7 +27740,7 @@ if (x^ is tstr8) then
    //get
    smem:=(x^ as tstr8).core;
 
-   for p:=int64__3264(xfrom) to int64__3264(xto) do
+   for p:=iautoRange(xfrom) to iautoRange(xto) do
    begin
 
    v:=smem[p];
@@ -27472,7 +27750,7 @@ if (x^ is tstr8) then
    {$ifdef 64bit}
    dmem[xpos+p-xfrom-dmin]:=v;
    {$else}
-   dmem[ int64__3264(xpos+p-xfrom-dmin) ]:=v;
+   dmem[ iautoRange(xpos+p-xfrom-dmin) ]:=v;
    {$endif}
 
    end;//p
@@ -27488,7 +27766,7 @@ else if (x^ is tstr9) then
    dmin:=-1;
 
    //get
-   for p:=int64__3264(xfrom) to int64__3264(xto) do
+   for p:=iautoRange(xfrom) to iautoRange(xto) do
    begin
 
    if (p>smax)              and (not block64__fastinfo64(x,p,smem,smin,smax))                then goto skipend;
@@ -27497,7 +27775,7 @@ else if (x^ is tstr9) then
    {$ifdef 64bit}
    dmem[xpos+p-xfrom-dmin]:=smem[p-smin];
    {$else}
-   dmem[ int64__3264(xpos+p-xfrom-dmin) ]:=smem[ int64__3264(p-smin) ];
+   dmem[ iautoRange(xpos+p-xfrom-dmin) ]:=smem[ iautoRange(p-smin) ];
    {$endif}
 
    end;//p
@@ -27523,7 +27801,7 @@ function tstr9.owr2(const x:pobject;xpos,xfrom,xto:longint64):boolean;//22apr202
 label
    skipend;
 var
-   p:longint3264;
+   p:iauto;
    smin,dmin,smax,dmax,dlen,int1:longint64;
    smem,dmem:pdlbyte;
    v:byte;
@@ -27573,7 +27851,7 @@ if (x^ is tstr8) then
       //get
       smem:=(x^ as tstr8).core;
 
-      for p:=int64__3264(xfrom) to int64__3264(xto) do
+      for p:=iautoRange(xfrom) to iautoRange(xto) do
       begin
 
       v:=smem[p];
@@ -27582,7 +27860,7 @@ if (x^ is tstr8) then
       {$ifdef 64bit}
       dmem[xpos+p-xfrom-dmin]:=v;
       {$else}
-      dmem[ int64__3264(xpos+p-xfrom-dmin) ]:=v;
+      dmem[ iautoRange(xpos+p-xfrom-dmin) ]:=v;
       {$endif}
 
       end;//p
@@ -27598,7 +27876,7 @@ else if (x^ is tstr9) then
    dmax:=-2;
 
    //get
-   for p:=int64__3264(xfrom) to int64__3264(xto) do
+   for p:=iautoRange(xfrom) to iautoRange(xto) do
    begin
 
    if (p>smax)              and (not block64__fastinfo64(x,p,smem,smin,smax))              then goto skipend;
@@ -27607,7 +27885,7 @@ else if (x^ is tstr9) then
    {$ifdef 64bit}
    dmem[xpos+p-xfrom-dmin]:=smem[p-smin];
    {$else}
-   dmem[ int64__3264(xpos+p-xfrom-dmin) ]:=smem[ int64__3264(p-smin) ];
+   dmem[ iautoRange(xpos+p-xfrom-dmin) ]:=smem[ iautoRange(p-smin) ];
    {$endif}
 
    end;//p
@@ -27649,7 +27927,7 @@ function tstr9.ains2(const x:array of byte;xpos,xfrom,xto:longint64):boolean;
 label
    skipend;
 var
-   p:longint3264;
+   p:iauto;
    dmin,dmax,slen,dlen:longint64;
    dmem:pdlbyte;
    v:byte;
@@ -27681,7 +27959,7 @@ if (xpos<slen) and (not xshiftup(xpos,xto-xfrom+1)) then goto skipend;
 //copy + size
 dmax:=-2;
 
-for p:=int64__3264(xfrom) to int64__3264(xto) do
+for p:=iautoRange(xfrom) to iautoRange(xto) do
 begin
 
 v:=x[p];
@@ -27690,7 +27968,7 @@ if ((xpos+p-xfrom)>dmax) and (not block64__fastinfo64(@self,xpos+p-xfrom,dmem,dm
 {$ifdef 64bit}
 dmem[xpos+p-xfrom-dmin]:=v;
 {$else}
-dmem[ int64__3264(xpos+p-xfrom-dmin) ]:=v;
+dmem[ iautoRange(xpos+p-xfrom-dmin) ]:=v;
 {$endif}
 
 end;//p
@@ -27710,7 +27988,7 @@ function tstr9.pins2(const x:pdlbyte;xcount,xpos,xfrom,xto:longint64):boolean;
 label
    skipend;
 var
-   p:longint3264;
+   p:iauto;
    dmin,dmax,slen,dlen:longint64;
    dmem:pdlbyte;
    v:byte;
@@ -27746,7 +28024,7 @@ if (xpos<slen) and (not xshiftup(xpos,xto-xfrom+1)) then goto skipend;
 //copy + size
 dmax:=-2;
 
-for p:=int64__3264(xfrom) to int64__3264(xto) do
+for p:=iautoRange(xfrom) to iautoRange(xto) do
 begin
 
 v:=x[p];
@@ -27755,7 +28033,7 @@ if ((xpos+p-xfrom)>dmax) and (not block64__fastinfo64(@self,xpos+p-xfrom,dmem,dm
 {$ifdef 64bit}
 dmem[xpos+p-xfrom-dmin]:=v;
 {$else}
-dmem[ int64__3264(xpos+p-xfrom-dmin) ]:=v;
+dmem[ iautoRange(xpos+p-xfrom-dmin) ]:=v;
 {$endif}
 
 end;//p
@@ -27791,7 +28069,7 @@ function tstr9.sins2(const x:string;xpos,xfrom,xto:longint64):boolean;
 label
    skipend;
 var//Always zero based for "xfrom" and "xto"
-   p:longint3264;
+   p:iauto;
    dmin,dmax,xlen,slen,dlen:longint64;
    dmem:pdlbyte;
    v:byte;
@@ -27831,7 +28109,7 @@ if (xpos<slen) and (not xshiftup(xpos,xto-xfrom+1)) then goto skipend;
 //copy + size
 dmax:=-2;
 
-for p:=int64__3264(xfrom) to int64__3264(xto) do
+for p:=iautoRange(xfrom) to iautoRange(xto) do
 begin
 
 v:=byte(x[p+stroffset]);//force 8bit conversion from unicode to 8bit binary - 02may2020
@@ -27840,7 +28118,7 @@ if ((xpos+p-xfrom)>dmax) and (not block64__fastinfo64(@self,xpos+p-xfrom,dmem,dm
 {$ifdef 64bit}
 dmem[xpos+p-xfrom-dmin]:=v;
 {$else}
-dmem[ int64__3264(xpos+p-xfrom-dmin) ]:=v;
+dmem[ iautoRange(xpos+p-xfrom-dmin) ]:=v;
 {$endif}
 
 end;//p
@@ -27860,7 +28138,7 @@ function tstr9.same2(xfrom:longint64;const x:pobject):boolean;
 label
    skipend;
 var
-   p:longint3264;
+   p:iauto;
    i:longint64;
 begin
 
@@ -27882,7 +28160,7 @@ if str__lock(x) then
    if (x^ is tstr8) and (str__len(x)>=1) and ((x^ as tstr8).pbytes<>nil) then
       begin
 
-      for p:=0 to int64__3264(str__len(x)-1) do
+      for p:=0 to iautoRange(str__len(x)-1) do
       begin
 
       i:=xfrom+p;
@@ -27894,7 +28172,7 @@ if str__lock(x) then
    else if (x^ is tstr9) and (str__len(x)>=1) then
       begin
 
-      for p:=0 to int64__3264(str__len(x)-1) do
+      for p:=0 to iautoRange(str__len(x)-1) do
       begin
 
       i:=xfrom+p;
@@ -27935,7 +28213,7 @@ function tstr9.asame4(xfrom,xmin,xmax:longint64;const x:array of byte;const xcas
 label
    skipend;
 var
-   p:longint3264;
+   p:iauto;
    i:longint64;
    sv,v:byte;
 begin
@@ -27956,7 +28234,7 @@ xmax   :=frcrange64(xmax,low(x),high(x));
 if (xmin>xmax) then exit;
 
 //get
-for p:=int64__3264(xmin) to int64__3264(xmax) do
+for p:=iautoRange(xmin) to iautoRange(xmax) do
 begin
 
 i:=xfrom+(p-xmin);
@@ -27992,7 +28270,7 @@ function tstr9.del(xfrom,xto:longint64):boolean;//06feb2024
 label
    skipend;
 var
-   p:longint3264;
+   p:iauto;
    smin,dmin,smax,dmax,int1:longint64;
    smem,dmem:pdlbyte;
    v:byte;
@@ -28020,7 +28298,7 @@ if frcrange642(xfrom,0,ilen-1) and frcrange642(xto,xfrom,ilen-1) then
       dmax:=-2;
 
       //get
-      for p:=int64__3264(int1) to int64__3264(ilen-1) do
+      for p:=iautoRange(int1) to iautoRange(ilen-1) do
       begin
 
       if (p>smax) and (not block64__fastinfo64(@self,p,smem,smin,smax)) then goto skipend;
@@ -28028,7 +28306,7 @@ if frcrange642(xfrom,0,ilen-1) and frcrange642(xto,xfrom,ilen-1) then
       {$ifdef 64bit}
       v:=smem[p-smin];
       {$else}
-      v:=smem[ int64__3264(p-smin) ];
+      v:=smem[ iautoRange(p-smin) ];
       {$endif}
 
       if ((xfrom+p-int1)>dmax) and (not block64__fastinfo64(@self,xfrom+p-int1,dmem,dmin,dmax)) then goto skipend;
@@ -28036,7 +28314,7 @@ if frcrange642(xfrom,0,ilen-1) and frcrange642(xto,xfrom,ilen-1) then
       {$ifdef 64bit}
       dmem[xfrom+p-int1-dmin]:=v;
       {$else}
-      dmem[ int64__3264(xfrom+p-int1-dmin) ]:=v;
+      dmem[ iautoRange(xfrom+p-int1-dmin) ]:=v;
       {$endif}
 
 
@@ -28331,7 +28609,7 @@ end;
 
 function tstr9.getstr(xpos,xlen:longint64):string;//fixed - 16aug2020
 var
-   p:longint3264;
+   p:iauto;
    dlen:longint64;
 begin
 
@@ -28350,13 +28628,13 @@ if (xlen>=1) and (xpos>=0) and (xpos<ilen) then
       begin
 
       low__setlen(result,dlen);
-      for p:=int64__3264(xpos) to int64__3264(xpos+dlen-1) do
+      for p:=iautoRange(xpos) to iautoRange(xpos+dlen-1) do
       begin
 
       {$ifdef 64bit}
       result[p-xpos+stroffset]:=char(bytes[p]);
       {$else}
-      result[ int64__3264(p-xpos+stroffset) ]:=char(bytes[p]);
+      result[ iautoRange(p-xpos+stroffset) ]:=char(bytes[p]);
       {$endif}
 
       end;//p
@@ -28375,7 +28653,7 @@ end;
 
 function tstr9.getnullstr(xpos,xlen:longint64):string;//20mar2022
 var
-   p:longint3264;
+   p:iauto;
    dcount,dlen:longint64;
 begin
 
@@ -28396,7 +28674,7 @@ if (xlen>=1) and (xpos>=0) and (xpos<ilen) then
       low__setlen(result,dlen);
       dcount:=0;
 
-      for p:=int64__3264(xpos) to int64__3264(xpos+dlen-1) do
+      for p:=iautoRange(xpos) to iautoRange(xpos+dlen-1) do
       begin
 
       if (bytes[p]=0) then
@@ -28412,7 +28690,7 @@ if (xlen>=1) and (xpos>=0) and (xpos<ilen) then
 
       {$else}
 
-      result[ int64__3264(p-xpos+stroffset) ]:=char(bytes[p]);
+      result[ iautoRange(p-xpos+stroffset) ]:=char(bytes[p]);
       inc64(dcount,1);
 
       {$endif}
@@ -28436,7 +28714,7 @@ function tstr9.gettext:string;
 label
    skipend;
 var
-   p:longint3264;
+   p:iauto;
    smin,smax:longint64;
    smem:pdlbyte;
 begin
@@ -28455,7 +28733,7 @@ if (ilen>=1) then
    low__setlen(result,ilen);
 
    //get
-   for p:=0 to int64__3264(ilen-1) do
+   for p:=0 to iautoRange(ilen-1) do
    begin
 
    if (p>smax) and (not block64__fastinfo64(@self,p,smem,smin,smax)) then goto skipend;
@@ -28463,7 +28741,7 @@ if (ilen>=1) then
    {$ifdef 64bit}
    result[p+stroffset]:=char(smem[p-smin]);
    {$else}
-   result[ int64__3264(p+stroffset) ]:=char(smem[ int64__3264(p-smin) ]);
+   result[ iautoRange(p+stroffset) ]:=char(smem[ iautoRange(p-smin) ]);
    {$endif}
 
    end;//p
@@ -28479,7 +28757,7 @@ label
    skipend;
 var
    a,aline:tstr8;
-   p:longint3264;
+   p:iauto;
    smin,smax,xmax:longint64;
    smem:pdlbyte;
    v:byte;
@@ -28501,7 +28779,7 @@ xmax    :=ilen-1;
 smax    :=-2;
 
 //get
-for p:=0 to int64__3264(xmax) do
+for p:=0 to iautoRange(xmax) do
 begin
 
 if (p>smax) and (not block64__fastinfo64(@self,p,smem,smin,smax)) then goto skipend;
@@ -28509,7 +28787,7 @@ if (p>smax) and (not block64__fastinfo64(@self,p,smem,smin,smax)) then goto skip
 {$ifdef 64bit}
 v:=smem[p-smin];
 {$else}
-v:=smem[ int64__3264(p-smin) ];
+v:=smem[ iautoRange(p-smin) ];
 {$endif}
 
 aline.sadd(intstr32(v)+insstr(',',p<xmax));
@@ -28715,7 +28993,7 @@ procedure tstr9.setstr(xpos,xlen:longint64;xval:string);
 label
    skipend;
 var
-   p:longint3264;
+   p:iauto;
    dmin,dmax,xminlen:longint64;
    dmem:pdlbyte;
    v:byte;
@@ -28733,13 +29011,13 @@ dmax     :=-2;
 //was: ERROR: for p:=xpos to (xpos+xlen-1) do ibytes[p]:=ord(xval[p+stroffset]);
 //was: for p:=0 to (xlen-1) do ibytes[xpos+p]:=ord(xval[p+stroffset]);
 
-for p:=0 to int64__3264(xlen-1) do
+for p:=0 to iautoRange(xlen-1) do
 begin
 
 {$ifdef 64bit}
 v:=ord(xval[p+stroffset]);
 {$else}
-v:=ord(xval[ int64__3264(p+stroffset) ]);
+v:=ord(xval[ iautoRange(p+stroffset) ]);
 {$endif}
 
 if ((xpos+p)>dmax) and (not block64__fastinfo64(@self,xpos+p,dmem,dmin,dmax)) then goto skipend;
@@ -28747,7 +29025,7 @@ if ((xpos+p)>dmax) and (not block64__fastinfo64(@self,xpos+p,dmem,dmin,dmax)) th
 {$ifdef 64bit}
 dmem[xpos+p-dmin]:=v;
 {$else}
-dmem[ int64__3264(xpos+p-dmin) ]:=v;
+dmem[ iautoRange(xpos+p-dmin) ]:=v;
 {$endif}
 
 end;//p
@@ -28765,7 +29043,7 @@ function tstr9.setarray(xpos:longint64;const xval:array of byte):boolean;
 label
    skipend;
 var
-   p:longint3264;
+   p:iauto;
    dmin,dmax,xminlen,xmin,xmax:longint64;
    dmem:pdlbyte;
    v:byte;
@@ -28784,7 +29062,7 @@ if not minlen(xminlen) then exit;
 dmax     :=-2;
 
 //get
-for p:=int64__3264(xmin) to int64__3264(xmax) do
+for p:=iautoRange(xmin) to iautoRange(xmax) do
 begin
 
 v:=xval[p];
@@ -28793,7 +29071,7 @@ if ((xpos+p-xmin)>dmax) and (not block64__fastinfo64(@self,xpos+p-xmin,dmem,dmin
 {$ifdef 64bit}
 dmem[xpos+p-xmin-dmin]:=v;
 {$else}
-dmem[ int64__3264(xpos+p-xmin-dmin) ]:=v;
+dmem[ iautoRange(xpos+p-xmin-dmin) ]:=v;
 {$endif}
 
 end;//p
@@ -28987,7 +29265,7 @@ islotcount  :=xslotcount;
 
 end;
 
-function tintlist64.fastinfo64(const xslot:longint64;var xmem:pointer3264;var xmin,xmax:longint64):boolean;
+function tintlist64.fastinfo64(const xslot:longint64;var xmem:pauto;var xmin,xmax:longint64):boolean;
 begin
 
 if (xslot<0) or (xslot>=islotcount) then
@@ -29003,7 +29281,7 @@ else result:=fastinfo32( tint64(xslot).ints[0], xmem, tint64(xmin).ints[0], tint
 
 end;
 
-function tintlist64.fastinfo32(const xslot:longint32;var xmem:pointer3264;var xmin,xmax:longint32):boolean;//14dec2025, 18jun2025, 15feb2024
+function tintlist64.fastinfo32(const xslot:longint32;var xmem:pauto;var xmin,xmax:longint32):boolean;//14dec2025, 18jun2025, 15feb2024
 var
    xrootindex:longint;
 begin
@@ -29085,7 +29363,7 @@ else if (xslot>=0) and (xslot<islotlimit)           then
 
 end;
 
-function tintlist64.getptr3264(const xslot:longint):pointer3264;
+function tintlist64.getptr3264(const xslot:longint):pauto;
 begin
 
 {$ifdef 64bit}
@@ -29096,7 +29374,7 @@ result:=pointer( getint32(xslot) );
 
 end;
 
-procedure tintlist64.setptr3264(const xslot:longint;xval:pointer3264);
+procedure tintlist64.setptr3264(const xslot:longint;xval:pauto);
 begin
 
 {$ifdef 64bit}
@@ -29297,7 +29575,7 @@ islotcount  :=xslotcount;
 
 end;
 
-function tintlist32.fastinfo64(const xslot:longint64;var xmem:pointer3264;var xmin,xmax:longint64):boolean;
+function tintlist32.fastinfo64(const xslot:longint64;var xmem:pauto;var xmin,xmax:longint64):boolean;
 begin
 
 if (xslot<0) or (xslot>=islotcount) then
@@ -29313,7 +29591,7 @@ else result:=fastinfo32( tint64(xslot).ints[0], xmem, tint64(xmin).ints[0], tint
 
 end;
 
-function tintlist32.fastinfo32(const xslot:longint32;var xmem:pointer3264;var xmin,xmax:longint32):boolean;//14dec2025, 18jun2025, 15feb2024
+function tintlist32.fastinfo32(const xslot:longint32;var xmem:pauto;var xmin,xmax:longint32):boolean;//14dec2025, 18jun2025, 15feb2024
 var
    xrootindex:longint;
 begin
@@ -29367,6 +29645,446 @@ else if (xslot>=0) and (xslot<islotlimit)           then
 
    if (xslot>=islotcount)                           then setslotcount(xslot+1);
    if fastinfo32(xslot,isetmem,isetmin,isetmax)     then pdlint32(isetmem)[xslot-isetmin]:=xval;
+
+   end;
+
+end;
+
+
+//555555555555555555555555555555
+//## tvarlist ##################################################################
+
+constructor tvarlist.create;
+begin
+
+//self
+inherited create;
+
+//vars
+v                               :=nil;
+vcount                          :=0;
+
+end;
+
+destructor tvarlist.destroy;
+begin
+try
+
+//free
+if (vcount>=1) then
+   begin
+
+   setcount(0);
+
+   end;
+
+//self
+inherited destroy;
+
+except;end;
+end;
+
+procedure tvarlist.copyfrom(const x:tvarlist);
+var
+   p                  :longint32;
+
+begin
+
+if (x=nil) then setcount( 0 )
+else begin
+
+   setcount( x.count );
+
+   for p:=0 to pred(vcount) do
+   begin
+
+   case x.v[p].style of
+
+   sv_empty           :setempty(p);
+   sv_bol             :setbol( p ,x.bol(p) );
+   sv_i32             :seti32( p ,x.i32(p) );
+   sv_i64             :seti64( p ,x.i64(p) );
+   sv_d64             :setd64( p ,x.d64(p) );
+   sv_str             :setstr( p ,x.str(p) );
+   else                setempty(p);
+
+   end;//case
+
+   end;//p
+
+   end;
+
+end;
+
+function tvarlist.bytes:longint32;
+var
+   p        :longint32;
+
+begin
+
+result      :=vcount * sizeof( tsimplevar );
+
+for p:=0 to pred(vcount) do
+begin
+
+if (v[p].style=sv_str) then
+   begin
+
+   inc( result ,sizeof(pauto) + sizeof(pauto) + low__len32( v[p].str^ ) );
+
+   end;
+
+end;//p
+
+end;
+
+function tvarlist.count:longint32;
+begin
+
+result      :=vcount;
+
+end;
+
+procedure tvarlist.setcount(xnewcount:longint32);
+var
+   xnewsize                     :longint32;
+   p                            :longint32;
+
+begin
+
+//range
+xnewcount                       :=frcrange32( xnewcount ,0 ,high(tsimplevarlist) );
+xnewsize                        :=xnewcount * sizeof( tsimplevar );
+
+//check
+if (vcount=xnewcount) then exit;
+
+//enlarge
+if (xnewcount>vcount) then
+   begin
+
+   //size
+   if not mem__resize2( pauto(v) ,xnewsize ,pauto(v) ) then exit;
+
+   //init
+   for p:=vcount to pred(xnewcount) do
+   begin
+
+   v[p].style                   :=sv_empty;
+
+   end;//p
+
+   end
+
+//shrink
+else begin
+
+   //delete dynamic values
+   for p:=pred(vcount) downto xnewcount do
+   begin
+
+   case v[p].style of
+
+   sv_str   :setempty(p);
+
+   end;//case
+
+   end;//p
+
+   //size
+   mem__resize2( pauto(v) ,xnewsize ,pauto(v) );
+
+   end;
+
+//set
+vcount                          :=xnewcount;
+
+end;
+
+function tvarlist.style(const xslot:longint32):tsimplevarstyle;
+begin
+
+if (xslot>=0) and (xslot<vcount) then result:=v[xslot].style
+else                                  result:=sv_empty;
+
+end;
+
+function tvarlist.empty(const xslot:longint32):boolean;
+begin
+
+if (xslot>=0) and (xslot<vcount) then result:=(v[xslot].style=sv_empty)
+else                                  result:=true;
+
+end;
+
+function tvarlist.bol(const xslot:longint32):boolean;
+begin
+
+if (xslot>=0) and (xslot<vcount) then
+   begin
+
+   case v[xslot].style of
+
+   sv_bol   :result   := v[xslot].bol;
+   sv_i32   :result   :=(v[xslot].i32<>0);
+   sv_i64   :result   :=(v[xslot].i64<>0);
+   sv_d64   :result   :=(v[xslot].d64<>0);
+   sv_str   :result   :=strbol(v[xslot].str^);
+   else      result   :=false;
+
+   end;//case
+
+   end
+
+else begin
+
+   result             :=false;
+
+   end;
+
+end;
+
+function tvarlist.i32(const xslot:longint32):longint32;
+begin
+
+if (xslot>=0) and (xslot<vcount) then
+   begin
+
+   case v[xslot].style of
+
+   sv_bol   :if v[xslot].bol then result:=1 else result:=0;
+   sv_i32   :result   :=v[xslot].i32;
+   sv_i64   :result   :=irestrict32( v[xslot].i64 );
+   sv_d64   :result   :=irestrict32( round64(v[xslot].d64) );
+   sv_str   :result   :=strint32(v[xslot].str^);
+   else      result   :=0;
+
+   end;//case
+
+   end
+
+else begin
+
+   result             :=0;
+
+   end;
+
+end;
+
+function tvarlist.i64(const xslot:longint32):longint64;
+begin
+
+if (xslot>=0) and (xslot<vcount) then
+   begin
+
+   case v[xslot].style of
+
+   sv_bol   :if v[xslot].bol then result:=1 else result:=0;
+   sv_i32   :result   :=v[xslot].i32;
+   sv_i64   :result   :=v[xslot].i64;
+   sv_d64   :result   :=round64( v[xslot].d64 );
+   sv_str   :result   :=strint64(v[xslot].str^);
+   else      result   :=0;
+
+   end;//case
+
+   end
+
+else begin
+
+   result             :=0;
+
+   end;
+
+end;
+
+function tvarlist.d64(const xslot:longint32):double;
+begin
+
+if (xslot>=0) and (xslot<vcount) then
+   begin
+
+   case v[xslot].style of
+
+   sv_bol   :if v[xslot].bol then result:=1 else result:=0;
+   sv_i32   :result   :=v[xslot].i32;
+   sv_i64   :result   :=v[xslot].i64;
+   sv_d64   :result   :=v[xslot].d64;
+   sv_str   :result   :=strint64(v[xslot].str^);
+   else      result   :=0;
+
+   end;//case
+
+   end
+
+else begin
+
+   result             :=0;
+
+   end;
+
+end;
+
+function tvarlist.str(const xslot:longint32):string;
+begin
+
+if (xslot>=0) and (xslot<vcount) then
+   begin
+
+   case v[xslot].style of
+
+   sv_bol   :if v[xslot].bol then result:='1' else result:='0';
+   sv_i32   :result   :=intstr32(v[xslot].i32);
+   sv_i64   :result   :=intstr64(v[xslot].i64);
+   sv_d64   :result   :=floattostrex2(v[xslot].d64);
+   sv_str   :result   :=v[xslot].str^;
+   else      result   :='';
+
+   end;//case
+
+   end
+
+else begin
+
+   result             :='';
+
+   end;
+
+end;
+
+procedure tvarlist.setempty(const xslot:longint32);
+begin
+
+if (xslot>=0) and (xslot<vcount) then
+   begin
+
+   //delete dynamic values
+   case v[xslot].style of
+
+   sv_str             :pstring__free( v[xslot].str );
+
+   end;//case
+
+
+   //set
+   v[xslot].style     :=sv_empty;
+
+   end;
+
+end;
+
+procedure tvarlist.setbol(const xslot:longint32;const xval:boolean);
+begin
+
+if (xslot>=0) and (xslot<vcount) then
+   begin
+
+   //change style
+   if (v[xslot].style<>sv_bol) then
+      begin
+
+      setempty(xslot);
+
+      v[xslot].style            :=sv_bol;
+
+      end;
+
+   //set
+   v[xslot].bol                 :=xval;
+
+   end;
+
+end;
+
+procedure tvarlist.seti32(const xslot:longint32;const xval:longint32);
+begin
+
+if (xslot>=0) and (xslot<vcount) then
+   begin
+
+   //change style
+   if (v[xslot].style<>sv_i32) then
+      begin
+
+      setempty(xslot);
+
+      v[xslot].style            :=sv_i32;
+
+      end;
+
+   //set
+   v[xslot].i32                 :=xval;
+
+   end;
+
+end;
+
+procedure tvarlist.seti64(const xslot:longint32;const xval:longint64);
+begin
+
+if (xslot>=0) and (xslot<vcount) then
+   begin
+
+   //change style
+   if (v[xslot].style<>sv_i64) then
+      begin
+
+      setempty(xslot);
+
+      v[xslot].style            :=sv_i64;
+
+      end;
+
+   //set
+   v[xslot].i64                 :=xval;
+
+   end;
+
+end;
+
+procedure tvarlist.setd64(const xslot:longint32;const xval:double);
+begin
+
+if (xslot>=0) and (xslot<vcount) then
+   begin
+
+   //change style
+   if (v[xslot].style<>sv_d64) then
+      begin
+
+      setempty(xslot);
+
+      v[xslot].style            :=sv_d64;
+
+      end;
+
+   //set
+   v[xslot].d64                 :=xval;
+
+   end;
+
+end;
+
+procedure tvarlist.setstr(const xslot:longint32;const xval:string);
+begin
+
+if (xslot>=0) and (xslot<vcount) then
+   begin
+
+   //change style
+   if (v[xslot].style<>sv_str) then
+      begin
+
+      setempty(xslot);
+
+      v[xslot].str              :=pstring__new;//08aug2026
+
+      v[xslot].style            :=sv_str;
+
+      end;
+
+   //set
+   v[xslot].str^                :=xval;
 
    end;
 
@@ -30996,44 +31714,20 @@ begin
 data:=bcopystr1(x,1,max32);
 end;
 
-function tfastvars.gettext:string;
+function tfastvars.gettext:string;//03may2026
 var
-   a:tvars8;
-   p:longint;
-   bol1:boolean;
+   v:tstr8;
+
 begin
-
-//defaults
-result :='';
-a      :=nil;
-
 try
-//init
-a     :=vnew;
-bol1  :=false;
 
-//get
-for p:=0 to (icount-1) do if (vnref1[p]<>0) or (vnref2[p]<>0) then
-   begin
-
-   case vm[p] of
-   1   :a.b[vn[p]]    :=vb[p];
-   2   :a.i[vn[p]]    :=vi[p];
-   3   :a.i64[vn[p]]  :=vc[p];
-   else a.s[vn[p]]    :=vs[p];
-   end;//case
-
-   bol1:=true;
-
-   end;//p
-
-//set
-if bol1 then result:=a.text;
+v           :=getdata;
+result      :=v.text;
 
 except;end;
 
 //free
-freeobj(@a);
+str__af(@v);
 
 end;
 
@@ -31514,6 +32208,7 @@ setlimit( xlimit );
 //vars
 ofullcompatibility    :=true;//21aug2024: new
 oincludecomments      :=true;//24aug2024: new
+oremovewhitespaceSLOW :=false;//14nov2026
 
 //clear
 clear;
@@ -31603,18 +32298,25 @@ str__free(@b);
 
 end;
 
-procedure tfastvars2.setdata(xdata:tstr8);//20aug2024: upgraded to handle more data variations, e.g. "name: value" or "name:value" or "name   " -> originally only the first instance was accepted, now all 3 are
+procedure tfastvars2.setdata(xdata:tstr8);//14nov2026, 20aug2024: upgraded to handle more data variations, e.g. "name: value" or "name:value" or "name   " -> originally only the first instance was accepted, now all 3 are
 label
    redo;
+
 var
-   xline:tstr8;
-   pmax,xlen,p,xpos:longint;
-   lb:pdlbyte;
-   xok:boolean;
+   xline                        :tstr8;
+   pmax                         :longint32;
+   xlen                         :longint32;
+   p                            :longint32;
+   xpos                         :longint32;
+   lb                           :pdlbyte;
+   xok                          :boolean;
+
 begin
 try
+
 //init
-xline:=nil;
+xline                           :=nil;
+
 clear;
 
 //check
@@ -31622,20 +32324,25 @@ if zznil(xdata,2077) then exit;
 
 //init
 str__lock(@xdata);
-xline:=str__new8;
-xpos:=0;
+
+xline                           :=faststr__new8;
+xpos                            :=0;
 
 //get
 redo:
-if low__nextline0(xdata,xline,xpos) then
+
+if low__nextline0( xdata ,xline ,xpos ) then
    begin
-   xlen:=xline.len32;
-   pmax:=xline.len32-1;
+
+   xlen                         :=xline.len32;
+   pmax                         :=xline.len32-1;
+
    if (pmax>=0) and (xline.pbytes<>nil) then//27apr2021
       begin
+
       //init
-      xok:=false;
-      lb:=xline.pbytes;
+      xok                       :=false;
+      lb                        :=xline.pbytes;
 
       //scan for "name: value" divider ":"
       for p:=0 to pmax do if (lb[p]=ssColon) then
@@ -31644,25 +32351,37 @@ if low__nextline0(xdata,xline,xpos) then
          //"name:"
          if (p=pmax) then
             begin
-            xok:=true;
-            sets(xline.str[0,p],'');
+
+            xok                 :=true;
+
+            sets( xline.str[0,p] ,'' );
+
             break;
+
             end
 
          //"name: value"
          else if (p<pmax) and (lb[p+1]=ssSpace) then
             begin
-            xok:=true;
-            sets(xline.str[0,p],xline.str[p+2,pmax+1]);
+
+            xok                 :=true;
+
+            sets( xline.str[0,p] ,xline.str[p+2,pmax+1] );
+
             break;
+
             end
 
          //"name:value"
          else if ofullcompatibility then
             begin
-            xok:=true;
-            sets(xline.str[0,p],xline.str[p+1,pmax+1]);
+
+            xok                 :=true;
+
+            sets( xline.str[0,p] ,xline.str[p+1,pmax+1] );
+
             break;
+
             end
 
          else break;
@@ -31675,10 +32394,14 @@ if low__nextline0(xdata,xline,xpos) then
 
          for p:=pmax downto 0 do if (lb[p]<>ssSpace) then
             begin
-            xok:=true;
-            sets(xline.str[0,p+1],'');
+
+            xok                 :=true;
+
+            sets( xline.str[0,p+1] ,'' );
+
             break;
-            end;
+
+            end;//p
 
          end;
 
@@ -31686,19 +32409,21 @@ if low__nextline0(xdata,xline,xpos) then
 
    //fetch next line
    goto redo;
+
    end;
 except;end;
 
 //free
-str__free(@xline);
-str__uaf(@xdata);
+if (xline<>nil) then faststr__free(@xline);
+if (xdata<>nil) then str__uaf(@xdata);
 
 end;
 
 function tfastvars2.getdata:tstr8;
 var
-   p:longint;
+   p:longint32;
 begin
+
 result :=nil;
 
 try
@@ -31726,51 +32451,27 @@ begin
 data:=bcopystr1(x,1,max32);
 end;
 
-function tfastvars2.gettext:string;
+function tfastvars2.gettext:string;//03may2026
 var
-   a:tvars8;
-   p:longint;
-   bol1:boolean;
+   v:tstr8;
+
 begin
-
-//defaults
-result :='';
-a      :=nil;
-
 try
-//init
-a     :=vnew;
-bol1  :=false;
 
-//get
-for p:=0 to (icount-1) do if (vnref1[p]<>0) or (vnref2[p]<>0) then
-   begin
-
-   case vm[p] of
-   1   :a.b[vn[p]^]   :=vb[p];
-   2   :a.i[vn[p]^]   :=vi[p];
-   3   :a.i64[vn[p]^] :=vc[p];
-   else a.s[vn[p]^]   :=vs[p]^;
-   end;//case
-
-   bol1:=true;
-
-   end;//p
-
-//set
-if bol1 then result:=a.text;
+v           :=getdata;
+result      :=v.text;
 
 except;end;
 
 //free
-freeobj(@a);
+str__af(@v);
 
 end;
 
 procedure tfastvars2.setnettext(x:string);
 var
    xname,xvalue:string;
-   v,c,xlen,o,t,p:longint;
+   v,c,xlen,o,t,p:longint32;
 begin
 try
 //init
@@ -31817,7 +32518,7 @@ end;
 
 procedure tfastvars2.clear;
 var
-   p:longint;
+   p:longint32;
 begin
 icount:=0;
 for p:=0 to (ilimit-1) do
@@ -31833,93 +32534,111 @@ vm[p]:=0;
 end;//p
 end;
 
-function tfastvars2.xmakename(xname:string;var xindex:longint):boolean;//20aug2024: update to check "vn[p]" with xname
+function tfastvars2.xmakename(xname:string;var xindex:longint32):boolean;//03may2026, 20aug2024: update to check "vn[p]" with xname
 var
-   ni,nref1,nref2,p:longint;
+   ni,nref1,nref2,p:longint32;
    c:tcur8;
 begin
-result:=false;
-xindex:=0;
+
+//defaults
+result      :=false;
+xindex      :=0;
 
 //check
 if (xname='') then exit;
 if (not oincludecomments) and (strcopy1(xname,1,2)='//') then exit;//24aug2024
 
-try
 //init
-c.val:=low__ref256u(xname);
-nref1:=c.ints[0];
-nref2:=c.ints[1];
-ni:=-1;
+c.val       :=low__ref256u(xname);
+nref1       :=c.ints[0];
+nref2       :=c.ints[1];
+ni          :=-1;
 
 //get
-for p:=0 to (ilimit-1) do
+//was: for p:=0 to (ilimit-1) do
+for p:=0 to frcmax32( pred(icount) + 10 ,pred(ilimit) ) do
 begin
+
 if (vnref1[p]=nref1) and (vnref2[p]=nref2) and strmatch(vn[p]^,xname) then
    begin
-   xindex:=p;
-   result:=true;
+
+   xindex   :=p;
+   result   :=true;
+
    break;
+
    end
+
 else if (ni=-1) and (vnref1[p]=0) and (vnref2[p]=0) then ni:=p;
+
 end;//p
 
 //new
 if (not result) and (ni>=0) then
    begin
-   xindex         :=ni;
-   vn[xindex]^    :=xname;
-   vnref1[xindex] :=nref1;
-   vnref2[xindex] :=nref2;
-   result:=true;
+
+   xindex             :=ni;
+   vn[xindex]^        :=xname;
+   vnref1[xindex]     :=nref1;
+   vnref2[xindex]     :=nref2;
+
+   result             :=true;
+
    end;
 
 //count
 if result and (xindex>=icount) then icount:=xindex+1;
-except;end;
+
 end;
 
-function tfastvars2.find(xname:string;var xindex:longint):boolean;
+function tfastvars2.find(xname:string;var xindex:longint32):boolean;
 var
-   nref1,nref2,p:longint;
+   nref1,nref2,p:longint32;
    c:tcur8;
 begin
-result:=false;
-xindex:=0;
+
+//defaults
+result      :=false;
+xindex      :=0;
 
 //check
 if (xname='') then exit;
 
-try
 //init
-c.val:=low__ref256u(xname);
-nref1:=c.ints[0];
-nref2:=c.ints[1];
+c.val       :=low__ref256u(xname);
+nref1       :=c.ints[0];
+nref2       :=c.ints[1];
 
 //get
-for p:=0 to (ilimit-1) do
+for p:=0 to pred(icount) do//03may2026
 begin
+
 if (vnref1[p]=nref1) and (vnref2[p]=nref2) and strmatch(vn[p]^,xname) then
    begin
-   xindex:=p;
-   result:=true;
+
+   xindex   :=p;
+   result   :=true;
+
    break;
+
    end;
+
 end;//p
 
-except;end;
 end;
 
 function tfastvars2.found(xname:string):boolean;
 var
-   xindex:longint;
+   xindex:longint32;
 begin
-result:=find(xname,xindex);
+
+result      :=find(xname,xindex);
+
 end;
 
 function tfastvars2.sfound(xname:string;var x:string):boolean;
 var
-   xindex:longint;
+   xindex:longint32;
 begin
 result:=find(xname,xindex);
 x:='';
@@ -31927,9 +32646,9 @@ x:='';
 try;if result then x:=vs[xindex]^ else x:='';except;end;
 end;
 
-function tfastvars2.sfound8(xname:string;x:pobject;xappend:boolean;var xlen:longint):boolean;
+function tfastvars2.sfound8(xname:string;x:pobject;xappend:boolean;var xlen:longint32):boolean;
 var
-   xindex:longint;
+   xindex:longint32;
 begin
 result:=false;
 xlen:=0;
@@ -31948,7 +32667,7 @@ end;
 
 function tfastvars2.getb(xname:string):boolean;
 var
-   xindex:longint;
+   xindex:longint32;
 begin
 result:=false;
 
@@ -31965,9 +32684,9 @@ if find(xname,xindex) then
 except;end;
 end;
 
-function tfastvars2.geti(xname:string):longint;
+function tfastvars2.geti(xname:string):longint32;
 var
-   xindex:longint;
+   xindex:longint32;
 begin
 result:=0;
 
@@ -31984,9 +32703,9 @@ if find(xname,xindex) then
 except;end;
 end;
 
-function tfastvars2.getc(xname:string):comp;
+function tfastvars2.getc(xname:string):longint64;
 var
-   xindex:longint;
+   xindex:longint32;
 begin
 result:=0;
 
@@ -32005,7 +32724,7 @@ end;
 
 function tfastvars2.gets(xname:string):string;
 var
-   xindex:longint;
+   xindex:longint32;
 begin
 result:='';
 
@@ -32022,21 +32741,21 @@ if find(xname,xindex) then
 except;end;
 end;
 
-function tfastvars2.getn(xindex:longint):string;
+function tfastvars2.getn(xindex:longint32):string;
 begin
 result:='';
 
 try;if (xindex>=0) and (xindex<ilimit) and ((vnref1[xindex]<>0) or (vnref2[xindex]<>0)) then result:=vn[xindex]^;except;end;
 end;
 
-function tfastvars2.getv(xindex:longint):string;
+function tfastvars2.getv(xindex:longint32):string;
 begin
 result:='';
 
 try;if (xindex>=0) and (xindex<ilimit) and ((vnref1[xindex]<>0) or (vnref2[xindex]<>0)) then result:=vs[xindex]^;except;end;
 end;
 
-procedure tfastvars2.setv(xindex:longint;x:string);//22aug2024
+procedure tfastvars2.setv(xindex:longint32;x:string);//22aug2024
 begin
 try;if (xindex>=0) and (xindex<ilimit) and ((vnref1[xindex]<>0) or (vnref2[xindex]<>0)) then vs[xindex]^:=x;except;end;
 end;
@@ -32053,7 +32772,7 @@ end;
 
 procedure tfastvars2.setb(xname:string;x:boolean);
 var
-   xindex:longint;
+   xindex:longint32;
 begin
 if xmakename(xname,xindex) then
    begin
@@ -32061,13 +32780,13 @@ if xmakename(xname,xindex) then
    vi[xindex]:=0;
    vc[xindex]:=0;
    vs[xindex]^:='';
-   vm[xindex]:=1;//1=boolean, 2=longint, 3=comp, 4=string
+   vm[xindex]:=1;//1=boolean, 2=longint32, 3=longint64, 4=string
    end;
 end;
 
-procedure tfastvars2.seti(xname:string;x:longint);
+procedure tfastvars2.seti(xname:string;x:longint32);
 var
-   xindex:longint;
+   xindex:longint32;
 begin
 if xmakename(xname,xindex) then
    begin
@@ -32075,13 +32794,13 @@ if xmakename(xname,xindex) then
    vi[xindex]:=x;
    vc[xindex]:=0;
    vs[xindex]^:='';
-   vm[xindex]:=2;//1=boolean, 2=longint, 3=comp, 4=string
+   vm[xindex]:=2;//1=boolean, 2=longint32, 3=longint64, 4=string
    end;
 end;
 
-procedure tfastvars2.setc(xname:string;x:comp);
+procedure tfastvars2.setc(xname:string;x:longint64);
 var
-   xindex:longint;
+   xindex:longint32;
 begin
 if xmakename(xname,xindex) then
    begin
@@ -32089,28 +32808,47 @@ if xmakename(xname,xindex) then
    vi[xindex]:=0;
    vc[xindex]:=x;
    vs[xindex]^:='';
-   vm[xindex]:=3;//1=boolean, 2=longint, 3=comp, 4=string
+   vm[xindex]:=3;//1=boolean, 2=longint32, 3=longint64, 4=string
    end;
 end;
 
-procedure tfastvars2.sets(xname:string;x:string);
+procedure tfastvars2.sets(xname:string;x:string);//14nov2026
 var
-   xindex:longint;
+   xindex                       :longint32;
+
 begin
+
+//filter out whitespace - 14nov2026
+if oremovewhitespaceSLOW then
+   begin
+
+   try
+
+   xname                        :=stripwhitespace_lt( xname );
+   x                            :=stripwhitespace_lt( x     );
+
+   except;end;
+
+   end;
+
+//get
 if xmakename(xname,xindex) then
    begin
-   vb[xindex]:=false;
-   vi[xindex]:=0;
-   vc[xindex]:=0;
-   try;vs[xindex]^:=x;except;end;
-   vm[xindex]:=4;//1=boolean, 2=longint, 3=comp, 4=string
+
+   vb[xindex]                  :=false;
+   vi[xindex]                  :=0;
+   vc[xindex]                  :=0;
+   try;vs[xindex]^             :=x;except;end;
+   vm[xindex]                  :=4;//1=boolean, 2=longint32, 3=longint64, 4=string
+
    end;
+
 end;
 
 function tfastvars2.getdt(xname:string):tdatetime;//20aug2024
 var
    y,m,d,hh,mm,ss,ms:word;
-   int1,lp,p,vcount:longint;
+   int1,lp,p,vcount:longint32;
    str1,v:string;
 begin
 result:=0;
@@ -32177,9 +32915,9 @@ begin
 iinc2(xname,1);
 end;
 
-procedure tfastvars2.iinc2(xname:string;xval:longint);
+procedure tfastvars2.iinc2(xname:string;xval:longint32);
 var
-   xindex:longint;
+   xindex:longint32;
 begin
 if xmakename(xname,xindex) then
    begin
@@ -32187,7 +32925,7 @@ if xmakename(xname,xindex) then
    low__iroll(vi[xindex],xval);
    vc[xindex]:=0;
    vs[xindex]^:='';
-   vm[xindex]:=2;//1=boolean, 2=longint, 3=comp, 4=string
+   vm[xindex]:=2;//1=boolean, 2=longint32, 3=longint64, 4=string
    end;
 end;
 
@@ -32196,9 +32934,9 @@ begin
 cinc2(xname,1);
 end;
 
-procedure tfastvars2.cinc2(xname:string;xval:comp);
+procedure tfastvars2.cinc2(xname:string;xval:longint64);
 var
-   xindex:longint;
+   xindex:longint32;
 begin
 if xmakename(xname,xindex) then
    begin
@@ -32206,7 +32944,7 @@ if xmakename(xname,xindex) then
    vi[xindex]:=0;
    low__roll64(vc[xindex],xval);
    vs[xindex]^:='';
-   vm[xindex]:=3;//1=boolean, 2=longint, 3=comp, 4=string
+   vm[xindex]:=3;//1=boolean, 2=longint32, 3=longint64, 4=string
    end;
 end;
 
@@ -32661,7 +33399,7 @@ var
    i4:tint4;
    cc,sLEN,cs,rc,p:longint32;
    tmp,h,j,k,kr:tstr8;
-   ref64,ref64b:comp;
+   ref64,ref64b:longint64;
 begin
 //defaults
 result:=false;
@@ -32802,7 +33540,7 @@ var
    dHDR,tmp,h,j,k,kr:tstr8;
    pw:twrd2;
    int1:longint;
-   ref64,ref64b:comp;
+   ref64,ref64b:longint64;
 begin
 //defaults
 result:=false;
@@ -32959,7 +33697,7 @@ var
    tmp,h,j,k,kr:tstr8;
    v3,v4:boolean;
    pw:twrd2;
-   ref64,ref64b:comp;
+   ref64,ref64b:longint64;
 begin
 //defaults
 result:=false;
@@ -33823,639 +34561,121 @@ try;str__uaf(@x);except;end;
 end;
 
 
-//check procs ------------------------------------------------------------------
-procedure xcodecheck;//10aug2024, 14nov2023, 11oct2022
-label
-   redo,skipone,skipdone,skipend;
-var
-   aid,bid,ap,bp:longint;
-   usrdata,s,x:tstr8;
-   sysmore:tvars8;
-   xshowerror:boolean;
-   e:string;
+//-- multi-undo procs ----------------------------------------------------------
+
+function mundo__slotLimit:longint32;
 begin
-try
-//defaults
-s:=nil;
-x:=nil;
-usrdata:=nil;
-sysmore:=nil;
-ap:=0;
-bp:=0;
-aid:=0;
-bid:=0;
-xshowerror:=false;
 
-//init - load data streams for client/slave mode - 14nov2023
-s:=str__new8;
-x:=str__new8;
-usrdata:=str__new8;
-sysmore:=vnew;
-if not io__fromfile(io__exename,@s,e) then goto skipend;//failed to load file -> skip security check - 14nov2023, 11oct2022
-if not io__exeread(s,x,nil,nil,usrdata,sysmore) then
-   begin
-   xshowerror:=true;
-   goto skipdone;//failed split at marker -> raise error - 14nov2023, 11oct2022
-   end;
+result      :=255;//0..254
 
-
-{$ifdef check}
-//check
-if (programcheck_mode=(-91234351-5)) then goto skipend;//use -91234356 to disable security check - 11oct2022
-//check
-if (programcheck_mode<>(234876+21)) then goto skipdone;//must use "234897" for a security check - 11oct2022
-//.a
-aonce:=true;
-a1:=programcode_checkid[0];
-a2:=programcode_checkid[1];
-a3:=programcode_checkid[2];
-//.b
-bonce:=true;
-b1:=programcode_checkid2[0];
-b2:=programcode_checkid2[1];
-b3:=programcode_checkid2[2];
-//get
-p:=1;
-redo:
-v:=x.pbytes[p-1];
-//.skip over security checkid
-if aonce and (v=a1) and (x.bytes[p]=a2) and (x.bytes[p+1]=a3) and x.asame4(p-1,low(programcode_checkid),high(programcode_checkid)-5,programcode_checkid,true) then//exclude the very last four chars at least - 11oct2022
-   begin
-   aonce:=false;
-   ap:=p+sizeof(programcode_checkid)-5;
-   inc(p,sizeof(programcode_checkid));
-   goto skipone;
-   end;
-//.skip over security checkid2
-if bonce and (v=b1) and (x.bytes[p]=b2) and (x.bytes[p+1]=b3) and x.asame4(p-1,low(programcode_checkid2),high(programcode_checkid2)-5,programcode_checkid2,true) then//exclude the very last four chars at least - 11oct2022
-   begin
-   bonce:=false;
-   bp:=p+sizeof(programcode_checkid2)-5;
-   inc(p,sizeof(programcode_checkid2));
-   goto skipone;
-   end;
-
-//.calc b
-case v of
-0     :dec(bid,17);
-1..2  :inc(bid,14);
-3..15 :dec(bid,350);
-16..24:inc(bid,19);
-25..32:dec(bid,3);
-33..54:inc(bid,73);
-55..68:inc(bid,3);
-69..73:dec(bid,2);
-74..95:dec(bid,6);
-96..100:inc(bid,24);
-101..110:inc(bid,52);
-111..140:inc(bid,15);
-141..158:inc(bid,112);
-159..169:dec(bid,11);
-170..182:inc(bid,234);
-183..192:dec(bid,7);
-193..215:inc(bid,83);
-216..227:inc(bid,127);
-228..232:dec(bid,52);
-233..254:inc(bid,101);
-255:dec(bid,10);
-end;//case
-
-//.calc a
-case v of
-0     :dec(aid,197);
-1..2  :inc(aid,44);
-3..15 :dec(aid,500);
-16..24:inc(aid,91);
-25..32:dec(aid,25);
-33..54:inc(aid,66);
-55..68:inc(aid,2);
-69..73:dec(aid,1);
-74..95:inc(aid,5);
-96..100:inc(aid,33);
-101..110:inc(aid,50);
-111..140:inc(aid,17);
-141..158:inc(aid,73);
-159..169:dec(aid,12);
-170..182:inc(aid,19);
-183..192:dec(aid,6);
-193..215:inc(aid,90);
-216..227:inc(aid,114);
-228..232:dec(aid,87);
-233..254:inc(aid,31);
-255:dec(aid,3);
-end;//case
-
-//.loop
-inc(p);
-skipone:
-if (p<=x.len) then goto redo;
-
-//add length
-//.a
-inc(aid,x.len);
-inc(aid,98712);
-//.b
-inc(bid,x.len div 3);
-inc(aid,187231);
-
-//show fatal error
-skipdone:
-i1:=high(programcode_checkid)-3;
-i2:=high(programcode_checkid2)-3;
-z1.val:=aid;
-z2.val:=bid;
-
-{//debug only:
-showtext(
-intstr32(aid)+'<<A>>'+rcode+
-'a: '+intstr32(z1.bytes[0])+'='+intstr32(programcode_checkid[i1])+rcode+
-'b: '+intstr32(z1.bytes[1])+'='+intstr32(programcode_checkid[i1+1])+rcode+
-'c: '+intstr32(z1.bytes[2])+'='+intstr32(programcode_checkid[i1+2])+rcode+
-'d: '+intstr32(z1.bytes[3])+'='+intstr32(programcode_checkid[i1+3])+rcode+
-intstr32(bid)+'<<B>>'+rcode+
-'a: '+intstr32(z2.bytes[0])+'='+intstr32(programcode_checkid2[i2])+rcode+
-'b: '+intstr32(z2.bytes[1])+'='+intstr32(programcode_checkid2[i2+1])+rcode+
-'c: '+intstr32(z2.bytes[2])+'='+intstr32(programcode_checkid2[i2+2])+rcode+
-'d: '+intstr32(z2.bytes[3])+'='+intstr32(programcode_checkid2[i2+3])+rcode+
-'');
-{}//yyy
-
-
-if (z1.bytes[0]<>programcode_checkid[i1])  or (z1.bytes[1]<>programcode_checkid[i1+1])  or (z1.bytes[2]<>programcode_checkid[i1+2])  or (z1.bytes[3]<>programcode_checkid[i1+3]) or
-   (z2.bytes[0]<>programcode_checkid2[i2]) or (z2.bytes[1]<>programcode_checkid2[i2+1]) or (z2.bytes[2]<>programcode_checkid2[i2+2]) or (z2.bytes[3]<>programcode_checkid2[i2+3]) or
-   xshowerror then
-   begin
-   //Note: Message below is same for other content checkers BUT this one is
-   //      encrypted via "low__cemix()" and thus cannot be patterned matched
-   //      by code Hackers to detect security check points easily - 30aug2020
-   //'Fatal Error: Program is incomplete, damaged or has been tampered with.'
-   if (x=nil) then x:=str__new8 else x.clear;
-   x.aadd([81,0,0,0,159,214,17,48,48,177,74,58,70,15,121,35,234,93,197,240,107,83,233,122,48,71,183,2,133,78,215,100,29,62,118,47,89,84,41,180,197,222,248,221,180,38,210,7,36,2,197,213,197,122,180,46,4,226,210,254,166,5,35,114,220,36,127,174,151,5,151,86,139,73,243,44,251,165,196,8,244,125,197,19,167,52,173,50,1,151,197,64,33,196,254,103,89,62,172,46,140,75,21,79,92,164,252,92,184,224,130,8,226,146,243,181,59,174,86,51,160,1,179,226,251,126,142,208,214,71,50,173,20,36,232,5,206,199,150,48,190,220,175,242,146,73,23,193,191,191,160,184,242,223,245,71,169,40,138,72,152,41,44,112,113,69,46,39,244,255]);
-   low__cdmix(x);
-   showerror8(x);
-   app__halt;//11oct2022
-   end;
-{$else}
-skipone:
-skipdone:
-if xshowerror then
-   begin
-   //Note: Message below is same for other content checkers BUT this one is
-   //      encrypted via "low__cemix()" and thus cannot be patterned matched
-   //      by code Hackers to detect security check points easily - 30aug2020
-   //'Fatal Error: Program is incomplete, damaged or has been tampered with.'
-   if (x=nil) then x:=str__new8 else x.clear;
-   x.aadd([81,0,0,0,159,214,17,48,48,177,74,58,70,15,121,35,234,93,197,240,107,83,233,122,48,71,183,2,133,78,215,100,29,62,118,47,89,84,41,180,197,222,248,221,180,38,210,7,36,2,197,213,197,122,180,46,4,226,210,254,166,5,35,114,220,36,127,174,151,5,151,86,139,73,243,44,251,165,196,8,244,125,197,19,167,52,173,50,1,151,197,64,33,196,254,103,89,62,172,46,140,75,21,79,92,164,252,92,184,224,130,8,226,146,243,181,59,174,86,51,160,1,179,226,251,126,142,208,214,71,50,173,20,36,232,5,206,199,150,48,190,220,175,242,146,73,23,193,191,191,160,184,242,223,245,71,169,40,138,72,152,41,44,112,113,69,46,39,244,255]);
-   low__cdmix(x);
-   {$ifdef gui}showerror8(x);{$endif}
-   app__halt;//11oct2022
-   end;
-{$endif}
-
-
-skipend:
-except;end;
-try
-str__free(@s);
-str__free(@x);
-str__free(@usrdata);
-str__free(@sysmore);
-except;end;//28jan2021
 end;
 
-{$ifdef check}
-procedure low__makecodecheck(xfilename:string);
-label
-   redo,skipone,skipdone,skipend;
-var
-   i4:tint4;
-   aid,bid,ap,bp,a1,a2,a3,b1,b2,b3,v,p:longint;
-   x:tstr8;
-   aonce,bonce:boolean;
-   e:string;
+function mundo__init(const x:tstr8;xlimit:longint):boolean;
+var//stores data as: "<undo slots>[255]<redo slots>[255]<unused slots>"
+   p        :longint32;
+
 begin
-try
+
 //defaults
-x:=nil;
-ap:=0;
-bp:=0;
-aid:=0;
-bid:=0;
-//init
-x:=str__new8;
-if not io__fromfile(xfilename,@x,e) then goto skipend;//fail to load file -> skip security check - 11oct2022
-//.a
-aonce:=true;
-a1:=programcode_checkid[0];
-a2:=programcode_checkid[1];
-a3:=programcode_checkid[2];
-//.b
-bonce:=true;
-b1:=programcode_checkid2[0];
-b2:=programcode_checkid2[1];
-b3:=programcode_checkid2[2];
+result      :=false;
+
+//check
+if not str__lock(@x) then exit;
+
+try
+
+//range
+xlimit      :=frcrange32( xlimit ,2 ,255 );//Note: 2..255 => 0..254 with 255 reserved as a boundary value
+
 //get
-p:=1;
-redo:
-v:=x.pbytes[p-1];
-//.skip over security checkid
-if aonce and (v=a1) and (x.bytes[p]=a2) and (x.bytes[p+1]=a3) and x.asame4(p-1,low(programcode_checkid),high(programcode_checkid)-5,programcode_checkid,true) then//exclude the very last four chars at least - 11oct2022
-   begin
-   aonce:=false;
-   ap:=p+sizeof(programcode_checkid)-5;
-   inc(p,sizeof(programcode_checkid));
-   goto skipone;
-   end;
-//.skip over security checkid2
-if bonce and (v=b1) and (x.bytes[p]=b2) and (x.bytes[p+1]=b3) and x.asame4(p-1,low(programcode_checkid2),high(programcode_checkid2)-5,programcode_checkid2,true) then//exclude the very last four chars at least - 11oct2022
-   begin
-   bonce:=false;
-   bp:=p+sizeof(programcode_checkid2)-5;
-   inc(p,sizeof(programcode_checkid2));
-   goto skipone;
-   end;
+x.setlen(xlimit+2);
+x.pbytes[0] :=255;
+x.pbytes[1] :=255;
 
-//.calc b
-case v of
-0     :dec(bid,17);
-1..2  :inc(bid,14);
-3..15 :dec(bid,350);
-16..24:inc(bid,19);
-25..32:dec(bid,3);
-33..54:inc(bid,73);
-55..68:inc(bid,3);
-69..73:dec(bid,2);
-74..95:dec(bid,6);
-96..100:inc(bid,24);
-101..110:inc(bid,52);
-111..140:inc(bid,15);
-141..158:inc(bid,112);
-159..169:dec(bid,11);
-170..182:inc(bid,234);
-183..192:dec(bid,7);
-193..215:inc(bid,83);
-216..227:inc(bid,127);
-228..232:dec(bid,52);
-233..254:inc(bid,101);
-255:dec(bid,10);
-end;//case
+for p:=2 to (x.len32-1) do x.pbytes[p]:=p-2;//0..254
 
-//.calc a
-case v of
-0     :dec(aid,197);
-1..2  :inc(aid,44);
-3..15 :dec(aid,500);
-16..24:inc(aid,91);
-25..32:dec(aid,25);
-33..54:inc(aid,66);
-55..68:inc(aid,2);
-69..73:dec(aid,1);
-74..95:inc(aid,5);
-96..100:inc(aid,33);
-101..110:inc(aid,50);
-111..140:inc(aid,17);
-141..158:inc(aid,73);
-159..169:dec(aid,12);
-170..182:inc(aid,19);
-183..192:dec(aid,6);
-193..215:inc(aid,90);
-216..227:inc(aid,114);
-228..232:dec(aid,87);
-233..254:inc(aid,31);
-255:dec(aid,3);
-end;//case
+//successful
+result      :=true;
 
-//.loop
-inc(p);
-skipone:
-if (p<=x.len) then goto redo;
-
-//add length
-//.a
-inc(aid,x.len);
-inc(aid,98712);
-//.b
-inc(bid,x.len div 3);
-inc(aid,187231);
-
-//store
-//.a
-i4.val:=aid;
-x.pbytes[ap+0]:=i4.bytes[0];
-x.pbytes[ap+1]:=i4.bytes[1];
-x.pbytes[ap+2]:=i4.bytes[2];
-x.pbytes[ap+3]:=i4.bytes[3];
-//.b
-i4.val:=bid;
-x.pbytes[bp+0]:=i4.bytes[0];
-x.pbytes[bp+1]:=i4.bytes[1];
-x.pbytes[bp+2]:=i4.bytes[2];
-x.pbytes[bp+3]:=i4.bytes[3];
-
-//save
-if      (ap=0) then showtext('Bad number A')
-else if (bp=0) then showtext('Bad number B')
-else if not io__tofile(xfilename,@x,e) then showtext('Save failed: '+e);
-skipend:
 except;end;
 
 //free
-str__free(@x);//28jan2021
-
-end;
-
-function amakecheck(const x:array of byte):longint;
-var
-   a:tstr8;
-begin
-a:=str__newaf8;
-a.aadd(x);
-result:=xmakecheck(a);
-end;
-
-function tmakecheck(x:string):longint;
-begin
-result:=smakecheck(x);
-end;
-
-function smakecheck(x:string):longint;
-begin
-result:=xmakecheck(str__newaf8b(x));
-end;
-
-function imakecheck(x:longint):longint;
-begin
-result:=xmakecheck(str__newaf8b(intstr32(x)));
-end;
-
-function xmakecheck(x:tstr8):longint;
-label
-   skipend;
-var
-   v,p:longint;
-   z:tint4;
-begin
-//defaults
-result:=0;
-
-try
-//check
-if zznil(x,2031) or (x.len<1) then goto skipend;
-//get
-for p:=1 to x.len do
-begin
-v:=x.pbytes[p-1];
-case v of
-0     :dec(result,197);
-1..2  :inc(result,44);
-3..16 :dec(result,500);
-17..24:inc(result,91);
-25..32:dec(result,25);
-33..54:inc(result,66);
-55..68:inc(result,2);
-69..73:dec(result,1);
-74..88:inc(result,5);
-89..100:inc(result,33);
-101..109:inc(result,50);
-110..114:dec(result,21);
-115..122:inc(result,13);
-123..140:inc(result,17);
-141..158:inc(result,73);
-159..169:dec(result,12);
-170..182:inc(result,19);
-183..202:dec(result,6);
-203..215:inc(result,90);
-216..227:inc(result,114);
-228..239:dec(result,87);
-240..254:inc(result,31);
-255:dec(result,3);
-end;//case
-end;//p
-skipend:
-//add length
-inc(result,x.len);
-inc(result,x.len div 3);
-//add default ID offset
-inc(result,59324);
-//roll some of the values
-z.val:=result;
-z.bytes[0]:=255-z.bytes[0];
-z.bytes[2]:=255-z.bytes[2];
-result:=z.val;
-except;end;
-try;str__af(@x);except;end;
-end;
-
-procedure acheck(const x:array of byte;xuserval:longint);
-var
-   a:tstr8;
-begin
-try
-if (xuserval=-133) then exit;//disable checker
-a:=str__newaf8;//auto create
-a.aadd(x);
-xcheck(a,xuserval);
-except;end;
-end;
-
-function tcheck(x:string;xuserval:longint):string;
-begin
-if scheck(x,xuserval) then result:=x else result:='';
-end;
-
-function scheck(x:string;xuserval:longint):boolean;
-var
-   a:tstr8;
-begin
-result:=false;
-
-try
-a:=str__newaf8;
-a.text:=x;
-if xcheck(a,xuserval) then result:=true;
-except;end;
-end;
-
-procedure icheck(x,xuserval:longint);
-begin
-xcheck(str__newaf8b(intstr32(x)),xuserval);
-end;
-
-function xcheck(x:tstr8;xuserval:longint):boolean;
-var
-   a:tstr8;
-   xval:longint;
-begin
-//defaults
-result:=false;
-
-try
-//get
-if (not str__lock(@x)) or (x.len<1) then
-   begin
-   xuserval:=0;
-   xval:=-1;
-   end
-else xval:=xmakecheck(x);
-//show fatal error
-if (xval<>xuserval) then
-   begin
-   //Note: Message below is same for other content checkers BUT this one is
-   //      encrypted via "low__cemix()" and thus cannot be patterned matched
-   //      by code Hackers to detect security check points easily - 30aug2020
-   //'Fatal Error: Program is incomplete, damaged or has been tampered with.'
-   a:=str__new8;
-   a.aadd([81,0,0,0,159,214,17,48,48,177,74,58,70,15,121,35,234,93,197,240,107,83,233,122,48,71,183,2,133,78,215,100,29,62,118,47,89,84,41,180,197,222,248,221,180,38,210,7,36,2,197,213,197,122,180,46,4,226,210,254,166,5,35,114,220,36,127,174,151,5,151,86,139,73,243,44,251,165,196,8,244,125,197,19,167,52,173,50,1,151,197,64,33,196,254,103,89,62,172,46,140,75,21,79,92,164,252,92,184,224,130,8,226,146,243,181,59,174,86,51,160,1,179,226,251,126,142,208,214,71,50,173,20,36,232,5,206,199,150,48,190,220,175,242,146,73,23,193,191,191,160,184,242,223,245,71,169,40,138,72,152,41,44,112,113,69,46,39,244,255]);
-   low__cdmix(a);
-   showerror8(a);
-   app__halt;
-   end
-else result:=true;
-except;end;
-try;str__uaf(@x);except;end;//28jan2021
-end;
-{$else}
-procedure low__makecodecheck(xfilename:string);
-begin
-showerror('Check support disabled, used "check" compiler option');
-end;
-
-function amakecheck(const x:array of byte):longint;
-begin
-result:=0;
-end;
-
-function tmakecheck(x:string):longint;
-begin
-result:=0;
-end;
-
-function smakecheck(x:string):longint;
-begin
-result:=0;
-end;
-
-function imakecheck(x:longint):longint;
-begin
-result:=0;
-end;
-
-function xmakecheck(x:tstr8):longint;
-begin
-result:=0;
-str__af(@x);
-end;
-
-procedure acheck(const x:array of byte;xuserval:longint);
-begin
-
-end;
-
-function tcheck(x:string;xuserval:longint):string;
-begin
-result:=x;
-end;
-
-function scheck(x:string;xuserval:longint):boolean;
-begin
-result:=true;
-end;
-
-procedure icheck(x,xuserval:longint);
-begin
-
-end;
-
-function xcheck(x:tstr8;xuserval:longint):boolean;
-begin
-result:=true;
 str__uaf(@x);
-end;
-{$endif}//----------------------------------------------------------------------
 
-
-//-- multi-undo procs ----------------------------------------------------------
-function mundo__init(x:tstr8;xlimit:longint):boolean;
-var//stores data as: "<undo slots>[255]<redo slots>[255]<unused slots>"
-   p:longint;
-begin
-//defaults
-result:=false;
-
-try
-//check
-if not str__lock(@x) then exit;
-//range
-xlimit:=frcrange32(xlimit,2,255);//Note: 2..255 => 0..254 with 255 reserved as a boundary value
-//get
-x.setlen(xlimit+2);
-x.pbytes[0]:=255;
-x.pbytes[1]:=255;
-for p:=2 to (x.len32-1) do x.pbytes[p]:=p-2;//0..254
-//successful
-result:=true;
-except;end;
-try;str__uaf(@x);except;end;
 end;
 
-function mundo__startsplit(x:tstr8;var u,r,f:tstr8):boolean;
+function mundo__startsplit(const x:tstr8;var u,r,f:tstr8):boolean;
 begin
-//defaults
-result:=false;
 
-try
-u:=nil;
-r:=nil;
-f:=nil;
+//defaults
+result      :=false;
+u           :=nil;
+r           :=nil;
+f           :=nil;
+
 //check
 if not str__lock(@x) then exit;
+
+try
+
 //init
-u:=str__new8;
-r:=str__new8;
-f:=str__new8;
+u           :=str__new8;
+r           :=str__new8;
+f           :=str__new8;
+
 //get
-result:=mundo__split(x,u,r,f);
+result      :=mundo__split(x,u,r,f);
+
 except;end;
 end;
 
 function mundo__start(var u,r,f:tstr8):boolean;
 begin
-result:=true;//pass-thru
+
+//pass-thru
+result      :=true;
+
+//init
+u           :=nil;
+r           :=nil;
+f           :=nil;
 
 try
-//init
-u:=nil;
-r:=nil;
-f:=nil;
+
 //get
-u:=str__new8;
-r:=str__new8;
-f:=str__new8;
+u           :=str__new8;
+r           :=str__new8;
+f           :=str__new8;
+
 except;end;
 end;
 
 function mundo__finish(var x,u,r,f:tstr8):boolean;
 begin
-result:=true;//pass-thru
 
-try
+result      :=true;//pass-thru
+
+//free
 str__free(@u);
 str__free(@r);
 str__free(@f);
 str__uaf(@x);
-except;end;
+
 end;
 
-function mundo__make(x,u,r,f:tstr8):boolean;
+function mundo__make(const x,u,r,f:tstr8):boolean;
 label
    skipend;
+
 begin
+
 //defaults
-result:=false;
+result      :=false;
 
 try
 //check
 if not low__true4(str__lock(@x),str__lock(@u),str__lock(@r),str__lock(@f)) then goto skipend;
+
 //get
 x.clear;
 x.add(u);
@@ -34463,347 +34683,560 @@ x.aadd([255]);
 x.add(r);
 x.aadd([255]);
 x.add(f);
+
 //successful
-result:=true;
+result      :=true;
+
 skipend:
 except;end;
-try
+
+//free
 str__uaf(@u);
 str__uaf(@r);
 str__uaf(@f);
 str__uaf(@x);
-except;end;
+
 end;
 
-function mundo__split(x,u,r,f:tstr8):boolean;
+function mundo__split(const x,u,r,f:tstr8):boolean;
 label
    skipend;
-var//u=undo slots, r=redo slot, f=free slots
-   bc,p:longint;
-   v:byte;
-begin
-//defaults
-result:=false;
 
-try
+var//u=undo slots, r=redo slot, f=free slots
+   bc       :longint32;
+   p        :longint32;
+   v        :byte;
+
+begin
+
+//defaults
+result      :=false;
+
 //check
 if not low__true4(str__lock(@x),str__lock(@u),str__lock(@r),str__lock(@f)) then goto skipend;
+
+//init
 u.clear;
 r.clear;
 f.clear;
+
 if (x.len<3) then goto skipend;
+
 //get
-bc:=0;
+bc          :=0;
+
 for p:=0 to (x.len32-1) do
 begin
-v:=x.pbytes[p];
-if (v=255) then inc(bc)
-else
+
+v           :=x.pbytes[p];
+
+if (v=255) then
    begin
+
+   inc(bc)
+
+   end
+
+else begin
+
    case bc of
+
    0:u.aadd([v]);
    1:r.aadd([v]);
    2:f.aadd([v]);
+
    end;//case
+
    end;
+
 end;//p
+
 //successful
-result:=true;
+result      :=true;
+
 skipend:
-except;end;
-try
+
+//free
 str__uaf(@u);
 str__uaf(@r);
 str__uaf(@f);
 str__uaf(@x);
-except;end;
+
 end;
 
 function mundo__clear(x:tstr8):boolean;
 label
    skipend;
-var
-   u,r,f:tstr8;
-begin
-result:=false;
 
-try
+var
+   u        :tstr8;
+   r        :tstr8;
+   f        :tstr8;
+
+begin
+
+//defaults
+result      :=false;
+
+//init
 mundo__start(u,r,f);
+
+//check
 if not mundo__split(x,u,r,f) then goto skipend;
+
+//clear
 x.clear;
 x.aadd([255,255]);
 x.add(u);
 x.add(r);
 x.add(f);
-result:=true;
+
+//successful
+result      :=true;
+
 skipend:
-except;end;
-try;mundo__finish(x,u,r,f);except;end;
+
+//finish
+mundo__finish(x,u,r,f);
+
 end;
 
-function mundo__insertslotREDO(x:tstr8):longint;//02jul2022
+function mundo__insertslotREDO(x:tstr8):longint32;//02jul2022
 label
    skipdone;
-var
-   u,r,f:tstr8;
-begin
-//defaults
-result:=0;
 
-try
+var
+   u        :tstr8;
+   r        :tstr8;
+   f        :tstr8;
+
+begin
+
+//defaults
+result      :=0;
+
 //check
 if not str__lock(@x) then exit;
+
+//init
 mundo__start(u,r,f);
+
 if not mundo__split(x,u,r,f) then goto skipdone;
+
 //roll
 if (r.len>=1) then
    begin
-   result:=r.pbytes[r.len32-1];
+
+   result   :=r.pbytes[r.len32-1];
+
    r.del3(r.len-1,1);
    r.ains([result],0);//at top of redo list
    mundo__make(x,u,r,f);
+
    goto skipdone;
+
    end;
+
 //new slot from "f=free" list
 if (f.len>=1) then
    begin
-   result:=f.pbytes[0];
+
+   result   :=f.pbytes[0];
+
    r.ains([result],0);//at top of redo list
    f.del3(0,1);
    mundo__make(x,u,r,f);//remake
+
    goto skipdone;
+
    end;
+
 skipdone:
-except;end;
-try;mundo__finish(x,u,r,f);except;end;
+
+//finish
+mundo__finish(x,u,r,f);
+
 end;
 
-function mundo__newslot(x:tstr8):longint;
+function mundo__newslot(x:tstr8):longint32;
 label
    skipdone;
-var
-   u,r,f:tstr8;
-begin
-//defaults
-result:=0;
 
-try
+var
+   u        :tstr8;
+   r        :tstr8;
+   f        :tstr8;
+
+begin
+
+//defaults
+result      :=0;
+
 //check
 if not str__lock(@x) then exit;
+
+//init
 mundo__start(u,r,f);
+
 if not mundo__split(x,u,r,f) then goto skipdone;
+
 //flush redo
 if (r.len>=1) then
    begin
+
    f.ins(r,0);
    r.clear;
+
    end;
+
 //new slot from "f=free" list
 if (f.len>=1) then
    begin
-   result:=f.pbytes[0];
+
+   result   :=f.pbytes[0];
+
    u.aadd([result]);
    f.del3(0,1);
    mundo__make(x,u,r,f);//remake
+
    goto skipdone;
+
    end;
+
 //roll
 if (u.len>=2) then
    begin
-   result:=u.pbytes[0];
+
+   result   :=u.pbytes[0];
+
    u.del3(0,1);
    u.aadd([result]);
+
    end;
+
 //remake
 mundo__make(x,u,r,f);
+
 skipdone:
-except;end;
-try;mundo__finish(x,u,r,f);except;end;
-end;
 
-function mundo__redocount(x:tstr8):longint;
-var
-   u,r,f:tstr8;
-begin
-if mundo__startsplit(x,u,r,f) then result:=r.len32 else result:=0;
+//finish
 mundo__finish(x,u,r,f);
+
 end;
 
-function mundo__redofind(x:tstr8;xindex:longint;var xslot:longint):boolean;//
+function mundo__redocount(x:tstr8):longint32;
 var
-   u,r,f:tstr8;
-begin
-//defaults
-result:=false;
-xslot:=0;
+   u        :tstr8;
+   r        :tstr8;
+   f        :tstr8;
 
-try
+begin
+
+//get
+if mundo__startsplit(x,u,r,f) then result:=r.len32
+else                               result:=0;
+
+//finish
+mundo__finish(x,u,r,f);
+
+end;
+
+function mundo__redofind(x:tstr8;const xindex:longint32;var xslot:longint32):boolean;
+var
+   u        :tstr8;
+   r        :tstr8;
+   f        :tstr8;
+
+begin
+
+//defaults
+result      :=false;
+xslot       :=0;
+
 //get
 if mundo__startsplit(x,u,r,f) and (r.len>=1) and (xindex>=0) then
    begin
-   xslot:=f.pbytes[frcrange32(xindex,0,r.len32-1)];
-   result:=true;
+
+   xslot    :=f.pbytes[frcrange32(xindex,0,r.len32-1)];
+   result   :=true;
+
    end;
-except;end;
-try;mundo__finish(x,u,r,f);except;end;
+
+//finish
+mundo__finish(x,u,r,f);
+
 end;
 
 function mundo__redoflush(x:tstr8):boolean;//true=did something, false=nothing changed - 02may2023
 var
-   u,r,f:tstr8;
-begin
-result:=false;
+   u        :tstr8;
+   r        :tstr8;
+   f        :tstr8;
 
-try
+begin
+
+//defaults
+result      :=false;
+
+//start
 if mundo__startsplit(x,u,r,f) and (r.len>=1) then
    begin
-   result:=true;
+
+   result   :=true;
+
    f.add(r);//take slot numbers from the "redo list" and add them to the "free list"
    r.clear;//wipe the "redo list"
+
    mundo__make(x,u,r,f);//rebuild undo/redo/free list data stream - 02may20223
+
    end;
-except;end;
-try;mundo__finish(x,u,r,f);except;end;
-end;
 
-function mundo__undocount(x:tstr8):longint;
-var
-   u,r,f:tstr8;
-begin
-if mundo__startsplit(x,u,r,f) then result:=u.len32 else result:=0;
+//finish
 mundo__finish(x,u,r,f);
+
 end;
 
-function mundo__undofind(x:tstr8;xindex:longint;var xslot:longint):boolean;//
+function mundo__undocount(x:tstr8):longint32;
 var
-   u,r,f:tstr8;
-begin
-//defaults
-result:=false;
-xslot:=0;
+   u        :tstr8;
+   r        :tstr8;
+   f        :tstr8;
 
-try
+begin
+
+//start
+if mundo__startsplit(x,u,r,f) then result:=u.len32
+else                               result:=0;
+
+//finish
+mundo__finish(x,u,r,f);
+
+end;
+
+function mundo__undofind(x:tstr8;const xindex:longint32;var xslot:longint32):boolean;
+var
+   u        :tstr8;
+   r        :tstr8;
+   f        :tstr8;
+
+begin
+
+//defaults
+result      :=false;
+xslot       :=0;
+
 //get
 if mundo__startsplit(x,u,r,f) and (u.len>=1) and (xindex>=0) then
    begin
-   xslot:=f.pbytes[frcrange32(xindex,0,u.len32-1)];
-   result:=true;
+
+   xslot    :=f.pbytes[frcrange32(xindex,0,u.len32-1)];
+   result   :=true;
+
    end;
-except;end;
-try;mundo__finish(x,u,r,f);except;end;
+
+//finish
+mundo__finish(x,u,r,f);
+
 end;
 
-function mundo__canundo(x:tstr8):boolean;
+function mundo__canundo(const x:tstr8):boolean;
 var
-   p:longint;
-begin
-result:=false;
+   p        :longint32;
 
-try
+begin
+
+//defaults
+result      :=false;
+
+//get
 if (x<>nil) and (x.len>=3) then
    begin
-   for p:=0 to (x.len32-1) do if (x.pbytes[p]=255) then break else result:=true;
+
+   for p:=0 to pred(x.len32) do
+   begin
+
+   if (x.pbytes[p]=255) then break;
+
+   result   :=true;
+
+   end;//p
+
    end;
-except;end;
+
 end;
 
-function mundo__undo(x:tstr8;var xslot:longint):boolean;
-label
-   skipend;
+function mundo__undo(x:tstr8;var xslot:longint32):boolean;
 var
-   u,r,f:tstr8;
-begin
-//defaults
-result:=false;
-xslot:=0;
+   u        :tstr8;
+   r        :tstr8;
+   f        :tstr8;
 
-try
+begin
+
+//defaults
+result      :=false;
+xslot       :=0;
+
 //check
 if not str__lock(@x) then exit;
+
 //get
 if mundo__start(u,r,f) and mundo__split(x,u,r,f) and (u.len>=1) then
    begin
-   xslot:=u.pbytes[u.len32-1];
+
+   xslot    :=u.pbytes[ pred(u.len32) ];
+
    u.del3(u.len-1,1);
+
    r.ains([xslot],0);
+
    mundo__make(x,u,r,f);
-   result:=true;
+
+   result   :=true;
+
    end;
-skipend:
-except;end;
-try;mundo__finish(x,u,r,f);except;end;
+
+//finish
+mundo__finish(x,u,r,f);
+
 end;
 
-function mundo__canredo(x:tstr8):boolean;
+function mundo__canredo(const x:tstr8):boolean;
 var
-   xlen,p:longint;
-begin
-result:=false;
+   p        :longint32;
+   xlen     :longint32;
 
-try
+begin
+
+//defaults
+result      :=false;
+
+//get
 if (x<>nil) and (x.len>=3) then
    begin
-   xlen:=x.len32;
-   for p:=0 to (xlen-1) do
+
+   //init
+   xlen     :=x.len32;
+
+   //find
+   for p:=0 to pred(xlen) do
    begin
+
    if (x.pbytes[p]=255) then
       begin
-      result:=((p+1)<xlen) and (x.pbytes[p+1]<>255);
+
+      result:=( (p+1) < xlen ) and (x.pbytes[p+1]<>255);//layout => "<undo slots> + 255 + <redo slots> + 255 + <free slots>"
+
       break;
+
       end;
+
    end;//p
+
    end;
-except;end;
+
 end;
 
-function mundo__redo(x:tstr8;var xslot:longint):boolean;
-label
-   skipend;
+function mundo__redo(x:tstr8;var xslot:longint32):boolean;
 var
-   u,r,f:tstr8;
+   u        :tstr8;
+   r        :tstr8;
+   f        :tstr8;
+   
 begin
-//defaults
-result:=false;
-xslot:=0;
 
-try
+//defaults
+result      :=false;
+xslot       :=0;
+
 //check
 if not str__lock(@x) then exit;
+
 //get
 if mundo__start(u,r,f) and mundo__split(x,u,r,f) and (r.len>=1) then
    begin
-   xslot:=r.pbytes[0];
+
+   xslot    :=r.pbytes[0];
+
    r.del3(0,1);
    u.aadd([xslot]);
    mundo__make(x,u,r,f);
-   result:=true;
+
+   result   :=true;
+
    end;
-skipend:
-except;end;
-try;mundo__finish(x,u,r,f);except;end;
+
+//finish
+mundo__finish(x,u,r,f);
+
 end;
 
 function mundo__debug(x:tstr8):string;
 var
-   u,r,f:tstr8;
-   p:longint;
+   u        :tstr8;
+   r        :tstr8;
+   f        :tstr8;
+   p        :longint32;
 begin
-result:='';
 
-try
+//defaults
+result      :='';
+
+//start
 mundo__start(u,r,f);
+
 if mundo__split(x,u,r,f) then
    begin
-   result:='u( ';
-   if (u.len>=1) then for p:=0 to (u.len32-1) do result:=result+intstr32(u.pbytes[p])+' ';
-   result:=result+') r( ';
-   if (r.len>=1) then for p:=0 to (r.len32-1) do result:=result+intstr32(r.pbytes[p])+' ';
-   result:=result+') f( ';
-   if (f.len>=1) then for p:=0 to (f.len32-1) do result:=result+intstr32(f.pbytes[p])+' ';
-   result:=result+')';
+
+   result   :='u( ';
+
+   if (u.len>=1) then
+      begin
+
+      for p:=0 to pred(u.len32) do
+      begin
+
+      result:=result + intstr32(u.pbytes[p]) + #32;
+
+      end;//p
+
+      end;
+
+   result   :=result+') r( ';
+
+   if (r.len>=1) then
+      begin
+
+      for p:=0 to (r.len32-1) do
+      begin
+
+      result:=result + intstr32(r.pbytes[p]) + #32;
+
+      end;//p
+
+      end;
+
+   result   :=result+') f( ';
+
+   if (f.len>=1) then
+      begin
+
+      for p:=0 to (f.len32-1) do
+      begin
+
+      result:=result + intstr32(f.pbytes[p]) + #32;
+
+      end;//p
+
+      end;
+
+   result   :=result+')';
+
    end;
-except;end;
-try;mundo__finish(x,u,r,f);except;end;
+
+//finish
+mundo__finish(x,u,r,f);
+
 end;
 
 end.

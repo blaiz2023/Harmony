@@ -16,7 +16,8 @@ uses
   gosszip in 'gosszip.pas',
   gossfast in 'gossfast.pas',
   gossteps in 'gossteps.pas',
-  gosstext in 'gosstext.pas';
+  gosstext in 'gosstext.pas',
+  gossdoc in 'gossdoc.pas';
 
 //{$R *.RES}
 //include multi-format icon - Delphi 3 can't compile an icon of 256x256 @ 32 bit -> resource error/out of memory error - 19nov2024

@@ -6,7 +6,7 @@ interface
 {$ifdef gui2} {$define gui}  {$define jpeg} {$endif}
 {$ifdef gui} {$define snd} {$endif}
 {$ifdef con3} {$define con2} {$define net} {$define ipsec} {$endif}
-{$ifdef con2} {$define jpeg} {$endif}
+{$ifdef con2} {$define con} {$define jpeg} {$endif}//09oct2026
 {$ifdef WIN64}{$define 64bit}{$endif}
 {$ifdef fpc} {$mode delphi}{$define laz} {$define d3laz} {$undef d3} {$else} {$define d3} {$define d3laz} {$undef laz} {$endif}
 uses gossroot, gossimg, gosswin;
@@ -31,21 +31,25 @@ uses gossroot, gossimg, gosswin;
 //##
 //## ==========================================================================================================================================================================================================================
 //## Library.................. FastDraw - rapid render graphic procs (gossfast.pas)
-//## Version.................. 4.00.5795 (+128)
+//## Version.................. 4.00.5811 (+134)
 //## Items.................... 9
-//## Last Updated ............ 19apr2026, 10apr2026, 07apr2026, 04apr2026, 01apr2026, 29mar2026, 27mar2026, 21mar2026, 19mar2026, 15mar2026, 10mar2026, 06mar2026, 03mar2026, 01mar2026, 28feb2026, 27feb2026, 23feb2026, 20feb2026, 01feb2026, 07jan2026, 05jan2025, 01jan2026, 29dec2025, 26dec2025, 25dec2025, 24dec2025, 22dec2025, 19dec2025
-//## Lines of Code............ 35,700+
+//## Last Updated ............ 01jul2026, 24jun2026, 14jun2026, 19apr2026, 10apr2026, 07apr2026, 04apr2026, 01apr2026, 29mar2026, 27mar2026, 21mar2026, 19mar2026, 15mar2026, 10mar2026, 06mar2026, 03mar2026, 01mar2026, 28feb2026, 27feb2026, 23feb2026, 20feb2026, 01feb2026, 07jan2026, 05jan2025, 01jan2026, 29dec2025, 26dec2025, 25dec2025, 24dec2025, 22dec2025, 19dec2025
+//## Lines of Code............ 35,900+
 //## Origin .................. Human generated and maintained
 //##
 //## main.pas ................ App specific code
 //## gossdat.pas ............. App specific icons and help documents
+//## gossdoc.pas ............. Multi-format document procs for decoding/encoding document formats
+//## gossepub.pas ............ EPUB generator
 //## gossfast.pas ............ FastDraw - rapid render graphic procs
-//## gossgame.pas ............ GameCore - 2D game engine with integrated menu handler, xbox controller + mouse + keyboard support and window integration
 //## gamefiles.pas ........... Built-in file(s) for GameCore (optional)
+//## gossfold.pas ............ Virtual folder(s) and file viewer(s) for interactive archive support
+//## gossgame.pas ............ GameCore - 2D game engine with integrated menu handler, xbox controller + mouse + keyboard support and window integration
 //## gossgui.pas ............. GUI management and controls
 //## gossimg.pas ............. Multi-format graphic procs for 8, 24 and 32 bit images with IO support
 //## gossio.pas .............. File IO and low level file/folder/disk/data format procs
 //## gossjpg.pas ............. JPEG IO (read/write jpeg image data via third party libraries)
+//## gossmake.pas ............ Dynamic content generators for interactive archive support
 //## gossnet.pas ............. Networking - ip filtering, socket management etc
 //## gossroot.pas ............ App startup and control (GUI, console and service)
 //## gosssnd.pas ............. Sound, audio, midi and midi based chimes
@@ -62,7 +66,7 @@ uses gossroot, gossimg, gosswin;
 //## | font__*                | family of procs   | 1.00.021  | 10mar2026   | Font support procs - 03mar2026
 //## | res__*                 | family of procs   | 1.00.170  | 22dec2025   | Manage system resources -> fonts, fontchars, teps etc - 19dec2025
 //## | rescache__*            | family of procs   | 1.00.080  | 03apr2026   | Cache commonly used/reused objects for high-speed use - 27feb2026, 22dec2025
-//## | fd__*/fast__*          | family of procs   | 1.00.3695 | 19apr2026   | FastDraw high-speed graphic procs for 32 and 24 bit image operations - 09apr2026, 04apr2026, 01apr2026, 29mar2026, 21mar2026, 19mar2026, 15mar2026, 06mar2026, 03mar2026, 28feb2026, 23feb2026, 20feb2026, 01feb2026, 07jan2026, 05jan2026, 01jan2026, 29dec2025, 26dec2025, 25dec2025, 24dec2025, 22dec2025
+//## | fd__*/fast__*          | family of procs   | 1.00.3705 | 23jun2026   | FastDraw high-speed graphic procs for 32 and 24 bit image operations - 19apr2026, 09apr2026, 04apr2026, 01apr2026, 29mar2026, 21mar2026, 19mar2026, 15mar2026, 06mar2026, 03mar2026, 28feb2026, 23feb2026, 20feb2026, 01feb2026, 07jan2026, 05jan2026, 01jan2026, 29dec2025, 26dec2025, 25dec2025, 24dec2025, 22dec2025
 //## | tresfont               | tobject           | 1.00.812  | 09apr2026   | Dynamic font handler -> create font characters as compressed RLE8's on-the-fly when needed - 27feb2026, 01mar2026, 22dec2025, 19dec2025
 //## | tbasicrle6             | tobject           | 1.00.355  | 09apr2026   | 4-shade(51 ), 4-feather(10), 6bit, system image + realtime system feather for use as font character and 4-color-shade image - 19mar2026, 06mar2026, 05mar2026
 //## | tbasicrle8             | tobject           | 1.00.160  | 09apr2026   | 1-shade( 245 = 11..255 ), 1-feather( 10 = 1..10 ), 8bit, system image + realtime system feather for use as font character and 1-color-shade image - 07apr2026, 19mar2026, 06mar2026, 05mar2026, 25feb2026
@@ -854,7 +858,6 @@ type
 
 
 var
-   system_started_fast       :boolean=false;
    system_rescore            :trescore;
    system_fontnameDef0       :string='';//other font names -> root default font name
    system_fontnameDef1       :string='';//viFontname
@@ -947,6 +950,10 @@ function rescache__delFastdraw(x:pobject):boolean;
 function rescache__newMapped(const xid,dW,sx1,sx2,sW:longint32):tdynamicinteger;//02apr2026
 function rescache__delMapped(x:pobject):boolean;
 
+function  faststr__new8:tstr8;//22oct2026
+procedure faststr__free(const x:pobject);//22oct2026
+procedure faststr__autofree(const x:pobject);//22oct2026
+procedure faststr__uaf(const x:pobject);//22oct2026
 
 //resource procs ---------------------------------------------------------------
 
@@ -1098,6 +1105,10 @@ procedure fast__drawtep2(const dclip:twinrect;const xindex,dx,dy,col1,col2,col3,
 procedure fast__draw(const dclip:twinrect;const d:tobject;const dx,dy,dcol,dpower255:longint;const dmirror,dflip:boolean);
 procedure fast__draw2(const dclip:twinrect;const d:tobject;const dx,dy,col1,col2,col3,col4,dpower255,dfeather4:longint;const dmirror,dflip:boolean);//09apr2026, 23mar2026
 procedure fast__draw3(const dclip:twinrect;const d:tobject;const sa:twinrect;const dx,dy,dw,dh,col1,col2,col3,col4,dpower255,dfeather4:longint;const dmirror,dflip:boolean);//09apr2026, 03apr2026
+
+procedure fast__rdraw(const dclip:twinrect;const d:tobject;const dx,dy,dcol,dpower255,dcornerCode,dcornerMode:longint;const dmirror,dflip,dround:boolean);//23jun2026,
+procedure fast__rdraw2(const dclip:twinrect;const d:tobject;const dx,dy,col1,col2,col3,col4,dpower255,dfeather4,dcornerCode,dcornerMode:longint;const dmirror,dflip,dround:boolean);//23jun2026, 09apr2026, 23mar2026
+procedure fast__rdraw3(const dclip:twinrect;const d:tobject;const sa:twinrect;const dx,dy,dw,dh,col1,col2,col3,col4,dpower255,dfeather4,dcornerCode,dcornerMode:longint;const dmirror,dflip,dround:boolean);//23jun2026, 09apr2026, 03apr2026
 
 
 //fastdraw - low level procs ---------------------------------------------------
@@ -1271,6 +1282,11 @@ procedure fd__sparkleSetPos(const xnewpos:longint);
 implementation
 
 uses main, gossteps {$ifdef gui}, gossgui{$endif};
+
+
+var
+   system_started_fast          :boolean                      =false;
+
 
 
 //start-stop procs -------------------------------------------------------------
@@ -1492,8 +1508,8 @@ xname:=strlow(xname);
 if (strcopy1(xname,1,9)='gossfast.') then strdel1(xname,1,9) else exit;
 
 //get
-if      (xname='ver')        then result:='4.00.5795'
-else if (xname='date')       then result:='19apr2026'
+if      (xname='ver')        then result:='4.00.5811'
+else if (xname='date')       then result:='01jul2026'
 else if (xname='name')       then result:='FastDraw'
 else
    begin
@@ -2891,6 +2907,51 @@ for p:=0 to high(rescache_str8.obj) do if (x^=rescache_str8.obj[p]) then
 
 //fallback
 if str__ok(x) then freeobj(x);
+
+end;
+
+function faststr__new8:tstr8;//22oct2026
+begin
+
+result                :=rescache__newStr8;
+
+end;
+
+procedure faststr__free(const x:pobject);//22oct2026
+begin
+
+if str__is8(x) then rescache__delStr8(x)
+else                freeobj(x);
+
+end;
+
+procedure faststr__autofree(const x:pobject);//22oct2026
+begin
+
+if str__ok(x) then
+   begin
+
+   if      (x^ is tstr8) and (x^ as tstr8).oautofree and ((x^ as tstr8).lockcount=0) then faststr__free(x)
+   else if (x^ is tstr9) and (x^ as tstr9).oautofree and ((x^ as tstr9).lockcount=0) then freeobj(x);
+
+   end;
+
+end;
+
+procedure faststr__uaf(const x:pobject);//22oct2026
+begin
+
+if str__unlock(x) then
+   begin
+
+   case str__is8(x) of
+
+   true:faststr__autofree(x);
+   else str__autofree(x);
+
+   end;//case
+
+   end;
 
 end;
 
@@ -4698,6 +4759,205 @@ if (d<>nil) then
       fd__render   ( fd_drawRGBA );//04apr2026 - supports "stretch", 15mar2026
 
       end;
+
+   end;
+
+end;
+
+procedure fast__rdraw(const dclip:twinrect;const d:tobject;const dx,dy,dcol,dpower255,dcornerCode,dcornerMode:longint;const dmirror,dflip,dround:boolean);//23jun2026,
+begin
+
+fast__rdraw2(dclip,d,dx,dy,dcol,dcol,dcol,dcol,dpower255,find__vifeather,dcornerCode,dcornerMode,dmirror,dflip,dround);
+
+end;
+
+procedure fast__rdraw2(const dclip:twinrect;const d:tobject;const dx,dy,col1,col2,col3,col4,dpower255,dfeather4,dcornerCode,dcornerMode:longint;const dmirror,dflip,dround:boolean);//23jun2026, 09apr2026, 23mar2026
+
+   procedure around;
+   begin
+
+   fd__setarea( fd_area ,area__make( dx ,dy ,dx + pred(misw(d)) ,dy + pred(mish(d)) ) );
+   fd__setCorner( dcornerCode );
+   fd__setCorner( dcornerMode );
+   fd__render( fd_roundStartFromArea );
+   fd__setarea( fd_clip ,dclip );
+   fd__setarea( fd_area ,dclip );
+
+   end;
+
+begin
+
+if (d<>nil) then
+   begin
+
+   //init
+   fd__set( fd_fillAreaDefaults );
+   fd__setarea( fd_clip ,dclip );
+   fd__setarea( fd_area ,dclip );
+   fd__setval( fd_power ,dpower255 );
+   fd__setbol( fd_mirror,dmirror );//04apr2026
+   fd__setbol( fd_flip  ,dflip );//04apr2026
+   fd__setval( fd_feather ,dfeather4 );//09apr2026
+
+   //get
+   if (d is tbasicrle6) then
+      begin
+
+      //render
+      fd__setbuffer( fd_buffer2 ,d );
+
+      if dround then around;
+
+      fd__moveto( fd_area2 ,dx ,dy );
+      fd__setval( fd_color1 ,col1 );
+      fd__setval( fd_color2 ,col2 );
+      fd__setval( fd_color3 ,col3 );
+      fd__setval( fd_color4 ,col4 );
+      fd__render( fd_drawRLE6 );
+
+      end
+
+   else if (d is tbasicrle8) then
+      begin
+
+      //render
+      fd__setbuffer( fd_buffer2 ,d );
+
+      if dround then around;
+
+      fd__moveto( fd_area2 ,dx ,dy );
+      fd__setval( fd_color1 ,col1 );
+      fd__render( fd_drawRLE8 );
+
+      end
+
+   else if (d is tbasicrle32) then
+      begin
+
+      //render
+      fd__setbuffer( fd_buffer2 ,d );
+
+      if dround then around;
+
+      fd__moveto( fd_area2 ,dx ,dy );
+      fd__render( fd_drawRLE32 );
+
+      end
+
+   else begin
+
+      //render
+      fd__setbuffer( fd_buffer2 ,d );
+
+      if dround then around;
+
+      fd__setarea2 ( fd_area  ,dx ,dy ,misw(d) ,mish(d) );
+      fd__render   ( fd_drawRGBA );//15mar2026
+
+      end;
+
+   if dround then fd__render( fd_roundStopAndRender );
+
+   end;
+
+end;
+
+procedure fast__rdraw3(const dclip:twinrect;const d:tobject;const sa:twinrect;const dx,dy,dw,dh,col1,col2,col3,col4,dpower255,dfeather4,dcornerCode,dcornerMode:longint;const dmirror,dflip,dround:boolean);//23jun2026, 09apr2026, 03apr2026
+
+   procedure around;
+   begin
+
+   fd__setarea( fd_area ,area__make( dx ,dy ,dx + pred(misw(d)) ,dy + pred(mish(d)) ) );
+   fd__setCorner( dcornerCode );
+   fd__setCorner( dcornerMode );
+   fd__render( fd_roundStartFromArea );
+   fd__setarea( fd_clip ,dclip );
+   fd__setarea( fd_area ,dclip );
+
+   end;
+
+begin
+
+if (d<>nil) then
+   begin
+
+   //init
+   fd__set( fd_fillAreaDefaults );
+   fd__setarea( fd_clip ,dclip );
+   fd__setarea( fd_area ,dclip );
+   fd__setval( fd_power ,dpower255 );
+   fd__setbol( fd_mirror,dmirror );//04apr2026
+   fd__setbol( fd_flip  ,dflip );//04apr2026
+   fd__setval( fd_feather ,dfeather4 );//09apr2026
+
+   if dround then
+      begin
+
+      fd__setCorner( dcornerCode );
+      fd__setCorner( dcornerMode );
+      fd__render( fd_roundStartFromArea );
+
+      end;
+
+   //get
+   if (d is tbasicrle6) then
+      begin
+
+      //render
+      fd__setbuffer( fd_buffer2 ,d );
+
+      if dround then around;
+
+      fd__moveto( fd_area2 ,dx ,dy );
+      fd__setval( fd_color1 ,col1 );
+      fd__setval( fd_color2 ,col2 );
+      fd__setval( fd_color3 ,col3 );
+      fd__setval( fd_color4 ,col4 );
+      fd__render( fd_drawRLE6 );
+
+      end
+
+   else if (d is tbasicrle8) then
+      begin
+
+      //render
+      fd__setbuffer( fd_buffer2 ,d );
+
+      if dround then around;
+
+      fd__moveto( fd_area2 ,dx ,dy );
+      fd__setval( fd_color1 ,col1 );
+      fd__render( fd_drawRLE8 );
+
+      end
+
+   else if (d is tbasicrle32) then
+      begin
+
+      //render
+      fd__setbuffer( fd_buffer2 ,d );
+
+      if dround then around;
+
+      fd__moveto( fd_area2 ,dx ,dy );
+      fd__render( fd_drawRLE32 );
+
+      end
+
+   else begin
+
+      //render
+      fd__setbuffer( fd_buffer2 ,d );
+
+      if dround then around;
+
+      fd__setarea2 ( fd_area  ,dx ,dy ,dw ,dh );//target area
+      fd__setarea  ( fd_area2 ,sa );//source area
+      fd__render   ( fd_drawRGBA );//04apr2026 - supports "stretch", 15mar2026
+
+      end;
+
+   if dround then fd__render( fd_roundStopAndRender );
 
    end;
 
@@ -15385,7 +15645,7 @@ if (dy>=cy1) and (dy<=cy2) then
          end
 
       else if (dxpert<=0.50) then
-         begin//yellow -> green
+         begin//green -> aqua
 
          av        :=255*((dxpert-0.33)/0.17);//0..255
          ar        :=0;
@@ -15395,7 +15655,7 @@ if (dy>=cy1) and (dy<=cy2) then
          end
 
       else if (dxpert<=0.67) then
-         begin//yellow -> green
+         begin//aqua -> blue
 
          av        :=255*((dxpert-0.50)/0.17);//0..255
          ar        :=0;
@@ -15405,7 +15665,7 @@ if (dy>=cy1) and (dy<=cy2) then
          end
 
       else if (dxpert<=0.84) then
-         begin//yellow -> green
+         begin//blue -> purple
 
          av        :=255*((dxpert-0.67)/0.17);//0..255
          ar        :=av;
@@ -15414,8 +15674,7 @@ if (dy>=cy1) and (dy<=cy2) then
 
          end
 
-      else//01jun2025
-         begin//yellow -> green
+      else begin//purple -> red
 
          av        :=255*((dxpert-0.84)/0.16);//0..255
          ar        :=255;
@@ -15511,7 +15770,7 @@ if (dy>=cy1) and (dy<=cy2) then
          end
 
       else if (dxpert<=0.50) then
-         begin//yellow -> green
+         begin//green -> aqua
 
          av        :=255*((dxpert-0.33)/0.17);//0..255
          ar        :=0;
@@ -15521,7 +15780,7 @@ if (dy>=cy1) and (dy<=cy2) then
          end
 
       else if (dxpert<=0.67) then
-         begin//yellow -> green
+         begin//aqua -> blue
 
          av        :=255*((dxpert-0.50)/0.17);//0..255
          ar        :=0;
@@ -15531,7 +15790,7 @@ if (dy>=cy1) and (dy<=cy2) then
          end
 
       else if (dxpert<=0.84) then
-         begin//yellow -> green
+         begin//blue -> purple
 
          av        :=255*((dxpert-0.67)/0.17);//0..255
          ar        :=av;
@@ -15540,8 +15799,7 @@ if (dy>=cy1) and (dy<=cy2) then
 
          end
 
-      else//01jun2025
-         begin//yellow -> green
+      else begin//purple -> red
 
          av        :=255*((dxpert-0.84)/0.16);//0..255
          ar        :=255;
@@ -15637,7 +15895,7 @@ if (dy>=cy1) and (dy<=cy2) then
          end
 
       else if (dxpert<=0.50) then
-         begin//yellow -> green
+         begin//green -> aqua
 
          av        :=255*((dxpert-0.33)/0.17);//0..255
          ar        :=0;
@@ -15647,7 +15905,7 @@ if (dy>=cy1) and (dy<=cy2) then
          end
 
       else if (dxpert<=0.67) then
-         begin//yellow -> green
+         begin//aqua -> blue
 
          av        :=255*((dxpert-0.50)/0.17);//0..255
          ar        :=0;
@@ -15657,7 +15915,7 @@ if (dy>=cy1) and (dy<=cy2) then
          end
 
       else if (dxpert<=0.84) then
-         begin//yellow -> green
+         begin//blue -> purple
 
          av        :=255*((dxpert-0.67)/0.17);//0..255
          ar        :=av;
@@ -15666,8 +15924,7 @@ if (dy>=cy1) and (dy<=cy2) then
 
          end
 
-      else//01jun2025
-         begin//yellow -> green
+      else begin//purple -> red
 
          av        :=255*((dxpert-0.84)/0.16);//0..255
          ar        :=255;
@@ -15763,7 +16020,7 @@ if (dy>=cy1) and (dy<=cy2) then
          end
 
       else if (dxpert<=0.50) then
-         begin//yellow -> green
+         begin//green -> aqua
 
          av        :=255*((dxpert-0.33)/0.17);//0..255
          ar        :=0;
@@ -15773,7 +16030,7 @@ if (dy>=cy1) and (dy<=cy2) then
          end
 
       else if (dxpert<=0.67) then
-         begin//yellow -> green
+         begin//aqua -> blue
 
          av        :=255*((dxpert-0.50)/0.17);//0..255
          ar        :=0;
@@ -15783,7 +16040,7 @@ if (dy>=cy1) and (dy<=cy2) then
          end
 
       else if (dxpert<=0.84) then
-         begin//yellow -> green
+         begin//blue -> purple
 
          av        :=255*((dxpert-0.67)/0.17);//0..255
          ar        :=av;
@@ -15792,8 +16049,7 @@ if (dy>=cy1) and (dy<=cy2) then
 
          end
 
-      else//01jun2025
-         begin//yellow -> green
+      else begin//purple -> red
 
          av        :=255*((dxpert-0.84)/0.16);//0..255
          ar        :=255;

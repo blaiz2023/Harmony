@@ -6,7 +6,7 @@ interface
 {$ifdef gui2} {$define gui}  {$define jpeg} {$endif}
 {$ifdef gui} {$define snd} {$endif}
 {$ifdef con3} {$define con2} {$define net} {$define ipsec} {$endif}
-{$ifdef con2} {$define jpeg} {$endif}
+{$ifdef con2} {$define con} {$define jpeg} {$endif}//09oct2026
 {$ifdef WIN64}{$define 64bit}{$endif}
 {$ifdef fpc} {$mode delphi}{$define laz} {$define d3laz} {$undef d3} {$else} {$define d3} {$define d3laz} {$undef laz} {$endif}
 uses gosswin2, gossroot, gossio, gosswin, gossimg, gossgui {$ifdef snd},gosssnd{$endif} {$ifdef gamecore},gamefiles{$endif}, gossfast, gossteps;
@@ -31,21 +31,25 @@ uses gosswin2, gossroot, gossio, gosswin, gossimg, gossgui {$ifdef snd},gosssnd{
 //##
 //## ==========================================================================================================================================================================================================================
 //## Library.................. GameCore game support (gossgame.pas)
-//## Version.................. 4.00.11060 (+76)
-//## Items.................... 9
-//## Last Updated ............ 03apr2026, 26mar2026, 03mar2026, 02oct2025, 16sep2025, 08aug2025, 29jul2025, 14jul2025, 06jul2025, 11feb2025, 04feb2025, 01feb2025
-//## Lines of Code............ 15,100+
+//## Version.................. 4.00.11435 (+94)
+//## Items.................... 10
+//## Last Updated ............ 08aug2026, 07aug2026, 06aug2026, 05aug2026, 04aug2026, 01jul2026, 29may2026, 07may2026, 06may2026, 04may2026, 03apr2026, 26mar2026, 03mar2026, 02oct2025, 16sep2025, 08aug2025, 29jul2025, 14jul2025, 06jul2025, 11feb2025, 04feb2025, 01feb2025
+//## Lines of Code............ 17,200+
 //## Origin .................. Human generated and maintained
 //##
 //## main.pas ................ App specific code
 //## gossdat.pas ............. App specific icons and help documents
+//## gossdoc.pas ............. Multi-format document procs for decoding/encoding document formats
+//## gossepub.pas ............ EPUB generator
 //## gossfast.pas ............ FastDraw - rapid render graphic procs
-//## gossgame.pas ............ GameCore - 2D game engine with integrated menu handler, xbox controller + mouse + keyboard support and window integration
 //## gamefiles.pas ........... Built-in file(s) for GameCore (optional)
+//## gossfold.pas ............ Virtual folder(s) and file viewer(s) for interactive archive support
+//## gossgame.pas ............ GameCore - 2D game engine with integrated menu handler, xbox controller + mouse + keyboard support and window integration
 //## gossgui.pas ............. GUI management and controls
 //## gossimg.pas ............. Multi-format graphic procs for 8, 24 and 32 bit images with IO support
 //## gossio.pas .............. File IO and low level file/folder/disk/data format procs
 //## gossjpg.pas ............. JPEG IO (read/write jpeg image data via third party libraries)
+//## gossmake.pas ............ Dynamic content generators for interactive archive support
 //## gossnet.pas ............. Networking - ip filtering, socket management etc
 //## gossroot.pas ............ App startup and control (GUI, console and service)
 //## gosssnd.pas ............. Sound, audio, midi and midi based chimes
@@ -58,14 +62,15 @@ uses gosswin2, gossroot, gossio, gosswin, gossimg, gossgui {$ifdef snd},gosssnd{
 //## ==========================================================================================================================================================================================================================
 //## | Name                   | Hierarchy         | Version   | Date        | Update history / brief description of function
 //## |------------------------|-------------------|-----------|-------------|--------------------------------------------------------
-//## | game__*                | family of procs   | 1.00.3172 | 26mar2026   | Game control procs - 03mar2026, 08aug2025, 29jul2025, 16jul2025, 06jul2025
+//## | game__*                | family of procs   | 1.00.3270 | 08aug2026   | Game control procs - 06aug2026, 05aug2026, 04aug2026, 07may2026, 26mar2026, 03mar2026, 08aug2025, 29jul2025, 16jul2025, 06jul2025
 //## | pic8__*                | family of procs   | 1.00.1680 | 24jul2025   | Pic8 rapid-render game sprite - supports images from 1x1 to 128x128. Dual 32bit color palettes, indivdual color flash/flicker modes. Animate pixels and create movement perception without animation or the need for multiple cells. Simple, compact and fast. Render speed: ~60fps++ at 1920x1080 using 20x20 tiles on an Intel Core i5 2.5 GHz. - 11feb2025
+//## | ttinycore              | tobject           | 1.00.250  | 07aug2026   | Small, simple code engine - 06aug2026
 //## | tpic8                  | tobjectex         | 1.00.002  | 04jul2025   | Dynamically created version of tpiccore8
 //## | tsnd                   | tstr8             | 1.00.002  | 04jul2025   | Data stream for sound (wave)
 //## | tpal8                  | tbasiccontrol     | 1.00.2042 | 03mar2026   | Dual 32bit color palette and combined color toolbar for Tex editor - 14jul2025, 04jul2025, 11feb2025
-//## | tpre8                  | tbasiccontrol     | 1.00.032  | 04jul2025   | Preview panel for displaying realtime view of pic8 sprites - 04feb2025
+//## | tpre8                  | tbasiccontrol     | 1.00.040  | 29may2026   | Preview panel for displaying realtime view of pic8 sprites - 04may2026, 04jul2025, 04feb2025
 //## | ttex                   | tbasiccontrol     | 1.00.1252 | 03mar2026   | Realtime sprite editor panel - 20jul2025, 14jul2025, 04jul2025, 11feb2025
-//## | ttexedit               | tbasiccontrol     | 1.00.462  | 20jul2025   | Realtime sprite editor - 14jul2025, 04jul2025, 11feb2025
+//## | ttexedit               | tbasiccontrol     | 1.00.463  | 04aug2026   | Realtime sprite editor - 20jul2025, 14jul2025, 04jul2025, 11feb2025
 //## | tsndgen                | tobjectex         | 1.00.2040 | 24jul2025   | Sound generator - multi-channel, tri-tone, stereo sound generator - 10jul2025
 //## ==========================================================================================================================================================================================================================
 //## Performance Note:
@@ -81,6 +86,7 @@ const
    fps__slotsperfps  =8;
    fps__limit        =30;
    fps__listlimit    =fps__slotsperfps*fps__limit;//0..240
+
 
    //pic8
    pic8_zoomlimit    =10000;//10K
@@ -136,127 +142,343 @@ const
    gmaNextpage        =13;
    gmaMax             =13;
 
-type
-   ttex           =class;
-   tpal8          =class;
-   tpre8          =class;
 
+   //tinycode command codes ----------------------------------------------------
+
+   //.internal commands
+   tc_sleep                     =0;
+   tc_sleepms                   =1;
+   tc_idleHere                  =2;
+   tc_halt                      =3;
+   tc_label                     =4;
+   tc_return                    =5;
+   tc_goto                      =6;
+   tc_ifmGoto                   =7;
+   tc_ifmeGoto                  =8;
+   tc_iflGoto                   =9;
+   tc_ifleGoto                  =10;
+   tc_ifGoto                    =11;
+   tc_ifnotGoto                 =12;
+   tc_irandom                   =13;
+   tc_irandomNeg                =14;
+   tc_iadd                      =15;
+   tc_isub                      =16;
+   tc_idiv                      =17;
+   tc_imult                     =18;
+   tc_ineg                      =19;
+   tc_k64                       =20;
+   tc_sadd                      =21;
+   tc_msg                       =22;
+   tc_status                    =23;
+   tc_slotfind                  =24;
+   tc_slotwidth                 =25;
+   tc_slotheight                =26;
+   tc_slotdes                   =27;
+   tc_errorBadCommand           =28;
+   tc_errorVariableCapacity     =29;
+   tc_errorUnspecified          =30;
+   tc_membytes                  =31;
+   tc_callhost                  =32;//uses "tv_hostcmd" and "tv_hostval" via "$host.cmd" and "$host.val"
+
+   tc_max                       =32;
+
+
+   //tinycode value ranges -----------------------------------------------------
+
+   tv_varlimit                  =max16;
+   tv_varstart                  =max32 - tv_varlimit - 10;//back off from max32 slightly
+   tv_varfinish                 =tv_varstart + pred(tv_varlimit);
+   tv_min32                     =min32;
+   tv_max32                     =pred(tv_varstart);
+
+   //.system variables -> important: do not change the order of variables below
+   tv_count                     =0;
+   tv_pos                       =1;
+   tv_if0                       =2;
+   tv_if1                       =3;
+   tv_val                       =4;
+   tv_sleepCount                =5;
+   tv_screenwidth               =6;
+   tv_screenheight              =7;
+   tv_hostcmd                   =8;
+   tv_hostval                   =9;
+
+
+type
+
+   ttex                         =class;
+   tpal8                        =class;
+   tpre8                        =class;
+   tpic8                        =class;
+   tsnd                         =class;
+   ttinycore                    =class;//for script code
+   tconstevent                  =function(sender:tobject;const xname:string):string of object;
 
 //game support -----------------------------------------------------------------
+   tslotstyle                   =( gslNone ,gslSprite ,gslImage ,gslSound ,gslCode ,gslText );
+   tshortname                   =string[20];
+
+
+   pgameslot                    =^tgameslot;
+   tgameslot                    =record
+
+    name                        :tshortname;//custom name used to find this slot - optional
+    nameRef                     :longint32;
+    des                         :tshortname;//label: sprite ,image ,sound ,code etc
+    style                       :tslotstyle;
+
+    sprite                      :tpic8;
+    image                       :tbasicimage;
+    sound                       :tsnd;
+    code                        :ttinycore;
+    text                        :tstr8;
+
+    width                       :longint32;
+    height                      :longint32;
+
+    end;
+
+
    tgamemenuitem=packed record
-      caption :string;
-      value   :string;
-      cmd     :string;
-      calign  :byte;//0=left, 1=center, 2=right
-      valign  :byte;
-      //interna;
-      area    :twinrect;//area on screen for mouse to click
+
+      caption         :string;
+      value           :string;
+      cmd             :string;
+      calign          :byte;//0=left, 1=center, 2=right
+      valign          :byte;
+      //internal
+      area            :twinrect;//area on screen for mouse to click
+
       end;
 
    tgamemenu=packed record
-      nohistory:boolean;//true=causes menu to always display with first item highlight, such as a confirm prompt etc
-      title    :string;
-      menuname :string;
-      selector :longint;//sprite slot -> optional -> used to preference selected menu item with a sprite - 21jul2025
-      items    :array[0..29] of tgamemenuitem;
-      count    :longint;
+
+      nohistory       :boolean;//true=causes menu to always display with first item highlight, such as a confirm prompt etc
+      title           :string;
+      menuname        :string;
+      selector        :longint32;//sprite slot -> optional -> used to preference selected menu item with a sprite - 21jul2025
+      items           :array[0..29] of tgamemenuitem;
+      count           :longint32;
+
       end;
 
    tgamemenucolors=packed record
-      back     :longint;
-      title    :longint;
-      text     :longint;
-      highlight:longint;
+
+      back            :longint32;
+      title           :longint32;
+      text            :longint32;
+      highlight       :longint32;
+
       end;
 
    tgamemenuevent      =procedure(var xmenu:tgamemenu;var xmenucolors:tgamemenucolors;const xmenuname:string) of object;
    tgamemenuclickevent =procedure(xmenuname,xcmd:string;xaction:longint;xmouseaction:boolean;var handled:boolean) of object;
 
    tgametimerfps=record
-      fps       :longint;
-      delay     :longint;
-      rundelay  :longint;
-      mindelay  :longint;
-      runrate   :double;
-      time      :comp;
-      time1000  :comp;
-      fpscount  :longint;
+
+      fps             :longint32;
+      delay           :longint32;
+      rundelay        :longint32;
+      mindelay        :longint32;
+      runrate         :double;
+      time            :longint64;
+      time1000        :longint64;
+      fpscount        :longint32;
+
       end;
 
    tgamemenuinfo=packed record
-      //host specific
-      menu           :tgamemenu;
-      colors         :tgamemenucolors;
-      event          :tgamemenuevent;
-      clickevent     :tgamemenuclickevent;
-      once           :boolean;
-      prevarea       :twinrect;
-      nextarea       :twinrect;
-      //history -> keep track of 30 menus
-      hmenuname      :array[0..29] of string;
-      hindex         :array[0..29] of longint;
-      //active menu info
-      activename     :string;
-      cmd            :string;
-      action         :longint;
-      ftitle         :longint;//font for menu title
-      ftitleH        :longint;
-      fitem          :longint;//font for menu items
-      fitemH         :longint;
-      fspace         :longint;
 
-      fstitle        :longint;//smaller font set
-      fstitleH       :longint;
-      fsitem         :longint;
-      fsitemH        :longint;
-      fsspace        :longint;
+      //host specific
+      menu            :tgamemenu;
+      colors          :tgamemenucolors;
+      event           :tgamemenuevent;
+      clickevent      :tgamemenuclickevent;
+      once            :boolean;
+      prevarea        :twinrect;
+      nextarea        :twinrect;
+
+      //history -> keep track of 30 menus
+      hmenuname       :array[0..29] of string;
+      hindex          :array[0..29] of longint32;
+
+      //active menu info
+      activename      :string;
+      cmd             :string;
+      action          :longint32;
+      ftitle          :longint32;//font for menu title
+      ftitleH         :longint32;
+      fitem           :longint32;//font for menu items
+      fitemH          :longint32;
+      fspace          :longint32;
+
+      fstitle         :longint32;//smaller font set
+      fstitleH        :longint32;
+      fsitem          :longint32;
+      fsitemH         :longint32;
+      fsspace         :longint32;
+
       end;
 
    tgamefont=packed record
-      ok:boolean;//true=font is ok to use, false=don't use this font
-      name:string;
-      size:longint;
-      bold:boolean;
-      font:tresslot;
-      height:longint;
+
+      ok              :boolean;//true=font is ok to use, false=don't use this font
+      name            :string;
+      size            :longint32;
+      bold            :boolean;
+      font            :tresslot;
+      height          :longint32;
+
       end;
 
    tgamefonts=packed record
-      fonts:array[0..29] of tgamefont;
-      count:longint;
+
+      fonts           :array[0..29] of tgamefont;
+      count           :longint32;
+
       end;
 
    tgameflash=packed record
-      level255 :longint;//100..255
-      modeup   :boolean;
-      timeref  :comp;
+
+      timeref         :longint64;
+      level255        :longint32;//100..255
+      modeup          :boolean;
+
       end;
 
-{game__ support}
-   tgameinfo=class(tobjectex)//dynamically created version of "tpiccore8"
+
+{game__support}
+   tgameinfo=class(tobjectex)//dynamically created
    private
-    igui:tbasicsystem;
-    fonpaint:tnotifyevent;
-    fondefaultLayout_keyboard,fondefaultLayout_mouse:tnotifyevent;
+
+    igui                        :tbasicsystem;
+    fonpaint                    :tnotifyevent;
+    fondefaultLayout_keyboard   :tnotifyevent;
+    fondefaultLayout_mouse      :tnotifyevent;
+    fonconst                    :tconstevent;
+
     procedure xmouse_scaleChangeCheck;
+
    public
+
     //create
     constructor create(xgui:tbasicsystem); //override;
-    destructor destroy; override;
-    property gui:tbasicsystem read igui;
+    destructor  destroy;                                                          override;
+    property    gui                                                               :tbasicsystem       read igui;
 
     //events
-    property onpaint                  :tnotifyevent read fonpaint                  write fonpaint;//call host paint proc
-    property ondefaultLayout_keyboard :tnotifyevent read fondefaultLayout_keyboard write fondefaultLayout_keyboard;//call host for game-specific keyboard layout
-    property ondefaultLayout_mouse    :tnotifyevent read fondefaultLayout_mouse    write fondefaultLayout_mouse;
+    property onpaint                                                              :tnotifyevent       read fonpaint                  write fonpaint;//call host paint proc
+    property ondefaultLayout_keyboard                                             :tnotifyevent       read fondefaultLayout_keyboard write fondefaultLayout_keyboard;//call host for game-specific keyboard layout
+    property ondefaultLayout_mouse                                                :tnotifyevent       read fondefaultLayout_mouse    write fondefaultLayout_mouse;
+    property onconst                                                              :tconstevent        read fonconst                  write fonconst;
+
     //support procs
     procedure _ontimer(sender:tobject);
     procedure _onpaint(sender:tobject);
-    function _onnotify(sender:tobject):boolean;
-    function _onshortcut(sender:tobject):boolean;
+    function  _onnotify(sender:tobject)                                           :boolean;
+    function  _onshortcut(sender:tobject)                                         :boolean;
     procedure _onkey(sender:tobject;xrawkey:longint;xdown:boolean);
     procedure _onmouse(sender:tobject;xmode,xbuttonstyle,dx,dy,dw,dh:longint);
+    function  on__const(sender:tobject;const xname:string)                        :string;
+
    end;
+
+
+//4444444444444444444444444444444444//???????????????????????????????????
+{ttinycore}
+   ttinycore                    =class(tobject)//tiny 32-bit app
+   private
+
+    cref                        :longint32;//for compile only
+    cmem                        :string;
+    vmem                        :string;
+
+    c                           :pdllongint;//dynamic
+    v                           :pdllongint;//dynamic
+    m                           :tvarlist;
+    r                           :array[0..17         ] of longint32;//list of command positions for "tc_return"
+    varcount                    :longint32;//for tvarlist
+
+    //.temp variable find support -> used only within "compile" proc to enable "varfind" and "varadd"
+    f                           :tdynamicnamelist;
+
+    fonexternal                 :tnotifyevent;
+    fonconst                    :tconstevent;
+
+    function  xreadcmd(const xname:string)                                        :longint32;
+    function  xreadline(xline:string;var xerror:string)                           :boolean;
+    function  xvarfound(const xname:string)                                       :boolean;
+    function  xvarfind(const xname:string;var xindex:longint32)                   :boolean;
+    function  xvaradd(const xname:string;var xindex:longint32)                    :boolean;
+    procedure setcount(const x:longint32);
+    procedure setpos(const x:longint32);
+    procedure setval(const x:longint32);
+    procedure setvalstr(const x:string);
+    procedure setvar(const xvarslot,x:longint32);
+    procedure setvarstr(const xvarslot:longint32;const x:string);
+    procedure setsleepcount(const x:longint32);
+    procedure xhalt;
+    procedure xgoto(const xval:longint32);
+    procedure xreturn;
+    procedure csetmem(const xnewcount:longint);
+    function  xmembytes                                                           :longint32;
+
+    function  gethostcmd_i32                                                      :longint32;
+    function  gethostcmd_str                                                      :string;
+    procedure sethostcmd_i32(x:longint32);
+    procedure sethostcmd_str(x:string);
+
+    function  gethostval_i32                                                      :longint32;
+    function  gethostval_str                                                      :string;
+    procedure sethostval_i32(x:longint32);
+    procedure sethostval_str(x:string);
+
+   public
+
+    //options
+    runInSlot                                                                     :boolean;//true=run code in the game slot directly without a host
+    debugMode                                                                     :boolean;//true=enable interactive commands such as "tc_msg" which otherwise may interfere with normal operation
+    codeok                                                                        :boolean;//true=compile succeeded without any errors
+    running                                                                       :boolean;//true=the code is currently running
+
+    //create
+    constructor create;
+    destructor destroy;                                                           override;
+
+    //information
+    function  sleepcount                                                          :longint32;
+    function  count                                                               :longint32;
+    function  pos                                                                 :longint32;
+    function  val                                                                 :longint32;
+    function  valstr                                                              :string;
+
+    //host cmd + val
+    property  hostcmd_i32                                                         :longint32          read gethostcmd_i32           write sethostcmd_i32;
+    property  hostcmd_str                                                         :string             read gethostcmd_str           write sethostcmd_str;
+    property  hostval_i32                                                         :longint32          read gethostval_i32           write sethostval_i32;
+    property  hostval_str                                                         :string             read gethostval_str           write sethostval_str;
+
+    //run
+    function  canrun                                                              :boolean;
+    procedure run;
+
+    //clear
+    procedure clear;
+
+    //compile + process command/s
+    function  compile(const xcode:string;var xerror:string)                       :boolean;
+    function  processcommand                                                      :boolean;
+    procedure processcommands;
+
+    //io
+    procedure copyfrom(const x:ttinycore);
+
+    //events
+    property  onexternal                                                          :tnotifyevent       read fonexternal              write fonexternal;
+    property  onconst                                                             :tconstevent        read fonconst                 write fonconst;
+
+   end;
+
 
 {timg8}
    plistpixel128=^tlistpixel128;
@@ -344,15 +566,20 @@ type
       flip      :boolean;
       end;
 
+
 {tpic8}
    tpic8=class(tobjectex)//dynamically created version of "tpiccore8"
    public
+
     //vals
-    core:tpiccore8;
+    core                        :tpiccore8;
+
     //create
     constructor create;
-    destructor destroy; override;
+    destructor destroy;                                                           override;
+
    end;
+
 
 {tsnd}
    tsnd=class(tstr8);
@@ -480,18 +707,30 @@ type
 //xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx//eeeeeeeeeeeeeeeeeeeee
    tpre8=class(tbasiccontrol)//previewer
    private
-    ifasttimer:comp;
-    ihost:tobject;
-    icore:ppiccore8;
-    ibuffer:trawimage;
+
+    ifasttimer        :longint64;
+    ihost             :tobject;
+    icore             :ppiccore8;
+    ibuffer           :trawimage;
+    imustcode         :longint32;
+    fonmustcode       :tmustcodeevent;
+
    public
+
     //create
     constructor create(xparent:tobject;xhost:tobject;xcore:ppiccore8); virtual;
     constructor create2(xparent:tobject;xhost:tobject;xcore:ppiccore8;xstart:boolean); virtual;
     destructor destroy; override;
+
     procedure _ontimer(sender:tobject); override;
     procedure _onpaint(sender:tobject); override;
+    function _onnotify(sender:tobject):boolean; override;
     procedure disconnect;
+
+    //misc
+    property mustcode                                                   :longint32          read imustcode                write imustcode;//mc_prevFile=user clicked left side of image, mc_nextFile=user clicked right side of image, mc_none=no useful click info
+    property onmustcode                                                 :tmustcodeevent     read fonmustcode              write fonmustcode;
+
    end;
 
 //xxxxxxxxxxxxxxxxxxxxxxxxxxx//22222222222222222222222
@@ -965,6 +1204,7 @@ type
     function getonline:boolean;
     procedure setmastervolume100(x:longint);
    public
+
     //information
     property bufferlevel:longint read ipushcount;
 
@@ -1022,18 +1262,20 @@ type
 const
    fps__1fps                        =1*fps__slotsperfps;
    fps__5fps                        =5*fps__slotsperfps;
+
 var
-   //started
-   system_started_game             :boolean=false;//04jul2025
    game_subframes                  :boolean=false;
    game_filecount                  :longint=0;//number of game files detected from "gamefiles.pas"
    game_errorcount                 :longint=0;//tracks "file not found" errors etc
+   game_errormsg                   :string='';//optional error message
    texedit_idcount                 :longint=0;
 
    //list of slots -> each slot may contain a tpic8("pic8" sprite), tbasicimage(bitmap image), or tsound(sound file)
    game_slotcount                   :longint=0;
    game_slotlast                    :longint=-1;
-   game_slotlist                    :packed array[0..9999] of tobject;
+   game_slot                        :array[0..1999] of tgameslot;
+   game_hoststatus1                 :string='';
+   game_hoststatus2                 :string='';
 
    //multi-level flash support for pic8 sprites
    game_flashlist                  :tlistflashstate;
@@ -1061,8 +1303,11 @@ var
    game_fontlist                     :tgamefonts;
    game_drawing                      :boolean=false;
    game_drawinfo                     :tdrawfastinfo;
+   game_ipscount                     :longint=0;
+   game_ips                          :double;//instructions per second (code)
    game_fpscount                     :longint=0;
    game_fps                          :double=0;
+   game_msForOneFrame                :longint32=12;//for 80fps, never zero
    game_mps                          :double=0;
    game_rendertime                   :double=0;
    game_rendertimeref                :comp=0;
@@ -1187,7 +1432,7 @@ procedure game__menu__internalmenu(var x:tgamemenu;var xcolors:tgamemenucolors;c
 procedure game__menu__internalmenuclick(xmenuname,xcmd:string;xaction:longint;xmouseaction:boolean;var handled:boolean);
 
 //paint
-function game__beginpaint(xsizetoclient:tobject;w,h:longint):boolean;
+function game__beginpaint(xsizetoclient:tobject;w,h:longint32):boolean;
 function game__endpaint(xdrawtoclient:tobject;xunusedcolor:longint):boolean;
 function game__flashlevel255:longint;
 
@@ -1286,23 +1531,24 @@ function game__sndgen__varsave(xslot:longint):boolean;
 function game__sndgen__varsave2(xslot:longint;xreset:boolean):boolean;
 
 //information
-function game__activetimer:comp;
-function game__fps:double;
-function game__rendertime:double;//ms
-function game__bufferwidth:longint;//1..N
-function game__bufferheight:longint;//1..N
-procedure game__bufferwh(var w,h:longint);
+function  game__activetimer                                                       :longint64;
+function  game__ips                                                               :double;
+function  game__fps                                                               :double;
+function  game__rendertime                                                        :double;//ms
+function  game__bufferwidth                                                       :longint32;//1..N
+function  game__bufferheight                                                      :longint32;//1..N
+procedure game__bufferwh(var w,h:longint32);
 
 //tests
 function game__speedtest(xslot,xwidth,xheight:longint):boolean;
 function game__speedtest2(xslot,xlevel03,xwidth,xheight:longint;xalpha,xlesszoom:boolean):boolean;
 
 //draw sprite/image
-function game__draw0(xslot:longint;var x:tdrawfastinfo):boolean;
-function game__draw1(xslot,dx,dy:longint):boolean;
-function game__draw2(xslot,dx,dy,xpower255:longint;xmirror,xflip:boolean):boolean;
-function game__draw3(xslot,dx,dy,xzoom,xpower255:longint;xmirror,xflip:boolean):boolean;//16jul2025, 06jul2025
-function game__draw4(xslot,dx,dy,xzoom,yzoom,xpower255:longint;xmirror,xflip:boolean):boolean;//16jul2025, 06jul2025
+function game__draw0(const xslot:longint32;var x:tdrawfastinfo):boolean;//05aug2026
+function game__draw1(const xslot,dx,dy:longint32):boolean;//05aug2026, 04aug2026
+function game__draw2(const xslot,dx,dy,xpower255:longint32;const xmirror,xflip:boolean):boolean;//05aug2026
+function game__draw3(const xslot,dx,dy,xzoom,xpower255:longint32;const xmirror,xflip:boolean):boolean;//05aug2026, 16jul2025, 06jul2025
+function game__draw4(const xslot,dx,dy,xzoom,yzoom,xpower255:longint32;const xmirror,xflip:boolean):boolean;//05aug2026, 16jul2025, 06jul2025
 
 //clear screen
 procedure game__cls(r,g,b:byte);
@@ -1317,9 +1563,9 @@ procedure game__drawshade(da:twinrect;r,g,b,r2,g2,b2,a:byte);
 procedure game__drawshade2(da:twinrect;rgb1,rgb2,a:longint);
 
 //fonts -> set once, use always
-function game__addfont(xname:string;xsize:longint;xbold,xitalic:boolean):longint;//08aug2025
-function game__fontheight(findex:longint):longint;
-function game__textwidth(findex:longint;const xtab,xline:string):longint;
+function game__addfont(xname:string;xsize:longint32;xbold,xitalic:boolean):longint32;//08aug2025
+function game__fontheight(findex:longint32):longint;
+function game__textwidth(findex:longint32;const xtab,xline:string):longint32;
 
 //draw text
 procedure game__drawtext(const findex:longint;const xtab,xline:string;const dx,dy,dcol:longint);
@@ -1341,43 +1587,49 @@ function game__fromfile(const xfilename:string;xdata:pobject):boolean;
 function game__errorcount:longint;
 
 
-//.slot support -> each slot may contain tpic8(sprite), tbasicimage(bitmap image), tsound(wave data)
-function game__slotcount:longint;
-function game__slotlast:longint;
-function game__slotok(xslot:longint):boolean;
-function game__slotstyle(xslot:longint):string;
-function game__slotisimage(xslot:longint):boolean;
-function game__slotdel(xslot:longint):boolean;
-function game__slotdelall:boolean;
-procedure game__slotcount_sync;
+//.slot support -> each slot may contain a sprite(pic8), image(png/jpg/bmp/gif/img32), sound(wav/snd)
+procedure game__minmise;
+procedure game__syncCount;
+function  game__count                                                             :longint32;
+function  game__last                                                              :longint32;
+function  game__ok(const xslot:longint32)                                         :boolean;
+procedure game__unloadAll;
+function  game__unload(const xslot:longint32)                                     :longint32;
+function  game__load(const xfilename:string)                                      :longint32;
+function  game__load2(const xfilename,xexternalFilename:string)                   :longint32;//07aug2026
+procedure game__setonconst(const x:tconstevent);//10aug2026
+function  game__name(const xslot:longint32)                                       :string;
+function  game__des(const xslot:longint32)                                        :string;//label: sprite ,image ,sound ,code etc - 05aug2026
+function  game__width(const xslot:longint32)                                      :longint32;
+function  game__height(const xslot:longint32)                                     :longint32;
+procedure game__wh(const xslot:longint32;var w,h:longint32);
+function  game__style(const xslot:longint32)                                      :tslotstyle;
+function  game__styleOK(const xslot:longint32;var xstyle:tslotstyle)              :boolean;
+function  game__findBYname(const xname:string;var xslot:longint32)                :boolean;
+function  game__find(const xname:string)                                          :longint32;
 
-//.sprite
-function game__spritenew(xfilename:string):longint;//from internal file
-function game__spritenew2(const x:tpiccore8):longint;//from an external piccore8
-function game__spriteok(xslot:longint):boolean;
-function game__sprite(xslot:longint):tpic8;
-function game__spriteinfo(xslot:longint;var w,h:longint):boolean;
-function game__spritesetprogress(xslot:longint;v:array of double):boolean;//set progress levels (0..N) for sprite
-function game__spriteRenderinit(xslot:longint):boolean;
-function game__spriteRenderinitAll:boolean;
+function  game__imageOK(const xslot:longint32)                                    :boolean;
+function  game__spriteOK(const xslot:longint32)                                   :boolean;
+function  game__soundOK(const xslot:longint32)                                    :boolean;
+function  game__codeOK(const xslot:longint32)                                     :boolean;
+function  game__textOK(const xslot:longint32)                                     :boolean;
+function  game__infoOK(const xslot:longint32;var x:pgameslot)                     :boolean;
+function  game__info(const xslot:longint32)                                       :pgameslot;//05aug2026
 
-//.image
-function game__imgnew(xfilename:string):longint;
-function game__imgok(xslot:longint):boolean;
-function game__img(xslot:longint):tbasicimage;
-function game__imginfo(xslot:longint;var w,h:longint):boolean;
-function game__imgwidth(xslot:longint):longint;
-function game__imgheight(xslot:longint):longint;
 
-//.sound
-function game__sndnew(xfilename:string):longint;
-function game__sndok(xslot:longint):boolean;
-function game__snd(xslot:longint):tsnd;
+
+function  game__setprogress(const xslot:longint;const v:array of double)          :boolean;//set progress levels (0..5) for a sprite
+function  game__renderinitAllSprites                                              :boolean;
 
 //.misc
-procedure game__flashcycle(xforce:boolean);
-function game__subframes:boolean;
-procedure game__setsubframes(xenable:boolean);
+function  game__subframes                                                         :boolean;
+procedure game__setsubframes(const xenable:boolean);
+procedure game__flashcycle(const xforce:boolean);
+
+//.optional host status lines
+procedure game__sethoststatus1(const v:string);
+procedure game__sethoststatus2(const v:string);
+
 
 
 //calc procs -------------------------------------------------------------------
@@ -1455,17 +1707,29 @@ procedure mis__checkboard24(dclip:twinrect;dbufw,dbufh:longint;drs24:pcolorrows2
 implementation
 
 
+var
+   //started
+   system_started_game          :boolean                      =false;//04jul2025
+   game_fd                      :tresslot;//04aug2026
+
+
 //start-stop procs -------------------------------------------------------------
 procedure gossgame__start;
 var
-   xslot,p:longint;
-   xtrigger:double;
-   xcompressed:boolean;
+   xslot              :longint32;
+   p                  :longint32;
+   xtrigger           :double;
+   xcompressed        :boolean;
+
    {$ifdef gamecore}
-   xname:string;
-   x:pointer;
-   xlen:longint;
+
+   xname              :string;
+   x                  :pauto;
+   xlen               :longint32;
+   xorgSize           :longint32;
+
    {$endif}
+
 begin
 try
 
@@ -1514,31 +1778,31 @@ pic8_progress_colorindexTOtrigger[p] :=xtrigger;
 
 end;//p
 
-
 //flashlevel
 game_flashlevel.level255   :=255;
 game_flashlevel.modeup     :=false;
 game_flashlevel.timeref    :=0;
 
-
 //other game vars
 game_activetimer           :=0;
 game_playing               :=false;
 
-
-//game_slotlist - set to nil
-for p:=0 to high(game_slotlist) do game_slotlist[p]:=nil;
+//game_slotlist
+low__cls( @game_slot, sizeof(game_slot) );
 
 
 //game files -> count number of files in "gamefiles.pas" -> if none, report error
 {$ifdef gamecore}
-for p:=0 to max32 do if storage__findfile(p,x,xlen,xcompressed,xname) then inc(game_filecount) else break;
 
-if (game_filecount<=0) then showerror('Game requires files in "gamefiles.pas" - none detected');
+for p:=0 to max32 do if storage__findfile(p,x,xlen,xorgSize,xcompressed,xname) then inc(game_filecount) else break;
+
+//was: if (game_filecount<=0) then showerror('Game requires files in "gamefiles.pas" - none detected');
+
 {$endif}
 
 
 //start
+game_fd             :=fd__new;//04aug2026
 game_buffer         :=miswin24(1,1);
 game_buffer2        :=miswin24(1,1);
 game_bufferarea     :=misarea(game_buffer);
@@ -1580,11 +1844,12 @@ game_menu.fsitem          :=game__addfont('',-22,false,false);
 game_menu.fsitemH         :=game__fontheight(game_menu.fsitem);
 game_menu.fsspace         :=round( 0.25 * game_menu.fsitemH );
 
-
 for p:=0 to high(game_menu.hmenuname) do
 begin
+
 game_menu.hmenuname[p]  :='';
 game_menu.hindex[p]     :=0;
+
 end;//p
 
 
@@ -1622,8 +1887,14 @@ game_hosttimerproc  :=nil;//host timer event
 win____ClipCursor(nil);//free cursor restriction - 26jul2025
 system_clipcursor_active:=false;
 
-//game_imglist - clear any created images
-for p:=0 to high(game_slotlist) do if (game_slotlist[p]<>nil) then freeobj( @game_slotlist[p] );
+//slots
+for p:=0 to high(game_slot) do
+begin
+
+game__unload(p);
+
+end;//p
+
 game_slotcount:=0;
 game_slotlast:=-1;
 
@@ -1632,6 +1903,9 @@ game_slotlast:=-1;
 game_menu.event:=nil;
 freeobj(@game_buffer);
 freeobj(@game_buffer2);
+
+//.fastdraw support
+fd__del( game_fd );
 
 //.free font data
 for p:=0 to (game_fontlist.count-1) do game_fontlist.fonts[p].font:=res__del(game_fontlist.fonts[p].font);
@@ -1673,8 +1947,8 @@ xname:=strlow(xname);
 if (strcopy1(xname,1,9)='gossgame.') then strdel1(xname,1,9) else exit;
 
 //get
-if      (xname='ver')        then result:='4.00.11060'
-else if (xname='date')       then result:='03apr2026'
+if      (xname='ver')        then result:='4.00.11435'
+else if (xname='date')       then result:='08aug2026'
 else if (xname='name')       then result:='GameCore'
 else
    begin
@@ -1692,7 +1966,19 @@ procedure game__init(xgui:tbasicsystem;xlimit_bufferwidth,xlimit_bufferheight:lo
 
    procedure se(x:string);//show error
    begin
-   showerror('GameCore Error:'+rcode+rcode+x);
+
+   showerror(
+
+   'GameCore Error:'+rcode+
+
+   rcode+
+   x+rcode+
+
+   insstr(rcode,game_errormsg<>'')+
+   game_errormsg+
+
+   '');
+
    end;
 
 begin
@@ -1717,7 +2003,7 @@ game_info.gui.hidecursor;//time based, needs regular setting
 
 
 //game cursor
-game_cursor            :=game__spritenew('cursor');
+game_cursor            :=game__load('cursor.pic8');
 game_cursorinfo.left   :=0;
 game_cursorinfo.right  :=1;
 game_cursorinfo.top    :=0;
@@ -1853,13 +2139,15 @@ begin
 result:=game_flashlevel.level255;
 end;
 
-function game__beginpaint(xsizetoclient:tobject;w,h:longint):boolean;
+function game__beginpaint(xsizetoclient:tobject;w,h:longint32):boolean;
+var
+   p                            :longint32;
+
 begin
 
 //defaults
 result             :=false;
 game_rendertimeref :=ms64;
-
 
 //check
 if game_drawing then exit else game_drawing:=true;
@@ -1875,13 +2163,18 @@ if (xsizetoclient<>nil) and (xsizetoclient is tbasiccontrol) then
 
    if (xsizetoclient as tbasiccontrol).gui.gamemode then
       begin
-      w:=frcmin32( (xsizetoclient as tbasiccontrol).gui.width,  1);
-      h:=frcmin32( (xsizetoclient as tbasiccontrol).gui.height, 1);
+
+      w               :=frcmin32( (xsizetoclient as tbasiccontrol).gui.width,  1);
+      h               :=frcmin32( (xsizetoclient as tbasiccontrol).gui.height, 1);
+
       end
+
    else
       begin
-      w:=frcmin32( (xsizetoclient as tbasiccontrol).clientwidth,  1);
-      h:=frcmin32( (xsizetoclient as tbasiccontrol).clientheight, 1);
+
+      w               :=frcmin32( (xsizetoclient as tbasiccontrol).clientwidth,  1);
+      h               :=frcmin32( (xsizetoclient as tbasiccontrol).clientheight, 1);
+
       end;
 
    end;
@@ -1889,13 +2182,18 @@ if (xsizetoclient<>nil) and (xsizetoclient is tbasiccontrol) then
 //.can shrink
 if game_buffer_canshrink then
    begin
-   w:=frcrange32(w,1,game_bufferwidth_limit);
-   h:=frcrange32(h,1,game_bufferheight_limit);
+
+   w                  :=frcrange32(w,1,game_bufferwidth_limit);
+   h                  :=frcrange32(h,1,game_bufferheight_limit);
+
    end
+
 else
    begin
-   w:=frcmin32(game_bufferwidth_limit,1);
-   h:=frcmin32(game_bufferheight_limit,1);
+
+   w                  :=frcmin32(game_bufferwidth_limit,1);
+   h                  :=frcmin32(game_bufferheight_limit,1);
+
    end;
 
 //.size buffer
@@ -1917,23 +2215,50 @@ if (w<>game_buffer.width) or (h<>game_buffer.height) then
    end;
 
 
-//ready all slots with sprites for rendering
-game__spriteRenderinitAll;
+//fd slot - FastDraw support - 04aug2026
+fd__select( game_fd );
+fd__defaults;
+fd__set( fd_roundNone );
+fd__setBuffer( fd_buffer ,game_buffer );
 
+
+//ready all slots with sprites for rendering
+game__renderinitAllSprites;
+
+//cycle through code slots
+for p:=0 to game_slotlast do
+begin
+
+if (game_slot[p].style=gslCode) and game_slot[p].code.runInSlot then
+   begin
+
+   game_slot[p].code.processCommands;
+
+   end;
+
+end;//p
 
 //successful
 result:=true;
+
 end;
 
 function game__endpaint(xdrawtoclient:tobject;xunusedcolor:longint):boolean;
 var
-   dx,dy,dw,dh,cw,ch:longint;
-   dmultiplier:double;
+   dx                 :longint32;
+   dy                 :longint32;
+   dw                 :longint32;
+   dh                 :longint32;
+   cw                 :longint32;
+   ch                 :longint32;
+   dmultiplier        :double;
 
    function xrefchanged(xgamemode:boolean;cw,ch:longint):boolean;
    begin
+
    //gui.oeraseingbackground = detects when a minimised window is restored to view - 24jul2025
    result:=low__setstr(game_endpaintref, intstr32( (xdrawtoclient as tbasiccontrol).gui.oeraseingbackground ) + '|'+bolstr(xgamemode)+'|'+intstr32(game_bufferwidth)+'|'+intstr32(game_bufferheight)+'|'+intstr32(cw)+'|'+intstr32(ch)+'|'+intstr32(xunusedcolor));
+
    end;
 
    procedure ffillOUTSIDE(dx,dy,dw,dh,dcol:longint);//21jul2025
@@ -1986,18 +2311,20 @@ var
    else if (game_screensizeerror_timeref=0)     then game_screensizeerror_timeref:=ms64+5000
    else if (ms64>=game_screensizeerror_timeref) then
       begin
+
       game_screensizeerror_timeref:=-1;//show once -> now turn off the message
       exit;
+
       end;
 
    //init
-   tc:=rgba0__int(180,180,180);
-   t :='Best viewed at:';
-   t2:=k64(game_bufferwidth_limit)+'w x '+k64(game_bufferheight_limit)+'h';
-   tw:=largest32(game__textwidth(game_fontsize32,'',t),game__textwidth(game_fontsize32,'',t2));
-   lh:=game__fontheight(game_fontsize32);
-   dx:=20 + 120;//(game_bufferwidth-tw) div 2;
-   dy:=20 + 64;//(game_bufferheight-(2*lh)) div 2;
+   tc                 :=rgba0__int(180,180,180);
+   t                  :='Best viewed at:';
+   t2                 :=k64(game_bufferwidth_limit)+'w x '+k64(game_bufferheight_limit)+'h';
+   tw                 :=largest32(game__textwidth(game_fontsize32,'',t),game__textwidth(game_fontsize32,'',t2));
+   lh                 :=game__fontheight(game_fontsize32);
+   dx                 :=20 + 120;//(game_bufferwidth-tw) div 2;
+   dy                 :=20 + 64;//(game_bufferheight-(2*lh)) div 2;
 
    //background
    game__drawarea( area__grow2( area__make(dx,dy,dx+tw-1,dy+(2*lh)), 120, 64) ,70,70,70,235);
@@ -2040,15 +2367,20 @@ var
 
    procedure xdrawinfo;
    var
-      x2000msorless,p,ax,ay:longint;
-      str1:string;
+      x2000msorless             :longint32;
+      p                         :longint32;
+      ax                        :longint32;
+      ay                        :longint32;
+      str1                      :string;
 
       procedure tadd(const x:string);
       begin
+
       game__drawtext(game_menu.fsitem,'',x,ax,ay,rgba0__int(100,0,0));
       dec(ay,game_menu.fsitemH + game_menu.fsspace);
+
       end;
-      
+
    begin
 
    //show technical information
@@ -2065,14 +2397,15 @@ var
       ay:=game_bufferheight-game_menu.fsitemH-5;
 
       //get
-      tadd( 'Frame Rate: '+curdec(game_fps,1,true) +' fps');
-      tadd( 'Pixel Rate: '+curdec(game_mps,1,true) +' mps');
-      tadd( 'Render Time: '+curdec(game__rendertime,1,false)+' ms');
-      tadd( 'Render Ratio: 1:'+floattostrex(dmultiplier,1));
-      tadd( 'Sprites/sec: '+curdec(game_spritespersec,1,true));
-      tadd( 'Sound: '+low__aorbstr('Offline',k64(game_soundchannelsinuse)+' ch, '+curdec(game_soundmbsec,1,false)+' mb/sec, '+low__aorbstr('mono','stereo',game__sndgen__stereo),game__sndgen__online));
-      tadd( 'Buffer: '+k64(game_bufferwidth) + 'w x ' + k64(game_bufferheight)+'h' );
-      tadd( 'Screen: '+k64(round(dmultiplier*game_bufferwidth)) + 'w x ' + k64(round(dmultiplier*game_bufferheight))+'h' );
+      tadd( 'Instruction Rate: '  +curdec(game_ips,0,true) + ' ips');
+      tadd( 'Frame Rate: '     +curdec(game_fps,1,true) + ' fps');
+      tadd( 'Pixel Rate: '     +curdec(game_mps,1,true) + ' mps');
+      tadd( 'Render Time: '    +curdec(game__rendertime,1,false)+' ms');
+      tadd( 'Render Ratio: 1:' +floattostrex(dmultiplier,1));
+      tadd( 'Sprites/sec: '    +curdec(game_spritespersec,1,true));
+      tadd( 'Sound: '          +low__aorbstr('Offline',k64(game_soundchannelsinuse)+' ch, '+curdec(game_soundmbsec,1,false)+' mb/sec, '+low__aorbstr('mono','stereo',game__sndgen__stereo),game__sndgen__online));
+      tadd( 'Buffer: '         +k64(game_bufferwidth) + 'w x ' + k64(game_bufferheight)+'h' );
+      tadd( 'Screen: '         +k64(round(dmultiplier*game_bufferwidth)) + 'w x ' + k64(round(dmultiplier*game_bufferheight))+'h' );
       tadd( 'Input Packets/sec: '+curdec(game_packetspersec,1,true));
       tadd( 'Last Keyboard Key: '+xbox__keyboardkeylabel(xbox__lastrawkey)+' / '+k64(xbox__lastrawkey));
       tadd( 'GameCore: v'+game_ver);
@@ -2082,6 +2415,10 @@ var
       tadd( 'Active Xbox Controllers: '+strdefb(str1,'None'));
 
       tadd( 'File Count: '+k64(game_filecount));
+
+      //.optional host status lines
+      if (game_hoststatus1<>'') then tadd( game_hoststatus1 );
+      if (game_hoststatus2<>'') then tadd( game_hoststatus2 );
 
       end;
    end;//case
@@ -2116,8 +2453,14 @@ if not game_drawing then exit;
 
 
 try
+
 //menu system
-if (game_menu.activename<>'') and (not xgame__menudraw) then game__hidemenu;
+if (game_menu.activename<>'') and (not xgame__menudraw) then
+   begin
+
+   game__hidemenu;
+
+   end;
 
 
 //draw buffer to screen
@@ -2205,7 +2548,7 @@ if (xdrawtoclient<>nil) and (xdrawtoclient is tbasiccontrol) then
 
       //cls unused area within window clientarea
       game_endpaintref:='';
-      
+
       //.requires constant repaint since buffer is inside a gui control in window mode
       (xdrawtoclient as tbasiccontrol).ffillOUTSIDE(dx,dy,dw,dh,xunusedcolor);
 
@@ -2227,50 +2570,79 @@ except;end;
 
 //finished
 game_drawing:=false;
+
 end;
 
 //xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx//11111111111111111111111111//???????
 function xgame__menudraw:boolean;//26jul2025, 24jul2025
 label
    redo,skipend;
+
 const
-   xlimit=10;
-   bkGapX=100;
-   bkGapY=32;
+   xlimit             =10;
+   bkGapX             =100;
+   bkGapY             =32;
+
 var
-   ttw,ttx,tty,ftitle,ftitleH,fitem,fitemH,vspace,xredolimit,hindex,mindex,xfrom,int1,saction,daction,lw,mw,rw,vw,vh,dx,dy,p:longint;
-   ddoactiononce,dclickhandled:boolean;
-   str1:string;
-   ta,da:twinrect;
+   ttw                :longint32;
+   ttx                :longint32;
+   tty                :longint32;
+   ftitle             :longint32;
+   ftitleH            :longint32;
+   fitem              :longint32;
+   fitemH             :longint32;
+   vspace             :longint32;
+   xredolimit         :longint32;
+   hindex             :longint32;
+   mindex             :longint32;
+   xfrom              :longint32;
+   int1               :longint32;
+   saction            :longint32;
+   daction            :longint32;
+   lw                 :longint32;
+   mw                 :longint32;
+   rw                 :longint32;
+   vw                 :longint32;
+   vh                 :longint32;
+   dx                 :longint32;
+   dy                 :longint32;
+   p                  :longint32;
+   ddoactiononce      :boolean;
+   dclickhandled      :boolean;
+   str1               :string;
+   ta                 :twinrect;
+   da                 :twinrect;
+   
 begin
+
 //defaults
-result:=false;
+result                :=false;
 
 //check
 if (game_menu.activename='') then exit;
 
 
 //defaults
-xredolimit    :=10;
+xredolimit            :=10;
 
 if (game_bufferheight>=1000) then
    begin
 
-   ftitle   :=game_menu.ftitle;
-   ftitleH  :=game_menu.ftitleH;
-   fitem    :=game_menu.fitem;
-   fitemH   :=game_menu.fitemH;
-   vspace   :=game_menu.fspace;
+   ftitle             :=game_menu.ftitle;
+   ftitleH            :=game_menu.ftitleH;
+   fitem              :=game_menu.fitem;
+   fitemH             :=game_menu.fitemH;
+   vspace             :=game_menu.fspace;
 
    end
 else
    begin
 
-   ftitle   :=game_menu.fstitle;
-   ftitleH  :=game_menu.fstitleH;
-   fitem    :=game_menu.fsitem;
-   fitemH   :=game_menu.fsitemH;
-   vspace   :=game_menu.fsspace;
+   ftitle             :=game_menu.fstitle;
+   ftitleH            :=game_menu.fstitleH;
+   fitem              :=game_menu.fsitem;
+   fitemH             :=game_menu.fsitemH;
+   vspace             :=game_menu.fsspace;
 
    end;
 
@@ -2286,18 +2658,18 @@ if (game_menu.activename='') then exit;
 if game_playing then game__stop;
 
 //init
-game_menu.menu.selector    :=-1;
-game_menu.menu.count       :=0;
+game_menu.menu.selector         :=-1;
+game_menu.menu.count            :=0;
 
-game_menu.colors.back      :=rgba0__int(30,30,30);
-game_menu.colors.title     :=rgba0__int(150,150,150);
-game_menu.colors.text      :=game_menu.colors.title;
-game_menu.colors.highlight :=rgba0__int(100,100,100);
+game_menu.colors.back           :=rgba0__int(30,30,30);
+game_menu.colors.title          :=rgba0__int(150,150,150);
+game_menu.colors.text           :=game_menu.colors.title;
+game_menu.colors.highlight      :=rgba0__int(100,100,100);
 
-saction                    :=game_menu.action;
+saction                         :=game_menu.action;
 
 //reset
-game_menu.action           :=gmaNone;
+game_menu.action                :=gmaNone;
 
 //subset of actions for host menu proc
 if      (saction=gmaLeft)         then daction:=gmaLess
@@ -2313,20 +2685,30 @@ if (daction<>gmaNone) then
    begin
 
    //init
-   dclickhandled:=false;
+   dclickhandled      :=false;
 
    //call host menuclick proc
-   if assigned(game_menu.clickevent) then game_menu.clickevent(game_menu.activename,game_menu.cmd,daction,(saction=gmaMouseSelect),dclickhandled);
+   if assigned(game_menu.clickevent) then
+      begin
+
+      game_menu.clickevent(game_menu.activename,game_menu.cmd,daction,(saction=gmaMouseSelect),dclickhandled);
+
+      end;
 
    //fallback to built-in menuclick proc
-   if not dclickhandled then game__menu__internalmenuclick( game_menu.activename,game_menu.cmd,daction,(saction=gmaMouseSelect),dclickhandled);
+   if not dclickhandled then
+      begin
+
+      game__menu__internalmenuclick( game_menu.activename,game_menu.cmd,daction,(saction=gmaMouseSelect),dclickhandled);
+
+      end;
 
    end;
 
 
 //get menu to display on screen ------------------------------------------------
-str1:=game_menu.activename;
-game_menu.menu.nohistory:=false;//optional, when true, disables history support - 26jul2025
+str1                            :=game_menu.activename;
+game_menu.menu.nohistory        :=false;//optional, when true, disables history support - 26jul2025
 
 //.unlock keyboard if locked from a key-capture task
 if not strmatch(game_menu.activename,'capturekeynow') then xbox__unlockkeyboard;
@@ -2340,9 +2722,13 @@ if (game_menu.menu.count<=0) then game__menu__internalmenu( game_menu.menu, game
 //.detect change in menu name and restart from beginging
 if not strmatch(str1,game_menu.activename) then
    begin
-   game_menu.once:=true;
+
+   game_menu.once               :=true;
+
    dec(xredolimit);
+
    if (xredolimit>=0) then goto redo;
+
    end;
 
 
@@ -2351,57 +2737,77 @@ if (game_menu.menu.count<=0) then goto skipend;
 
 
 //find menu name in history
-mindex:=-1;
+mindex                          :=-1;
 
 //.find existing menu in history list
 for p:=0 to high(game_menu.hmenuname) do if strmatch(game_menu.activename,game_menu.hmenuname[p]) then
    begin
-   mindex:=p;
-   hindex:=frcrange32(game_menu.hindex[p],0,game_menu.menu.count-1);
+
+   mindex                       :=p;
+   hindex                       :=frcrange32(game_menu.hindex[p],0,game_menu.menu.count-1);
+
    break;
+
    end;
 
 //.store menu name in history
 if (mindex<0) then for p:=0 to high(game_menu.hmenuname) do if (game_menu.hmenuname[p]='') then
    begin
-   game_menu.hmenuname[p] :=game_menu.activename;
-   game_menu.hindex[p]    :=0;
-   mindex:=p;
-   hindex:=0;
+
+   game_menu.hmenuname[p]       :=game_menu.activename;
+   game_menu.hindex[p]          :=0;
+   mindex                       :=p;
+   hindex                       :=0;
+
    break;
+
    end;
 
 //.default to slot 0
 if (mindex<0) then
    begin
-   game_menu.hmenuname[0]:=game_menu.activename;
-   mindex:=0;
-   hindex:=0;
+
+   game_menu.hmenuname[0]       :=game_menu.activename;
+   mindex                       :=0;
+   hindex                       :=0;
+
    end;
 
 //adjust menu selection
 case saction of
-gmaUp:          hindex:=frcrange32(hindex-1,0,game_menu.menu.count-1);
-gmaDown:        hindex:=frcrange32(hindex+1,0,game_menu.menu.count-1);
-gmaMousehover:  if game__cursoractive and (game_cursorhoverindex>=0) then hindex:=frcrange32(game_cursorhoverindex,0,game_menu.menu.count-1);
+
+gmaUp       :hindex             :=frcrange32(hindex-1,0,game_menu.menu.count-1);
+gmaDown     :hindex             :=frcrange32(hindex+1,0,game_menu.menu.count-1);
+
+gmaMousehover:if game__cursoractive and (game_cursorhoverindex>=0) then
+   begin
+
+   hindex                       :=frcrange32(game_cursorhoverindex,0,game_menu.menu.count-1);
+
+   end;
+
 gmaPrevpage:begin
 
-   if (hindex>=1) then hindex:=frcrange32(hindex-xlimit,0,game_menu.menu.count-1)
+   if (hindex>=1) then hindex   :=frcrange32(hindex-xlimit,0,game_menu.menu.count-1)
    else
       begin
 
       dec(xredolimit);
+
       if (xredolimit>=0) then
          begin
-         game_menu.action:=gmaBack;
+
+         game_menu.action       :=gmaBack;
          goto redo;
+
          end;
 
       end;
 
    end;//begin
 
-gmaNextpage:    hindex:=frcrange32(hindex+xlimit,0,game_menu.menu.count-1);
+gmaNextpage :hindex             :=frcrange32(hindex+xlimit,0,game_menu.menu.count-1);
+
 end;//case
 
 
@@ -2409,63 +2815,68 @@ end;//case
 if game_menu.once then
    begin
 
-   game_menu.once:=false;
-   if game_menu.menu.nohistory then hindex:=0;
+   game_menu.once               :=false;
+
+   if game_menu.menu.nohistory then
+      begin
+
+      hindex                    :=0;
+
+      end;
 
    end;
 
-game_menu.hindex[mindex]:=hindex;
+game_menu.hindex[mindex]        :=hindex;
 
 
 //calc
-vh   :=ftitleH + fitemH + ( frcmax32(game_menu.menu.count,xlimit) * ( (2*vspace) + fitemH ) );
-ttw  :=game__textwidth(ftitle,'',game_menu.menu.title);
-vw   :=ttw;
-lw   :=0;
-mw   :=game__textwidth(fitem,'','##');//middle space
-rw   :=0;
+vh                              :=ftitleH + fitemH + ( frcmax32(game_menu.menu.count,xlimit) * ( (2*vspace) + fitemH ) );
+ttw                             :=game__textwidth(ftitle,'',game_menu.menu.title);
+vw                              :=ttw;
+lw                              :=0;
+mw                              :=game__textwidth(fitem,'','##');//middle space
+rw                              :=0;
 
 for p:=0 to (game_menu.menu.count-1) do
 begin
 
-lw   :=largest32( lw, game__textwidth(fitem,'',game_menu.menu.items[p].caption) );
-rw   :=largest32( rw, game__textwidth(fitem,'',game_menu.menu.items[p].value)   );
+lw                              :=largest32( lw, game__textwidth(fitem,'',game_menu.menu.items[p].caption) );
+rw                              :=largest32( rw, game__textwidth(fitem,'',game_menu.menu.items[p].value)   );
 
-game_menu.menu.items[p].area:=nilarea;
+game_menu.menu.items[p].area    :=nilarea;
 
 end;//p
 
 //.rw filter
-rw         :=((rw div (3*mw))*(3*mw)) + (3*mw);
-vw         :=largest32(vw + (2*game__textwidth(fitem,'','<<')) , lw + mw + rw );
+rw                              :=((rw div (3*mw))*(3*mw)) + (3*mw);
+vw                              :=largest32(vw + (2*game__textwidth(fitem,'','<<')) , lw + mw + rw );
 
 //.da
-da.left    :=frcmin32( (game_bufferwidth-vw) div 2, 0);
-da.right   :=da.left + vw;
-da.top     :=frcmin32( (game_bufferheight-vh) div 2, 0);
-da.bottom  :=da.top + vh;
-
+da.left                         :=frcmin32( (game_bufferwidth-vw) div 2, 0);
+da.right                        :=da.left + vw;
+da.top                          :=frcmin32( (game_bufferheight-vh) div 2, 0);
+da.bottom                       :=da.top + vh;
 
 //background
 game__drawarea2( area__grow2(da,bkGapX,bkGapY), game_menu.colors.back, 220);
 
-
 //menu title
-dy         :=da.top;
-ttx        :=da.left + (vw - ttw) div 2;
-tty        :=da.top;
+dy                              :=da.top;
+ttx                             :=da.left + (vw - ttw) div 2;
+tty                             :=da.top;
+
 game__drawtext(ftitle,'',game_menu.menu.title, ttx, tty, game_menu.colors.title);
+
 inc(dy,ftitleH);
 inc(dy,fitemH);//space
 
 
 //from
-xfrom:=hindex;
-game_menu.cmd:=game_menu.menu.items[hindex].cmd;
+xfrom                           :=hindex;
+game_menu.cmd                   :=game_menu.menu.items[hindex].cmd;
 
 //menu items
-xfrom:=(xfrom div xlimit)*xlimit;
-
+xfrom                           :=(xfrom div xlimit)*xlimit;
 
 //show "prev" and "next" page indicator when mouse is in use
 if game__cursoractive then
@@ -2474,36 +2885,58 @@ if game__cursoractive then
    //.previous page OR back
    if (not strmatch(game_menu.activename,'main')) or (game_menu.menu.count>xlimit) then
       begin
-      str1               :='<<';
-      ta                 :=area__makewh( ttx-game__textwidth(fitem,'',str1)-(4*vspace), tty + ((ftitleH-fitemH) div 2), game__textwidth(fitem,'',str1),fitemH);
-      game_menu.prevarea :=area__grow2(ta,2*vspace, vspace);
 
-      if (game_cursorhoverindex=-100) then game__drawarea2(game_menu.prevarea,game_menu.colors.highlight,130);
+      str1                      :='<<';
+      ta                        :=area__makewh( ttx-game__textwidth(fitem,'',str1)-(4*vspace), tty + ((ftitleH-fitemH) div 2), game__textwidth(fitem,'',str1),fitemH);
+      game_menu.prevarea        :=area__grow2(ta,2*vspace, vspace);
+
+      if (game_cursorhoverindex=-100) then
+         begin
+
+         game__drawarea2(game_menu.prevarea,game_menu.colors.highlight,130);
+
+         end;
 
       game__drawtext(fitem,'',str1,ta.left,ta.top,game_menu.colors.text);
-      end
-   else game_menu.prevarea:=nilarea;
 
+      end
+   else begin
+
+      game_menu.prevarea        :=nilarea;
+
+      end;
 
    //.next page
    if (game_menu.menu.count>xlimit) then
       begin
-      str1               :='>>';
-      ta                 :=area__makewh( ttx+ttw+(4*vspace), tty+((ftitleH-fitemH) div 2), game__textwidth(fitem,'',str1),fitemH);
-      game_menu.nextarea :=area__grow2(ta,2*vspace, vspace);
 
-      if (game_cursorhoverindex=-101) then game__drawarea2(game_menu.nextarea,game_menu.colors.highlight,130);
+      str1                      :='>>';
+      ta                        :=area__makewh( ttx+ttw+(4*vspace), tty+((ftitleH-fitemH) div 2), game__textwidth(fitem,'',str1),fitemH);
+      game_menu.nextarea        :=area__grow2(ta,2*vspace, vspace);
+
+      if (game_cursorhoverindex=-101) then
+         begin
+
+         game__drawarea2(game_menu.nextarea,game_menu.colors.highlight,130);
+
+         end;
 
       game__drawtext(fitem,'',str1,ta.left,ta.top,game_menu.colors.text);
+
       end
-   else game_menu.nextarea:=nilarea;
+   else begin
+
+      game_menu.nextarea        :=nilarea;
+
+      end;
 
    end
+
 else
    begin
 
-   game_menu.prevarea:=nilarea;
-   game_menu.nextarea:=nilarea;
+   game_menu.prevarea           :=nilarea;
+   game_menu.nextarea           :=nilarea;
 
    end;
 
@@ -2519,20 +2952,22 @@ inc(dy,vspace);
 //.highlight item and/or cursor hover index
 if (p=hindex) then
    begin
+
    game__drawarea2( area__grow2( area__make(da.left,dy,da.right,dy + fitemH - 1), 2*vspace, vspace) , game_menu.colors.highlight, 130);
+
    end;
 
 
 //.mouse area
-game_menu.menu.items[p].area:=area__grow2( area__make(da.left,dy,da.right,dy + fitemH - 1), 2*vspace, vspace);
+game_menu.menu.items[p].area    :=area__grow2( area__make(da.left,dy,da.right,dy + fitemH - 1), 2*vspace, vspace);
 
 
 //.caption
 case game_menu.menu.items[p].calign of
-0:dx:=da.left;
-1:dx:=da.left + ((lw - game__textwidth(fitem,'',game_menu.menu.items[p].caption) ) div 2);
-2:dx:=da.left + lw - game__textwidth(fitem,'',game_menu.menu.items[p].caption);
-else dx:=da.left;
+0           :dx:=da.left;
+1           :dx:=da.left + ((lw - game__textwidth(fitem,'',game_menu.menu.items[p].caption) ) div 2);
+2           :dx:=da.left + lw - game__textwidth(fitem,'',game_menu.menu.items[p].caption);
+else         dx:=da.left;
 end;//case
 
 game__drawtext(fitem,'',game_menu.menu.items[p].caption, dx, dy, game_menu.colors.text);
@@ -2542,12 +2977,14 @@ if (game_menu.menu.items[p].value<>'') then
    begin
 
    case game_menu.menu.items[p].valign of
-   0:dx:=da.right - rw;
-   1:dx:=da.right - ((rw - game__textwidth(fitem,'',game_menu.menu.items[p].value) ) div 2);
-   2:dx:=da.right - game__textwidth(fitem,'',game_menu.menu.items[p].value);
+   0        :dx:=da.right - rw;
+   1        :dx:=da.right - ((rw - game__textwidth(fitem,'',game_menu.menu.items[p].value) ) div 2);
+   2        :dx:=da.right - game__textwidth(fitem,'',game_menu.menu.items[p].value);
+   else      dx:=da.right - rw;
    end;//case
 
    game__drawtext(fitem,'',game_menu.menu.items[p].value, dx, dy, game_menu.colors.text);
+
    end;
 
 //.inc
@@ -2557,7 +2994,8 @@ end;//p
 
 
 //successful
-result:=true;
+result                          :=true;
+
 skipend:
 
 end;
@@ -2655,41 +3093,50 @@ if (xmenuname<>'') and ( not strmatch(xmenuname,game_menu.activename) ) then
    if not game__menushowing then game__stop;
 
    //reset core menu vars
-   game_menu.activename      :=xmenuname;
-   game_menu.cmd             :='';
-   game_menu.action          :=gmaNone;
-   game_menu.once            :=true;
+   game_menu.activename         :=xmenuname;
+   game_menu.cmd                :='';
+   game_menu.action             :=gmaNone;
+   game_menu.once               :=true;
+
    end;
 
 end;
 
 procedure game__hidemenu;
 var
-   xhandled:boolean;
+   xhandled                     :boolean;
 begin
 
 if (game_menu.activename<>'') then
    begin
 
    //reset core menu vars
-   game_menu.activename      :='';
-   game_menu.cmd             :='';
-   game_menu.action          :=gmaNone;
-   game_menu.once            :=false;
+   game_menu.activename         :='';
+   game_menu.cmd                :='';
+   game_menu.action             :=gmaNone;
+   game_menu.once               :=false;
 
    //finished with menu -> tell host -> chance to save settings
-   xhandled:=false;
+   xhandled                  :=false;
 
-   if assigned(game_menu.clickevent) then game_menu.clickevent('','',gmaFinished,false,xhandled);
+   if assigned(game_menu.clickevent) then
+      begin
+
+      game_menu.clickevent('','',gmaFinished,false,xhandled);
+
+      end;
 
    //.fallback to internal menuclick proc
-   if not xhandled                   then game__menu__internalmenuclick('','',gmaFinished,false,xhandled);
+   if not xhandled                   then
+      begin
+
+      game__menu__internalmenuclick('','',gmaFinished,false,xhandled);
+
+      end;
 
    //cancel clicks and wait for none to be present (or short delay)
    xbox__resetClicksAndWait;
    game__cursor__makeinactive;//disable mouse until it's moved in the game
-   
-
 
    //re-start game play
    game__play;
@@ -2701,7 +3148,7 @@ end;
 function game__menutitle(var x:tgamemenu;const xtitle,xmenuname:string;const xselector:longint):boolean;
 begin
 
-if (xtitle<>'') and (xmenuname<>'') and ( (xselector=-1) or game__slotisimage(xselector) ) then
+if (xtitle<>'') and (xmenuname<>'') and ( (xselector=-1) or game__imageOK(xselector) ) then
    begin
 
    x.title     :=xtitle;
@@ -2774,7 +3221,7 @@ if (xmenuname='main') then
       begin
 
       game__menutitle(x,'Game Menu','main',-1);
-      game__menuadd(x,'Quit Game','','showmenu:game.end.confirm');
+      game__menuadd(x,'Quit','','showmenu:game.end.confirm');
       game__menuadd(x,'Settings','','showmenu:settings');
 
       end
@@ -2786,7 +3233,7 @@ if (xmenuname='main') then
       game__menuadd(x,'New Game','','game.new');
       game__menuadd(x,'Settings','','showmenu:settings');
       game__menuadd(x,'About','','showmenu:about');
-      game__menuadd(x,'Exit App','','showmenu:halt.confirm');
+      game__menuadd(x,'Exit','','showmenu:halt.confirm');
 
       end;
 
@@ -2943,7 +3390,7 @@ else if (xmenuname='halt.confirm') then
 
    x.nohistory:=true;
    xred;
-   game__menutitle(x,'Exit App?','halt.confirm',-1);
+   game__menutitle(x,'Exit?','halt.confirm',-1);
    game__menuadd(x,'No','','showmenu:main');
    game__menuadd(x,'Yes','','halt');
 
@@ -3119,6 +3566,7 @@ else if (xaction=gmaSelect) or (xaction=gmaLess) or (xaction=gmaMore) then
    if      pm('showmenu:') and bselect   then game__showmenu(v)
    else if pm('hidemenu')  and bselect   then game__hidemenu
    else if m('halt')       and bselect   then app__startclose
+   else if m('minimise')   and bselect   then game__minmise//05aug2026
    else if m('displayindex')             then game__setdisplayindex( ival(game__displayindex,1,-1,max32) )
    else if m('fullscreen')               then game__setfullscreen( bval(game__fullscreen) )
    else if m('fittowindow')              then game__setvariablebuffer( bval(game__variablebuffer) )
@@ -3769,113 +4217,165 @@ end;
 
 function game__activetimer:comp;
 begin
-result:=game_activetimer;
+
+result      :=game_activetimer;
+
+end;
+
+function game__ips:double;
+begin
+
+result      :=game_ips;
+
 end;
 
 function game__fps:double;
 begin
-result:=game_fps;
+
+result      :=game_fps;
+
 end;
 
 function game__rendertime:double;
 begin
-result:=game_rendertime;
+
+result      :=game_rendertime;
+
 end;
 
 function game__bufferwidth:longint;
 begin
-result:=game_bufferwidth;
+
+result      :=game_bufferwidth;
+
 end;
 
 function game__bufferheight:longint;
 begin
-result:=game_bufferheight;
+
+result      :=game_bufferheight;
+
 end;
 
 procedure game__bufferwh(var w,h:longint);
 begin
-w:=game_bufferwidth;
-h:=game_bufferheight;
+
+w           :=game_bufferwidth;
+h           :=game_bufferheight;
+
 end;
 
 procedure game__setvolume100(x:longint);
 begin
-game_volume100:=frcrange32(x,0,100);
+
+game_volume100        :=frcrange32(x,0,100);
+
 end;
 
 function game__volume100:longint;
 begin
-result:=game_volume100;
+
+result      :=game_volume100;
+
 end;
 
 function game__roundtozero(x:double):double;
 begin
-if (x>=-0.001) and (x<=0.001) then result:=0 else result:=x;
+
+if (x>=-0.001) and (x<=0.001) then result:=0
+else                               result:=x;
+
 end;
 
 procedure game__onkey(xrawkey:longint;xdown:boolean);
 begin
+
 xbox__keyrawinput(xrawkey,xdown);
+
 end;
 
 function game__keymappings:string;
 begin
-result:=xbox__keymappings;
+
+result      :=xbox__keymappings;
+
 end;
 
 procedure game__setkeymappings(const x:string);
 begin
+
 xbox__setkeymappings(x);
+
 end;
 
 procedure game__invert(var nativex,nativey,keyboardx,keyboardy,mousex,mousey:boolean);//24jul2025
 begin
+
 xbox__invertaxis(nativex,nativey,keyboardx,keyboardy,mousex,mousey);
+
 end;
 
 procedure game__setinvert(nativex,nativey,keyboardx,keyboardy,mousex,mousey:boolean);//24jul2025
 begin
+
 xbox__setinvertaxis(nativex,nativey,keyboardx,keyboardy,mousex,mousey);
+
 end;
 
 function game__invertList:string;
 begin
-result:=xbox__invertaxislist;
+
+result      :=xbox__invertaxislist;
+
 end;
 
 procedure game__setinvertList(x:string);
 begin
+
 xbox__setinvertaxislist(x);
+
 end;
 
 procedure game__lockkeyboard;
 begin
+
 xbox__lockkeyboard;
+
 end;
 
 procedure game__unlockkeyboard;
 begin
+
 xbox__unlockkeyboard;
+
 end;
 
 procedure game__setfullscreen(x:boolean);
 begin
-game_fullscreen:=x;
+
+game_fullscreen       :=x;
+
 end;
 
 function game__fullscreen:boolean;
 begin
-result:=game_fullscreen;
+
+result                :=game_fullscreen;
+
 end;
 
 procedure game__setdisplayindex(x:longint);
 begin
+
 game_displayindex:=frcrange32(x,-1,frcmin32(monitors__count-1,0));
+
 end;
 
 function game__displayindex:longint;
 begin
-result:=frcrange32(game_displayindex,-1,frcmin32(monitors__count-1,0));
+
+result      :=frcrange32(game_displayindex,-1,frcmin32(monitors__count-1,0));
+
 end;
 
 function game__displaylabel:string;
@@ -3888,117 +4388,164 @@ end;
 
 function game__sndgen__online:boolean;
 begin
-result:=(game_sndgen<>nil) and game_sndgen.online;
+
+result      :=(game_sndgen<>nil) and game_sndgen.online;
+
 end;
 
 function game__sndgen__stereo:boolean;
 begin
-result:=(game_sndgen<>nil) and game_sndgen.stereo;
+
+result      :=(game_sndgen<>nil) and game_sndgen.stereo;
+
 end;
 
 function game__sndgen__slotfirst:longint;//first slot
 begin
-result:=1;
+
+result      :=1;
+
 end;
 
 function game__sndgen__slotlimit:longint;
 begin
-if (game_sndgen<>nil) then result:=game_sndgen.limit else result:=0;
+
+if (game_sndgen<>nil) then result:=game_sndgen.limit
+else                       result:=0;
+
 end;
 
 procedure game__sndgen__fadeout(xslot:longint);
 begin
+
 if (game_sndgen<>nil) and (xslot>=1) then game_sndgen.fadeout(xslot);
+
 end;
 
 procedure game__sndgen__tone(xslot,xfeq:longint;xvol:double);
 begin
+
 if (game_sndgen<>nil) and (xslot>=1) then game_sndgen.tone(xslot,xfeq,xvol);
+
 end;
 
 procedure game__sndgen__tone2(xslot,xfeq:longint;xvol,xbal:double);
 begin
+
 if (game_sndgen<>nil) and (xslot>=1) then game_sndgen.tone2(xslot,xfeq,xvol,xbal);
+
 end;
 
 procedure game__sndgen__tone3(xslot,xruntime,xfeq:longint;xvol,xbal:double);
 begin
+
 if (game_sndgen<>nil) and (xslot>=1) then game_sndgen.tone3(xslot,xruntime,xfeq,xvol,xbal);
+
 end;
 
 procedure game__sndgen__hiss(xslot:longint;xhisslevel,xvol:double);
 begin
+
 if (game_sndgen<>nil) and (xslot>=1) then game_sndgen.hiss(xslot,xhisslevel,xvol);
+
 end;
 
 procedure game__sndgen__hiss2(xslot:longint;xhisslevel,xvol,xbal:double);
 begin
+
 if (game_sndgen<>nil) and (xslot>=1) then game_sndgen.hiss2(xslot,xhisslevel,xvol,xbal);
+
 end;
 
 procedure game__sndgen__hiss3(xslot,xruntime:longint;xhisslevel,xvol,xbal:double);
 begin
+
 if (game_sndgen<>nil) and (xslot>=1) then game_sndgen.hiss3(xslot,xruntime,xhisslevel,xvol,xbal);
+
 end;
 
 function game__sndgen__varinit(xruntime,xbasefeq:longint;xbasevol:double):boolean;
 begin
-result:=(game_sndgen<>nil) and game_sndgen.varinit(xruntime,xbasefeq,xbasevol);
+
+result      :=(game_sndgen<>nil) and game_sndgen.varinit(xruntime,xbasefeq,xbasevol);
+
 end;
 
 function game__sndgen__varinit2(xruntime,xbasefeq:longint;xbasevol,xbasebal:double):boolean;
 begin
-result:=(game_sndgen<>nil) and game_sndgen.varinit2(xruntime,xbasefeq,xbasevol,xbasebal);
+
+result      :=(game_sndgen<>nil) and game_sndgen.varinit2(xruntime,xbasefeq,xbasevol,xbasebal);
+
 end;
 
 function game__sndgen__vartone1(xms,xfeq:longint;xvol,xbal:double;xmute:boolean):boolean;
 begin
-result:=(game_sndgen<>nil) and game_sndgen.vartone1(xms,xfeq,xvol,xbal,xmute);
+
+result      :=(game_sndgen<>nil) and game_sndgen.vartone1(xms,xfeq,xvol,xbal,xmute);
+
 end;
 
 function game__sndgen__vartone2(xms,xfeq:longint;xvol,xbal:double;xmute:boolean):boolean;
 begin
-result:=(game_sndgen<>nil) and game_sndgen.vartone2(xms,xfeq,xvol,xbal,xmute);
+
+result      :=(game_sndgen<>nil) and game_sndgen.vartone2(xms,xfeq,xvol,xbal,xmute);
+
 end;
 
 function game__sndgen__vartone3(xms,xfeq:longint;xvol,xbal:double;xmute:boolean):boolean;
 begin
-result:=(game_sndgen<>nil) and game_sndgen.vartone3(xms,xfeq,xvol,xbal,xmute);
+
+result      :=(game_sndgen<>nil) and game_sndgen.vartone3(xms,xfeq,xvol,xbal,xmute);
+
 end;
 
 function game__sndgen__varhiss4(xms:longint;xhisslevel,xvol,xbal:double;xmute:boolean):boolean;
 begin
-result:=(game_sndgen<>nil) and game_sndgen.varhiss4(xms,xhisslevel,xvol,xbal,xmute);
+
+result      :=(game_sndgen<>nil) and game_sndgen.varhiss4(xms,xhisslevel,xvol,xbal,xmute);
+
 end;
 
 function game__sndgen__vartone(xms,xfeq:longint):boolean;//uses "vartone1"
 begin
-result:=(game_sndgen<>nil) and game_sndgen.vartone(xms,xfeq);
+
+result      :=(game_sndgen<>nil) and game_sndgen.vartone(xms,xfeq);
+
 end;
 
 function game__sndgen__vartoneb(xms,xfeq:longint):boolean;//uses "vartone2"
 begin
-result:=(game_sndgen<>nil) and game_sndgen.vartoneb(xms,xfeq);
+
+result      :=(game_sndgen<>nil) and game_sndgen.vartoneb(xms,xfeq);
+
 end;
 
 function game__sndgen__vartonec(xms,xfeq:longint):boolean;//uses "vartone3"
 begin
-result:=(game_sndgen<>nil) and game_sndgen.vartonec(xms,xfeq);
+
+result      :=(game_sndgen<>nil) and game_sndgen.vartonec(xms,xfeq);
+
 end;
 
 function game__sndgen__vartonehiss(xms,xfeq:longint;xhisslevel,xvol,xmix:double):boolean;
 begin
-result:=(game_sndgen<>nil) and game_sndgen.vartonehiss(xms,xfeq,xhisslevel,xvol,xmix);
+
+result      :=(game_sndgen<>nil) and game_sndgen.vartonehiss(xms,xfeq,xhisslevel,xvol,xmix);
+
 end;
 
 function game__sndgen__varsave(xslot:longint):boolean;
 begin
-result:=(game_sndgen<>nil) and (xslot>=1) and game_sndgen.varsave(xslot);
+
+result      :=(game_sndgen<>nil) and (xslot>=1) and game_sndgen.varsave(xslot);
+
 end;
 
 function game__sndgen__varsave2(xslot:longint;xreset:boolean):boolean;
 begin
-result:=(game_sndgen<>nil) and (xslot>=1) and game_sndgen.varsave2(xslot,xreset);
+
+result      :=(game_sndgen<>nil) and (xslot>=1) and game_sndgen.varsave2(xslot,xreset);
+
 end;
 
 procedure game__paintnow(sender:tobject);
@@ -4013,22 +4560,25 @@ end;
 
 procedure xgame__timer(sender:tobject);//fired internally by "game_info" object - 24jul2025
 var
-   x64:comp;
-   p:longint;
-   d:comp;
-   dmenushowing:boolean;
-   da:twinrect;
+   x64                          :longint64;
+   p                            :longint32;
+   d                            :longint64;
+   dmenushowing                 :boolean;
+   da                           :twinrect;
+
 begin
+
 //check
 if not game_init then exit;
 
 //lock
-if game_timerbusy then exit else game_timerbusy:=true;
+if game_timerbusy then exit
+else                   game_timerbusy:=true;
 
 try
-//init
-x64:=ms64;
 
+//init
+x64                             :=ms64;
 
 //fire host timer first -> allows for input to be checked in correct order BEFORE we internally check it
 if assigned(game_hosttimerproc) then game_hosttimerproc(sender);
@@ -4036,7 +4586,6 @@ if assigned(game_hosttimerproc) then game_hosttimerproc(sender);
 //menu showing + enable normal menu navigation by "temporarily" disabling keyboard inverts
 dmenushowing                        :=game__menushowing;
 system_xbox_suspend_all_inversions  :=dmenushowing;
-
 
 //xbox controller
 if dmenushowing then for p:=0 to xbox__lastindex(true) do if xbox__state(p) then
@@ -4063,10 +4612,8 @@ if dmenushowing then for p:=0 to xbox__lastindex(true) do if xbox__state(p) then
    if xbox__enterClick(p)                 then game__menuaction(gmaSelect);
    end;//p
 
-
 //cycle flashers
 game__flashcycle(false);
-
 
 //activetimer + flashlevel
 if (x64>=game_flashlevel.timeref) then
@@ -4079,8 +4626,10 @@ if (x64>=game_flashlevel.timeref) then
 
    if (game_flashlevel.level255<100) then
       begin
+
       game_flashlevel.level255  :=100;
       game_flashlevel.modeup    :=true;
+
       end
    else if (game_flashlevel.level255>255) then
       begin
@@ -4092,13 +4641,13 @@ if (x64>=game_flashlevel.timeref) then
    if game_playing then game_activetimer:=add64(game_activetimer,50);
 
    //.20fps
-   game_flashlevel.timeref:=x64+50;
+   game_flashlevel.timeref      :=add64( x64 ,50 );
+
    end;
 
 
 //sound generator
 if (game_sndgen<>nil) then game_sndgen.xtimer(nil);
-
 
 //timer 500ms
 if (x64>=game_timer500) then
@@ -4107,10 +4656,12 @@ if (x64>=game_timer500) then
    //cursor
    if (game_info<>nil) then
       begin
+
       case game_info.gui.gamemode of
       true:game_info.gui.hidecursor;
       else game_info.gui.showcursor;
       end;//case
+
       end;
 
    //sound generator -> stop playing all host sounds -> channel 0 is reserved for game system and can continue to play
@@ -4129,15 +4680,17 @@ if (x64>=game_timer500) then
 
          //fullscreen
          case game_fullscreen of
-         true:if (app__gui.state<>'f') then app__gui.state:='f';
+         true:if (app__gui.state<>'f') and (app__gui.state<>'-') and (app__gui.state<>'h') then app__gui.state:='f';//allow app to be minimised - 05aug2026
          else if (app__gui.state='f')  then app__gui.state:='n';
          end;//case
 
          //make window "ontop" when in full screen mode - 25jul2025
          if (syssettings<>nil) and (game_fullscreen<>syssettings.b['ontop']) then
             begin
-            syssettings.b['ontop']:=game_fullscreen;
+
+            syssettings.b['ontop']        :=game_fullscreen;
             viSyncandsave;
+
             end;
 
          end;
@@ -4152,38 +4705,44 @@ if (x64>=game_timer500) then
       begin
 
       //on
-      system_clipcursor_active:=game_playing and game_info.gui.active;
-
+      system_clipcursor_active  :=game_playing and game_info.gui.active;
 
       if system_clipcursor_active then
          begin
 
          //get
-         game_cliparea.left   :=game_info.gui.left;
-         game_cliparea.right  :=game_cliparea.left+game_info.gui.width-1;
-         game_cliparea.top    :=game_info.gui.top;
-         game_cliparea.bottom :=game_cliparea.top+game_info.gui.height-1;
+         game_cliparea.left     :=game_info.gui.left;
+         game_cliparea.right    :=game_cliparea.left+game_info.gui.width-1;
+         game_cliparea.top      :=game_info.gui.top;
+         game_cliparea.bottom   :=game_cliparea.top+game_info.gui.height-1;
 
-         if not win____GetClipCursor(da) then da:=area__nil;
+          if not win____GetClipCursor(da) then
+            begin
+
+            da                  :=area__nil;
+
+            end;
 
          //set
          if not area__equal(da,game_cliparea) then win____ClipCursor(@game_cliparea);
 
          end
+
       //off
       else win____ClipCursor(nil);
 
       end;
 
-
    //sync display index -> required for "full screen" and "display index" changes etc - 28jul2025
    if (game_info<>nil) and (game_displayindex>=0) and (game_info.gui.monitorindex<>game_displayindex) then
       begin
+
       game_info.gui.form__center(game_displayindex);
+
       end;
 
    //reset
-   game_timer500:=add64(x64,500);
+   game_timer500                :=add64(x64,500);
 
    end;
 
@@ -4193,155 +4752,200 @@ if (x64>=game_timer1000) then
    begin
 
    //get
-   game_fps                 :=( (game_fps*4) + game_fpscount  ) / 5;
-   game_mps                 :=( (game_mps*4) + game_pixelcount) / 5;
-   game_spritespersec       :=( (game_spritespersec*4) + game_spritedrawcount ) / 5;
-
+   game_ips                     :=( (game_ips*4) + game_ipscount  ) / 5;
+   game_fps                     :=( (game_fps*4) + game_fpscount  ) / 5;
+   game_msForOneFrame           :=frcmin32(  round32( 1000 / frcminD64(game_fps,30) ) ,1  );//30..N fps - 10aug2026
+   game_mps                     :=( (game_mps*4) + game_pixelcount) / 5;
+   game_spritespersec           :=( (game_spritespersec*4) + game_spritedrawcount ) / 5;
 
    case game__sndgen__online of
    true:begin
-      game_soundchannelsinuse :=game_sndgen.peakchannelcount(true);
-      game_soundmbsec         :=( (game_soundmbsec*4) + (game_soundchannelsinuse*88200*low__aorb(1,2,game_sndgen.stereo)/1000000) ) / 5;
+
+      game_soundchannelsinuse   :=game_sndgen.peakchannelcount(true);
+      game_soundmbsec           :=( (game_soundmbsec*4) + (game_soundchannelsinuse*88200*low__aorb(1,2,game_sndgen.stereo)/1000000) ) / 5;
+
       end;
    else
       begin
-      game_soundchannelsinuse :=0;
-      game_soundmbsec         :=0;
+
+      game_soundchannelsinuse   :=0;
+      game_soundmbsec           :=0;
+
       end;
    end;//case
 
    //.packets per second
-   d:=0;
+   d                            :=0;
+
    for p:=0 to xbox__lastindex(true) do if xbox__state(p) then
       begin
-      d:=add64(d,system_xbox_statelist[p].packetcount);
+
+      d                         :=add64(d,system_xbox_statelist[p].packetcount);
+
       end;
 
    if (game_packetcount<=0) then
       begin
-      game_packetcount     :=d;
-      game_packetlastcount :=d;
+
+      game_packetcount          :=d;
+      game_packetlastcount      :=d;
+
       end
    else
       begin
-      game_packetlastcount    :=game_packetcount;
-      game_packetcount        :=d;
+
+      game_packetlastcount      :=game_packetcount;
+      game_packetcount          :=d;
+
       end;
 
-   game_packetspersec      :=( (game_packetspersec*4) + frcmin32(restrict32( sub64(game_packetcount,game_packetlastcount) ),0) ) / 5;
+   game_packetspersec           :=( (game_packetspersec*4) + frcmin32(restrict32( sub64(game_packetcount,game_packetlastcount) ),0) ) / 5;
 
 
    //reset
-   game_fpscount            :=0;
-   game_pixelcount          :=0;
-   game_spritedrawcount     :=0;
-   game_timer1000           :=add64(x64,1000);
+   game_ipscount                :=0;
+   game_fpscount                :=0;
+   game_pixelcount              :=0;
+   game_spritedrawcount         :=0;
+   game_timer1000               :=add64(x64,1000);
 
    end;
 
 except;end;
+
 //unlock
-game_timerbusy:=false;
+game_timerbusy                  :=false;
+
 end;
 
-function game__idlethreshold:longint;
+function game__idlethreshold:longint32;
 begin
-result:=game_idlethreshold;
+
+result      :=game_idlethreshold;
+
 end;
 
 function game__safetohalt:boolean;//21jul2025
 begin
+
 result:=(game_sndgen=nil) or (game_sndgen.bufferlevel<=0);
+
 end;
 
-function game__speedtest(xslot,xwidth,xheight:longint):boolean;
+function game__speedtest(xslot,xwidth,xheight:longint32):boolean;
 begin
+
 result:=(app__gui<>nil) and game__speedtest2(xslot,app__gui.mousemovexy.y div frcmin32(app__gui.height div 4,1),xwidth,xheight,app__gui.mousemovexy.x>=frcmin32(app__gui.width div 2,1),app__gui.mousemovexy.y>=(app__gui.height-32));
+
 end;
 
 function game__speedtest2(xslot,xlevel03,xwidth,xheight:longint;xalpha,xlesszoom:boolean):boolean;
 label
    redo;
-var
-   sparamfirst:boolean;
-   xproccount,sindex:longint;
-   xref:comp;
-   xmps,xfps,xave_mps,xave_fps:double;
-   str1:string;
 
-   function sparam(xlabel,xval:string;xuse:boolean):string;
+var
+   sparamfirst                  :boolean;
+   xproccount                   :longint32;
+   sindex                       :longint32;
+   xref                         :longint64;
+   xmps                         :double;
+   xfps                         :double;
+   xave_mps                     :double;
+   xave_fps                     :double;
+   str1                         :string;
+
+   function sparam(const xlabel,xval:string;const xuse:boolean):string;
    begin
 
    if xuse then
       begin
 
       //sep
-      if sparamfirst then result:='' else result:=', ';
-      sparamfirst:=false;
+      if sparamfirst then result:=''
+      else                result:=', ';
+
+      sparamfirst               :=false;
 
       //value
-      if (xval<>'') then result:=result+xlabel+'('+xval+')'
-      else               result:=result+xlabel;
+      if (xval<>'') then result :=result+xlabel+'('+xval+')'
+      else               result :=result+xlabel;
 
       end
-   else result:='';
+   else begin
+
+      result                    :='';
+
+      end;
 
    end;
 
-   procedure sadd(x:string);
+   procedure sadd(const x:string);
    begin
+
    dbstatus(sindex,x);//ok - part of code
    inc(sindex);
+
    end;
 
-   function xcalcfps(amps:double):double;
+   function xcalcfps(const amps:double):double;
    begin
-   result:=game_buffer.width*game_buffer.height;
-   result:=result/1000000;
-   if (result<0.1) then result:=0.1;
-   result:=amps/result;
+
+   result                       :=game_buffer.width * game_buffer.height;
+   result                       :=result / 1000000;
+
+   if (result<0.1) then result  :=0.1;
+
+   result                       :=amps / result;
+
    end;
+
 begin
+
 //defaults
-result:=(xslot>=0) and (xslot<=high(game_slotlist)) and (game_slotlist[xslot]<>nil) and (game_slotlist[xslot] is tpic8);
+result                          :=(game__style(xslot)=gslSprite);
+
 
 //check
 if (not result) or game_drawing then exit;
 
 //range
-if (xwidth<=0)  then xwidth  :=1920;
-if (xheight<=0) then xheight :=1080;
+if (xwidth<=0)  then xwidth     :=1920;
+if (xheight<=0) then xheight    :=1080;
 
 //start
-game__beginpaint(nil,xwidth,xheight);
+game__beginpaint( nil ,xwidth ,xheight );
 
 //init
-sparamfirst             :=true;
-sindex                  :=38;
-xproccount              :=0;
-game_pixelcount         :=0;
-game_drawinfo.core      :=nil;
-game_drawinfo.x         :=0;
-game_drawinfo.y         :=0;
-game_drawinfo.xzoom     :=1;
-game_drawinfo.yzoom     :=1;
-game_drawinfo.power255  :=low__aorb(255,30,xalpha);
-game_drawinfo.mirror    :=false;
-game_drawinfo.flip      :=false;
+sparamfirst                     :=true;
+sindex                          :=38;
+xproccount                      :=0;
+game_pixelcount                 :=0;
+game_drawinfo.core              :=nil;
+game_drawinfo.x                 :=0;
+game_drawinfo.y                 :=0;
+game_drawinfo.xzoom             :=1;
+game_drawinfo.yzoom             :=1;
+game_drawinfo.power255          :=low__aorb(255,30,xalpha);
+game_drawinfo.mirror            :=false;
+game_drawinfo.flip              :=false;
 
 //set vals to trigger specific drawfast proc usage
 case xlevel03 of
-1:game_drawinfo.mirror:=true;// xpic8__drawfast1__power255_flip_mirror
-2:game_drawinfo.x:=-1;//        xpic8__drawfast11__power255_flip_mirror_cliprange(
+
+1:game_drawinfo.mirror          :=true;// xpic8__drawfast1__power255_flip_mirror
+2:game_drawinfo.x               :=-1;//        xpic8__drawfast11__power255_flip_mirror_cliprange(
 3:begin//                       xpic8__drawfast21__power255_flip_mirror_zoom_cliprange
-   game_drawinfo.x:=-1;
-   game_drawinfo.xzoom:=low__aorb(4,2,xlesszoom);
-   game_drawinfo.yzoom:=low__aorb(4,2,xlesszoom);
+
+   game_drawinfo.x              :=-1;
+   game_drawinfo.xzoom          :=low__aorb(4,2,xlesszoom);
+   game_drawinfo.yzoom          :=low__aorb(4,2,xlesszoom);
+
    end;
+
 end;//else                      xpic8__drawfast0__power255_flip
 
 //get
-xref:=ms64;
+xref                            :=ms64;
 
 redo:
 
@@ -4353,40 +4957,50 @@ if (sub64(ms64,xref)<500) then
 
    if (game_drawinfo.x>=0) then
       begin
-      game_drawinfo.x:=frcrange32(random(game_buffer.width-1),0,game_buffer.width-game_drawinfo.core.w);
-      game_drawinfo.y:=frcrange32(random(game_buffer.height-1),0,game_buffer.height-game_drawinfo.core.h);
+
+      game_drawinfo.x           :=frcrange32(random(game_buffer.width-1),0,game_buffer.width-game_drawinfo.core.w);
+      game_drawinfo.y           :=frcrange32(random(game_buffer.height-1),0,game_buffer.height-game_drawinfo.core.h);
+
       end
    else
       begin
-      game_drawinfo.y:=frcrange32(random(game_buffer.height-1),0,game_buffer.height-game_drawinfo.core.h);
+
+      game_drawinfo.y           :=frcrange32(random(game_buffer.height-1),0,game_buffer.height-game_drawinfo.core.h);
+
       end;
 
    goto redo;
    end;
 
-xref:=frcmin64( sub64(ms64,xref) , 1);
+xref                            :=frcmin64( sub64(ms64,xref) , 1);
 
 //finish
 game__endpaint(nil,0);
 
 //calculate
-xmps  :=game_pixelcount*(1000/frcmin64(xref,1));
-xfps  :=xcalcfps(xmps);
+xmps                            :=game_pixelcount*(1000/frcmin64(xref,1));
+xfps                            :=xcalcfps(xmps);
 
 //.ave
 if low__setstr(game_speedtest_ref, intstr32(xlevel03)+'|'+intstr32(game_drawinfo.core.dataid)+'|'+intstr32(game_drawinfo.core.w)+'|'+intstr32(game_drawinfo.core.h)+'|'+intstr32(game_buffer.width)+'|'+intstr32(game_buffer.height)+'|'+intstr32(game_drawinfo.xzoom)+'|'+intstr32(game_drawinfo.yzoom)+'|'+intstr32(game_drawinfo.power255)+'|'+bolstr(game_drawinfo.mirror)+bolstr(game_drawinfo.flip)+'|'+intstr32(game_drawproc_id)) or (game_speedtest_count>=max16) then
    begin
-   game_speedtest_mps   :=xmps;
-   game_speedtest_count :=1;
+
+   game_speedtest_mps           :=xmps;
+   game_speedtest_count         :=1;
+
    end
+
 else
    begin
-   game_speedtest_mps   :=game_speedtest_mps+xmps;
+
+   game_speedtest_mps           :=game_speedtest_mps+xmps;
+
    inc(game_speedtest_count);
+
    end;
 
-xave_mps  :=game_speedtest_mps/frcmin32(game_speedtest_count,1);
-xave_fps  :=xcalcfps(xave_mps);
+xave_mps                        :=game_speedtest_mps/frcmin32(game_speedtest_count,1);
+xave_fps                        :=xcalcfps(xave_mps);
 
 
 //show results on screen
@@ -4400,293 +5014,388 @@ str1:=
  sparam('flip','',game_drawinfo.flip)+
  sparam('cliprange','',game_drawproc_id>=11)+
  '';
+
 if (str1='') then str1:='Normal(fastest)';
 
 sadd('Level: '+k64(xlevel03));
 sadd('Mode: '+str1);
 sadd('Draw Time: '+k64(xref)+' ms');
+
 if (game_drawinfo.core<>nil) then sadd('Draw Size: '+k64(game_drawinfo.core.w)+'w x '+k64(game_drawinfo.core.h)+'h');
+
 sadd('Proc ID: '+k64(game_drawproc_id));
 sadd('Proc Count: '+k64(xproccount));
 sadd('mps: '+floattostrex(xmps,2));
 sadd('fps: '+floattostrex(xfps,2));
 sadd('ave.mps: '+floattostrex(xave_mps,2));
 sadd('ave.fps: '+floattostrex(xave_fps,2));
-end;
-
-function game__draw0(xslot:longint;var x:tdrawfastinfo):boolean;
-var
-   sbits,sw,sh:longint;
-begin
-
-if game_drawing and (xslot>=0) and (xslot<=high(game_slotlist)) and (game_slotlist[xslot]<>nil) then
-   begin
-
-   //draw "tpic8" image
-   if (game_slotlist[xslot] is tpic8) then
-      begin
-
-      //init
-      game_drawinfo.core      :=@(game_slotlist[xslot] as tpic8).core;
-      game_drawinfo.x         :=x.x;
-      game_drawinfo.y         :=x.y;
-      game_drawinfo.xzoom     :=x.xzoom;
-      game_drawinfo.yzoom     :=x.yzoom;
-      game_drawinfo.power255  :=x.power255;
-      game_drawinfo.mirror    :=x.mirror;
-      game_drawinfo.flip      :=x.flip;
-
-      //get
-      pic8__drawfast(game_drawinfo);
-      result:=true;
-
-      end
-
-   //draw mis based image
-   else if misok82432(game_slotlist[xslot],sbits,sw,sh) then
-      begin
-
-      //init
-      if (x.xzoom<1) then x.xzoom:=1 else if (x.xzoom>pic8_zoomlimit) then x.xzoom:=pic8_zoomlimit;
-      if (x.yzoom<1) then x.yzoom:=1 else if (x.yzoom>pic8_zoomlimit) then x.yzoom:=pic8_zoomlimit;
-
-      sw        :=sw*x.xzoom;
-      sh        :=sh*x.yzoom;
-
-      game_pixelcount:=game_pixelcount + ((sw*sh)/1000000);//millions of pixels
-
-      if x.mirror then sw:=-sw;
-      if x.flip   then sh:=-sh;
-
-      //get
-      //was: result:=miscopyareaxx1B(x.x,x.y,sw,sh, area__make(0,0,sw-1,sh-1), game_buffer,game_slotlist[xslot],x.power255,true);
-      result:=mis__copyfast2( maxarea, area__make(0,0,sw-1,sh-1), x.x,x.y,sw,sh, game_slotlist[xslot] ,game_buffer ,x.power255 );
-
-      end
-
-   //unsupported type
-   else result:=false;
-
-   end
-else result:=false;
 
 end;
 
-function game__draw1(xslot,dx,dy:longint):boolean;
+function game__draw0(const xslot:longint32;var x:tdrawfastinfo):boolean;//05aug2026
 var
-   sbits,sw,sh:longint;
+   sw                           :longint32;
+   sh                           :longint32;
+   dw                           :longint32;
+   dh                           :longint32;
+   s                            :tslotstyle;
+
 begin
 
-if game_drawing and (xslot>=0) and (xslot<=high(game_slotlist)) and (game_slotlist[xslot]<>nil) then
+//defaults
+result                          :=false;
+
+//get
+if game_drawing and game__styleOK( xslot ,s ) then
    begin
 
-   //draw "tpic8" image
-   if (game_slotlist[xslot] is tpic8) then
-      begin
+   case s of
+
+   gslSprite:begin
 
       //init
-      game_drawinfo.core      :=@(game_slotlist[xslot] as tpic8).core;
-      game_drawinfo.x         :=dx;
-      game_drawinfo.y         :=dy;
-      game_drawinfo.xzoom     :=1;
-      game_drawinfo.yzoom     :=1;
-      game_drawinfo.power255  :=255;
-      game_drawinfo.mirror    :=false;
-      game_drawinfo.flip      :=false;
+      result                    :=true;
+
+      game_drawinfo.core        :=@game_slot[xslot].sprite.core;
+      game_drawinfo.x           :=x.x;
+      game_drawinfo.y           :=x.y;
+      game_drawinfo.xzoom       :=x.xzoom;
+      game_drawinfo.yzoom       :=x.yzoom;
+      game_drawinfo.power255    :=x.power255;
+      game_drawinfo.mirror      :=x.mirror;
+      game_drawinfo.flip        :=x.flip;
 
       //get
       pic8__drawfast(game_drawinfo);
-      result:=true;
 
-      end
+      end;
 
-   //draw mis based image
-   else if misok82432(game_slotlist[xslot],sbits,sw,sh) then
-      begin
+   gslImage:begin
 
-      game_pixelcount:=game_pixelcount + ((sw*sh)/1000000);//millions of pixels
+      //init
+      result                    :=true;
 
-      //was: result:=miscopyareaxx1B(dx,dy,sw,sh, area__make(0,0,sw-1,sh-1), game_buffer,game_slotlist[xslot],255,true);
-      result:=mis__copyfast2( maxarea, area__make(0,0,sw-1,sh-1), dx,dy,sw,sh, game_slotlist[xslot] ,game_buffer ,255 );
+      if      (x.xzoom<1)              then x.xzoom:=1
+      else if (x.xzoom>pic8_zoomlimit) then x.xzoom:=pic8_zoomlimit;
 
-      end
+      if      (x.yzoom<1)              then x.yzoom:=1
+      else if (x.yzoom>pic8_zoomlimit) then x.yzoom:=pic8_zoomlimit;
 
-   //unsupported type
-   else result:=false;
+      sw                        :=game_slot[xslot].width;
+      sh                        :=game_slot[xslot].height;
 
-   end
+      dw                        :=sw * x.xzoom;
+      dh                        :=sh * x.yzoom;
 
-else result:=false;
+      game_pixelcount           :=game_pixelcount + ((dw*dh)/1000000);//millions of pixels
+
+      //get
+      result                    :=mis__copyfast3( maxarea ,area__make(0,0,sw-1,sh-1) ,x.x ,x.y ,dw ,dh, game_slot[xslot].image ,game_buffer ,x.power255 ,x.mirror ,x.flip ,true );
+
+      end;
+
+   end;//case
+
+   end;
 
 end;
 
-function game__draw2(xslot,dx,dy,xpower255:longint;xmirror,xflip:boolean):boolean;
+function game__draw1(const xslot,dx,dy:longint32):boolean;//05aug2026, 04aug2026
 var
-   sbits,sw,sh:longint;
+   sw                           :longint32;
+   sh                           :longint32;
+   s                            :tslotstyle;
+
 begin
 
-if game_drawing and (xslot>=0) and (xslot<=high(game_slotlist)) and (game_slotlist[xslot]<>nil) then
+//defaults
+result                          :=false;
+
+//get
+if game_drawing and game__styleOK( xslot ,s ) then
    begin
 
-   //draw "tpic8" image
-   if (game_slotlist[xslot] is tpic8) then
-      begin
+   case s of
+
+   gslSprite:begin
 
       //init
-      game_drawinfo.core      :=@(game_slotlist[xslot] as tpic8).core;
-      game_drawinfo.x         :=dx;
-      game_drawinfo.y         :=dy;
-      game_drawinfo.xzoom     :=1;
-      game_drawinfo.yzoom     :=1;
-      game_drawinfo.power255  :=xpower255;
-      game_drawinfo.mirror    :=xmirror;
-      game_drawinfo.flip      :=xflip;
+      result                    :=true;
+
+      game_drawinfo.core        :=@game_slot[xslot].sprite.core;
+      game_drawinfo.x           :=dx;
+      game_drawinfo.y           :=dy;
+      game_drawinfo.xzoom       :=1;
+      game_drawinfo.yzoom       :=1;
+      game_drawinfo.power255    :=255;
+      game_drawinfo.mirror      :=false;
+      game_drawinfo.flip        :=false;
 
       //get
-      pic8__drawfast(game_drawinfo);
-      result:=true;
+      pic8__drawfast( game_drawinfo );
 
-      end
+      end;
 
-   //draw mis based image
-   else if misok82432(game_slotlist[xslot],sbits,sw,sh) then
-      begin
-
-      game_pixelcount:=game_pixelcount + ((sw*sh)/1000000);//millions of pixels
+   gslImage:begin
 
       //init
-      if xmirror then sw:=-sw;
-      if xflip   then sh:=-sh;
+      result                    :=true;
 
-      //get
-      //was: result:=miscopyareaxx1B(dx,dy,sw,sh, area__make(0,0,sw-1,sh-1), game_buffer,game_slotlist[xslot],xpower255,true);
-      result:=mis__copyfast2( maxarea, area__make(0,0,sw-1,sh-1), dx,dy,sw,sh, game_slotlist[xslot] ,game_buffer ,xpower255 );
+      sw                        :=game_slot[xslot].width;
+      sh                        :=game_slot[xslot].height;
 
-      end
+      game_pixelcount           :=game_pixelcount + ((sw*sh)/1000000);//millions of pixels
 
-   //unsupported type
-   else result:=false;
+      result                    :=mis__copyfast3( maxarea ,area__make(0,0,sw-1,sh-1) ,dx ,dy ,sw ,sh, game_slot[xslot].image ,game_buffer ,255 ,false ,false ,true );
 
-   end
+      end;
 
-else result:=false;
+   end;//case
+
+   end;
 
 end;
 
-function game__draw3(xslot,dx,dy,xzoom,xpower255:longint;xmirror,xflip:boolean):boolean;//16jul2025, 06jul2025
+function game__draw2(const xslot,dx,dy,xpower255:longint32;const xmirror,xflip:boolean):boolean;//05aug2026
 var
-   sbits,sw,sh:longint;
+   sw                           :longint32;
+   sh                           :longint32;
+   s                            :tslotstyle;
+
 begin
 
-if game_drawing and (xslot>=0) and (xslot<=high(game_slotlist)) and (game_slotlist[xslot]<>nil) then
+//defaults
+result                          :=false;
+
+//get
+if game_drawing and game__styleOK( xslot ,s ) then
    begin
 
-   //draw "tpic8" image
-   if (game_slotlist[xslot] is tpic8) then
-      begin
+   case s of
+
+   gslSprite:begin
 
       //init
-      game_drawinfo.core      :=@(game_slotlist[xslot] as tpic8).core;
-      game_drawinfo.x         :=dx;
-      game_drawinfo.y         :=dy;
-      game_drawinfo.xzoom     :=xzoom;
-      game_drawinfo.yzoom     :=xzoom;
-      game_drawinfo.power255  :=xpower255;
-      game_drawinfo.mirror    :=xmirror;
-      game_drawinfo.flip      :=xflip;
+      result                    :=true;
+
+      //init
+      game_drawinfo.core        :=@game_slot[xslot].sprite.core;
+      game_drawinfo.x           :=dx;
+      game_drawinfo.y           :=dy;
+      game_drawinfo.xzoom       :=1;
+      game_drawinfo.yzoom       :=1;
+      game_drawinfo.power255    :=xpower255;
+      game_drawinfo.mirror      :=xmirror;
+      game_drawinfo.flip        :=xflip;
 
       //get
       pic8__drawfast(game_drawinfo);
-      result:=true;
 
-      end
+      end;
 
-   //draw mis based image
-   else if misok82432(game_slotlist[xslot],sbits,sw,sh) then
-      begin
+   gslImage:begin
 
       //init
-      if (xzoom<1) then xzoom:=1 else if (xzoom>pic8_zoomlimit) then xzoom:=pic8_zoomlimit;
+      result                    :=true;
 
-      sw        :=sw*xzoom;
-      sh        :=sh*xzoom;
+      sw                        :=game_slot[xslot].width;
+      sh                        :=game_slot[xslot].height;
 
-      game_pixelcount:=game_pixelcount + ((sw*sh)/1000000);//millions of pixels
-
-      if xmirror then sw:=-sw;
-      if xflip   then sh:=-sh;
+      game_pixelcount           :=game_pixelcount + ((sw*sh)/1000000);//millions of pixels
 
       //get
-      //was: result:=miscopyareaxx1B(dx,dy,sw,sh, area__make(0,0,sw-1,sh-1), game_buffer,game_slotlist[xslot],xpower255,true);
-      result:=mis__copyfast2( maxarea, area__make(0,0,sw-1,sh-1), dx,dy,sw,sh, game_slotlist[xslot] ,game_buffer ,xpower255 );
+      result                    :=mis__copyfast3( maxarea ,area__make(0,0,sw-1,sh-1) ,dx ,dy ,sw ,sh, game_slot[xslot].image ,game_buffer ,xpower255 ,xmirror ,xflip ,true );
 
-      end
+      end;
 
-   //unsupported type
-   else result:=false;
+   end;//case
 
-   end
-
-else result:=false;
+   end;
 
 end;
 
-function game__draw4(xslot,dx,dy,xzoom,yzoom,xpower255:longint;xmirror,xflip:boolean):boolean;//16jul2025, 06jul2025
+function game__draw3(const xslot,dx,dy,xzoom,xpower255:longint32;const xmirror,xflip:boolean):boolean;//05aug2026, 16jul2025, 06jul2025
 var
-   sbits,sw,sh:longint;
+   sw                           :longint32;
+   sh                           :longint32;
+   dw                           :longint32;
+   dh                           :longint32;
+   s                            :tslotstyle;
+
 begin
 
-if game_drawing and (xslot>=0) and (xslot<=high(game_slotlist)) and (game_slotlist[xslot]<>nil) then
+//defaults
+result                          :=false;
+
+//get
+if game_drawing and game__styleOK( xslot ,s ) then
    begin
 
-   //draw "tpic8" image
-   if (game_slotlist[xslot] is tpic8) then
-      begin
+   case s of
+
+   gslSprite:begin
 
       //init
-      game_drawinfo.core      :=@(game_slotlist[xslot] as tpic8).core;
-      game_drawinfo.x         :=dx;
-      game_drawinfo.y         :=dy;
-      game_drawinfo.xzoom     :=xzoom;
-      game_drawinfo.yzoom     :=yzoom;
-      game_drawinfo.power255  :=xpower255;
-      game_drawinfo.mirror    :=xmirror;
-      game_drawinfo.flip      :=xflip;
+      result                    :=true;
+
+      //init
+      game_drawinfo.core        :=@game_slot[xslot].sprite.core;
+      game_drawinfo.x           :=dx;
+      game_drawinfo.y           :=dy;
+      game_drawinfo.xzoom       :=xzoom;
+      game_drawinfo.yzoom       :=xzoom;
+      game_drawinfo.power255    :=xpower255;
+      game_drawinfo.mirror      :=xmirror;
+      game_drawinfo.flip        :=xflip;
 
       //get
       pic8__drawfast(game_drawinfo);
-      result:=true;
 
-      end
+      end;
 
-   //draw mis based image
-   else if misok82432(game_slotlist[xslot],sbits,sw,sh) then
-      begin
+   gslImage:begin
 
       //init
-      if (xzoom<1) then xzoom:=1 else if (xzoom>pic8_zoomlimit) then xzoom:=pic8_zoomlimit;
-      if (yzoom<1) then yzoom:=1 else if (yzoom>pic8_zoomlimit) then yzoom:=pic8_zoomlimit;
+      result                    :=true;
 
-      sw        :=sw*xzoom;
-      sh        :=sh*yzoom;
+      sw                        :=game_slot[xslot].width;
+      sh                        :=game_slot[xslot].height;
 
-      game_pixelcount:=game_pixelcount + ((sw*sh)/1000000);//millions of pixels
+      if      (xzoom<1)              then
+         begin
 
-      if xmirror then sw:=-sw;
-      if xflip   then sh:=-sh;
+         dw                     :=sw;
+         dh                     :=sh;
+
+         end
+
+      else if (xzoom>pic8_zoomlimit) then
+         begin
+
+         dw                     :=sw * pic8_zoomlimit;
+         dh                     :=sh * pic8_zoomlimit;
+
+         end
+
+      else begin
+
+         dw                     :=sw * xzoom;
+         dh                     :=sh * xzoom;
+
+         end;
+
+      game_pixelcount           :=game_pixelcount + ((dw*dh)/1000000);//millions of pixels
 
       //get
-      //was: result:=miscopyareaxx1B(dx,dy,sw,sh, area__make(0,0,sw-1,sh-1), game_buffer,game_slotlist[xslot],xpower255,true);
-      result:=mis__copyfast2( maxarea, area__make(0,0,sw-1,sh-1), dx,dy,sw,sh, game_slotlist[xslot] ,game_buffer ,xpower255 );
+      result                    :=mis__copyfast3( maxarea ,area__make(0,0,sw-1,sh-1) ,dx ,dy ,dw ,dh, game_slot[xslot].image ,game_buffer ,xpower255 ,xmirror ,xflip ,true );
 
-      end
+      end;
 
-   //unsupported type
-   else result:=false;
+   end;//case
 
-   end
+   end;
 
-else result:=false;
+end;
+
+function game__draw4(const xslot,dx,dy,xzoom,yzoom,xpower255:longint32;const xmirror,xflip:boolean):boolean;//05aug2026, 16jul2025, 06jul2025
+var
+   sw                           :longint32;
+   sh                           :longint32;
+   dw                           :longint32;
+   dh                           :longint32;
+   s                            :tslotstyle;
+
+begin
+
+//defaults
+result                          :=false;
+
+//get
+if game_drawing and game__styleOK( xslot ,s ) then
+   begin
+
+   case s of
+
+   gslSprite:begin
+
+      //init
+      result                    :=true;
+
+      //init
+      game_drawinfo.core        :=@game_slot[xslot].sprite.core;
+      game_drawinfo.x           :=dx;
+      game_drawinfo.y           :=dy;
+      game_drawinfo.xzoom       :=xzoom;
+      game_drawinfo.yzoom       :=yzoom;
+      game_drawinfo.power255    :=xpower255;
+      game_drawinfo.mirror      :=xmirror;
+      game_drawinfo.flip        :=xflip;
+
+      //get
+      pic8__drawfast(game_drawinfo);
+
+      end;
+
+   gslImage:begin
+
+      //init
+      result                    :=true;
+
+      sw                        :=game_slot[xslot].width;
+      sh                        :=game_slot[xslot].height;
+
+      //.dw
+      if      (xzoom<1)              then
+         begin
+
+         dw                     :=sw;
+
+         end
+
+      else if (xzoom>pic8_zoomlimit) then
+         begin
+
+         dw                     :=sw * pic8_zoomlimit;
+
+         end
+
+      else begin
+
+         dw                     :=sw * xzoom;
+
+         end;
+
+      //.dh
+      if      (yzoom<1)              then
+         begin
+
+         dh                     :=sh;
+
+         end
+
+      else if (yzoom>pic8_zoomlimit) then
+         begin
+
+         dh                     :=sh * pic8_zoomlimit;
+
+         end
+
+      else begin
+
+         dh                     :=sh * yzoom;
+
+         end;
+
+      game_pixelcount           :=game_pixelcount + ((dw*dh)/1000000);//millions of pixels
+
+      //get
+      result                    :=mis__copyfast3( maxarea ,area__make(0,0,sw-1,sh-1) ,dx ,dy ,dw ,dh, game_slot[xslot].image ,game_buffer ,xpower255 ,xmirror ,xflip ,true );
+
+      end;
+
+   end;//case
+
+   end;
 
 end;
 
@@ -5017,7 +5726,7 @@ if (ay<>da.bottom) then
 
 end;
 
-function game__addfont(xname:string;xsize:longint;xbold,xitalic:boolean):longint;//08aug2025
+function game__addfont(xname:string;xsize:longint32;xbold,xitalic:boolean):longint32;//08aug2025
 var
    p:longint;
 begin
@@ -5073,7 +5782,7 @@ if (game_fontlist.count<=high(game_fontlist.fonts)) then
 
 end;
 
-function game__fontheight(findex:longint):longint;
+function game__fontheight(findex:longint32):longint32;
 begin
 
 if (findex>=0) and (findex<game_fontlist.count) and game_fontlist.fonts[ findex ].ok then result:=game_fontlist.fonts[ findex ].height
@@ -5095,7 +5804,7 @@ begin
 if game_drawing and (xline<>'') and (findex>=0) and (findex<game_fontlist.count) and game_fontlist.fonts[ findex ].ok then
    begin
 
-   fast__drawText( clnone ,game_bufferarea ,game_bufferarea ,dx ,dy ,dcol, xtab, xline ,findex ,cdNone ,viFeather );//03mar2026
+   fast__drawText( clnone ,game_bufferarea ,game_bufferarea ,dx ,dy ,dcol,xtab ,xline ,game_fontlist.fonts[ findex ].font ,cdNone ,viFeather );
 
    end;
 
@@ -5109,11 +5818,13 @@ end;
 function game__fromfile(const xfilename:string;xdata:pobject):boolean;
 label
    skipend;
+
 var
    x:pointer;
-   p,xlen:longint;
+   p,xlen,xorgSize:longint;
    xcompressed:boolean;
    xname:string;
+
 begin
 //defaults
 result:=false;
@@ -5127,9 +5838,13 @@ for p:=0 to max32 do
 begin
 
 {$ifdef gamecore}
-if not storage__findfile(p,x,xlen,xcompressed,xname) then break;
+
+if not storage__findfile(p,x,xlen,xorgSize,xcompressed,xname) then break;
+
 {$else}
+
 break;
+
 {$endif}
 
 
@@ -5162,424 +5877,652 @@ if not result then str__clear(xdata);
 str__uaf(xdata);
 end;
 
-function game__slotcount:longint;
-begin
-result:=game_slotcount;
-end;
-
-function game__slotlast:longint;
-begin
-result:=game_slotlast;
-end;
-
-function game__slotok(xslot:longint):boolean;
-begin
-result:=(xslot>=0) and (xslot<=high(game_slotlist)) and (game_slotlist[xslot]<>nil);
-end;
-
-function game__slotstyle(xslot:longint):string;
+procedure game__minmise;
 begin
 
-if game__slotok(xslot) then
+if (app__gui<>nil) then
    begin
-   if      (game_slotlist[xslot] is tpic8)       then result:='tex'
-   else if (game_slotlist[xslot] is tbasicimage) then result:='img'
-   else if (game_slotlist[xslot] is tsnd)        then result:='snd'
-   else                                               result:='';
-   end
-else result:='';
 
-end;
+   app__gui.state:='-';
 
-function game__slotisimage(xslot:longint):boolean;
-begin
-result:=game__slotok(xslot) and ( (game_slotlist[xslot] is tpic8) or (game_slotlist[xslot] is tbasicimage) );
-end;
-
-//.sprite
-function game__spriteok(xslot:longint):boolean;
-begin
-result:=game__slotok(xslot) and (game_slotlist[xslot] is tpic8);
-end;
-
-function game__sprite(xslot:longint):tpic8;
-begin
-if game__slotok(xslot) and (game_slotlist[xslot] is tpic8) then result:=(game_slotlist[xslot] as tpic8) else result:=nil;
-end;
-
-function game__spriteinfo(xslot:longint;var w,h:longint):boolean;
-var
-   a:tpic8;
-begin
-a:=game__sprite(xslot);
-result:=(a<>nil);
-
-if result then
-   begin
-   w:=a.core.w;
-   h:=a.core.h;
-   end
-else
-   begin
-   w:=0;
-   h:=0;
    end;
+
 end;
 
-function game__spritesetprogress(xslot:longint;v:array of double):boolean;//set progress levels (0..5) for sprite
-var
-   a:tpic8;
-   p:longint;
+function game__count:longint32;
 begin
+
+result      :=game_slotcount;
+
+end;
+
+function game__last:longint32;
+begin
+
+result      :=game_slotlast;
+
+end;
+
+function game__ok(const xslot:longint32):boolean;
+begin
+
+result      :=(xslot>=0) and (xslot<=high(game_slot)) and (game_slot[xslot].style<>gslNone);
+
+end;
+
+function game__name(const xslot:longint32):string;
+begin
+
+if game__ok( xslot ) then result:=game_slot[xslot].name
+else                      result:='';
+
+end;
+
+function game__des(const xslot:longint32):string;
+begin
+
+if game__ok( xslot ) then result:=game_slot[xslot].des
+else                      result:='none';
+
+end;
+
+function game__width(const xslot:longint32):longint32;
+begin
+
+if (xslot>=0) and (xslot<=high(game_slot)) then result:=game_slot[xslot].width
+else                                            result:=0;
+
+end;
+
+function game__height(const xslot:longint32):longint32;
+begin
+
+if (xslot>=0) and (xslot<=high(game_slot)) then result:=game_slot[xslot].height
+else                                            result:=0;
+
+end;
+
+procedure game__wh(const xslot:longint32;var w,h:longint32);
+begin
+
+if (xslot>=0) and (xslot<=high(game_slot)) then
+   begin
+
+   w                  :=game_slot[xslot].width;
+   h                  :=game_slot[xslot].height;
+
+   end
+
+else begin
+
+   w                  :=0;
+   h                  :=0;
+
+   end;
+
+end;
+
+function game__style(const xslot:longint32):tslotstyle;
+begin
+
+if (xslot>=0) and (xslot<=high(game_slot)) then result:=game_slot[xslot].style
+else                                            result:=gslNone;
+
+end;
+
+function game__styleOK(const xslot:longint32;var xstyle:tslotstyle):boolean;
+begin
+
+if (xslot>=0) and (xslot<=high(game_slot)) then
+   begin
+
+   xstyle                       :=game_slot[xslot].style;
+   result                       :=(xstyle<>gslNone);
+
+   end
+
+else begin
+
+   xstyle                       :=gslNone;
+   result                       :=false;
+
+   end;
+
+end;
+
+procedure game__unloadAll;
+var
+   p        :longint32;
+
+begin
+
+for p:=0 to high(game_slot) do
+begin
+
+if (game_slot[p].style<>gslNone) then
+   begin
+
+   game__unload( p );
+
+   end;
+
+end;//p
+
+end;
+
+function game__unload(const xslot:longint32):longint32;
+begin
+
+//defaults
+result                          :=-1;
 
 //get
-a:=game__sprite(xslot);
-result:=(a<>nil);
-
-//set
-if result then for p:=0 to frcmax32( high(a.core.progress) , high(v) ) do a.core.progress[p]:=frcrangeD64(v[p],0,1);//0..1
-
-end;
-
-function game__spriteRenderinit(xslot:longint):boolean;
-var
-   a:tpic8;
-begin
-a:=game__sprite(xslot);
-result:=(a<>nil);
-if result then pic8__renderinit( a.core );
-end;
-
-function game__spriteRenderinitAll:boolean;
-var
-   p:longint;
-begin
-result:=false;
-
-for p:=0 to game_slotlast do if (game_slotlist[p]<>nil) and (game_slotlist[p] is tpic8) then
-   begin
-   pic8__renderinit( (game_slotlist[p] as tpic8).core );
-   result:=true;
-   end;
-
-end;
-
-function game__spritenew(xfilename:string):longint;
-var
-   p:longint;
-   a:tpic8;
-   d:tstr8;
-begin
-//failed
-result:=-1;
-a     :=nil;
-d     :=nil;
-
-try
-
-//force file extension ".pic8"
-if not strmatch(io__lastext(xfilename),'pic8') then xfilename:=xfilename+'.pic8';
-
-//find next free slot
-for p:=0 to high(game_slotlist) do if (game_slotlist[p]=nil) then
+if (xslot>=0) and (xslot<=high(game_slot)) and (game_slot[xslot].style<>gslNone) then
    begin
 
-   //load data from file
-   d:=str__new8;
-
-   if game__fromfile(xfilename,@d) then
-      begin
-
-      //create image handler
-      a:=tpic8.create;
-
-      //load image data from stream "d"
-      if pic8__fromdata(a.core,d.text) then
-         begin
-
-         //image is loaded -> assign to system slot and return slot index
-         game_slotlist[p]:=a;
-         result:=p;
-
-         //sync
-         game__slotcount_sync;
-         end
-      else inc(game_errorcount);
-
-      end
-   else inc(game_errorcount);
-
-   //stop
-   break;
-   end;
-
-except;end;
-//free on error
-if (result<=-1) then freeobj(@a);
-//free
-str__free(@d);
-end;
-
-function game__spritenew2(const x:tpiccore8):longint;//from an external piccore8
-var
-   p:longint;
-   a:tpic8;
-begin
-//failed
-result:=-1;
-a     :=nil;
-
-try
-
-//find next free slot
-for p:=0 to high(game_slotlist) do if (game_slotlist[p]=nil) then
-   begin
-
-   //create image handler
-   a:=tpic8.create;
-
-   //copy over core
-   a.core:=x;
-
-   //image is loaded -> assign to system slot and return slot index
-   game_slotlist[p]:=a;
-   result:=p;
-
-   //sync
-   game__slotcount_sync;
-
-   //stop
-   break;
-   end;
-
-except;end;
-//free on error
-if (result<=-1) then freeobj(@a);
-end;
-
-//.image
-function game__imgok(xslot:longint):boolean;
-begin
-result:=game__slotok(xslot) and (game_slotlist[xslot] is tbasicimage);
-end;
-
-function game__img(xslot:longint):tbasicimage;
-begin
-if game__slotok(xslot) and (game_slotlist[xslot] is tbasicimage) then result:=(game_slotlist[xslot] as tbasicimage) else result:=nil;
-end;
-
-function game__imginfo(xslot:longint;var w,h:longint):boolean;
-var
-   a:tbasicimage;
-begin
-a:=game__img(xslot);
-result:=(a<>nil);
-
-if result then
-   begin
-   w:=misw(a);
-   h:=mish(a);
-   end
-else
-   begin
-   w:=0;
-   h:=0;
-   end;
-end;
-
-function game__imgwidth(xslot:longint):longint;
-begin
-result:=misw(game__img(xslot));
-end;
-
-function game__imgheight(xslot:longint):longint;
-begin
-result:=mish(game__img(xslot));
-end;
-
-function game__imgnew(xfilename:string):longint;
-var
-   p:longint;
-   a:tbasicimage;
-   d:tstr8;
-   bol1:boolean;
-   e:string;
-begin
-//failed
-result:=-1;
-a     :=nil;
-d     :=nil;
-
-try
-
-//find next free slot
-for p:=0 to high(game_slotlist) do if (game_slotlist[p]=nil) then
-   begin
-
-   //load data from file
-   d:=str__new8;
-
-   //.load using provided extension, or default to predefined extension list
-   bol1:=game__fromfile(xfilename,@d);
-   if not bol1 then bol1:=game__fromfile(xfilename+'.png',@d);
-   if not bol1 then bol1:=game__fromfile(xfilename+'.jpg',@d);
-   if not bol1 then bol1:=game__fromfile(xfilename+'.bmp',@d);
-   if not bol1 then bol1:=game__fromfile(xfilename+'.img32',@d);
-
-   //.load image
-   if bol1 then
-      begin
-      //init
-      a:=misimg32(1,1);
-
-      //load image from stream
-      if mis__fromdata(a,@d,e) then
-         begin
-
-         //image is loaded -> assign to system slot and return slot index
-         game_slotlist[p]:=a;
-         result:=p;
-
-         //sync
-         game__slotcount_sync;
-         end
-      else inc(game_errorcount);
-
-      end
-   else inc(game_errorcount);
-
-   //stop
-   break;
-   end;
-
-except;end;
-//free on error
-if (result<=-1) then freeobj(@a);
-//free
-str__free(@d);
-end;
-
-//.sound
-function game__sndok(xslot:longint):boolean;
-begin
-result:=game__slotok(xslot) and (game_slotlist[xslot] is tsnd);
-end;
-
-function game__snd(xslot:longint):tsnd;
-begin
-if game__slotok(xslot) and (game_slotlist[xslot] is tsnd) then result:=(game_slotlist[xslot] as tsnd) else result:=nil;
-end;
-
-function game__sndnew(xfilename:string):longint;
-var
-   p:longint;
-   a:tsnd;
-   d:tstr8;
-   bol1:boolean;
-   dext:string;
-begin
-//failed
-result:=-1;
-a     :=nil;
-d     :=nil;
-
-try
-
-//find next free slot
-for p:=0 to high(game_slotlist) do if (game_slotlist[p]=nil) then
-   begin
-
-   //load data from file
-   d:=str__new8;
-
-   //.load using provided extension, or default to predefined extension list
-   dext:=strlow(io__lastext(xfilename));
-
-   case (dext='wav') or (dext='snd') of
-   true:bol1:=game__fromfile(xfilename,@d);
-   else bol1:=false;
+   case game_slot[xslot].style of
+   gslSprite          :freeobj( @game_slot[xslot].sprite   );
+   gslImage           :freeobj( @game_slot[xslot].image    );
+   gslSound           :freeobj( @game_slot[xslot].sound    );
+   gslCode            :freeobj( @game_slot[xslot].code     );
+   gslText            :freeobj( @game_slot[xslot].text     );
+   else                showerror('game__slotUnload.error: undefined slot style');
    end;//case
 
-   if not bol1 then bol1:=game__fromfile(xfilename+'.wav',@d);
-   if not bol1 then bol1:=game__fromfile(xfilename+'.snd',@d);
+   //clear support vars
+   with game_slot[xslot] do
+   begin
 
-   //.load sound
-   if bol1 then
+   name               :='';
+   nameRef            :=0;
+   des                :='';
+   width              :=0;
+   height             :=0;
+
+   end;//with
+
+   //sync
+   game__syncCount;
+
+   end;
+
+end;
+
+function game__load(const xfilename:string):longint32;
+begin
+
+result      :=game__load2( xfilename ,'' );
+
+end;
+
+function game__load2(const xfilename,xexternalFilename:string):longint32;
+var
+   a        :tbasicimage;
+   b        :tpic8;
+   d        :tstr8;
+   dshort   :string;
+   p        :longint32;
+   bol1     :boolean;
+   e        :string;
+   ext      :string;
+   dname    :string;
+
+   procedure se(const x:string);
+   begin
+
+   game_errormsg                :=x + insstr(rcode,x<>'') +
+                                 'file: "'+low__aorbstr(xexternalFilename,xfilename,xfilename<>'')+'"';
+   inc(game_errorcount);
+
+   end;
+
+   function m(const x:string):boolean;
+   begin
+
+   result                       :=strmatch( x ,strcopy1(dshort,1,low__len32(x)) );
+
+   end;
+
+begin
+
+//defaults
+result      :=-1;
+a           :=nil;
+b           :=nil;
+d           :=nil;
+dname       :='';
+
+//find next free slot
+for p:=0 to high(game_slot) do if (game_slot[p].style=gslNone) then
+   begin
+
+   //init
+   d        :=str__new8;
+
+   //load
+   if (xfilename<>'') then
       begin
-      //init
-      a:=tsnd.create(0);
-      a.add(d);
 
-      //sound is loaded -> assign to system slot and return slot index
-      game_slotlist[p]:=a;
-      result:=p;
+      if not game__fromfile( xfilename ,@d ) then
+         begin
 
-      //sync
-      game__slotcount_sync;
+         se('Internal file not found');
+         break;
+
+         end;
+
+      //.file format
+      ext                       :=io__readfileext_low(xfilename);
+      dname                     :=io__extractfilename(xfilename);
+
       end
-   else inc(game_errorcount);
+
+   //.fallback to external file -> mainly for testing purposes
+   else if (xexternalFilename<>'') then
+      begin
+
+      if not io__fromfile( xexternalFilename ,@d ,e ) then
+         begin
+
+         se('External file not found');
+         break;
+
+         end;
+
+      //.file format
+      ext                       :=io__readfileext_low(xexternalFilename);
+      dname                     :=io__extractfilename(xexternalFilename);
+
+      end
+
+   //.not filename specified
+   else begin
+
+      se('No filename specified');
+      break;
+
+      end;
+
+   //.dshort
+   dshort   :=d.str[0,20];//first 20 bytes for format detection
+
+
+   //pic8 ----------------------------------------------------------------------
+
+   if (ext='pic8') then
+      begin
+
+      b     :=tpic8.create;
+
+      if pic8__fromdata( b.core ,d.text ) then
+         begin
+
+         game_slot[p].des       :='sprite';
+         game_slot[p].style     :=gslSprite;
+         game_slot[p].sprite    :=b;
+         game_slot[p].width     :=b.core.w;
+         game_slot[p].height    :=b.core.h;
+         result                 :=p;
+         game__syncCount;
+
+         end
+
+      else begin
+
+         se('Unknown sprite "pic8" format');
+         freeobj( @b );
+
+         end;
+
+      end
+
+
+   //image -> png/jpg/bmp/img32/gif --------------------------------------------
+
+   else if (ext='png') or (ext='jpg') or (ext='bmp') or (ext='img32') or (ext='gif') then
+      begin
+
+      a     :=misimg32(1,1);
+
+      if mis__fromdata( a ,@d ,e ) then
+         begin
+
+         game_slot[p].des       :='image';
+         game_slot[p].style     :=gslImage;
+         game_slot[p].image     :=a;
+         game_slot[p].width     :=a.width;
+         game_slot[p].height    :=a.height;
+         result                 :=p;
+         game__syncCount;
+
+         end
+
+      else begin
+
+         se('Unknown image format');
+         freeobj( @a );
+
+         end;
+
+      end
+
+
+   //sound -> wav/snd ----------------------------------------------------------
+
+   else if (ext='wav') or (ext='snd') then
+      begin
+
+      game_slot[p].des          :='image';
+      game_slot[p].style        :=gslImage;
+      game_slot[p].sound        :=tsnd.create(0);
+
+      game_slot[p].sound.add(d);
+
+      result                    :=p;
+      game__syncCount;
+
+      end
+
+
+   //code -> txt ---------------------------------------------------------------
+
+   else if (ext='txt') then
+      begin
+
+      //.text as code -> "tiny v1.0"
+      if m('//tiny v1.0') then
+         begin
+
+         game_slot[p].des          :='code';
+         game_slot[p].style        :=gslCode;
+         game_slot[p].code         :=ttinycore.create;
+
+         //.establish link to external "const" lookup event
+         if (game_info<>nil) then
+            begin
+
+            game_slot[p].code.onconst     :=game_info.on__const;
+
+            end;
+
+         if not game_slot[p].code.compile( d.text ,e ) then
+            begin
+
+            se('Code compilation error: '+e);
+            break;
+
+            end;
+
+         end
+
+      //.plain text
+      else begin
+
+         game_slot[p].des          :='text';
+         game_slot[p].style        :=gslText;
+         game_slot[p].text         :=str__new8;
+
+         game_slot[p].text.addfast( d );
+
+         end;
+
+      result                    :=p;
+      game__syncCount;
+
+      end
+
+
+   //unknown file type ---------------------------------------------------------
+
+   else begin
+
+      se('Unsupported file format');
+
+      end;
+
 
    //stop
    break;
+
    end;
 
-except;end;
-//free on error
-if (result<=-1) then freeobj(@a);
-//free
-str__free(@d);
-end;
-
-function game__slotdel(xslot:longint):boolean;
-begin
-result:=true;
-
-if game__slotok(xslot) then
+//name lookup reference
+if (result>=0) then
    begin
-   freeobj( @game_slotlist[xslot] );
-   game__slotcount_sync;
+
+   game_slot[ result ].name     :=dname;
+   game_slot[ result ].nameRef  :=low__ref32u( dname );
+
    end;
+
+//free
+if (d<>nil) then
+   begin
+
+   str__free( @d );
+
+   end;
+
 end;
 
-function game__slotdelall:boolean;
-var
-   p:longint;
-begin
-result:=true;
-for p:=0 to high(game_slotlist) do if (game_slotlist[p]<>nil) then freeobj( @game_slotlist[p] );
-game__slotcount_sync;
+procedure game__setonconst(const x:tconstevent);//10aug2026
+begin//establish an optional "constant" lookup link with host via the "x" event for code slots "ttinycode"
+
+if (game_info<>nil) then game_info.onconst:=x;
+
 end;
 
-procedure game__slotcount_sync;
+function game__findBYname(const xname:string;var xslot:longint32):boolean;
 var
-   p,xlast,xcount:longint;
+   p                            :longint32;
+   xnameRef                     :longint32;
+
 begin
+
 //defaults
-xcount:=0;
-xlast :=-1;
+result                          :=false;
+xslot                           :=0;
+
+//find
+if (xname<>'') then
+   begin
+
+   //init
+   xnameRef                     :=low__ref32u( xname );
+
+   //get
+   for p:=0 to game_slotLast do if (game_slot[p].style<>gslNone) and (game_slot[p].nameRef=xnameRef) and strmatch(game_slot[p].name,xname) then
+      begin
+
+      result                    :=true;
+      xslot                     :=p;
+
+      break;
+
+      end;//p
+
+   end;
+
+end;
+
+function game__find(const xname:string):longint32;
+var
+   p                            :longint32;
+   xnameRef                     :longint32;
+
+begin
+
+//defaults
+result                          :=-1;//slot not found
+
+//find
+if (xname<>'') then
+   begin
+
+   //init
+   xnameRef                     :=low__ref32u( xname );
+
+   //get
+   for p:=0 to game_slotLast do if (game_slot[p].style<>gslNone) and (game_slot[p].nameRef=xnameRef) and strmatch(game_slot[p].name,xname) then
+      begin
+
+      result                    :=p;
+      exit;
+
+      end;//p
+
+   end;
+
+end;
+
+function game__imageOK(const xslot:longint32):boolean;
+begin
+
+result:=(xslot>=0) and (xslot<=high(game_slot)) and (game_slot[xslot].style=gslImage);
+
+end;
+
+function game__spriteOK(const xslot:longint32):boolean;
+begin
+
+result:=(xslot>=0) and (xslot<=high(game_slot)) and (game_slot[xslot].style=gslSprite);
+
+end;
+
+function game__soundOK(const xslot:longint32):boolean;
+begin
+
+result:=(xslot>=0) and (xslot<=high(game_slot)) and (game_slot[xslot].style=gslSound);
+
+end;
+
+function game__codeOK(const xslot:longint32):boolean;
+begin
+
+result:=(xslot>=0) and (xslot<=high(game_slot)) and (game_slot[xslot].style=gslCode);
+
+end;
+
+function game__textOK(const xslot:longint32):boolean;
+begin
+
+result:=(xslot>=0) and (xslot<=high(game_slot)) and (game_slot[xslot].style=gslText);
+
+end;
+
+function game__infoOK(const xslot:longint32;var x:pgameslot):boolean;
+begin
+
+result:=(xslot>=0) and (xslot<=high(game_slot)) and (game_slot[xslot].style<>gslNone);
+
+if result then x:=@game_slot[xslot]
+else           x:=@game_slot[0];//emergency fallback
+
+end;
+
+function game__info(const xslot:longint32):pgameslot;//05aug2026
+begin
+
+if (xslot>=0) and (xslot<=high(game_slot)) and (game_slot[xslot].style<>gslNone) then result:=@game_slot[xslot]
+else                                                                                  result:=@game_slot[0];//emergency fallback
+
+end;
+
+function game__setprogress(const xslot:longint;const v:array of double):boolean;//set progress levels (0..5) for a sprite
+var
+   p                            :longint32;
+
+begin
+
+//defaults
+result                          :=false;
 
 //get
-for p:=0 to high(game_slotlist) do if (game_slotlist[p]<>nil) then
+if (xslot>=0) and (xslot<=high(game_slot)) and (game_slot[xslot].style=gslSprite) then
    begin
+
+   //init
+   result                       :=true;
+
+   //get
+   for p:=0 to frcmax32( high(game_slot[xslot].sprite.core.progress) , high(v) ) do
+   begin
+
+   game_slot[xslot].sprite.core.progress[p]         :=frcrangeD64(v[p],0,1);//0..1
+
+   end;//p
+
+   end;
+
+end;
+
+function game__renderinitAllSprites:boolean;
+var
+   p                            :longint32;
+
+begin
+
+//defaults
+result                          :=false;
+
+//get
+for p:=0 to game_slotlast do
+begin
+
+if (game_slot[p].style=gslSprite) then
+   begin
+
+   pic8__renderinit( game_slot[p].sprite.core );
+
+   result                       :=true;
+
+   end;
+
+end;//p
+
+end;
+
+procedure game__syncCount;
+var
+   p                            :longint32;
+   xlast                        :longint32;
+   xcount                       :longint32;
+
+begin
+
+//defaults
+xcount                          :=0;
+xlast                           :=-1;
+
+//get
+for p:=0 to high(game_slot) do if (game_slot[p].style<>gslNone) then
+   begin
+
    inc(xcount);
-   xlast:=p;
+
+   xlast                        :=p;
+
    end;
 
 //set
-game_slotcount:=xcount;
-game_slotlast :=xlast;
+game_slotcount                  :=xcount;
+game_slotlast                   :=xlast;
+
 end;
 
-procedure game__flashcycle(xforce:boolean);
+procedure game__flashcycle(const xforce:boolean);
 var
-   v,p:longint;
-   x64:comp;
-   vpert:double;//was single;
+   v                            :longint32;
+   p                            :longint32;
+   x64                          :longint64;
+   vpert                        :double;//was single;
 begin
-x64:=ms64;
 
 //check
 if not system_started_game then exit;
+
+//init
+x64                             :=ms64;
 
 //get
 if xforce or (x64>=game_flash64) then
@@ -5587,21 +6530,28 @@ if xforce or (x64>=game_flash64) then
 
    for p:=1 to high(game_flashlist) do if (x64>=game_flashref[p]) then
       begin
+
       //toggle flash mode
-      game_flashlist[p]:=not game_flashlist[p];
+      game_flashlist[p]         :=not game_flashlist[p];
+
       //0 or 1 by default -> when smooth transition is enabled, this value slides between 0 and 1 in a see-saw fashion of 0..1..0..1..0 etc
-      if game_flashlist[p] then game_flashpert[p]:=1 else game_flashpert[p]:=0;
+      if game_flashlist[p] then game_flashpert[p]:=1
+      else                      game_flashpert[p]:=0;
+
       //flicker
-      game_flickerpert[p]:=(random(201)-100)/10000;
+      game_flickerpert[p]       :=(random(201)-100) / 10000;
+
       //reset
-      game_flashref[p]:=x64+game_flashdelay[p];
+      game_flashref[p]          :=x64 + game_flashdelay[p];
+
       end;
 
    //flicker slot0 is full speed -> NOT fps constrainted
-   game_flickerpert[0]:=(random(201)-100)/10000;
+   game_flickerpert[0]          :=(random(201)-100) / 10000;
 
    //master.reset
-   game_flash64:=x64+33;
+   game_flash64                 :=x64 + 33;
+
    end;
 
 //smooth transition flash pert values -> calc between flashes for subframe rendering
@@ -5612,15 +6562,20 @@ if game_subframes then
       begin
 
       //time from last flash state
-      v:=restrict32( sub64(game_flashref[p],x64) );
-      if (v<0) then v:=0 else if (v>game_flashdelay[p]) then v:=game_flashdelay[p];
+      v                         :=restrict32( sub64(game_flashref[p],x64) );
+
+      if      (v<0)                  then v:=0
+      else if (v>game_flashdelay[p]) then v:=game_flashdelay[p];
 
       //convert time into a percentage in range 0..1
-      vpert:=v/game_flashdelay[p];
-      if (vpert<0) then vpert:=0 else if (vpert>1) then vpert:=1;
+      vpert                     :=v/game_flashdelay[p];
+
+      if      (vpert<0) then vpert:=0
+      else if (vpert>1) then vpert:=1;
 
       //flash is ON -> we are moving toward OFF -> 1..0, otherwise we are moving toward ON -> 0..1
-      if game_flashlist[p] then game_flashpert[p]:=1-vpert else game_flashpert[p]:=vpert;
+      if game_flashlist[p] then game_flashpert[p]:=1 - vpert
+      else                      game_flashpert[p]:=vpert;
 
       end;
 
@@ -5630,12 +6585,30 @@ end;
 
 function game__subframes:boolean;
 begin
-result:=game_subframes;
+
+result      :=game_subframes;
+
 end;
 
-procedure game__setsubframes(xenable:boolean);
+procedure game__setsubframes(const xenable:boolean);
 begin
-game_subframes:=xenable;//requires a higher frame rate for subframes to be painted on screen
+
+game_subframes        :=xenable;//requires a higher frame rate for subframes to be painted on screen
+
+end;
+
+procedure game__sethoststatus1(const v:string);
+begin
+
+game_hoststatus1      :=v;
+
+end;
+
+procedure game__sethoststatus2(const v:string);
+begin
+
+game_hoststatus2      :=v;
+
 end;
 
 
@@ -7749,41 +8722,53 @@ track__inc(satOther,1);
 inherited create;
 
 //vars
-fonpaint                     :=nil;
-fondefaultLayout_keyboard    :=nil;
-fondefaultLayout_mouse       :=nil;
+fonpaint                        :=nil;
+fondefaultLayout_keyboard       :=nil;
+fondefaultLayout_mouse          :=nil;
+fonconst                        :=nil;
 
 //check
 case (xgui<>nil) of
-true:igui:=xgui;
-else showerror('Invalid gui for "tgameinfo.create()"');
+true        :igui               :=xgui;
+else         showerror('Invalid gui for "tgameinfo.create()"');
 end;//case
 
 //setup gamemode and connect key procs
-gui.gamemode__cansize    :=true;
-gui.gamemode__canmove    :=true;
-gui.gamemode__onpaint    :=_onpaint;
-gui.gamemode__onnotify   :=_onnotify;
-gui.gamemode__onkey      :=_onkey;
-gui.gamemode__onmouse    :=_onmouse;
-gui.gamemode__onshortcut :=_onshortcut;
+gui.gamemode__cansize           :=true;
+gui.gamemode__canmove           :=true;
+gui.gamemode__onpaint           :=_onpaint;
+gui.gamemode__onnotify          :=_onnotify;
+gui.gamemode__onkey             :=_onkey;
+gui.gamemode__onmouse           :=_onmouse;
+gui.gamemode__onshortcut        :=_onshortcut;
 
 end;
 
 destructor tgameinfo.destroy;
 begin
 try
+
 //disconnect
-gui.gamemode__onpaint    :=nil;
-gui.gamemode__onnotify   :=nil;
-gui.gamemode__onkey      :=nil;
-gui.gamemode__onmouse    :=nil;
-gui.gamemode__onshortcut :=nil;
+gui.gamemode__onpaint           :=nil;
+gui.gamemode__onnotify          :=nil;
+gui.gamemode__onkey             :=nil;
+gui.gamemode__onmouse           :=nil;
+gui.gamemode__onshortcut        :=nil;
 
 //self
 inherited destroy;
 track__inc(satOther,-1);
+
 except;end;
+end;
+
+function tgameinfo.on__const(sender:tobject;const xname:string):string;
+begin
+
+//ask host event for constant value
+if assigned(fonconst) then result         :=fonconst( sender ,xname )
+else                       result         :='';//not found -> const does not exist -> raise compile error
+
 end;
 
 procedure tgameinfo._ontimer(sender:tobject);
@@ -7974,6 +8959,1208 @@ end;
 function game__cursorpower255:longint;
 begin
 result:=game_cursorpower255;
+end;
+
+
+//## ttinycore #################################################################
+
+//4444444444444444444444444444444444//???????????????????????????????????
+constructor ttinycore.create;
+begin
+
+//self
+inherited create;
+
+//vars
+varcount              :=0;
+cref                  :=0;
+f                     :=nil;
+m                     :=tvarlist.create;
+
+//defaults
+clear;
+
+end;
+
+destructor ttinycore.destroy;
+begin
+
+//free
+freeobj(@m);
+
+//self
+inherited destroy;
+
+end;
+
+function ttinycore.gethostcmd_i32:longint32;
+begin
+
+result                          :=m.i32( tv_hostcmd );
+
+end;
+
+function ttinycore.gethostcmd_str:string;
+begin
+
+result                          :=m.str( tv_hostcmd );
+
+end;
+
+procedure ttinycore.sethostcmd_i32(x:longint32);
+begin
+
+m.seti32( tv_hostcmd ,x );
+
+end;
+
+procedure ttinycore.sethostcmd_str(x:string);
+begin
+
+m.setstr( tv_hostcmd ,x );
+
+end;
+
+function ttinycore.gethostval_i32:longint32;
+begin
+
+result                          :=m.i32( tv_hostval );
+
+end;
+
+function ttinycore.gethostval_str:string;
+begin
+
+result                          :=m.str( tv_hostval );
+
+end;
+
+procedure ttinycore.sethostval_i32(x:longint32);
+begin
+
+m.seti32( tv_hostval ,x );
+
+end;
+
+procedure ttinycore.sethostval_str(x:string);
+begin
+
+m.setstr( tv_hostval ,x );
+
+end;
+
+procedure ttinycore.csetmem(const xnewcount:longint);
+begin
+
+cref        :=frcmin32( xnewcount ,0 );
+
+low__setlen( cmem ,cref * sizeof(longint32) );
+low__setlen( vmem ,cref * sizeof(longint32) );
+
+c           :=pdllongint(cmem);
+v           :=pdllongint(vmem);
+
+end;
+
+function ttinycore.xmembytes:longint32;
+begin
+
+result      :=0;
+
+inc( result ,sizeof(cref) + sizeof(varcount) );
+
+inc( result ,cref * sizeof(longint32) * 2 );//c + v
+
+inc( result ,sizeof(r) );
+
+inc( result ,m.bytes );
+
+end;
+
+procedure ttinycore.clear;
+var
+   p        :longint32;
+
+begin
+
+csetmem( 0 );
+
+m.setcount( 0 );
+
+for p:=0 to high(r) do
+begin
+
+r[p]        :=-1;//not set/cannot return
+
+end;//p
+
+varcount    :=0;
+
+//.support vars
+running               :=false;
+runInSlot             :=false;
+debugMode             :=false;
+codeok                :=false;
+
+end;
+
+function ttinycore.count:longint32;
+begin
+
+result                          :=m.i32( tv_count );
+
+end;
+
+procedure ttinycore.setcount(const x:longint32);
+begin
+
+m.seti32( tv_count ,x );
+
+end;
+
+function ttinycore.pos:longint32;
+begin
+
+result                          :=m.i32( tv_pos );
+
+end;
+
+procedure ttinycore.setpos(const x:longint32);
+begin
+
+m.seti32( tv_pos ,x );
+
+end;
+
+function ttinycore.val:longint32;
+begin
+
+result                          :=frcrange32( m.i32( tv_val ) ,tv_min32 ,tv_max32 );
+
+end;
+
+function ttinycore.valstr:string;
+begin
+
+result                          :=m.str( tv_val );
+
+end;
+
+procedure ttinycore.setval(const x:longint32);
+begin
+
+m.seti32( tv_val ,frcrange32( x ,tv_min32 ,tv_max32 ) );
+
+end;
+
+procedure ttinycore.setvalstr(const x:string);
+begin
+
+m.setstr( tv_val ,x );
+
+end;
+
+procedure ttinycore.setvar(const xvarslot,x:longint32);
+begin
+
+if (xvarslot>=0) and (xvarslot<m.count) then
+   begin
+
+   case xvarslot of
+   tv_count,tv_pos,tv_screenwidth,tv_screenheight,tv_sleepcount:;//read only
+   else begin
+
+      m.seti32( xvarslot ,frcrange32( x ,tv_min32 ,tv_max32 ) );
+
+      end;
+
+   end;//case
+
+   end;
+
+end;
+
+procedure ttinycore.setvarstr(const xvarslot:longint32;const x:string);
+begin
+
+if (xvarslot>=0) and (xvarslot<m.count) then
+   begin
+
+   case xvarslot of
+   tv_count,tv_pos,tv_screenwidth,tv_screenheight,tv_sleepcount:;//read only
+   else begin
+
+      m.setstr( xvarslot ,x );
+
+      end;
+
+   end;//case
+
+   end;
+
+end;
+
+function ttinycore.sleepcount:longint32;
+begin
+
+result                          :=m.i32( tv_sleepcount );
+
+end;
+
+procedure ttinycore.setsleepcount(const x:longint32);
+begin
+
+m.seti32( tv_sleepcount ,x );
+
+end;
+
+function ttinycore.xvarfound(const xname:string):boolean;
+var
+   v                            :longint32;
+
+begin
+
+result                          :=xvarfind( xname ,v );
+
+end;
+
+function ttinycore.xvarfind(const xname:string;var xindex:longint32):boolean;
+begin
+
+result                :=(xname<>'') and (varcount>=1) and (f<>nil) and f.find( xname ,xindex );
+
+end;
+
+function ttinycore.xvaradd(const xname:string;var xindex:longint32):boolean;
+begin
+
+//find
+result                :=xvarfind( xname ,xindex );
+
+//add new
+if (not result) and (xname<>'') and (f<>nil) and f.addonce2( xname ,xindex) then
+   begin
+
+   result                       :=true;
+   varcount                     :=succ( xindex );
+
+   if (varcount>m.count) then
+      begin
+
+      m.setcount( varcount + 100 );
+
+      end;
+
+   m.setempty( xindex );
+
+   end;
+
+end;
+
+function ttinycore.xreadcmd(const xname:string):longint32;
+
+   function m(const n:string):boolean;
+   begin
+
+   result                       :=strmatch( n ,xname );
+
+   end;
+
+   procedure s(const v:longint32);
+   begin
+
+   result                       :=v;
+
+   end;
+
+begin
+
+//defaults
+result                          :=tc_errorBadCommand;
+
+//get
+if (strcopy1(xname,1,1)='$') then
+   begin
+
+   case xvaradd( xname ,result ) of
+
+   true:result                  :=result + tv_varstart;
+   else result                  :=tc_errorVariableCapacity;
+
+   end;//case
+
+   end
+
+else if m('sleep'        ) then s(tc_sleep       )
+else if m('sleep.ms'     ) then s(tc_sleepms     )
+else if m('idle.here'    ) then s(tc_idlehere    )
+else if m('halt'         ) then s(tc_halt        )
+else if m('label'        ) then s(tc_label       )
+
+else if m('return'       ) then s(tc_return      )
+else if m('goto'         ) then s(tc_goto        )
+else if m('if>=goto'     ) then s(tc_ifmeGoto    )
+else if m('if>goto'      ) then s(tc_ifmGoto     )
+else if m('if<=goto'     ) then s(tc_ifleGoto    )
+else if m('if<goto'      ) then s(tc_iflGoto     )
+else if m('if<>goto'     ) then s(tc_ifNotGoto   )
+else if m('if=goto'      ) then s(tc_ifGoto      )
+
+else if m('irandom'      ) then s(tc_irandom     )
+else if m('irandom.neg'  ) then s(tc_irandomneg  )
+else if m('iadd'         ) then s(tc_iadd        )
+else if m('isub'         ) then s(tc_isub        )
+else if m('idiv'         ) then s(tc_idiv        )
+else if m('imult'        ) then s(tc_imult       )
+else if m('ineg'         ) then s(tc_ineg        )
+else if m('k64'          ) then s(tc_k64         )
+else if m('sadd'         ) then s(tc_sadd        )
+
+else if m('msg'          ) then s(tc_msg         )
+else if m('status'       ) then s(tc_status      )
+else if m('slot.find'    ) then s(tc_slotfind    )
+else if m('slot.width'   ) then s(tc_slotwidth   )
+else if m('slot.height'  ) then s(tc_slotheight  )
+else if m('slot.des'     ) then s(tc_slotdes     )
+else if m('mem.bytes'    ) then s(tc_membytes    )
+
+else if m('callhost'     ) then s(tc_callhost    );
+
+end;
+
+function ttinycore.xreadline(xline:string;var xerror:string):boolean;
+const
+   cmdsep                       =',';
+   eol                          =';';
+
+var
+   p                            :longint32;
+   p2                           :longint32;
+   lp                           :longint32;
+   xlen                         :longint32;
+   vv                           :string;
+   vi                           :longint32;
+   dv                           :longint32;
+   dc                           :longint32;
+   dcount                       :longint32;
+   str1                         :string;
+
+   function mm(const x:string):boolean;
+   begin
+
+   result                       :=strmatch( vv ,x );
+
+   end;
+
+   procedure e(const x:string);
+   begin
+
+   xerror                       :=x;
+   result                       :=false;
+
+   end;
+
+   function cadd(const xval:string):boolean;
+   var
+      cc                        :longint32;
+      vv                        :longint32;
+
+      procedure e(const x:string);
+      begin
+
+      result                    :=false;
+      xerror                    :=x;
+
+      end;
+
+   begin
+
+   //defaults
+   result                       :=true;
+
+   //get
+   cc                           :=xreadcmd( xval );
+
+   case cc of
+
+   tc_errorBadCommand           :e('Bad command'+' "'+xval+'"');
+   tc_errorVariableCapacity     :e('Variable list at capacity ('+k64(varcount)+')');
+   else      vv                 :=0;
+
+   end;//case
+
+   //set
+   if result then
+      begin
+
+      //enlarge command/value memory
+      if (dcount>=cref) then
+         begin
+
+         csetmem( dcount + 200 );
+
+         end;
+
+      c[ dcount ]            :=cc;//command
+      v[ dcount ]            :=vv;//command.value
+
+      //sync count
+      inc( dcount );
+      setcount( dcount );
+
+      end
+
+   end;
+
+   function xmustvar:boolean;
+
+      procedure se(const xcmdname:string);
+      begin
+
+      e( xcmdname + ' expects a variable not a value "'+vv+'"' );
+      result                    :=true;
+
+      end;
+
+   begin
+
+   //defaults
+   result                       :=false;
+
+   //get
+   case c[ pred(dcount) ] of
+   tc_label:se('Label');
+   tc_goto,tc_ifmGoto,tc_ifmeGoto,tc_iflGoto,tc_ifleGoto,tc_ifGoto,tc_ifnotGoto:se('Goto');
+   end;//case
+
+   end;
+
+begin
+
+//defaults
+result                          :=true;
+
+//.filter
+xline                           :=stripwhitespace_lt( xline );
+
+//.line is a comment -> ignore
+if (strcopy1(xline,1,2)='//') or (xline='') then exit;
+
+//get
+xline                           :=xline + eol;//enforce trailing EOL
+xlen                            :=low__len32( xline );
+lp                              :=1;
+dc                              :=0;
+dcount                          :=count;
+
+for p:=1 to xlen do
+begin
+
+if ((dc=0) and ( xline[p-1+stroffset] = cmdsep )) or ( xline[p-1+stroffset] = eol ) then
+   begin
+
+   //get
+   vv                           :=stripwhitespace_lt( strcopy1( xline ,lp ,p-lp ) );
+
+   case dc of
+
+   0:if not cadd( vv ) then
+        begin
+
+        result                  :=false;
+        exit;
+
+        end;
+
+   1:begin
+
+      //special codes ----------------------------------------------------------
+
+      if (strcopy1(vv,1,1)='&') then
+         begin
+
+         //.built-in constants
+         if      mm('&nbsp')              then vv  :=#32
+         else if mm('&space')             then vv  :=#32
+         else if mm('&rcode')             then vv  :=#10
+         else if mm('&tab')               then vv  :=#9
+
+         //.external const -> use "game__setconstlookup()" to specify an external lookup function - 10aug2026
+         else if assigned( fonconst ) then
+            begin
+
+            str1                          :=vv;
+            vv                            :=fonconst( self ,strlow(  strcopy1(vv,2,low__len32(vv))  ) );//strip leading "&" character
+
+            if (vv='') then
+               begin
+
+               e('External const not found "'+str1+'"');
+               exit;
+
+               end;
+
+            end
+
+         //.overridable constants
+         else if mm('&host.name')         then vv  :='not set'
+         else if mm('&host.version')      then vv  :='not set'
+
+         //.constant not found -> raise compile error
+         else begin
+
+            e('Undefined const "'+vv+'"');
+            exit;
+
+            end;
+
+         end;
+
+
+      //convert final value ----------------------------------------------------
+
+      //init
+      dv                        :=0;
+
+      //convert value into a slot id -> a high number above int32 range that is used to define a system variable or a user variable
+      if (strcopy1(vv,1,1)='$') then
+         begin
+
+         //find var
+         if xvarfind( vv ,vi ) then
+            begin
+
+            dv                  :=tv_varstart + vi;//replace with variable id (start + var slot number)
+
+            end
+
+         else begin
+
+            e('Undefined variable "'+vv+'"');
+            exit;
+
+            end;
+
+         end
+
+      //store value as an int32 or as a string variable
+      else begin
+
+         dv                     :=strint32( vv );
+
+         if (vv<>'') and (intstr32(dv)<>vv) then
+            begin
+
+            //check
+            if xmustvar then exit;//command requires a proper variable, not an automatic string
+
+            //find existing string and point to that
+            if xvarfind( '$string.'+vv ,vi ) then
+               begin
+
+               dv               :=tv_varstart + vi;
+
+               end
+
+            //add new string and point to that
+            else if xvaradd( '$string.'+vv ,vi ) then
+               begin
+
+               m.setstr( vi ,vv );
+               dv               :=tv_varstart + vi;
+
+               end
+
+            else begin
+
+               e('String storage at capacity ('+k64(varcount)+') "'+vv+'"');
+               exit;
+
+               end;
+
+            end
+
+         else begin
+
+            //check
+            if xmustvar then exit;//command requires a variable
+
+            //get
+            dv                  :=frcrange32( dv ,tv_min32 ,tv_max32 );
+
+            end;
+
+         end;
+
+
+      //get --------------------------------------------------------------------
+
+      if (dcount>=1) then
+         begin
+
+         v[ pred(dcount) ]      :=dv;
+
+         end;
+
+
+      //stop -------------------------------------------------------------------
+
+      break;
+
+      end;//begin
+
+   end;//case
+
+   //inc
+   lp                           :=p + 1;
+   inc( dc );
+
+   //stop now
+   if ( xline[p-1+stroffset] = eol ) then break;
+
+   end;
+
+end;//p
+
+end;
+
+function ttinycore.compile(const xcode:string;var xerror:string):boolean;
+label
+   skipend;
+
+var
+   xpos                         :longint32;
+   xlen                         :longint32;
+   xline                        :string;
+   xerrorAtLineNumber           :longint32;
+   p                            :longint32;
+   ff                           :tdynamicnamelist;
+
+   procedure a(const xname:string;const vref:longint32);
+   var
+      vv                        :longint32;
+
+   begin
+
+   if not xvaradd(xname,vv) then
+      begin
+
+      xerror                    :='Failed to create system variable "'+xname+'"';
+
+      end
+
+   else if (vv<>vref) then
+      begin
+
+      xerror                    :='System variable alignment mismatch "'+xname+'"';
+
+      end;
+
+   end;
+
+begin
+
+//defaults
+result                          :=false;
+xerror                          :='';
+xerrorAtLineNumber              :=0;
+xlen                            :=low__len32( xcode );
+xpos                            :=0;
+ff                              :=nil;
+
+//clear
+clear;
+
+try
+
+//init
+ff                              :=tdynamicnamelist.create;
+f                               :=ff;
+
+//system vars
+a('$count'            ,tv_count           );
+a('$pos'              ,tv_pos             );
+a('$if0'              ,tv_if0             );
+a('$if1'              ,tv_if1             );
+a('$val'              ,tv_val             );
+a('$sleepcount'       ,tv_sleepcount      );
+a('$screen.width'     ,tv_screenwidth     );
+a('$screen.height'    ,tv_screenheight    );
+a('$host.cmd'         ,tv_hostcmd         );//for communication with an external host
+a('$host.val'         ,tv_hostval         );
+
+//.default values
+m.seti32( tv_pos ,-1 );//pos=-1
+
+//.check
+if (xerror<>'') then
+   begin
+
+   clear;
+
+   goto skipend;
+
+   end;
+
+//get
+while low__nextline1( xcode ,xline ,xlen ,xpos ) do
+begin
+
+inc( xerrorAtLineNumber );
+
+if not xreadline( xline ,xerror ) then
+   begin
+
+   xerror                       :=xerror + ' at line ' + k64( xerrorAtLineNumber );
+
+   goto skipend;
+
+   end;
+
+end;
+
+//successful
+result                          :=true;
+
+skipend:
+
+//.optional values
+csetmem( count );//shrink to fit exactly
+m.setcount( varcount );
+codeok                          :=result;
+runInSlot                       :=xvarfound('$runinslot');
+debugMode                       :=xvarfound('$debugmode');
+running                         :=codeok and runInSlot;
+f                               :=nil;//disable
+
+except;end;
+
+//free
+freeobj(@ff);
+
+end;
+
+function ttinycore.canrun:boolean;
+begin
+
+result                :=codeok and (not running);
+
+end;
+
+procedure ttinycore.run;
+begin
+
+if codeok then
+   begin
+
+   m.seti32( tv_pos ,-1 );//restart at beginning of code
+   running                      :=true;
+
+   end;
+
+end;
+
+procedure ttinycore.xgoto(const xval:longint32);
+var
+   p                            :longint32;
+   i                            :longint32;
+
+begin
+
+for p:=0 to pred(count) do
+begin
+
+if (c[p]=tc_label) and (v[p]=xval) then
+   begin
+
+   //shift up
+   for i:=high(r) downto 1 do
+   begin
+
+   r[i]                         :=r[ pred(i) ];
+
+   end;//i
+
+   //store current position
+   r[0]                         :=pos;
+
+   //move to new position
+   setpos( pred(p) );
+
+   exit;
+
+   end;
+
+end;//p
+
+end;
+
+procedure ttinycore.xreturn;
+var
+   vv                           :longint32;
+   i                            :longint32;
+
+begin
+
+//get
+vv                              :=r[0];
+
+//shift down
+for i:=0 to pred(high(r)) do
+   begin
+
+   r[i]                         :=r[ succ(i) ];
+
+   end;//i
+
+//delete last position
+r[ high(r) ]                    :=-1;
+
+//move to new position
+if (vv>=0) then
+   begin
+
+   setpos( vv );
+
+   end;
+
+end;
+
+procedure ttinycore.xhalt;
+begin
+
+running                         :=false;
+
+end;
+
+//444444444444444444444444//????????????????????????
+function ttinycore.processcommand:boolean;
+var
+   vv                           :longint32;
+   dv                           :longint32;
+   ds                           :string;
+   dcount                       :longint32;
+   dpos                         :longint32;
+
+   procedure w(const vindex,vval:longint32);
+   begin
+
+   if (vindex>=0) and (vindex<varcount) then
+      begin
+
+      m.seti32( vindex ,vval );
+
+      end;
+
+   end;
+
+   function xnotzero(const x:longint32):longint32;
+   begin
+
+   if (x=0) then result:=1
+   else          result:=x;
+
+   end;
+
+begin
+
+//defaults
+result                          :=false;//can stop execution
+dv                              :=0;
+ds                              :='';
+
+//check
+if not running then exit;
+
+
+//sleep ------------------------------------------------------------------------
+
+if ( m.i32( tv_sleepcount ) >=1 ) then
+   begin
+
+   m.seti32( tv_sleepcount ,pred(m.i32( tv_sleepcount )) );
+
+   exit;
+
+   end;
+
+
+//step into next command -------------------------------------------------------
+
+dcount                          :=count;
+dpos                            :=pos;
+
+//.start
+if (dpos<0) then
+   begin
+
+   dpos                         :=0;
+   setpos( dpos );
+
+   end
+
+//.finished
+else if (dpos>=dcount) then
+   begin
+
+   xhalt;
+   exit;
+
+   end
+
+//.next
+else begin
+
+   inc( dpos );
+   setpos( dpos );
+
+   end;
+
+
+//init -------------------------------------------------------------------------
+
+if (game_ipscount<max32) then inc(game_ipscount);//10aug2026
+
+vv                              :=v[ dpos ];
+
+//.sync specific system variables
+if (vv>=tv_varstart) and (vv<=tv_varfinish) then
+   begin
+
+   case vv - tv_varstart of
+
+   tv_screenwidth     :w( vv - tv_varstart ,game__bufferwidth );
+   tv_screenheight    :w( vv - tv_varstart ,game__bufferheight );
+
+   end;//case
+
+   end;
+
+//.value from variable
+if (vv>=tv_varstart) then
+   begin
+
+   if (vv<=tv_varfinish) then
+      begin
+
+      if ( m.style(vv - tv_varstart) = sv_str ) then
+         begin
+
+         dv           :=0;
+         ds           :=m.str( vv - tv_varstart );
+
+         end
+
+      else begin
+
+         dv           :=m.i32( vv - tv_varstart );
+         ds           :='';
+
+         end
+
+      end;
+
+   end
+
+//.value as a direct value (int32)
+else begin
+
+   dv                 :=vv;
+
+   end;
+
+//.restrict value range
+if      (dv<tv_min32) then dv   :=tv_min32
+else if (dv>tv_max32) then dv   :=tv_max32;
+
+
+//action the command -----------------------------------------------------------
+
+//ok
+result                          :=true;//do not stop execution of commands
+
+//get
+case c[ dpos ] of
+
+//.internal commands
+tc_sleep              :begin
+
+                      if (dv>=1) then
+                         begin
+
+                         setsleepcount ( frcmax32( dv ,4800 ) );//0+..4800 frames -> 0..60sec at 80 fps
+                         result           :=false;//can stop
+
+                         end;
+
+                      end;
+
+tc_sleepms            :begin
+
+                      if (dv>=1) then
+                         begin
+
+                         setsleepcount ( frcrange32( dv div game_msForOneFrame ,1 ,4800 ) );//0+..60sec at current frame rate
+                         result           :=false;//can stop
+
+                         end;
+
+                      end;
+
+tc_idlehere           :result            :=false;//can stop
+
+tc_halt               :begin
+
+                      xhalt;
+                      result             :=false;//can stop
+
+                      end;
+
+tc_label              :;
+
+tc_return             :xreturn;
+tc_goto               :xgoto( vv );
+tc_ifmeGoto           :if ( m.i32(tv_if0) >= m.i32(tv_if1) ) then xgoto( vv );
+tc_ifmGoto            :if ( m.i32(tv_if0) >  m.i32(tv_if1) ) then xgoto( vv );
+tc_ifleGoto           :if ( m.i32(tv_if0) <= m.i32(tv_if1) ) then xgoto( vv );
+tc_iflGoto            :if ( m.i32(tv_if0) <  m.i32(tv_if1) ) then xgoto( vv );
+tc_ifNotGoto          :if ( m.i32(tv_if0) <> m.i32(tv_if1) ) then xgoto( vv );
+tc_ifGoto             :if ( m.i32(tv_if0)  = m.i32(tv_if1) ) then xgoto( vv );
+
+tc_irandom            :setval( random(dv) );
+tc_irandomneg         :if (random( 2 )=1) then setval( -val );
+
+tc_iadd               :begin
+
+                      if (ds<>'') then setval( m.i32(tv_val) + strint32(ds) )
+                      else             setval( m.i32(tv_val) + dv           );
+
+                      end;
+
+tc_isub               :begin
+
+                      if (ds<>'') then setval( m.i32(tv_val) - strint32(ds) )
+                      else             setval( m.i32(tv_val) - dv           );
+
+                      end;
+
+tc_idiv               :begin
+
+                      if (ds<>'') then setval( m.i32(tv_val) div xnotzero(strint32(ds)) )
+                      else             setval( m.i32(tv_val) div xnotzero(dv)           );
+
+                      end;
+
+tc_imult             :begin
+
+                      if (ds<>'') then setval( m.i32(tv_val) * strint32(ds) )
+                      else             setval( m.i32(tv_val) * dv           );
+
+                      end;
+
+tc_ineg               :setval( -val    );
+tc_k64                :setvalstr( k64(dv) );
+
+tc_sadd               :begin
+
+                      if (ds<>'') then setvalstr( m.str(tv_val) + ds           )
+                      else             setvalstr( m.str(tv_val) + intstr32(dv) );
+
+                      end;
+
+tc_msg                :begin
+
+                      if debugmode then
+                         begin
+
+                         if (ds<>'') then showtext( 'msg: ' + ds        )
+                         else             showtext( 'msg: ' + k64( dv ) );
+
+                         end;
+
+                      end;
+
+tc_status             :begin
+
+                      if (ds<>'') then game__sethoststatus1( 'status: ' + ds        )
+                      else             game__sethoststatus1( 'status: ' + k64( dv ) );
+
+                      end;
+
+tc_slotfind           :setval( game__find( ds ) );
+tc_slotwidth          :setval( game__width( dv ) );
+tc_slotheight         :setval( game__height( dv ) );
+tc_slotdes            :setvalstr( game__des(dv) );
+
+tc_membytes           :setval( xmembytes );
+
+tc_callhost:begin
+
+   if (ds<>'') then hostcmd_str:=ds
+   else             hostcmd_i32:=dv;
+
+   if assigned(fonexternal) then fonexternal(self);
+
+   end;
+
+//.system and user variables (some system vars are ignored/read-only)
+tv_varstart..tv_varfinish:begin
+
+   if (ds<>'') then setvarstr( c[ dpos ] - tv_varstart ,ds )
+   else             setvar   ( c[ dpos ] - tv_varstart ,dv );
+
+   end;
+
+end;//case
+
+end;
+
+procedure ttinycore.processcommands;
+label
+   redo;
+
+begin
+
+redo:
+
+if running and processcommand then goto redo;
+
+end;
+
+procedure ttinycore.copyfrom(const x:ttinycore);
+var
+   p                            :longint32;
+
+begin
+
+if (x<>nil) then
+   begin
+
+   cref                         :=x.cref;
+   cmem                         :=x.cmem;
+   vmem                         :=x.vmem;
+   c                            :=pdllongint(cmem);
+   v                            :=pdllongint(vmem);
+
+   r                            :=x.r;
+
+   m.copyfrom( x.m );
+
+   varcount                     :=x.varcount;
+
+   runInSlot                    :=x.runInSlot;
+   debugMode                    :=x.debugMode;
+   codeok                       :=x.codeok;
+   running                      :=x.running;
+
+   end
+
+else begin
+
+   clear;
+
+   end;
+
 end;
 
 
@@ -9992,12 +12179,15 @@ end;
 
 constructor tpre8.create2(xparent:tobject;xhost:tobject;xcore:ppiccore8;xstart:boolean);
 begin
+
 //self
 track__inc(satOther,1);
 inherited create2(xparent,false);
 
 //vars
 ifasttimer     :=0;
+imustcode      :=mc_none;
+fonmustcode    :=nil;
 
 if (xhost<>nil) and (xhost is ttex) then ihost:=xhost else ihost:=nil;
 
@@ -10008,24 +12198,60 @@ ibuffer        :=misraw24(1,1);
 
 //start
 if xstart then start;
+
 end;
 
 destructor tpre8.destroy;
 begin
 try
+
 //controls
 freeobj(@ibuffer);
 
 //self
 inherited destroy;
 track__inc(satOther,-1);
+
 except;end;
 end;
 
 procedure tpre8.disconnect;
 begin
-ihost:=nil;
-icore:=nil;
+
+ihost       :=nil;
+icore       :=nil;
+
+end;
+
+function tpre8._onnotify(sender:tobject):boolean;
+begin
+
+//defaults
+result      :=false;//handled
+
+try
+
+if gui.mousedown and (not gui.mousewasdown) then
+   begin
+
+   if      (mousedownxy.x<round(clientwidth*0.3)) then imustcode:=mc_prevFile
+   else if (mousedownxy.x>round(clientwidth*0.7)) then imustcode:=mc_nextFile
+   else                                                imustcode:=mc_none;
+
+   //event
+   if assigned(fonmustcode) then
+      begin
+
+      fonmustcode(self,imustcode);
+
+      end;
+
+   end;
+
+//event
+if assigned(onnotify) then result:=onnotify(sender);
+
+except;end;
 end;
 
 procedure tpre8._ontimer(sender:tobject);
@@ -10034,14 +12260,19 @@ begin
 //ifasttimer
 if (ms64>=ifasttimer) then
    begin
+
    if ((ihost<>nil) and (ihost as ttex).omustpaint1) then
       begin
+
       (ihost as ttex).omustpaint1:=false;
+
       paintnow;
+
       end;
 
    //reset
-   ifasttimer:=ms64+low__aorb(100,30,game_subframes);
+   ifasttimer         :=add64( ms64 ,low__aorb(100,30,game_subframes) );
+
    end;
 
 end;
@@ -10102,13 +12333,15 @@ var
 
 begin
 try
+
 //init
 infovars(s);
-xpad :=2*s.zoom;
-ypad :=2*s.zoom;
-ypad2:=10*s.zoom;
 
-//lds(cs,random(max16),false);
+xpad        :=2*s.zoom;
+ypad        :=2*s.zoom;
+ypad2       :=10*s.zoom;
+dy          :=xpad;
+dx          :=xpad;
 
 //cls
 ffillArea(s.cs,s.back,false);
@@ -10117,12 +12350,10 @@ ffillArea(s.cs,s.back,false);
 if (icore=nil) then goto skipend;
 
 //init
-dy:=xpad;
-dx:=xpad;
-dh:=icore.h;
+dh          :=icore.h;
 
 //size
-if (misw(ibuffer)<>icore.w) or (mish(ibuffer)<>icore.h) then missize(ibuffer,icore.w,icore.h);//?????????
+if (misw(ibuffer)<>icore.w) or (mish(ibuffer)<>icore.h) then missize(ibuffer,icore.w,icore.h);
 
 //draw
 a.core      :=@icore^;
@@ -10136,9 +12367,12 @@ a.power255  :=255;
 a.mirror    :=false;
 a.flip      :=false;
 
+//cls buffer - 04may2026
+mis__cls24( misarea(ibuffer) ,ibuffer.width,ibuffer.height,ibuffer.prows24,s.back );
+
+//draw sprite
 pic8__drawfast(a);
 
-//misclsarea(ibuffer, misarea(ibuffer), rgba0__int(0,100+random(156),0) );//lime
 
 
 //speed test - debug only
@@ -10236,18 +12470,12 @@ inherited create2(xparent,false,false);
 //do not scroll the client area
 noscroll;
 
-
 //vars
 iid             :=low__irollone(texedit_idcount);
 bordersize      :=0;
 oautoheight     :=true;
 idisconnected   :=false;
 isubframes      :=true;
-
-
-//debug only
-if system_debug then dbstatus(38,'Debug 010 - 21may2021_528am');//yyyy
-
 
 //init
 itimer100:=ms64;
@@ -10732,27 +12960,34 @@ procedure ttexedit.xcmd(n:string);
 label
    redo,skipend;
 var
-   a:tstr8;
-   xresult:boolean;
-   v,e:string;
+   a                  :tstr8;
+   xresult            :boolean;
+   v                  :string;
+   e                  :string;
 
    function m(const xname:string):boolean;//full match
    begin
-   result:=strmatch(n,xname);
+
+   result             :=strmatch(n,xname);
+
    end;
 
    function pm(const xname:string):boolean;//partial match
    begin
-   result:=strmatch(strcopy1(n,1,low__len32(xname)),xname);
-   if result then v:=strcopy1(n,low__len32(xname)+1,low__len32(n));
+
+   result             :=strmatch(strcopy1(n,1,low__len32(xname)),xname);
+
+   if result then v   :=strcopy1(n,low__len32(xname)+1,low__len32(n));
+
    end;
+
 begin//use for testing purposes only - 15mar2020
+
 //defaults
 xresult   :=true;
 e         :=gecTaskfailed;
 a         :=nil;
 
-try
 //init
 n      :=strlow(n);
 v      :='';
@@ -10772,12 +13007,13 @@ else if m('color.paste+1') then ipal.pastecolor(true)
 else if m('subframes')     then isubframes:=not isubframes
 else
    begin
+
    if system_debug then showbasic('Unknown Command>'+n+'<<');
+
    end;
+
 skipend:
 
-except;end;
-try
 //free
 str__free(@a);
 
@@ -10786,7 +13022,7 @@ xupdatebuttons;
 
 //error
 if not xresult then gui.poperror('',e);
-except;end;
+
 end;
 
 procedure ttexedit._ontimer(sender:tobject);
@@ -13877,11 +16113,8 @@ var
    s:tclientinfo;
    a:tdrawfastinfo;
    da,ea:twinrect;
-   cw,ch,vscrollx,vscrolly,vzoom,tw,i,int1,int2,dfont,fnH2,fn2,ccs,sx,sy,sw,sh,dw,dh:longint;
-   bol1,bol2:boolean;
-   sr24:pcolorrow24;
-   c32:tcolor32;
-   cnone24:tcolor24;
+   cw,ch,vscrollx,vscrolly,vzoom,tw,int1:longint;
+   bol1:boolean;
    t:string;
 
    procedure dcol;
@@ -14024,9 +16257,9 @@ end;
 //xxxxxxxxxxxxxxxxxxxxxxxxxxx//000000000000000000000000000
 constructor tsndgen.create(xstereo:boolean);
 begin
+
 track__inc(satOther,1);
 inherited create;
-
 
 //vars
 ilimit          :=high(ilist)+1;
@@ -14063,12 +16296,14 @@ iclosing        :=false;
 idoneonce       :=false;
 ipushcount      :=0;
 ibufferindex    :=-1;
+
 low__cls(@ibuflen,sizeof(ibuflen));
 
 
 //wave format
 with isty do
 begin
+
 wFormatTag      :=1;//"WAVE_FORMAT_PCM=1"
 nSamplesPerSec  :=44100;//44.1Khz
 wBitsPerSample  :=16;
@@ -14076,6 +16311,7 @@ nChannels       :=low__aorb(1,2,istereo);//mono or stereo - 10jul2025
 nBlockAlign     :=(nChannels*wBitsPerSample) div 8;
 nAvgBytesPerSec :=nSamplesPerSec*nBlockAlign;
 cbSize          :=sizeof(isty);
+
 end;
 
 ibuflimit       :=1+high(tsndbuffer);
@@ -14115,7 +16351,9 @@ end;
 
 procedure tsndgen.setmastervolume100(x:longint);
 begin
+
 imastervolume100:=frcrange32(x,0,100);
+
 end;
 
 function tsndgen.onmessage(m:msg_message;w:msg_wparam;l:msg_lparam):msg_result;
@@ -14130,9 +16368,11 @@ MM_WOM_DONE:begin
    //don't push anymore data if app is closing - 07jul2025
    if not app__closeinited then
       begin
+
       //if (ipushcount<=2) then xpush;
       //if (ipushcount<=1) then xpush;
       xpush;
+
       end;
 
    end;//begin
@@ -14142,12 +16382,12 @@ end;
 
 procedure tsndgen.xpush;//play buffer
 var
-   xindex:longint;
+   xindex   :longint32;
 begin
-try
+
 //check
 if app__closeinited then exit;
-if not xopen then exit;
+if not xopen        then exit;
 
 //bufferindex
 if (ibufferindex<0) then ibufferindex:=0
@@ -14157,7 +16397,7 @@ else
    if (ibufferindex>high(ibuf)) then ibufferindex:=0;
    end;
 
-xindex:=ibufferindex;
+xindex      :=ibufferindex;
 
 
 //fill buffer
@@ -14168,17 +16408,21 @@ ihdr[xindex].dwBufferLength:=ibuflen[xindex];//actual length of buffer used
 //push buffer to waveout device
 if (0=win____waveOutWrite(ihnd,@ihdr[xindex],sizeof(ihdr[xindex]))) then
    begin
+
    idoneonce     :=true;
+
    //.keep track of number of pushes -> used for safe close on app shutdown - 07jul2025
    inc(ipushcount);
+
    end;
 
-except;end;
 end;
 
-function tsndgen.xsafehz(x:longint):longint;
+function tsndgen.xsafehz(x:longint32):longint32;
 begin
-result:=frcrange32(x,iminhz,imaxhz);
+
+result      :=frcrange32(x,iminhz,imaxhz);
+
 end;
 
 function tsndgen.xsafevol(x:longint):longint;

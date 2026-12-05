@@ -12,7 +12,7 @@ interface
 {$ifdef gui2} {$define gui}  {$define jpeg} {$endif}
 {$ifdef gui} {$define snd} {$endif}
 {$ifdef con3} {$define con2} {$define net} {$define ipsec} {$endif}
-{$ifdef con2} {$define jpeg} {$endif}
+{$ifdef con2} {$define con} {$define jpeg} {$endif}//09oct2026
 {$ifdef WIN64}{$define 64bit}{$endif}
 {$ifdef fpc} {$mode delphi}{$define laz} {$define d3laz} {$undef d3} {$else} {$define d3} {$define d3laz} {$undef laz} {$endif}
 uses gosswin2, gossroot, gossfast, gosstext, gossimg, gossio {$ifdef snd},gosssnd{$endif} ,gosswin {$ifdef gui},gossdat{$endif};
@@ -37,23 +37,27 @@ uses gosswin2, gossroot, gossfast, gosstext, gossimg, gossio {$ifdef snd},gosssn
 //##
 //## ==========================================================================================================================================================================================================================
 //## Library.................. GUI (gossgui.pas)
-//## Version.................. 4.00.33310 (+5929) (Build no reduced by 5611 due to WordCore (now TextCore) removed to dedicated unit gosstext.pas - 16feb2026)
-//## Items.................... 46
-//## Last Updated ............ 23apr2026, 22apr2026, 17apr2026, 15apr2026, 11apr2026, 07apr2026, 03apr2026,
+//## Version.................. 4.00.33841 (+5948) (Build no reduced by 5611 due to WordCore (now TextCore) removed to dedicated unit gosstext.pas - 16feb2026)
+//## Items.................... 47
+//## Last Updated ............ 22nov2026, 14nov2026, 29oct2026, 26oct2026, 22oct2026, 15oct2026, 04aug2026, 29jul2026, 23jul2026, 19jul2026, 16jul2026, 13jul2026, 10jul2026, 09jul2026, 07jul2026, 01jul2026, 25jun2026, 23jun2026, 21jun2026, 15jun2026, 05jun2026, 29may2026, 28may2026, 27may2026, 26may2026, 23may2026, 14may2026, 08may2026, 06may2026, 03may2026, 23apr2026, 22apr2026, 17apr2026, 15apr2026, 11apr2026, 07apr2026, 03apr2026,
 //##                                      29mar2026, 26mar2026, 23mar2026, 18mar2026, 10mar2026, 06mar2026, 28feb2026, 26feb2026, 15feb2026, 01feb2026, 23jan2026, 13jan2026, 11jan2026, 07jan2026, 29dec2025, 27dec2025, 26dec2025, 17dec2025, 13dec2025, 12dec2025, 04dec2025, 01dec2025, 30nov2025, 28nov2025, 09nov2025, 06nov2025, 24oct2025, 08oct2025, 05oct2025, 29sep2025, 26sep2025, 18sep2025, 15sep2025, 09sep2025, 07sep2025, 28aug2025, 23aug2025, 15aug2025, 10aug2025, 08aug2025, 26jul2025, 24jul2025, 17jul2025, 14jul2025, 04jul2025, 16jun2025, 12jun2025, 09jun2025, 07jun2025, 03jun2025, 29may2025, 29apr2025, 13apr2025, 31mar2025, 24mar2025, 18feb2025, 28dec2024, 11dec2024, 29nov2024, 22nov2024, 15nov2024, 10nov2024, 04oct2024, 28aug2024, 01ug2024, 25jul2024, 28jun2024, 22mar2024, 09feb2024, 13dec2023, 25nov2023, 19may2023, 25feb2023, 30dec2022, 15nov2022, 06nov2022, 11oct2022, 28sep2022, 05jul2022, 29jun2022, 14jun2022, 31may2022, 14may2022, 30apr2022, 30mar2022, 27feb2022, 08feb2022, 31jan2021, 30dec2021,
 //##                                      19dec2021, 30sep2021, 29aug2021, 09aug2021, 27jul2021, 07jul2021, 20jun2021, 02jun2021, 30may2021, 12may2021, 10may2021, 30apr2021, 19apr2021, 14apr2021, 03apr2021, 31mar2021, 20mar2021, 08mar2021, 26feb2021, 01feb2021, 28jan2021, 11oct2020, 25sep2020, 07sep2020, 26aug2020, 22aug2020, 28jul2020, 23may2020, 10may2020
-//## Lines of Code............ 53,300+
+//## Lines of Code............ 57,700+
 //## Origin .................. Human generated and maintained
 //##
 //## main.pas ................ App specific code
 //## gossdat.pas ............. App specific icons and help documents
+//## gossdoc.pas ............. Multi-format document procs for decoding/encoding document formats
+//## gossepub.pas ............ EPUB generator
 //## gossfast.pas ............ FastDraw - rapid render graphic procs
-//## gossgame.pas ............ GameCore - 2D game engine with integrated menu handler, xbox controller + mouse + keyboard support and window integration
 //## gamefiles.pas ........... Built-in file(s) for GameCore (optional)
+//## gossfold.pas ............ Virtual folder(s) and file viewer(s) for interactive archive support
+//## gossgame.pas ............ GameCore - 2D game engine with integrated menu handler, xbox controller + mouse + keyboard support and window integration
 //## gossgui.pas ............. GUI management and controls
 //## gossimg.pas ............. Multi-format graphic procs for 8, 24 and 32 bit images with IO support
 //## gossio.pas .............. File IO and low level file/folder/disk/data format procs
 //## gossjpg.pas ............. JPEG IO (read/write jpeg image data via third party libraries)
+//## gossmake.pas ............ Dynamic content generators for interactive archive support
 //## gossnet.pas ............. Networking - ip filtering, socket management etc
 //## gossroot.pas ............ App startup and control (GUI, console and service)
 //## gosssnd.pas ............. Sound, audio, midi and midi based chimes
@@ -66,41 +70,42 @@ uses gosswin2, gossroot, gossfast, gosstext, gossimg, gossio {$ifdef snd},gosssn
 //## ==========================================================================================================================================================================================================================
 //## | Name                   | Hierarchy         | Version   | Date        | Update history / brief description of function
 //## |------------------------|-------------------|-----------|-------------|--------------------------------------------------------
-//## | low level procs        | n/a               | 1.00.1890 | 03mar2026   | Collection of basic procedures and functions to support platform and it's controls etc - 14sep2025, 09sep2025, 05sep2025, 28aug2025, 23aug2025, 13mar2025, 11jan2025: ecomode now kicks in at 10min, 18dec2024, 17dec2024: low__font(), 11dec2024, 01dec2024: fixed font leak on Win98 for proc low__toLGF(), 26nov2024, 13dec2023, 19may2023, 11oct2022, 27sep2022, 14may2022, 21may2020
+//## | low level procs        | n/a               | 1.00.1900 | 06may2026   | Collection of basic procedures and functions for app support - 06may2026: removed legacy "low__plat()" support, 03mar2026, 14sep2025, 09sep2025, 05sep2025, 28aug2025, 23aug2025, 13mar2025, 11jan2025: ecomode now kicks in at 10min, 18dec2024, 17dec2024: low__font(), 11dec2024, 01dec2024: fixed font leak on Win98 for proc low__toLGF(), 26nov2024, 13dec2023, 19may2023, 11oct2022, 27sep2022, 14may2022, 21may2020
+//## | auto__*                | family of procs   | 1.00.200  | 23jul2026   | Accessibility / automation support
 //## | scale__*               | family of procs   | 1.00.092  | 17dec2025   | System wide scaling support - 10dec2025, 05sep2025
 //## | system__*              | family of procs   | 1.00.050  | 13may2025   | System management and Windows message handling
-//## | sysback__*             | family of procs   | 1.00.148  | 17apr2026   | Background image management procs (integrates with tbackgroundmanager) - 07mar2026, 01mar2026, 19aug2025, 11apr2025, 18mar2025
-//## | clip__*                | family of procs   | 1.00.382  | 03apr2026   | Clipboard copy/paste for text and images - 18mar2026, 01sep2025, 08aug2025: fixed "cf_png" bad value, 12jun2025, 01jun2025, 01jun2025, 29apr2025, 17mar2025, 17dec2024
+//## | sysback__*             | family of procs   | 1.00.150  | 06may2026   | Background image management procs (integrates with tbackgroundmanager) - 17apr2026, 07mar2026, 01mar2026, 19aug2025, 11apr2025, 18mar2025
+//## | clip__*                | family of procs   | 1.00.390  | 26oct2026   | Clipboard copy/paste for text and images - 05jun2026, 26may2026, 03apr2026, 18mar2026, 01sep2025, 08aug2025: fixed "cf_png" bad value, 12jun2025, 01jun2025, 01jun2025, 29apr2025, 17mar2025, 17dec2024
 //## | canvas__*              | family of procs   | 1.00.050  | 01dec2024   | TCanvas abstraction procs
 //## | cols_*                 | color schemes     | 1.00.450  | 09mar2025   | Collection of built-in color schemes
 //## | tbasicapp              | tobjectex         | 1.00.045  | 10dec2025   | Basic GUI app structure, complete with GUI (tbasicsystem) - 10aug2024, 30jul2021, 24jul2021
 //## | trnd8                  | tobject           | 1.00.020  | 29nov2023   | Random stream generator
-//## | tbackgroundmanager     | tobject           | 1.00.332  | 02mar2026   | Handles static, animated and dynamic background imagery for "tbasicsystem" - 07jan2026, 13dec2025, 03jun2025
-//## | tbasicsystem           | tobject           | 1.00.6005 | 23apr2026   | GUI rendering and control system - 07apr2026, 03apr2026, 26mar2026, 10mar2026, 06mar2026, 01feb2026, 13jan2026, 29dec2025, 13dec2025, 01dec2025, 09nov2025, 08oct2025, 17sep2025, 09sep2025, 31aug2025, 27aug2025, 17aug2025, 10aug2025, 26jul2025, 04jul2025, 28may2025, 15may2025, 21apr2025, 18feb2025, 04feb2025: auto switches between using buffer 1+2 or only buffer 1 for optimal rendering, 28jan2025, 28nov2024: supports background exclusion areas, 21nov2024: background pauses for window resize/reposition, 18nov2024, 26jul2024m 28jun2024: fixed part paint, 09dec2023, 19nov2023, 12feb2023, 20may2022, 27mar2022: updated onaccept proc for deep drag and drop support, 26feb2022, Fixed ibuffer.w/h mismatch with mustmask - 21sep2021, 29aug2021, 28jul2021, 07jul2021, 18jun2021, 29may2021, 14apr2021, 03apr2021, 08mar2021, 25feb2021, 11oct2020, 28jul2020, 20may2020
-//## | tbasiccontrol          | tobject           | 1.00.1270 | 29mar2026   | Flicker free base control with built-in _onnotify/_ontimer and _onpaint procs for easy customisation - 23mar2026, 25feb2026, 26dec2025, 04dec2025, 30nov2025, 05sep2025, 19jul2025, 03jul2025, 24may2025, 19apr2025, 31mar2025, 06jan2025, 25dec2024, 28nov2024, 19aug2024, 28jun2024: fixed ldso4 leak, 02dec2023: ldso4 cliparea handling, 17nov2023, 12jan2022, 09sep2021, 27mar2021, 11oct2020, 20may2020, 12apr2020, 14mar2020
-//## | tbasicimgview          | tbasiccontrol     | 1.00.755  | 03apr2026   | Animated image viewer - 18feb2025, 30jan2025, 26dec2024
+//## | tbackgroundmanager     | tobject           | 1.00.334  | 06may2026   | Handles static, animated and dynamic background imagery for "tbasicsystem" - 02mar2026, 07jan2026, 13dec2025, 03jun2025
+//## | tbasicsystem           | tobject           | 1.00.6100 | 22nov2026   | GUI rendering and control system - 29oct2026, 15oct2026, 16jul2026, 13jul2026, 14may2026, 08may2026, 23apr2026, 07apr2026, 03apr2026, 26mar2026, 10mar2026, 06mar2026, 01feb2026, 13jan2026, 29dec2025, 13dec2025, 01dec2025, 09nov2025, 08oct2025, 17sep2025, 09sep2025, 31aug2025, 27aug2025, 17aug2025, 10aug2025, 26jul2025, 04jul2025, 28may2025, 15may2025, 21apr2025, 18feb2025, 04feb2025: auto switches between using buffer 1+2 or only buffer 1 for optimal rendering, 28jan2025, 28nov2024: supports background exclusion areas, 21nov2024: background pauses for window resize/reposition, 18nov2024, 26jul2024m 28jun2024: fixed part paint, 09dec2023, 19nov2023, 12feb2023, 20may2022, 27mar2022: updated onaccept proc for deep drag and drop support, 26feb2022, Fixed ibuffer.w/h mismatch with mustmask - 21sep2021, 29aug2021, 28jul2021, 07jul2021, 18jun2021, 29may2021, 14apr2021, 03apr2021, 08mar2021, 25feb2021, 11oct2020, 28jul2020, 20may2020
+//## | tbasiccontrol          | tobject           | 1.00.1306 | 19jul2026   | Flicker free base control with built-in _onnotify/_ontimer and _onpaint procs for easy customisation - 13jul2026, 09jul2026, 23jun2026, 28may2026, 29mar2026, 23mar2026, 25feb2026, 26dec2025, 04dec2025, 30nov2025, 05sep2025, 19jul2025, 03jul2025, 24may2025, 19apr2025, 31mar2025, 06jan2025, 25dec2024, 28nov2024, 19aug2024, 28jun2024: fixed ldso4 leak, 02dec2023: ldso4 cliparea handling, 17nov2023, 12jan2022, 09sep2021, 27mar2021, 11oct2020, 20may2020, 12apr2020, 14mar2020
+//## | tbasicimgview          | tbasiccontrol     | 1.00.758  | 04jun2026   | Animated image viewer - 29may2026, 03apr2026, 18feb2025, 30jan2025, 26dec2024
 //## | tbasichelp             | tbasiccontrol     | 1.00.100  | 16may2025   | Realtime help scroller - 02aug2024, 12apr2020, 25mar2020
-//## | tbasicnav              | tbasiccontrol     | 1.00.1258 | 18sep2025   | Multi-purpose favorites/files/folders/open/save navigation control - 04sep2025, 05jun2025, 24jan2025, 28dec2024, 01dec2024: removed " - " from preview label,22nov2024, 20aug2024, 11feb2023, 11oct2022, 27sep2022, 28jun2022, 22may2022, 23mar2022, 12jan2022, 09aug2021, 28jul2021, 18jun2021, 06apr2021, 25mar2021, 22sep2020
-//## | tbasicbwp              | tbasiccontrol     | 1.00.700  | 17feb2026   | GUI front-end for TextCore -> multi-format text box -> supports txt, bwd, bwp, rtf and dic text documents - 23jan2026, 27aug2025, 20apr2025, 31mar2025, 17dec2024, 09dec2024: keyboard shortcut removed for "copy as plain text", 28aug2024, 18feb2023, 04oct2022, 24sep2022, 18jun2022, 29may2021, 12mar2021
+//## | tbasicnav              | tbasiccontrol     | 1.00.1270 | 05may2026   | Multi-purpose favorites/files/folders/open/save navigation control - 18sep2025, 04sep2025, 05jun2025, 24jan2025, 28dec2024, 01dec2024: removed " - " from preview label,22nov2024, 20aug2024, 11feb2023, 11oct2022, 27sep2022, 28jun2022, 22may2022, 23mar2022, 12jan2022, 09aug2021, 28jul2021, 18jun2021, 06apr2021, 25mar2021, 22sep2020
+//## | tbasicbwp              | tbasiccontrol     | 1.00.710  | 14nov2026   | GUI front-end for TextCore -> multi-format text box -> supports txt, bwd, bwp, rtf and dic text documents - 17feb2026, 23jan2026, 27aug2025, 20apr2025, 31mar2025, 17dec2024, 09dec2024: keyboard shortcut removed for "copy as plain text", 28aug2024, 18feb2023, 04oct2022, 24sep2022, 18jun2022, 29may2021, 12mar2021
 //## | tbwpbar                | tbasiccontrol     | 1.00.160  | 01mar2026   | Font name / size / color and style toolbar for tbasicbwp text box - 15nov2023
-//## | tbasiccolor            | tbasiccontrol     | 1.00.365  | 24oct2025   | Color picker with optional shade ranges - 03feb2025, 09dec2024: xshadecolor24 proc for when low__capcolor fails, 09dec2024: tweaked color capture, 01mar2021
+//## | tbasiccolor            | tbasiccontrol     | 1.00.377  | 23jun2026   | Color picker with optional shade ranges - 24oct2025, 03feb2025, 09dec2024: xshadecolor24 proc for when low__capcolor fails, 09dec2024: tweaked color capture, 01mar2021
 //## | tbasiccolormatrix      | tbasiccontrol     | 1.00.098  | 02feb2025   | Realtime drawn color matrix - 02feb2025: direct color grab within color matrix, 09dec2024, 09dec2024: tweaked color capture, 2021
 //## | tbasiccolormixer       | tbasiccontrol     | 1.00.030  | 11dec2025   | Automatic color mixer for color dialog -> generate shades and mixes of orginal and current colors - 05sep2025
-//## | tbasicstatus           | tbasiccontrol     | 1.00.143  | 26aug2024   | Simple statusbar - 26aug2024: ofast, 29dec2021, 07jul2021, 02jun2021, 05oct2020, 12apr2020, 15mar2020
+//## | tbasicstatus           | tbasiccontrol     | 1.00.145  | 03may2026   | Simple statusbar - 26aug2024, 26aug2024: ofast, 29dec2021, 07jul2021, 02jun2021, 05oct2020, 12apr2020, 15mar2020
 //## | tbasicgradient         | tbasiccontrol     | 1.00.022  | 20may2025   | Window transistion gradient for soft edges such as bottom of toolbars on GUI etc - 20aug2024
 //## | tmenutitle             | tbasiccontrol     | 1.00.020  | 24may2025   | Modern title that mimics "tbasicmenu.title" in size, coloring and position
-//## | tbasictitle            | tbasiccontrol     | 1.00.060  | 04sep2025   | Standard title -> supports both small and large modes -> exactly matches tbasictoolbar.maketitle() display output - 11may2025, 08apr2025, 12jan2025, 19nov2023, 24feb2021, 11oct2020
+//## | tbasictitle            | tbasiccontrol     | 1.00.063  | 27may2026   | Standard title -> supports both small and large modes -> exactly matches tbasictoolbar.maketitle() display output - 04sep2025, 11may2025, 08apr2025, 12jan2025, 19nov2023, 24feb2021, 11oct2020
 //## | tbasicbreak            | tbasiccontrol     | 1.00.012  | 09mar2025   | 2021
 //## | tsimpleint             | tbasiccontrol     | 1.00.142  | 03mar2026   | Fast and responsive slide bar -> compact and easy to use, simpler version - 09sep2025, 05sep2025, 15aug2025, 11jul2025, 06jun2025
-//## | tbasicset              | tbasiccontrol     | 1.00.308  | 29mar2026   | Upto 32 "yes/no" slots with boolean in/out for each slot -> compact multiple option chooser control - 03mar2026, 08oct2025, 05sep2025, 03jun2025, 16may2025, 25dec2022, 27mar2022, 30mar2021, 18aug2020
-//## | tbasicsel              | tbasiccontrol     | 1.00.196  | 29mar2026   | Upto 32 "choose" positions with a value range of 0..31 -> each choice has help/caption for selecting a value range for a specific setting e.g. Text Feather 0=off, 1=mild, 2=strong - 03mar2026, 13sep2025, 09sep2025, 05sep2025, 21aug2025, 03jun2025,16may2025, 25dec2022, 18sep2022, 27mar2022, 29aug2021, 27mar2021, 19aug2020
+//## | tbasicset              | tbasiccontrol     | 1.00.309  | 15jun2026   | Upto 32 "yes/no" slots with boolean in/out for each slot -> compact multiple option chooser control - 29mar2026, 03mar2026, 08oct2025, 05sep2025, 03jun2025, 16may2025, 25dec2022, 27mar2022, 30mar2021, 18aug2020
+//## | tbasicsel              | tbasiccontrol     | 1.00.206  | 23jun2026   | Upto 32 "choose" positions with a value range of 0..31 -> each choice has help/caption for selecting a value range for a specific setting e.g. Text Feather 0=off, 1=mild, 2=strong - 29mar2026, 03mar2026, 13sep2025, 09sep2025, 05sep2025, 21aug2025, 03jun2025,16may2025, 25dec2022, 18sep2022, 27mar2022, 29aug2021, 27mar2021, 19aug2020
 //## | tbasicimageexts        | tbasiccontrol     | 1.00.025  | 21dec2024   | An action list for specific image formats -> to work with dialog windows
 //## | tbasictea              | tbasiccontrol     | 1.00.280  | 23mar2026   | Mini TEA image view and adjustment editor - 03mar2026, 11dec2025, 12jan2025, 2021
 //## | tbasiccolors           | tbasiccontrol     | 1.00.552  | 11dec2025   | Multi-color picker with system and static colors support - 24may2025, 09mar2025, 15mar2022, 19mar2021
-//## | tbasictoolbar          | tbasiccontrol     | 1.00.3390 | 20mar2026   | Toolbar with "title + links" support - 10dec2025, 28nov2025, 04sep2025, 20jul2025, 09jun2025, 26may2025, 24mar2025, 28dec2024, 27dec2024: upgraded to support Window Head functions, 21jul2024, 09dec2023, 03nov2023, 26sep2022, 28jun2022, 25mar2022, 19dec2021, 21sep2021, 07jul2021, 30may2021, 27mar2021, 21feb2021, 11oct2020, 22sep2020, 23apr2020, 29mar2020
-//## | tbasicmenu             | tbasiccontrol     | 1.00.2930 | 15apr2026   | Menu handler - 02apr2026, 21mar2026, 26feb2026, 12dec2025, 04dec2025, 04sep2025, 28aug2025, 18aug2025, 03jul2025, 16may2025, 21dec2024, 17nov2024, 04oct2024, 20jul2024: soft back shade for title items, 28sep2022, 20mar2022, 26feb2022, 08jun2021, 27mar2021, 11oct2020, 13apr2020
+//## | tbasictoolbar          | tbasiccontrol     | 1.00.3456 | 22oct2026   | Toolbar with "title + links" support - 19jul2026, 10jul2026, 03may2026, 20mar202, 10dec2025, 28nov2025, 04sep2025, 20jul2025, 09jun2025, 26may2025, 24mar2025, 28dec2024, 27dec2024: upgraded to support Window Head functions, 21jul2024, 09dec2023, 03nov2023, 26sep2022, 28jun2022, 25mar2022, 19dec2021, 21sep2021, 07jul2021, 30may2021, 27mar2021, 21feb2021, 11oct2020, 22sep2020, 23apr2020, 29mar2020
+//## | tbasicmenu             | tbasiccontrol     | 1.00.2960 | 16jul2026   | Menu handler - 13jul2026, 09jul2026, 23may2026, 15apr2026, 02apr2026, 21mar2026, 26feb2026, 12dec2025, 04dec2025, 04sep2025, 28aug2025, 18aug2025, 03jul2025, 16may2025, 21dec2024, 17nov2024, 04oct2024, 20jul2024: soft back shade for title items, 28sep2022, 20mar2022, 26feb2022, 08jun2021, 27mar2021, 11oct2020, 13apr2020
 //## | tbasicscrollbar        | tbasiccontrol     | 1.00.490  | 12dec2025   | Streamlined scrollbar with full and partial keyboard/wheel handling -> can pass critical handling to parent control for consistent operation - 13sep2025, 04oct2022, 03mar2022, 08feb2022, 25jul2021, 13apr2020
-//## | tbasicscroll           | tbasiccontrol     | 1.00.600  | 03apr2026   | Vertical scrollbox - 13jan2026, 19jul2025, 05jun2025, 14may2025, 17mar2025, 12jan2024, 17dec2024, 04oct2022, 02jun2021, 29may2021, 08mar2021, 25feb2021, 14aug2020, 05apr2020
+//## | tbasicscroll           | tbasiccontrol     | 1.00.610  | 23jul2026   | Vertical scrollbox - 19jul2026, 03apr2026, 13jan2026, 19jul2025, 05jun2025, 14may2025, 17mar2025, 12jan2024, 17dec2024, 04oct2022, 02jun2021, 29may2021, 08mar2021, 25feb2021, 14aug2020, 05apr2020
 //## | tbasicsetcolor         | tbasicscroll      | 1.00.742  | 18sep2025   | Color picker and support for "popcolor" dlg - 05sep2025, 28may2025, 01feb2025, 28jul2024: head background style, 01mar2021: created
 //## | tbasiccols             | tbasiccontrol     | 1.00.485  | 13jan2026   | Multi-column handler - supports upto 10 columns - 27aug2025, 14jul2025, 12jul2025, 16may2025, 09mar2025, 03feb205: remainder "units" support like html5, 17nov2024, 07mar2022, 26feb2021
 //## | tbasiccells            | tbasiccontrol     | 1.00.100  |      2022   | Horizontal cell viewer / editor
@@ -274,7 +279,6 @@ const
    tsiStart             =0;
    tsiFinish            =6;
    tsiUser              =7;
-
    tsiAppicon           =0;
    tsiAppcap            =1;
    tsiMenu              =2;
@@ -282,10 +286,15 @@ const
    tsiMin               =4;
    tsiMax               =5;
    tsiClose             =6;
+
+   tsiSysFirst          =tsiMenu;//10jul2026
+   tsiSysLast           =tsiClose;
+
    //.special text values
    tstSep               ='-';
    tstNewline           ='+';
    tstNewpartline       ='~';
+   tstDrawhorzline      ='*';
 
    //special maker codes -> used by controls to detect what type of modified control they are running -> used when required - 23mar2022
    made_none           =0;
@@ -802,7 +811,7 @@ type
     function canpasteimage:boolean;
     function pasteimage:boolean;
     function canselectimage:boolean;
-    function selectimage:boolean;
+    function selectimage:boolean;//06may2026
     function canclearimage:boolean;
     function clearimage:boolean;
 
@@ -834,92 +843,92 @@ type
    private
 
     //general
-    ishowmenu             :tstr8;//pointer only
-    isnapshot64           :comp;
-    imousedownref         :comp;
-    ihidecursorref        :comp;
-    ipumptimer2           :comp;
-    ibufferresize64       :comp;
-    ilastsystem_slowref64 :comp;
-    iecomode64            :comp;
-    iopacitytimer         :comp;
-    itimer5000            :comp;
-    itimer1000            :comp;
-    itimer100             :comp;
-    itimer250             :comp;
-    ishowonceref          :comp;
-    iform_sizecheckcount  :longint;
-    isizing               :longint;
-    ilastmousemovecheckx  :longint;
-    ilastmousemovechecky  :longint;
-    icursorloadid         :longint;
-    ishowaitcount         :longint;
-    icloselocked          :longint;
-    ilastdataid           :longint;
-    iwinmax               :longint;
-    iwinlimit             :longint;
-    ilastsystem_mustidSLOW:longint;
-    ilastsystem_mustid    :longint;
-    iform_sizing          :boolean;
-    if1_showhelp          :boolean;
-    if2_restoredefaults   :boolean;
-    iecopainting          :boolean;
-    ishowoptions_crosssync:boolean;
-    iwinemaximised        :boolean;
-    imustcloseprompt      :boolean;
-    itimer_busy           :boolean;
-    idragging_fullwin     :boolean;
-    iclosed               :boolean;
-    iontimerbusy          :boolean;
-    itiming               :boolean;
-    imustclose            :boolean;
-    ialigning             :boolean;
-    ipaintedwithtile      :boolean;
-    ipaintfirst           :boolean;
-    inormalarea           :twinrect;//nor only
-    istable               :byte;
-    ikeyboardlaststate    :byte;
-    fontimer              :tevent;
-    fontimer2             :tevent;
+    ishowmenu                   :tstr8;//pointer only
+    isnapshot64                 :longint64;
+    imousedownref               :longint64;
+    ihidecursorref              :longint64;
+    ipumptimer2                 :longint64;
+    ibufferresize64             :longint64;
+    ilastsystem_slowref64       :longint64;
+    iecomode64                  :longint64;
+    iopacitytimer               :longint64;
+    itimer5000                  :longint64;
+    itimer1000                  :longint64;
+    itimer100                   :longint64;
+    itimer250                   :longint64;
+    ishowonceref                :longint64;
+    iform_sizecheckcount        :longint32;
+    isizing                     :longint32;
+    ilastmousemovecheckx        :longint32;
+    ilastmousemovechecky        :longint32;
+    icursorloadid               :longint32;
+    ishowaitcount               :longint32;
+    icloselocked                :longint32;
+    ilastdataid                 :longint32;
+    iwinmax                     :longint32;
+    iwinlimit                   :longint32;
+    ilastsystem_mustidSLOW      :longint32;
+    ilastsystem_mustid          :longint32;
+    iform_sizing                :boolean;
+    if1_showhelp                :boolean;
+    if2_restoredefaults         :boolean;
+    iecopainting                :boolean;
+    ishowoptions_crosssync      :boolean;
+    iwinemaximised              :boolean;
+    imustcloseprompt            :boolean;
+    itimer_busy                 :boolean;
+    idragging_fullwin           :boolean;
+    ilastScale                  :double;//15oct2026
+    iclosed                     :boolean;
+    iontimerbusy                :boolean;
+    itiming                     :boolean;
+    imustclose                  :boolean;
+    ialigning                   :boolean;
+    ipaintedwithtile            :boolean;
+    ipaintfirst                 :boolean;
+    istable                     :byte;
+    ikeyboardlaststate          :byte;
+    fontimer                    :tevent;
+    fontimer2                   :tevent;
 
     //game mode support - 29jan2025
-    igamemode             :boolean;
-    igamemode_cansize     :boolean;
-    igamemode_canmove     :boolean;
-    igamemode_onpaint     :tevent;
-    igamemode_onshortcut  :tsystemnotify;
-    igamemode_onnotify    :tsystemnotify;
-    igamemode_onkey       :tsystemkeyevent;
-    igamemode_onmouse     :tsystemmouseevent;
-    fonkey                :tsystemkeyevent;//general purpose
+    igamemode                   :boolean;
+    igamemode_cansize           :boolean;
+    igamemode_canmove           :boolean;
+    igamemode_onpaint           :tevent;
+    igamemode_onshortcut        :tsystemnotify;
+    igamemode_onnotify          :tsystemnotify;
+    igamemode_onkey             :tsystemkeyevent;
+    igamemode_onmouse           :tsystemmouseevent;
+    fonkey                      :tsystemkeyevent;//general purpose
 
     //fps painting stat
-    ifps                  :longint;
-    ifpscount             :longint;
+    ifps                        :longint32;
+    ifpscount                   :longint32;
 
     //automatic opacity
-    ilastopacity100x      :longint;
-    ilastopacitystep      :longint;
-    ilastopacityref       :string;
+    ilastopacity100x            :longint32;
+    ilastopacitystep            :longint32;
+    ilastopacityref             :string;
 
     //wound support
-    iwounddirx            :longint;
-    iwounddiry            :longint;
-    iwoundlastx           :longint;
-    iwoundlasty           :longint;
-    iwoundratex           :longint;
-    iwoundratey           :longint;
-    iwoundratelimit       :longint;
-    iwoundref             :comp;
+    iwounddirx                  :longint32;
+    iwounddiry                  :longint32;
+    iwoundlastx                 :longint32;
+    iwoundlasty                 :longint32;
+    iwoundratex                 :longint32;
+    iwoundratey                 :longint32;
+    iwoundratelimit             :longint32;
+    iwoundref                   :longint64;
 
     //hint support
-    ihint                 :string;
-    ihintlines            :tdynamicstring;
-    ihinttitle_linecount  :longint;//number of lines title covers -> usually only one or zero, but may be 2 or more if it's wrapped - 03jan2025
-    ihintarea             :twinrect;
-    ihintXY               :tpoint;
-    ihintTimeout          :comp;
-    ihintOnsecs           :longint;
+    ihint                       :string;
+    ihintlines                  :tdynamicstring;
+    ihinttitle_linecount        :longint32;//number of lines title covers -> usually only one or zero, but may be 2 or more if it's wrapped - 03jan2025
+    ihintarea                   :twinrect;
+    ihintXY                     :tpoint;
+    ihintTimeout                :longint64;
+    ihintOnsecs                 :longint32;
 
     //showoptions support
     ishowoptions_inuse              :boolean;
@@ -958,145 +967,146 @@ type
     ishowoptions_snoop_vpos2        :longint;
 
     //background support - 02mar2025
-    ibackgroundmanager    :tbackgroundmanager;
+    ibackgroundmanager          :tbackgroundmanager;
 
     //core support
-    icore                 :array[0..maxcore] of tbasiccontrol;
-    icorecount            :longint;
+    icore                       :array[0..maxcore] of tbasiccontrol;
+    icorecount                  :longint32;
 
     //action support
-    ias                   :array[0..maxcore] of char;
-    iam                   :array[0..maxcore] of byte;
-    iax                   :array[0..maxcore] of longint;
-    iay                   :array[0..maxcore] of longint;
-    iacount               :longint;
+    ias                         :array[0..maxcore] of char;
+    iam                         :array[0..maxcore] of byte;
+    iax                         :array[0..maxcore] of longint32;
+    iay                         :array[0..maxcore] of longint32;
+    iacount                     :longint32;
 
     //pop support
-    ipophost              :tbasiccontrol;
-    ipopshortcut          :longint;//aknone=nothing
+    ipophost                    :tbasiccontrol;
+    ipopshortcut                :longint32;//aknone=nothing
 
     //window support
-    iwinhover             :longint;
-    iwinhoverlayer        :longint;
-    iwinfocus             :longint;
-    iwinfocuslayer        :longint;
-    idragindex            :longint;
-    idragstart            :longint;
-    idragrect             :twinrect;//note: used internally within "__onpaint()" only - 18may2020
-    isizeindex            :longint;
-    isizestart            :longint;//25feb2021
+    iwinhover                   :longint32;
+    iwinhoverlayer              :longint32;
+    iwinfocus                   :longint32;
+    iwinfocuslayer              :longint32;
+    idragindex                  :longint32;
+    idragstart                  :longint32;
+    idragrect                   :twinrect;//note: used internally within "__onpaint()" only - 18may2020
+    isizeindex                  :longint32;
+    isizestart                  :longint32;//25feb2021
 
     //keyboard + mouse support
-    idownrect             :twinrect;
-    imousebuttonlock      :longint;
-    iwheel                :longint;
-    ikey                  :longint;
-    imousebutton          :longint;
-    ihoverindex           :longint;
-    ifocusindex           :longint;
-    ifocussizemodex       :longint;
-    ifocussizemodey       :longint;//min32=none, -1=resize, 0..N=coreindex
-    ishiftok              :boolean;
-    ictrlok               :boolean;
-    ialtok                :boolean;
-    iscreendraggingout    :boolean;
-    iscreenmovingfine     :boolean;
-    iscreendragging       :boolean;
-    iscreendraggingv      :boolean;
-    iscreendraggingh      :boolean;
-    iscreendraggingfine   :boolean;
-    iscreendraggingfinev  :boolean;
-    iscreendraggingfineh  :boolean;
-    imousemoved           :boolean;
-    imousedown            :boolean;
-    imousewasdown         :boolean;
-    imousedbclick         :boolean;
-    iscreenmovingfinexy   :tpoint;
-    imousedownxy          :tpoint;
-    imousemovexy          :tpoint;
-    iscreendownxy         :tpoint;
-    iscreenmovexy         :tpoint;
-    iscreenmovingfine64   :comp;
-    imousedbclicktime     :comp;
-    fonshortcut           :tsystemnotify;
+    idownrect                   :twinrect;
+    imousebuttonlock            :longint32;
+    iwheel                      :longint32;
+    ikey                        :longint32;
+    imousebutton                :longint32;
+    ihoverindex                 :longint32;
+    ifocusindex                 :longint32;
+    ifocussizemodex             :longint32;
+    ifocussizemodey             :longint32;//min32=none, -1=resize, 0..N=coreindex
+    ishiftok                    :boolean;
+    ictrlok                     :boolean;
+    ialtok                      :boolean;
+    iscreendraggingout          :boolean;
+    iscreenmovingfine           :boolean;
+    iscreendragging             :boolean;
+    iscreendraggingv            :boolean;
+    iscreendraggingh            :boolean;
+    iscreendraggingfine         :boolean;
+    iscreendraggingfinev        :boolean;
+    iscreendraggingfineh        :boolean;
+    imousemoved                 :boolean;
+    imousedown                  :boolean;
+    imousewasdown               :boolean;
+    imousedbclick               :boolean;
+    iscreenmovingfinexy         :tpoint;
+    imousedownxy                :tpoint;
+    imousemovexy                :tpoint;
+    iscreendownxy               :tpoint;
+    iscreenmovexy               :tpoint;
+    iscreenmovingfine64         :longint64;
+    imousedbclicktime           :longint64;
+    fonshortcut                 :tsystemnotify;
 
     //paint support
-    ipartpaint_arealist   :array[0..99] of twinrect;
-    ipartpaint_count      :longint;
-    ipartpaintareaok      :boolean;
-    ipaintingpart         :boolean;
-    imasking              :boolean;
-    ipaintbusy            :boolean;
-    imaskval              :longint;
-    ipainting             :longint;
-    imustpaint            :longint;
-    imustalign            :longint;
-    ialignid              :longint;
-    ipaintid              :longint;
-    ipostpaint_fullid     :longint;
-    ipostpaint_partid     :longint;
-    ipostpaint_id         :longint;
+    ipartpaint_arealist         :array[0..99] of twinrect;
+    ipartpaint_count            :longint32;
+    ipartpaintareaok            :boolean;
+    ipaintingpart               :boolean;
+    imasking                    :boolean;
+    ipaintbusy                  :boolean;
+    imaskval                    :longint32;
+    ipainting                   :longint32;
+    imustpaint                  :longint32;
+    imustalign                  :longint32;
+    ialignid                    :longint32;
+    ipaintid                    :longint32;
+    ipostpaint_fullid           :longint32;
+    ipostpaint_partid           :longint32;
+    ipostpaint_id               :longint32;
 
     //buffers
-    ibuffer               :twinbmp;//main buffer all controls are rendered onto
-    ibuffer2              :twinbmp;//bridge buffer that accepts pixels from "ibuffer" and renders them onto the form (ihost) via canvas
-    ibuffer2info          :tfastbufferinfo;//set by xdrawtohost__start
-    ibufferID2            :longint;
-    idragbuffer           :trawimage;//drag buffer -> used for dragging windows - 28dec2025
-    idragbufferRef64      :longint64;
-    imask                 :tmask8;
-    imaskRef64            :longint64;
+    ibuffer                     :twinbmp;//main buffer all controls are rendered onto
+    ibuffer2                    :twinbmp;//bridge buffer that accepts pixels from "ibuffer" and renders them onto the form (ihost) via canvas
+    ibuffer2info                :tfastbufferinfo;//set by xdrawtohost__start
+    ibufferID2                  :longint32;
+    idragbuffer                 :trawimage;//drag buffer -> used for dragging windows - 28dec2025
+    idragbufferRef64            :longint64;
+    imask                       :tmask8;
+    imaskRef64                  :longint64;
 
     //.simple drag and drop - 21jul2024
-    idragdrop_icon        :tbasicimage;//used for drag and drop dragging
-    idragdrop_startarea   :twinrect;//mouse down
-    idragdrop_paintarea   :twinrect;//current paint area
-    idragdrop_code2       :string;
-    idragdrop_ref         :string;
-    idragdrop_dragging    :boolean;
-    idragdrop_lastarea    :twinrect;
-    idragdrop_power255    :longint;//06jun2025
+    idragdrop_icon              :tbasicimage;//used for drag and drop dragging
+    idragdrop_startarea         :twinrect;//mouse down
+    idragdrop_paintarea         :twinrect;//current paint area
+    idragdrop_code2             :string;
+    idragdrop_ref               :string;
+    idragdrop_dragging          :boolean;
+    idragdrop_lastarea          :twinrect;
+    idragdrop_power255          :longint32;//06jun2025
 
     //splash
-    isplash               :tbasicsplash;
+    isplash                     :tbasicsplash;
 
     //status support
-    istatuswin            :tbasicscroll;
-    istatustime           :comp;
-    istatuspert           :double;
-    istatustab            :string;
-    istatusrowcount       :longint;
-    istatustext           :array[0..9] of string;
-    istatustep            :array[0..9] of longint;
-    istatustitle          :string;
-    istatusshow           :boolean;
-    istatusstopped        :boolean;
+    istatuswin                  :tbasicscroll;
+    istatustime                 :longint64;
+    istatuspert                 :double;
+    istatustab                  :string;
+    istatusrowcount             :longint32;
+    istatustext                 :array[0..9] of string;
+    istatustep                  :array[0..9] of longint32;
+    istatustitle                :string;
+    istatusscale                :double;//05may2026
+    istatusshow                 :boolean;
+    istatusstopped              :boolean;
 
     //xdrawtohost support
-    idrawtohost_count     :longint;
-    idrawtohost_usetile   :boolean;
-    idrawtohost_arealist  :array[0..99] of twinrect;
+    idrawtohost_count           :longint32;
+    idrawtohost_usetile         :boolean;
+    idrawtohost_arealist        :array[0..99] of twinrect;
 
     //form support
-    iform_handle          :hauto;
-    iform_paintdc         :hauto;
-    iform_lastdpi         :longint;
-    iform_downrect        :twinrect;
-    iform_caption         :string;
-    iform_sizeref         :string;
-    iform_cornersREF      :string;
-    iform_fullscreen      :boolean;
-    iform_active          :boolean;
-    iform_width           :longint;
-    iform_height          :longint;
-    ipaint_tryagain_count :longint;
-    iform_lastshift       :boolean;
-    iform_lastalt         :boolean;
-    iform_lastctrl        :boolean;
-    ilaststate            :char;
+    iform_handle                :hauto;
+    iform_paintdc               :hauto;
+    iform_lastdpi               :longint32;
+    iform_downrect              :twinrect;
+    iform_caption               :string;
+    iform_sizeref               :string;
+    iform_cornersREF            :string;
+    iform_fullscreen            :boolean;
+    iform_active                :boolean;
+    iform_width                 :longint32;
+    iform_height                :longint32;
+    ipaint_tryagain_count       :longint32;
+    iform_lastshift             :boolean;
+    iform_lastalt               :boolean;
+    iform_lastctrl              :boolean;
+    ilaststate                  :char;
 
     //rootwin
-    irootwin              :tbasicscroll;
+    irootwin                    :tbasicscroll;
 
     function xcommonevent(a:tbasiccontrol;xstyle:string;xcode:longint;xcode2:string;xtepcolor:longint):boolean;
     function xcommongetitem(sender:tobject;xindex:longint;var xtab:string;var xtep,xtepcolor:longint;var xcaption,xcaplabel,xhelp,xcode2:string;var xcode,xshortcut,xindent:longint;var xflash,xenabled,xtitle,xsep,xbold:boolean):boolean;//04dec2025
@@ -1168,7 +1178,6 @@ type
     //.form support - 18jan2025
     function form__create(xacceptfiles:boolean):hauto;//01jun2025, 28may2025
 //    procedure form__center(xmonitorindex:longint);
-    function form__monitorindex:longint;
     procedure form__setcaption(x:string);
     function form__bordersize:longint;
     function form__minwidth:longint;
@@ -1199,7 +1208,7 @@ type
     procedure form__wmpaint(dc:hauto;var ps:tpaintstruct);
     procedure form__wmmousewheel(var m:twinmessage);
     procedure form__wmactivateapp(var m:twinmessage);
-    procedure form__wmacceptfiles(var m:twinmessage);//08oct2024, 14feb2024: updated, drag&drop files - 24APR2011, 07DEC2009
+    procedure form__wmacceptfiles(var m:twinmessage);//22nov2026, 08oct2024, 14feb2024: updated, drag&drop files - 24APR2011, 07DEC2009
     procedure form__wmactive(var m:twinmessage);
     procedure form__wmsetcursor(var m:twinmessage);
     procedure form__wmentersizemove;
@@ -1292,10 +1301,11 @@ type
 
     function xpopnav(var xvalue:string;xcommonfolder,xstyle:string;var daction:string):boolean;
     function xpopnav2(var xvalue:string;var xfilterindex:longint;xfilterlist,xcommonfolder,xstyle,xhisname,xtitle:string;var daction:string):boolean;
-    function xpopnav3(var xvalue:string;var xfilterindex:longint;xfilterlist,xcommonfolder,xstyle,xhisname,xtitle:string;var daction:string;xcanpreview:boolean):boolean;
+    function xpopnav3(var xvalue:string;var xfilterindex:longint;xfilterlist,xcommonfolder,xstyle,xhisname,xtitle:string;var daction:string;const xcanpreview,xAllowUnknownFileTypes:boolean):boolean;//08may2026
 
     property winemaximised:boolean read iwinemaximised;
     procedure form__center(xmonitorindex:longint);
+    function form__monitorindex:longint;
 
     //closelock
     property mustcloseprompt:boolean read imustcloseprompt write imustcloseprompt;//allow host program to set TRUE or FALSE to PROMPT before closing the program - 26aug2021
@@ -1322,8 +1332,8 @@ type
 
     property left   :longint read form__getleft   write form__setleft;
     property top    :longint read form__gettop    write form__settop;
-    property width  :longint read iform_width  write form__setwidth;
-    property height :longint read iform_height write form__setheight;
+    property width  :longint read iform_width     write form__setwidth;
+    property height :longint read iform_height    write form__setheight;
 
     procedure setbounds(dx,dy,dw,dh:longint);
     procedure setbounds2(dx,dy,dw,dh:longint;xforcerepaint:boolean);
@@ -1371,6 +1381,7 @@ type
     function mustmask                 :boolean;
     property maskval                  :longint                read getmaskval;
     property mask                     :tmask8                 read imask;
+    function mask__findval(const sx,sy:longint32):longint32;//06may2026
 
     //.background support
     property backgroundname           :string                 read getbackgroundname                  write setbackgroundname;
@@ -1399,7 +1410,7 @@ type
     function ndlg(da:twinrect;xshowhead:boolean):tbasicscroll;
     function ndlg2(da:twinrect;xshowhead,xstatic:boolean):tbasicscroll;
     function ndlg3(da:twinrect;xtep:longint;xtitle:string;xshowhead,xstatic:boolean):tbasicscroll;
-    function nstatus(xtitle:string):tbasicscroll;
+    function nstatus(xtitle:string;xscale:double):tbasicscroll;//05may2026
     function nscroll(da:twinrect):tbasicscroll;
     function nsetcolor(da:twinrect;xshowhead:boolean):tbasicsetcolor;//27feb2021
     function nsetcolor2(da:twinrect;xshowhead,xuse32:boolean):tbasicsetcolor;//17nov2023
@@ -1489,7 +1500,7 @@ type
     function popopen3(var xfilename:string;var xfilterindex:longint;xfilterlist,xcommonfolder,xtitle2:string;xcanpreview:boolean):boolean;
     function popsave(var xfilename:string;xfilterlist,xcommonfolder:string;var daction:string):boolean;
     function popsave2(var xfilename:string;xfilterlist,xcommonfolder,xtitle2:string;var daction:string):boolean;
-    function popsave3(var xfilename:string;xfilterlist,xcommonfolder,xtitle2:string;var daction:string;xcanpreview:boolean):boolean;
+    function popsave3(var xfilename:string;xfilterlist,xcommonfolder,xtitle2:string;var daction:string;const xcanpreview,xAllowUnknownFileTypes:boolean):boolean;
     function popfolder(var xfilename:string;const xcommonfolder:string):boolean;
     function popfolder1(var xfilename:string;const xmasklist,xcommonfolder:string):boolean;
     function popfolder2(var xfilename:string;const xmasklist,xcommonfolder:string;xshowfiles,xcanpreview:boolean):boolean;
@@ -1517,7 +1528,7 @@ type
     procedure xsafepopXYWHex(var dx,dy,dw,dh:longint;dy2:longint);//15NOV2010
     function xshowwait(a:tbasicscroll;xpreviouscontrol:tbasiccontrol;xpreviousfocus:longint):boolean;
     function xshowwait2(a:tbasicscroll;xpreviouscontrol:tbasiccontrol;xpreviousfocus,xtimeout:longint):boolean;
-    function xshowwait3(a:tbasicscroll;xpreviouscontrol:tbasiccontrol;xpreviousfocus,xtimeout:longint;xlimitsize:boolean):boolean;//09dec2024
+    function xshowwait3(a:tbasicscroll;xpreviouscontrol:tbasiccontrol;xpreviousfocus,xtimeout:longint;xlimitsize:boolean):boolean;//13jul2026, 09dec2024
     function xpopwait(a:tbasicscroll;xpreviousfocus,dw,dh:longint;xcenter:boolean):boolean;//21may2020
     function xpopwait2(a:tbasicscroll;xcontrol:tbasiccontrol;xpreviousfocus,dw,dh:longint;xcenter:boolean):boolean;//21may2020
     procedure xclose(a:tbasiccontrol);
@@ -1528,13 +1539,16 @@ type
     procedure xwaitfocus;
 
     //window handlers
-    procedure showappmenu(xallwinbuttons:boolean);//07sep2025, 27dec2024
+    procedure showappmenu(xallwinbuttons:boolean);//06may2026, 07sep2025, 27dec2024
     property winhover                 :longint                read iwinhover;
     property winhoverlayer            :longint                read iwinhoverlayer;
     property winfocus                 :longint                read iwinfocus write setwinfocus;
     property winfocuslayer            :longint                read iwinfocuslayer;
     function xwinfindlayer(xcoreindex:longint;var xlayer:longint):boolean;
     function xwinfindbyxy(sx,sy:longint;var xcoreindex,xwinlayer:longint):boolean;
+
+    function window__findxy(const sx,sy:longint;var xcoreindex,xwinlayer:longint32):boolean;//06may2026
+
     procedure xwintop(x:tbasiccontrol);
     procedure xwinbot(x:tbasiccontrol);
     procedure xwinnil(x:tbasiccontrol);
@@ -1544,6 +1558,12 @@ type
     function wtop(var x:tbasiccontrol;var xindex:longint):boolean;//xxxxxxxxxxxxx//dodgy, needs upgrading........
     function xacceptfindbyxy(sx,sy:longint;var xout:tbasiccontrol):boolean;//updated - 20mar2022
     procedure xsync_opacity;//02dec2024: streamlined viopacityspeed
+    procedure xsync_scaleChanged(const xoldscale,xnewscale:double);//15oct2026
+
+    //control handlers
+    function control__fastfindxy(const sx,sy:longint;var xcoreindex:longint):boolean;//07may2026
+    function control__fastfindxyb(const sx,sy:longint):longint32;
+
 
     //.drag support
     procedure dragstart(xcoreindex:longint);
@@ -1564,9 +1584,9 @@ type
 
     //.status support
     procedure xstatuspaintnow;
-    procedure xstatusstart(xrowcount:longint);
-    procedure xstatusstart2(xrowcount:longint;const xtab:string);//15may2022
-    procedure xstatusstart3(xrowcount:longint;const xtab:string;xresetcancel:boolean);//20may2022
+    procedure xstatusstart(const xscale:double;const xrowcount:longint);
+    procedure xstatusstart2(const xscale:double;const xrowcount:longint;const xtab:string);//15may2022
+    procedure xstatusstart3(const xscale:double;const xrowcount:longint;const xtab:string;xresetcancel:boolean);//20may2022
     procedure xstatusstop;
     property xstatustopped:boolean read getstatusstopped;
     procedure xstatus(xpert:double;xtitle:string);//15may2022
@@ -1576,6 +1596,7 @@ type
     procedure xstatus_sysstatus_alloff;
     property xstatustitle             :string                 read istatustitle;
     property xstatuspert              :double                 read istatuspert write setstatuspert;
+    property xstatusscale             :double                 read istatusscale;
 
     //system handlers
     procedure xcenter(x:tbasiccontrol);
@@ -1683,6 +1704,7 @@ type
     property altok                    :boolean                read ialtok;
     property ctrlok                   :boolean                read ictrlok;
     property key                      :longint                read ikey write ikey;//aknone=off
+    procedure nokey;//13jul2026
     property wheel                    :longint                read iwheel;//0=off - wheel movement
 
     //.wound rates & direction - 30sep2022
@@ -1761,55 +1783,137 @@ type
 
    end;
 
+
+//aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa//?????????????????????
+{tautonode}//iaccessible COM object/node
+   pautoslot                                                                      =^tautoslot;
+   tautoslot                                                                      =record
+
+    vtable                      :pauto;
+    flist                       :array[0..28] of pauto;
+    cok                         :boolean;
+    c                           :tbasiccontrol;
+
+    end;
+
+   pautoinfo                                                                      =^tautoinfo;
+   tautoinfo                                                                      =record
+
+    timer1000                   :longint64;
+    active                      :boolean;
+    lasttime                    :longint64;
+    slotCount                   :longint32;//number of COM slots in use
+    mcount                      :longint32;//message count -> "wmgetobject" requests
+    qcount                      :longint32;//call count for "queryInterface"
+    ucount                      :longint32;//call count for IUnknown
+    dcount                      :longint32;//call count for IDispatch
+    acount                      :longint32;//call count for IAccessible
+
+    end;
+
+   tautostyle                                                                     =( as_none ,as_b ,as_i ,as_s ,as_a );
+   tautoval                                                                       =record
+
+    av_code                     :longint32;
+    subpos                      :longint32;//child access support -> -1=main control, 0..n=child
+    style                       :tautostyle;
+    setval                      :boolean;
+
+    b                           :boolean;
+    i                           :longint32;
+    s                           :string;
+    a                           :twinrect;
+
+    end;
+
+
 {tbasiccontrol}
    tbasiccontrol=class(tobject)
    private
 
-    igui:tbasicsystem;//pointer only -> never nil
-    iparent:tbasiccontrol;
-    ioffloading,imustalign,imustpaint,ialigned,ipainted,ipainting,ialigning,itimer,itiming,ienabled,ivisible,inormal:boolean;
-    iclientarea:twinrect;//area of control (visible bits or not)
-    ipaintarea:twinrect;//area of control that is visible (invalid rect if nothing is visible at all)
-    icaption,ihint,ihelp,ihelp2,isubhelp,isubhelp2:string;
-    iroundmode2,isparkleStartPos,iwoundtime,iid,iaid,iwinstyle,iparentcoreindex,icoreindex,iheightref,ibordersize:longint;
-    iidleREF64,iwoundtimer:comp;
-    fontimer2,fonvalue,fonalign,fonpaint:tnotifyevent;
-    fonnotify:tsystemnotify;
-    fonaccept:tonacceptevent;//18jun2021
-    fonfindheight:tonfindheight;//06jul2021
-    fonwinLdrcolor:tlongintgetevent;
-    istable:byte;//0=stable, 1=creating, 2=destroying
+    igui                        :tbasicsystem;//pointer only -> never nil
+    iparent                     :tbasiccontrol;
+    iautoslot                   :longint32;//automation slot - 18jul2026
+    ioffloading                 :boolean;
+    imustalign                  :boolean;
+    imustpaint                  :boolean;
+    ialigned                    :boolean;
+    ipainted                    :boolean;
+    ipainting                   :boolean;
+    ialigning                   :boolean;
+    itimer                      :boolean;
+    itiming                     :boolean;
+    ienabled                    :boolean;
+    ivisible                    :boolean;
+    inormal                     :boolean;
+    iclientarea                 :twinrect;//area of control (visible bits or not)
+    ipaintarea                  :twinrect;//area of control that is visible (invalid rect if nothing is visible at all)
+    icaption                    :string;
+    ihint                       :string;
+    ihelp                       :string;
+    ihelp2                      :string;
+    isubhelp                    :string;
+    isubhelp2                   :string;
+    iroundmode2                 :longint32;
+    isparkleStartPos            :longint32;
+    iwoundtime                  :longint32;
+    iid                         :longint32;
+    iaid                        :longint32;
+    iwinstyle                   :longint32;
+    iparentcoreindex            :longint32;
+    icoreindex                  :longint32;
+    iheightref                  :longint32;
+    ibordersize                 :longint32;
+    iidleREF64                  :longint64;
+    iwoundtimer                 :longint64;
+    fontimer2                   :tnotifyevent;
+    fonvalue                    :tnotifyevent;
+    fonalign                    :tnotifyevent;
+    fonpaint                    :tnotifyevent;
+    fonnotify                   :tsystemnotify;
+    fonaccept                   :tonacceptevent;//18jun2021
+    fonfindheight               :tonfindheight;//06jul2021
+    fonwinLdrcolor              :tlongintgetevent;
+    istable                     :byte;//0=stable, 1=creating, 2=destroying
 
     //.show menu support
-    ishowmenu:tstr8;//default=nil
-    fshowmenuFill1,fshowmenuFillINT,fshowmenuFill2:tmenufillevent;
-    fshowmenuClick1,fshowmenuClickINT,fshowmenuClick2:ttoolbarevent2;
-    fonshowmenu:tnotifyevent;//optional override
+    ishowmenu                   :tstr8;//default=nil
+    fshowmenuFill1              :tmenufillevent;
+    fshowmenuFillINT            :tmenufillevent;
+    fshowmenuFill2              :tmenufillevent;
+    fshowmenuClick1             :ttoolbarevent2;
+    fshowmenuClickINT           :ttoolbarevent2;
+    fshowmenuClick2             :ttoolbarevent2;
+    fonshowmenu                 :tnotifyevent;//optional override
 
     procedure setbordersize(x:longint);
-    function gethelpline:string; virtual;
-    function gethintline:string; virtual;
+    function gethelpline                                                          :string;            virtual;
+    function gethintline                                                          :string;            virtual;
     procedure setparent(x:tbasiccontrol);
     procedure setvisible(x:boolean);
     procedure setenabled(x:boolean);
     procedure setclientarea(a:twinrect);
-    function getleft:longint;
-    function gettop:longint;
-    function getclientwidth:longint;
-    function getclientheight:longint;
+    function getleft                                                              :longint;
+    function gettop                                                               :longint;
+    function getclientwidth                                                       :longint;
+    function getclientheight                                                      :longint;
     procedure setclientwidth(x:longint);
     procedure setclientheight(x:longint);
     procedure setwinstyle(x:longint);
     procedure setcaption(x:string);
-    procedure setnormal(x:boolean); virtual;//19jul2025
+    procedure setnormal(x:boolean);                                                                   virtual;//19jul2025
     procedure xroundMode_StartOverride(const x:longint);
     procedure xroundMode_StopOverride;
-    function xscrollingHost__captureCorners:boolean;
-    procedure xframeSimple(const s:tclientinfo);//29mar2026
+    function  xscrollingHost__captureCorners                                      :boolean;
+    procedure xaccessDrawFocus(const s:tclientinfo;const x:twinrect);//16jul2026
 
    public
 
     //options
+    oaccess         :boolean;
+    oaccessF6       :boolean;
+    oaccessName     :string;
+
     oflatback       :boolean;
     oborderdiff     :longint;//default=0
     omade           :longint;//default==0=made_none -> helps the control know what to do when it "makes" itself into special handler - 23mar2022
@@ -1876,28 +1980,40 @@ type
     postpaintid     :longint;//increments after each repaint to screen -> handled internally by tbasicsystem - 05dec2024
 
     //create
-    constructor create(xparent:tobject); virtual;
-    constructor create2(xparent:tobject;xstart:boolean); virtual;
-    destructor destroy; override;
-    procedure destroychildren; virtual;//1st
-    procedure destroyothers; virtual;//2nd
+    constructor create(xparent:tobject);                                                              virtual;
+    constructor create2(xparent:tobject;xstart:boolean);                                              virtual;
+    destructor destroy;                                                                               override;
+    procedure destroychildren;                                                                        virtual;//1st
+    procedure destroyothers;                                                                          virtual;//2nd
     procedure start;//04jul2021
-    property stable:byte read istable;
-    function xsetclientarea(a:twinrect):boolean; virtual;
-    function xlimitsize:boolean; virtual;
-    function xfindheight(xclientwidth:longint;var xheight:longint):boolean;
-    function getalignheight(xclientwidth:longint):longint; virtual;
-    function getalignwidth(xclientheight:longint):longint; virtual;
-    function client:tbasiccontrol; virtual;
-    procedure xresizer; virtual;//25feb2021
-    function canautoheight:boolean; virtual;//26feb2021
-    function setbc14(v1,v2,v3,v4:tbasiccontrol):boolean;//15mar2021
+    property stable                                                               :byte               read istable;
+    function xsetclientarea(a:twinrect)                                           :boolean;           virtual;
+    function xlimitsize                                                           :boolean;           virtual;
+    function xfindheight(xclientwidth:longint;var xheight:longint)                :boolean;
+    function getalignheight(xclientwidth:longint)                                 :longint;           virtual;
+    function getalignwidth(xclientheight:longint)                                 :longint;           virtual;
+    function client                                                               :tbasiccontrol;     virtual;
+    procedure xresizer;                                                                               virtual;//25feb2021
+    function canautoheight                                                        :boolean;           virtual;//26feb2021
+    function setbc14(v1,v2,v3,v4:tbasiccontrol)                                   :boolean;//15mar2021
     procedure xfaster;//boost system performance for upto 5sec - 25jul2021
-    property _mustpaint:boolean read imustpaint write imustpaint;//17nov2023
+    property _mustpaint                                                           :boolean            read imustpaint               write imustpaint;//17nov2023
+    procedure xframeSimple(const s:tclientinfo);//29mar2026
 
     //timer
-    property timer:boolean read itimer write itimer;//start or stop calling of "_ontimer()"
+    property timer                                                                :boolean            read itimer                   write itimer;//start or stop calling of "_ontimer()"
     procedure xtimer;//30nov2025, 02sep2025
+
+    //accessiblity fetch and set value support - 19jul2026
+    function  b_autoval(const xcode,xsubpos:longint32)                            :boolean;
+    function  i_autoval(const xcode,xsubpos:longint32)                            :longint32;
+    function  s_autoval(const xcode,xsubpos:longint32)                            :string;
+    function  a_autoval(const xcode,xsubpos:longint32)                            :twinrect;
+    procedure b_autovalSet(const xcode,xsubpos:longint32;const xval:boolean);
+
+    //.get and set value according to control specifics
+    procedure m_autoval(var x:tautoval);                                                              virtual;//this control -> values
+    procedure n_autoval(var x:tautoval);                                                              virtual;//this control.children -> values
 
     //align
     procedure alignpaintnow__heightcheck(xalign,xpaint:boolean;xclientwidth:longint);//06jan2025
@@ -1905,117 +2021,119 @@ type
     procedure alignnow;
     procedure parentalignnow;
     procedure xalign;//internal use only
-    property xmustalign:boolean read imustalign write imustalign;
+    property xmustalign                                                           :boolean            read imustalign               write imustalign;
 
     //onvalue
-    procedure xonvalue; virtual;
+    procedure xonvalue;                                                                               virtual;
 
     //winstyle
-    property winstyle:longint read iwinstyle write setwinstyle;
-    function iswin:boolean;//true=control is a window
-    function xwinfocused:boolean;
-    function xwindow(var x:tbasiccontrol):boolean;//return our containing window
-    function xwindow2(var x:tbasicscroll):boolean;//return our containing window
-    function xwindowindex:longint;
+    property winstyle                                                             :longint            read iwinstyle                write setwinstyle;
+    function iswin                                                                :boolean;//true=control is a window
+    function xwinfocused                                                          :boolean;
+    function xwindow(var x:tbasiccontrol)                                         :boolean;//return our containing window
+    function xwindow2(var x:tbasicscroll)                                         :boolean;//return our containing window
+    function xwindowindex                                                         :longint;
 
     //paint
     procedure paintallnow;
-    procedure paintnow; virtual;//17nov2023
+    procedure paintnow;                                                                               virtual;//17nov2023
     procedure parentpaintnow;
     procedure paintimmediate;//use sparingly - 09sep2021
-    function xcanpaint:boolean;
-    function xcanpaint_fast:boolean;//checks only the current layer -> assumes all previous layers have already been checked -> done for maximum speed - 05apr2020
-    function xpaint:boolean;//internal use only
-    property xmustpaint:boolean read imustpaint write imustpaint;
-    function xmustpaintcount:longint;
-    property painted:boolean read ipainted;
-    property aligned:boolean read ialigned;
-    function parentpainted:boolean;
-    function parentaligned:boolean;
+    function  xcanpaint                                                           :boolean;
+    function  xcanpaint_fast                                                      :boolean;//checks only the current layer -> assumes all previous layers have already been checked -> done for maximum speed - 05apr2020
+    function  xpaint                                                              :boolean;//internal use only
+    property  xmustpaint                                                          :boolean            read imustpaint               write imustpaint;
+    function  xmustpaintcount                                                     :longint;
+    property  painted                                                             :boolean            read ipainted;
+    property  aligned                                                             :boolean            read ialigned;
+    function  parentpainted                                                       :boolean;
+    function  parentaligned                                                       :boolean;
 
     //align+paint
     procedure alignpaintnow;//05oct2020
     procedure alignpaintallnow;//05oct2020
 
     //focus
-    function focused:boolean;
-    procedure setfocus; virtual;
+    function focused                                                              :boolean;
+    procedure setfocus;                                                                               virtual;
     procedure setfocusforce;//19jul2025
 
     //showmenu
-    function canshowmenu:boolean; virtual;
-    procedure showmenu; virtual;
-    procedure showmenu2(xstyle:string); virtual;
+    function canshowmenu                                                          :boolean;           virtual;
+    procedure showmenu;                                                                               virtual;
+    procedure showmenu2(xstyle:string);                                                               virtual;
     procedure autoshowmenu;//detects when menu should be displayed and displays it - 15mar2021
     procedure autoshowmenu2(xstyle:string);
-    function mustshowmenu:boolean;//detects when menu should be displayed
+    function mustshowmenu                                                         :boolean;//detects when menu should be displayed
 
     //.fill
     procedure showmenuFill(xstyle:string;xmenudata:tstr8;var ximagealign:longint;var xmenuname:string); virtual;
-    property showmenuFill1:tmenufillevent read fshowmenuFill1 write fshowmenuFill1;
-    property showmenuFillINT:tmenufillevent read fshowmenuFillINT write fshowmenuFillINT;
-    property showmenuFill2:tmenufillevent read fshowmenuFill2 write fshowmenuFill2;
+    property showmenuFill1                                                        :tmenufillevent     read fshowmenuFill1           write fshowmenuFill1;
+    property showmenuFillINT                                                      :tmenufillevent     read fshowmenuFillINT         write fshowmenuFillINT;
+    property showmenuFill2                                                        :tmenufillevent     read fshowmenuFill2           write fshowmenuFill2;
 
     //.click
     function showmenuClick(sender:tobject;xstyle:string;xcode:longint;xcode2:string;xtepcolor:longint):boolean; virtual;
-    property showmenuClick1:ttoolbarevent2 read fshowmenuClick1 write fshowmenuClick1;
-    property showmenuClickINT:ttoolbarevent2 read fshowmenuClickINT write fshowmenuClickINT;
-    property showmenuClick2:ttoolbarevent2 read fshowmenuClick2 write fshowmenuClick2;
+    property showmenuClick1                                                       :ttoolbarevent2     read fshowmenuClick1          write fshowmenuClick1;
+    property showmenuClickINT                                                     :ttoolbarevent2     read fshowmenuClickINT        write fshowmenuClickINT;
+    property showmenuClick2                                                       :ttoolbarevent2     read fshowmenuClick2          write fshowmenuClick2;
 
     //.onshowmenu -> optional external event handler
-    property onshowmenu:tnotifyevent read fonshowmenu write fonshowmenu;
+    property onshowmenu                                                           :tnotifyevent       read fonshowmenu              write fonshowmenu;
 
     //sync control values from/to system handlers
-    function xfromsys(xname:string):boolean;
-    function xfromprg(xname:string):boolean;
-    function xfromprg2(xname:string;dvars:tvars8):boolean;//prgsettings -> control -> dvars (allows for filtering of value) - 25mar2021
-    function xtosys(xname:string):boolean;
-    function xtoprg(xname:string):boolean;
-    function xfrom(sender:tbasiccontrol;xvars:tvars8;xname:string):boolean; virtual;
-    function xto(sender:tbasiccontrol;xvars:tvars8;xname:string):boolean; virtual;
+    function xfromsys(xname:string)                                               :boolean;
+    function xfromprg(xname:string)                                               :boolean;
+    function xfromprg2(xname:string;dvars:tvars8)                                 :boolean;//prgsettings -> control -> dvars (allows for filtering of value) - 25mar2021
+    function xtosys(xname:string)                                                 :boolean;
+    function xtoprg(xname:string)                                                 :boolean;
+    function xfrom(sender:tbasiccontrol;xvars:tvars8;xname:string)                :boolean;           virtual;
+    function xto(sender:tbasiccontrol;xvars:tvars8;xname:string)                  :boolean;           virtual;
 
     //core
-    property gui:tbasicsystem read igui;//never nil
-    property coreindex:longint read icoreindex;//0..N only -> position within "gui.core[n]"
-    property parent:tbasiccontrol read iparent write setparent;
-    property parentcoreindex:longint read iparentcoreindex;//0..N and "-1" if a root control - 19mar2020
-    property xvisible:boolean read ivisible write ivisible;
-    property visible:boolean read ivisible write setvisible;
-    property enabled:boolean read ienabled write setenabled;
-    function visibletohost:boolean;//true=control is visible and all controls directly beneath to "host form" (control.parent=nil) are visible too
-    function enabledtohost:boolean;//true=control is visible and all controls directly beneath to "host form" (control.parent=nil) are enabled too
-    function havecontrol(x:tbasiccontrol):boolean;//04oct2024
-    function rootparent:tbasiccontrol;//01aug2021
-    function areatohost(da:twinrect):twinrect;
-    function setbounds(x,y,w,h:longint):boolean;
-    property clientarea:twinrect read iclientarea write setclientarea;
+    property autoslot                                                             :longint32          read iautoslot;//automation slot - 19jul2026
+    property gui                                                                  :tbasicsystem       read igui;//never nil
+    property coreindex                                                            :longint            read icoreindex;//0..N only -> position within "gui.core[n]"
+    property parent                                                               :tbasiccontrol      read iparent                  write setparent;
+    property parentcoreindex                                                      :longint            read iparentcoreindex;//0..N and "-1" if a root control - 19mar2020
+    property xvisible                                                             :boolean            read ivisible                 write ivisible;
+    property visible                                                              :boolean            read ivisible                 write setvisible;
+    property enabled                                                              :boolean            read ienabled                 write setenabled;
+    function findclasstohost(const c:tclass)                                      :tbasiccontrol;//28may2026
+    function visibletohost                                                        :boolean;//true=control is visible and all controls directly beneath to "host form" (control.parent=nil) are visible too
+    function enabledtohost                                                        :boolean;//true=control is visible and all controls directly beneath to "host form" (control.parent=nil) are enabled too
+    function havecontrol(x:tbasiccontrol)                                         :boolean;//04oct2024
+    function rootparent                                                           :tbasiccontrol;//01aug2021
+    function areatohost(da:twinrect)                                              :twinrect;
+    function setbounds(x,y,w,h:longint)                                           :boolean;
+    property clientarea                                                           :twinrect           read iclientarea              write setclientarea;
     property left:longint read getleft;
-    property top:longint read gettop;
-    function headheight:longint; virtual;//25jan2021
-    function clientspace:twinrect;//rect(0,0,clientwidth-1,clientheight-1) - 11apr2020
-    function clientinner:twinrect;
-    function clientinner2(x:tbasiccontrol):twinrect; virtual;
-    property clientwidth:longint read getclientwidth write setclientwidth;
-    property clientheight:longint read getclientheight write setclientheight;
-    property paintarea:twinrect read ipaintarea;//visible area of control to paint
-    function yshift:longint;
-    function xshift:longint;
+    property top                                                                  :longint            read gettop;
+    function headheight                                                           :longint;           virtual;//25jan2021
+    function clientspace                                                          :twinrect;//rect(0,0,clientwidth-1,clientheight-1) - 11apr2020
+    function clientinner                                                          :twinrect;
+    function clientinner2(x:tbasiccontrol)                                        :twinrect;          virtual;
+    property clientwidth                                                          :longint            read getclientwidth           write setclientwidth;
+    property clientheight                                                         :longint            read getclientheight          write setclientheight;
+    property paintarea                                                            :twinrect           read ipaintarea;//visible area of control to paint
+    function yshift                                                               :longint;
+    function xshift                                                               :longint;
     procedure ownidInc;
-    function scrolling:boolean; virtual;//13jan2026
+    function scrolling                                                            :boolean;           virtual;//13jan2026
 
     //area handlers
-    function xinside(x:tpoint):boolean;//local coordinates
-    function xinside2(sx,sy:longint):boolean;//local coordinates
-    function xinsideclientarea(x:tpoint):boolean;
-    function xinsideclientarea2(sx,sy:longint):boolean;
+    function xinside(x:tpoint)                                                    :boolean;//local coordinates
+    function xinside2(sx,sy:longint)                                              :boolean;//local coordinates
+    function xinsideclientarea(x:tpoint)                                          :boolean;
+    function xinsideclientarea2(sx,sy:longint)                                    :boolean;
 
     //local mouse support
-    function mousedownxy:tpoint;
-    function mousemovexy:tpoint;
-    function mouseinside:boolean;
-    function mouseinsideclientarea:boolean;
-    function translatexy(a:tpoint):tpoint;//09jan2025
-    function cursorxy:tpoint;//05may2025
+    function mousedownxy                                                          :tpoint;
+    function mousemovexy                                                          :tpoint;
+    function mouseinside                                                          :boolean;
+    function mouseinsideclientarea                                                :boolean;
+    function translatexy(a:tpoint)                                                :tpoint;//09jan2025
+    function cursorxy                                                             :tpoint;//05may2025
 
     //fastdraw based graphics procs -> local draw support - 07jan2026
     procedure fsketchArea(const darea:twinrect;const dcol:longint);
@@ -2053,172 +2171,174 @@ type
     procedure fdraw3(const d:tobject;const sa:twinrect;const dx,dy,dw,dh,dcol,dpower255,dfeather4:longint;const dmirror,dflip,denabled:boolean);
     procedure fdraw4(const d:tobject;const sa:twinrect;const dx,dy,dw,dh,dcol1,dcol2,dcol3,dcol4,dpower255,dfeather4:longint;const dmirror,dflip,denabled:boolean);
 
+    procedure frdraw(const d:tobject;const dx,dy,dcol,dpower255:longint;const denabled,dround:boolean);
+
     //system id
-    property id:longint read iid;//unique for each and every control system wide
+    property id                                                                   :longint            read iid;//unique for each and every control system wide
 
     //area id
-    property aid:longint read iaid;//area id -> changed each time control changes position or size or both
+    property aid                                                                  :longint            read iaid;//area id -> changed each time control changes position or size or both
     procedure ainc;
 
     //information
-    property caption:string read icaption write setcaption;
-    function info:pvirtualinfo;
-    function rounded:boolean;
-    function xcornerMode:longint32;//13jan2026
-    function xcornerCode:longint32;//05jan2026
-    function info_cs:twinrect;
-    function info_bs:longint;
-    function info_ci:twinrect;
-    function findback:longint;//find background color - 25feb2021
+    property caption                                                              :string             read icaption                 write setcaption;
+    function info                                                                 :pvirtualinfo;
+    function rounded                                                              :boolean;
+    function xcornerMode                                                          :longint32;//13jan2026
+    function xcornerCode                                                          :longint32;//05jan2026
+    function info_cs                                                              :twinrect;
+    function info_bs                                                              :longint;
+    function info_ci                                                              :twinrect;
+    function findback                                                             :longint;//find background color - 25feb2021
     procedure findbackRound(var xback:longint;var xround:boolean);
-    function findtext:longint;//find text color - 22mar2021
-    function findframe:longint;//find frame color - 17mar2021
-    function findframe2:longint;//find frame2 color - 17mar2021
-    function infovars(var xinfo:tclientinfo):boolean;//17may2025
-    function infovars2(var xinfo:tclientinfo;xnormal:boolean):boolean;//17may2025
-    property normal:boolean read inormal write setnormal;
-    function mousex:longint;
-    function mousey:longint;
-    function mousexy:tpoint;
-    property bordersize:longint read ibordersize write setbordersize;
-    function findbordersize:longint; virtual;
+    function findtext                                                             :longint;//find text color - 22mar2021
+    function findframe                                                            :longint;//find frame color - 17mar2021
+    function findframe2                                                           :longint;//find frame2 color - 17mar2021
+    function infovars(var xinfo:tclientinfo)                                      :boolean;//17may2025
+    function infovars2(var xinfo:tclientinfo;xnormal:boolean)                     :boolean;//17may2025
+    property normal                                                               :boolean            read inormal                  write setnormal;
+    function mousex                                                               :longint;
+    function mousey                                                               :longint;
+    function mousexy                                                              :tpoint;
+    property bordersize                                                           :longint            read ibordersize              write setbordersize;
+    function findbordersize                                                       :longint;           virtual;
 
     //help support
-    property help:string read ihelp write ihelp;
-    property help2:string read ihelp2 write ihelp2;//optional - replaces "help"
-    property subhelp:string read isubhelp write isubhelp;
-    property subhelp2:string read isubhelp2 write isubhelp2;//optional - replaces "subhelp"
-    property helpline:string read gethelpline;
+    property help                                                                 :string             read ihelp                    write ihelp;
+    property help2                                                                :string             read ihelp2                   write ihelp2;//optional - replaces "help"
+    property subhelp                                                              :string             read isubhelp                 write isubhelp;
+    property subhelp2                                                             :string             read isubhelp2                write isubhelp2;//optional - replaces "subhelp"
+    property helpline                                                             :string             read gethelpline;
 
     //hint support
-    property hint:string read ihint write ihint;//1) set to "*" (default) to use help as hint, 2) set to nil to disable hint, 3) set to custom hint
-    property hintline:string read gethintline;
+    property hint                                                                 :string             read ihint                    write ihint;//1) set to "*" (default) to use help as hint, 2) set to nil to disable hint, 3) set to custom hint
+    property hintline                                                             :string             read gethintline;
     procedure nohint;
 
     //new control makers
-    function ntea(xcap,xhelp:string):tbasictea;
-    function ndebug:tbasicdebug;//04feb2025
+    function ntea(xcap,xhelp:string)                                              :tbasictea;
+    function ndebug                                                               :tbasicdebug;//04feb2025
 
     //tbasicmenu.title/label mimics
-    function mtitle(xcap,xhelp:string):tmenutitle;//24may2025
-    function mtitleplain(xcap,xhelp:string):tmenutitle;//24may2025
-    function mlabel(xcap,xhelp:string):tmenutitle;
-    function mlabelplain(xcap,xhelp:string):tmenutitle;
+    function mtitle(xcap,xhelp:string)                                            :tmenutitle;//24may2025
+    function mtitleplain(xcap,xhelp:string)                                       :tmenutitle;//24may2025
+    function mlabel(xcap,xhelp:string)                                            :tmenutitle;
+    function mlabelplain(xcap,xhelp:string)                                       :tmenutitle;
 
     //children makers
-    function ntitle(xlarge:boolean;xcap,xhelp:string):tbasictitle;
-    function ntitle2(xlarge,xlargeheight:boolean;xcap,xhelp:string):tbasictitle;
-    function ntitlebar(xlarge:boolean;xcap,xhelp:string):tbasictoolbar;
-    function ntitlebar2(xlarge,xright:boolean;xcap,xhelp:string):tbasictoolbar;
-    function ncontrol:tbasiccontrol;
-    function nimgview:tbasicimgview;//11dec2024
-    function nlabel(xcap,xhelp:string):tbasictitle;
-    function ngrad:tbasicgradient;//19aug2024
-    function njump(xcap,xhelp:string;xpos,xlen:longint):tbasicjump;
-    function mint(xcap,xhelp:string;xmin,xmax,xdef,xval:longint):tsimpleint;//03jun2025
-    function mintb(xcap,xhelplabel,xhelpbar:string;xmin,xmax,xdef,xval:longint):tsimpleint;//03jun2025
+    function ntitle(xlarge:boolean;xcap,xhelp:string)                             :tbasictitle;
+    function ntitle2(xlarge,xlargeheight:boolean;xcap,xhelp:string)               :tbasictitle;
+    function ntitlebar(xlarge:boolean;xcap,xhelp:string)                          :tbasictoolbar;
+    function ntitlebar2(xlarge,xright:boolean;xcap,xhelp:string)                  :tbasictoolbar;
+    function ncontrol                                                             :tbasiccontrol;
+    function nimgview                                                             :tbasicimgview;//11dec2024
+    function nlabel(xcap,xhelp:string)                                            :tbasictitle;
+    function ngrad                                                                :tbasicgradient;//19aug2024
+    function njump(xcap,xhelp:string;xpos,xlen:longint)                           :tbasicjump;
+    function mint(xcap,xhelp:string;xmin,xmax,xdef,xval:longint)                  :tsimpleint;//03jun2025
+    function mintb(xcap,xhelplabel,xhelpbar:string;xmin,xmax,xdef,xval:longint)   :tsimpleint;//03jun2025
     function mint2(xcap,xhelp:string;xmin,xmax,xdef,xval:longint;xbackname:string):tsimpleint;
     function mint2b(xcap,xhelplabel,xhelpbar:string;xmin,xmax,xdef,xval:longint;xbackname:string):tsimpleint;
     function mint3(xcap,xhelp:string;xmin,xmax,xdef,xval:longint;xbackname,xloadfromname:string):tsimpleint;
     function mint3b(xcap,xhelplabel,xhelpbar:string;xmin,xmax,xdef,xval:longint;xbackname,xloadfromname:string):tsimpleint;
     function mint4(xcap,xhelplabel,xhelpbar:string;xmin,xmax,xdef,xval:longint;xbackname,xloadfromname:string):tsimpleint;
-    function nset(xcap,xhelp:string;xdef,xval:longint):tbasicset;
-    function nsel(xcap,xhelp:string;xdef:longint):tbasicsel;
-    function mmidivol(xcap,xhelp:string):tsimpleint;//02jul2025
-    function mwavevol(xcap,xhelp:string):tsimpleint;//02jul2025
-    function nmidi(xcap,xhelp:string):tbasicsel;//05mar2022
-    function nwave(xcap,xhelp:string):tbasicsel;//05mar2022
-    function mmiditranspose(xcap,xhelp:string):tsimpleint;//02jul2025
-    function nsel3(xcap,xhelp:string;xdef:longint;xloadfromname:string):tbasicsel;
-    function nimgexts(xcap,xhelp:string):tbasicimageexts;//21dec2024
-    function nedit(xcap,xhelp:string):tbasicedit;
-    function nedit2(xcap,xhelp:string;xvert:boolean):tbasicedit;
-    function ndropstatic(xhelp:string;xtep:longint):tbasicedit;
-    function npass(xcap,xhelp:string):tbasicedit;
-    function ncolor(xcap,xhelp:string):tbasiccolor;
-    function ncolor1(xcap,xhelp:string;xuse32:boolean):tbasiccolor;
-    function ncolor2(xcap,xhelp:string;xvert:boolean;hsp:longint):tbasiccolor;
-    function ncolor3(xcap,xhelp:string;xvert:boolean;hsp:longint;xuse32:boolean):tbasiccolor;
-    function nscrollbar(xhelp:string;xvert:boolean):tbasicscrollbar;
-    function nscroll(xhelp:string):tbasicscroll;//06oct2020
-    function ntoolbar(xhelp:string):tbasictoolbar;//29may2021
-    function ntoolbar_buttons(xhelp:string):tbasictoolbar;//29may2021
-    function ncols:tbasiccols;//columns - 06oct2020
-    function ncolors:tbasiccolors;
-    function nbwp(const xhelp:string;xdata:tstr8):tbasicbwp;//text box
+    function nset(xcap,xhelp:string;xdef,xval:longint)                            :tbasicset;
+    function nsel(xcap,xhelp:string;xdef:longint)                                 :tbasicsel;
+    function mmidivol(xcap,xhelp:string)                                          :tsimpleint;//02jul2025
+    function mwavevol(xcap,xhelp:string)                                          :tsimpleint;//02jul2025
+    function nmidi(xcap,xhelp:string)                                             :tbasicsel;//05mar2022
+    function nwave(xcap,xhelp:string)                                             :tbasicsel;//05mar2022
+    function mmiditranspose(xcap,xhelp:string)                                    :tsimpleint;//02jul2025
+    function nsel3(xcap,xhelp:string;xdef:longint;xloadfromname:string)           :tbasicsel;
+    function nimgexts(xcap,xhelp:string)                                          :tbasicimageexts;//21dec2024
+    function nedit(xcap,xhelp:string)                                             :tbasicedit;
+    function nedit2(xcap,xhelp:string;xvert:boolean)                              :tbasicedit;
+    function ndropstatic(xhelp:string;xtep:longint)                               :tbasicedit;
+    function npass(xcap,xhelp:string)                                             :tbasicedit;
+    function ncolor(xcap,xhelp:string)                                            :tbasiccolor;
+    function ncolor1(xcap,xhelp:string;xuse32:boolean)                            :tbasiccolor;
+    function ncolor2(xcap,xhelp:string;xvert:boolean;hsp:longint)                 :tbasiccolor;
+    function ncolor3(xcap,xhelp:string;xvert:boolean;hsp:longint;xuse32:boolean)  :tbasiccolor;
+    function nscrollbar(xhelp:string;xvert:boolean)                               :tbasicscrollbar;
+    function nscroll(xhelp:string)                                                :tbasicscroll;//06oct2020
+    function ntoolbar(xhelp:string)                                               :tbasictoolbar;//29may2021
+    function ntoolbar_buttons(xhelp:string)                                       :tbasictoolbar;//29may2021
+    function ncols                                                                :tbasiccols;//columns - 06oct2020
+    function ncolors                                                              :tbasiccolors;
+    function nbwp(const xhelp:string;xdata:tstr8)                                 :tbasicbwp;//text box
     function nbwp2(const xhelp:string;xdata:tstr8;xwrap:longint;xrows,xautoheight:boolean):tbasicbwp;//17mar2021
     function nbwp3(const xhelp:string;xdata:tstr8;xwrap:longint;xrows,xautoheight,xretaindata:boolean):tbasicbwp;//17mar2021
     function nbwp4(const xhelp:string;xdata:tstr8;xwrap:longint;xrows,xautoheight,xretaindata,xtransform,xwebimages:boolean):tbasicbwp;//15feb2026
     function nbwp5(const xhelp:string;xdata:tstr8;xwrap:longint;xrows,xautoheight,xretaindata,xtransform,xwebimages,xviewurl,xusemake:boolean;xmake__formatlevel,xmake__useonefont:longint):tbasicbwp;//15feb2026
 
-    function nbwpbar(xbox:tbasicbwp;xsysbox:boolean):tbwpbar;
-    function nmenu(xcap,xhelp:string):tbasicmenu;
-    function npoplist(xcap,xhelp:string;xlistdata:tstr8):tbasicmenu;
-    function nlist(xcap,xhelp:string;xlistdata:tstr8;xrowcount:longint):tbasicmenu;
+    function nbwpbar(xbox:tbasicbwp;xsysbox:boolean)                              :tbwpbar;
+    function nmenu(xcap,xhelp:string)                                             :tbasicmenu;
+    function npoplist(xcap,xhelp:string;xlistdata:tstr8)                          :tbasicmenu;
+    function nlist(xcap,xhelp:string;xlistdata:tstr8;xrowcount:longint)           :tbasicmenu;
     function nlist3(xcap,xhelp:string;xlistdata:tstr8;xrowcount:longint;xloadfromname:string):tbasicmenu;
     function nlistx(xcap,xhelp:string;xcount,xrowcount:longint;xongetitem:tbasicmenu_getitem):tbasicmenu;
     function nlistx3(xcap,xhelp:string;xcount,xrowcount:longint;xongetitem:tbasicmenu_getitem;xloadfromname:string):tbasicmenu;
-    function nnav:tbasicnav;//22sep2020
-    function ncolormatrix:tbasiccolormatrix;//26feb2021
-    function ncolormixer:tbasiccolormixer;//05sep2025
-    function nsetcolor:tbasicsetcolor;//27feb2021
-    function nsetcolor2(xuse32,xhead:boolean):tbasicsetcolor;//17nov2023
-    function nbreak(xheight:longint):tbasicbreak;
+    function nnav                                                                 :tbasicnav;//22sep2020
+    function ncolormatrix                                                         :tbasiccolormatrix;//26feb2021
+    function ncolormixer                                                          :tbasiccolormixer;//05sep2025
+    function nsetcolor                                                            :tbasicsetcolor;//27feb2021
+    function nsetcolor2(xuse32,xhead:boolean)                                     :tbasicsetcolor;//17nov2023
+    function nbreak(xheight:longint)                                              :tbasicbreak;
 
     //events
-    procedure _ontimer(sender:tobject); virtual;
-    procedure _onpaint(sender:tobject); virtual;
-    procedure _onalign(sender:tobject); virtual;
-    function  _onshortcut(sender:tobject):boolean; virtual;
-    function  _onnotify(sender:tobject):boolean; virtual;
-    procedure _onfocus(sender:tobject); virtual;
+    procedure _ontimer(sender:tobject);                                                               virtual;
+    procedure _onpaint(sender:tobject);                                                               virtual;
+    procedure _onalign(sender:tobject);                                                               virtual;
+    function  _onshortcut(sender:tobject)                                         :boolean;           virtual;
+    function  _onnotify(sender:tobject)                                           :boolean;           virtual;
+    procedure _onfocus(sender:tobject);                                                               virtual;
 
     //special events
-    property onalign:tnotifyevent read fonalign write fonalign;
-    property onvalue:tnotifyevent read fonvalue write fonvalue;
-    property onpaint:tnotifyevent read fonpaint write fonpaint;
-    property onnotify:tsystemnotify read fonnotify write fonnotify;
-    property ontimer2:tnotifyevent read fontimer2 write fontimer2;
-    property onfindheight:tonfindheight read fonfindheight write fonfindheight;
+    property onalign                                                              :tnotifyevent       read fonalign                 write fonalign;
+    property onvalue                                                              :tnotifyevent       read fonvalue                 write fonvalue;
+    property onpaint                                                              :tnotifyevent       read fonpaint                 write fonpaint;
+    property onnotify                                                             :tsystemnotify      read fonnotify                write fonnotify;
+    property ontimer2                                                             :tnotifyevent       read fontimer2                write fontimer2;
+    property onfindheight                                                         :tonfindheight      read fonfindheight            write fonfindheight;
 
     //offloader support - 07mar2021
-    property xoffloading:boolean read ioffloading write ioffloading;//used to turn off some internal procs/functions that are not required during offloading -> purely optional - 07mar2021
+    property xoffloading                                                          :boolean            read ioffloading              write ioffloading;//used to turn off some internal procs/functions that are not required during offloading -> purely optional - 07mar2021
 
     //.triggers
-    function xoff_toolbaradd(x:tbasictoolbar):boolean;
-    function xoff_toolbarsync(x:tbasictoolbar):boolean;
-    function xoff_toolbarevent(x:tbasictoolbar):boolean;
+    function xoff_toolbaradd(x:tbasictoolbar)                                     :boolean;
+    function xoff_toolbarsync(x:tbasictoolbar)                                    :boolean;
+    function xoff_toolbarevent(x:tbasictoolbar)                                   :boolean;
 
     //.code handlers
-    function _xoff_toolbaradd(x:tbasictoolbar):boolean; virtual;
-    function _xoff_toolbarsync(x:tbasictoolbar):boolean; virtual;
-    function _xoff_toolbarevent(x:tbasictoolbar):boolean; virtual;
+    function _xoff_toolbaradd(x:tbasictoolbar)                                    :boolean;           virtual;
+    function _xoff_toolbarsync(x:tbasictoolbar)                                   :boolean;           virtual;
+    function _xoff_toolbarevent(x:tbasictoolbar)                                  :boolean;           virtual;
 
     //accept support -> drag and drop - 18jun2021
-    property onaccept:tonacceptevent read fonaccept write fonaccept;
-    function canaccept:boolean;
+    property onaccept                                                             :tonacceptevent     read fonaccept                write fonaccept;
+    function canaccept                                                            :boolean;
     function accept_passthru(sender:tobject;xfolder,xfilename:string;xindex,xcount:longint):boolean;
 
     //idle tracking support - 21feb2022
     procedure notidle;
-    function idletime:comp; virtual;
+    function idletime                                                             :longint64;         virtual;
 
     //automation support
     procedure xwound_mousevert(xmaxtime:longint;xforce:boolean);
     procedure xwound_mousevert2(xmaxtime:longint;xforce,xinvert:boolean);
     procedure xwound_mousevert3(xmaxtime:longint;xforce,xinvert,xvertical:boolean);
-    function xwound_mustpaint(spos,xrowsperpaint:longint;var dpos,ddir:longint):boolean;
-    function xwound_mustpaint2(spos,xrowsperpaint:longint):longint;
-    function xwound_off:boolean;
+    function xwound_mustpaint(spos,xrowsperpaint:longint;var dpos,ddir:longint)   :boolean;
+    function xwound_mustpaint2(spos,xrowsperpaint:longint)                        :longint;
+    function xwound_off                                                           :boolean;
     procedure xwound_autooff(spos,xdir,xmin,xmax:longint);
-    function xwound_finddir(xtime:longint):longint;
-    function xwound_dirmatch(xtime1,xtime2:longint):boolean;
+    function xwound_finddir(xtime:longint)                                        :longint;
+    function xwound_dirmatch(xtime1,xtime2:longint)                               :boolean;
     procedure xwound_wheel(xtimems:longint);
 
     //-- shared handlers - 03dec2023 -------------------------------------------
-    procedure make__backgroundhead; virtual;//?????????????old
-    procedure make__backgroundbase; virtual;
-    procedure make__normal; virtual;
+    procedure make__backgroundhead;                                                                   virtual;//?????????????old
+    procedure make__backgroundbase;                                                                   virtual;
+    procedure make__normal;                                                                           virtual;
 
     procedure background__title(da:twinrect;xback:longint;xround:boolean);
     procedure background__title2(da:twinrect;xback:longint;xflatback,xround:boolean);
@@ -2227,28 +2347,49 @@ type
 
    end;
 
+   
 {tbasicimgview}
    tbasicimgview=class(tbasiccontrol)
    private
 
-    ifadetimer,ianimatetimer1,ianimatetimer2,itimer100:comp;
-    inew32,iimg32,ibuf32:trawimage;
-    inewfilenameREF,inewfilename:string;
-    inewimagedata:tstr8;
-    imustmode,ilastid,iid,iloadid,ibackcolor,ifillstyle,ifadespeed,ifadepower:longint;
-    ishown,icanevent,ifillback,ianimate,icountcolors,iworking,iloading:boolean;
-    fonevent:tnotifyevent;
+    ifadetimer        :longint64;
+    ianimatetimer1    :longint64;
+    ianimatetimer2    :longint64;
+    itimer100         :longint64;
+    inew32            :trawimage;
+    iimg32            :trawimage;
+    ibuf32            :trawimage;
+    inewfilenameREF   :string;
+    inewfilename      :string;
+    inewimagedata     :tstr8;
+    imustcode         :longint32;
+    ilastid           :longint32;
+    iid               :longint32;
+    iloadid           :longint32;
+    ibackcolor        :longint32;
+    ifillstyle        :longint32;
+    ifadespeed        :longint32;
+    ifadepower        :longint32;
+    ishown            :boolean;
+    icanevent         :boolean;
+    ifillback         :boolean;
+    ianimate          :boolean;
+    icountcolors      :boolean;
+    iworking          :boolean;
+    iloading          :boolean;
+    fonevent          :tnotifyevent;
+    fonmustcode       :tmustcodeevent;
 
     //image info
-    iwidth:longint;
-    iheight:longint;
-    idelay:longint;
-    ibpp:longint;
-    icells:longint;
-    icolors:longint;
-    ibytes:comp;
-    ifilename:string;
-    iinfostr:string;
+    iwidth            :longint32;
+    iheight           :longint32;
+    idelay            :longint32;
+    ibpp              :longint32;
+    icells            :longint32;
+    icolors           :longint32;
+    ibytes            :longint64;
+    ifilename         :string;
+    iinfostr          :string;
 
     procedure xincid;//settings id
     procedure xincloadid;//load id
@@ -2268,12 +2409,15 @@ type
 
    public
 
+    //options
+    ohighspeed        :boolean;//default=false
+
     //create
     constructor create2(xparent:tobject;xstart:boolean); override;
     destructor destroy; override;
     procedure _ontimer(sender:tobject); override;
     procedure _onpaint(sender:tobject); override;//28may2021, 26apr2021
-    function _onnotify(sender:tobject):boolean; override;
+    function _onnotify(sender:tobject):boolean; override;//29may2026
 
     //information
     property loading:boolean read iloading;
@@ -2285,7 +2429,6 @@ type
     property fadespeed:longint read ifadespeed write setfadespeed;//range: 0-100, 0=instant (no delay), 1=slow, 5=moderate, 100=fastest
     property countcolors:boolean read icountcolors write setcountcolors;
     property animate:boolean read ianimate write setanimate;
-    property mustmode:longint read imustmode write imustmode;//-1=user clicked left side of image, 1=user clicked right side of image, 0=no useful click info
     property fillback:boolean read ifillback write setfillback;
     property shown:boolean read ishown;//default=true=last image loaded via loadfromfile has been loaded and shown in full, false=image still being processed
     property image32:trawimage read getimage32;//read only
@@ -2313,6 +2456,10 @@ type
 
     //other
     procedure xrenderto(dbits,dw,dh:longint;drows:pcolorrows24);
+
+    //mustcode
+    property mustcode                                                   :longint32          read imustcode                write imustcode;//mc_prevFile=user clicked left side of image, mc_nextFile=user clicked right side of image, mc_none=no useful click info
+    property onmustcode                                                 :tmustcodeevent     read fonmustcode              write fonmustcode;
 
    end;
 
@@ -2397,7 +2544,7 @@ type
     procedure setsortstyle(x:longint);
     function getdownindex:longint;
     procedure setdownindex(x:longint);
-    function xfiltername(xnewname:string;xaddfilterext:boolean):string;
+    function xfiltername(xnewname:string;xaddfilterext:boolean):string;//05may2026
     procedure findex_tep;
     function xenhancednames(x:string):string;
     function getitemindex:longint;
@@ -2430,6 +2577,7 @@ type
     ofindname:boolean;//default=false, true=selects name from list when value is a full filename - 19dec2021
     ocansort:boolean;//default=true=allow user to change sort style - 12jan2022
     onumber:boolean;//default=false, true=number only the files list section - 20mar2022
+    oAllowUnknownFileTypes:boolean;//default=false - 05may2026
     //.minmax range enforcer - 27sep2022
     ominsize:comp;
     omaxsize:comp;
@@ -2546,61 +2694,76 @@ type
    tbasicbwp=class(tbasiccontrol)
    private
 
-    icore:ttextcore;
-    iv,ih:tbasicscrollbar;
-    islowdownref,itimersync:comp;
-    imustpos,imustpos2,imustscrollv_px,imustscrollv,imustscrollh,itimersync_fastcount,imleft,imright,imtop,imbottom:longint;
-    iusepagecolor,ibuildingcontrol:boolean;
-    iref:string;
-    irevertdata:tstr8;
-    fonact:tsimplestringeventb;
+    icore                       :ttextcore;
+    iv                          :tbasicscrollbar;
+    ih                          :tbasicscrollbar;
+    islowdownref                :longint64;
+    itimersync                  :longint64;
+    imustpos                    :longint32;
+    imustpos2                   :longint32;
+    imustscrollv_px             :longint32;
+    imustscrollv                :longint32;
+    imustscrollh                :longint32;
+    itimersync_fastcount        :longint32;
+    imleft                      :longint32;
+    imright                     :longint32;
+    imtop                       :longint32;
+    imbottom                    :longint32;
+    iusepagecolor               :boolean;
+    ibuildingcontrol            :boolean;
+    iref                        :string;
+    irevertdata                 :tstr8;
+    fonact                      :tsimplestringeventb;
 
     //.wordcount support
-    iwordcount,inewcount,inewpos,inewid:longint;
-    inewword:boolean;
+    iwordcount                  :longint32;
+    inewcount                   :longint32;
+    inewpos                     :longint32;
+    inewid                      :longint32;
+    inewword                    :boolean;
 
     procedure setpos(x:longint);
-    function getpos:longint;
+    function  getpos:longint;
     procedure setposh(x:longint);
-    function getposh:longint;
-    function getposc:longint;
+    function  getposh:longint;
+    function  getposc:longint;
     procedure setposc(x:longint);
-    function getposc2:longint;
+    function  getposc2:longint;
     procedure setposc2(x:longint);
     procedure _onpos(sender:tobject);
     procedure setreadonly(x:boolean);
-    function getreadonly:boolean;
+    function  getreadonly:boolean;
     procedure setshowcursor(x:boolean);
-    function getshowcursor:boolean;
+    function  getshowcursor:boolean;
     procedure setusepagecolor(x:boolean);
-    function getroundstyle:longint;
+    function  getroundstyle:longint;
     procedure setroundstyle(x:longint);
     procedure setwrap(x:longint);//0=no wrap, 1=to window, 2=to page (default)
-    function getwrap:longint;
+    function  getwrap:longint;
     procedure setwrapreadonly(x:boolean);//true=prevents wrapstyle from changing during "ioset()" operations - 12mar2021
-    function getwrapreadonly:boolean;
+    function  getwrapreadonly:boolean;
     procedure xsync;
     procedure setsyscols(x:boolean);
-    function getsyscols:boolean;
-    function getundoenabled:boolean;
+    function  getsyscols:boolean;
+    function  getundoenabled:boolean;
     procedure setundoenabled(x:boolean);
     procedure _onarrow(sender:tobject;var xmoveval:longint);
     procedure setlinespacing(x:longint);
-    function getlinespacing:longint;
-    function getcanspell:boolean;
+    function  getlinespacing:longint;
+    function  getcanspell:boolean;
     procedure setcanspell(x:boolean);
     procedure setstyle(x:longint);
-    function getstyle:longint;
-    function xvaluefromhost32(const n:string):longint32;//25mar2026
+    function  getstyle:longint;
+    function  xvaluefromhost32(const n:string):longint32;//25mar2026
 
    public
 
     //options
-    orows:boolean;//default=false, true=draw text with alternating row color - 12mar2021
-    omenustyles:boolean;//default=false, true=show style options in menu - 19dec2021
-    ocopystyles:boolean;//default=false=hide, true=show copy enhanced etc - 18jun2022
-    vsmooth:boolean;//default=true=smooth scroll by pixels, false=older style, scroll by lines - 21jun2022
-    olivewordcount:boolean;//default=false, true=wordcounts in background in realtime - 05feb2023
+    orows             :boolean;//default=false, true=draw text with alternating row color - 12mar2021
+    omenustyles       :boolean;//default=false, true=show style options in menu - 19dec2021
+    ocopystyles       :boolean;//default=false=hide, true=show copy enhanced etc - 18jun2022
+    vsmooth           :boolean;//default=true=smooth scroll by pixels, false=older style, scroll by lines - 21jun2022
+    olivewordcount    :boolean;//default=false, true=wordcounts in background in realtime - 05feb2023
 
     //create
     constructor create(xparent:tobject); override;
@@ -2615,6 +2778,11 @@ type
     procedure showmenuFill(xstyle:string;xmenudata:tstr8;var ximagealign:longint;var xmenuname:string); override;
     function showmenuClick(sender:tobject;xstyle:string;xcode:longint;xcode2:string;xtepcolor:longint):boolean; override;
     procedure xwordcoretimer(xsyncnow:boolean);
+
+    //accessiblity fetch and set value support - 19jul2026
+    procedure m_autoval(var x:tautoval);                                                              override;//this control -> values
+    procedure n_autoval(var x:tautoval);                                                              override;//this control.children -> values
+
     //information
     property core:ttextcore read icore;
     property roundstyle:longint read getroundstyle write setroundstyle;
@@ -2636,45 +2804,59 @@ type
     property syscols:boolean read getsyscols write setsyscols;
     property linespacing:longint read getlinespacing write setlinespacing;
     property style:longint read getstyle write setstyle;//wrap: 0=none, 1=window, 2=page, 3=page + 2x, 4=manuscript
+
     //scrollto
     procedure vscrolltopos(xpos:longint);
     procedure scrollto(_vpos_px,_vpos,_hpos,_pos,_pos2:longint;xforcewrapall:boolean);
+
     //margin
     procedure margin(xl,xt,xr,xb:longint);
     property mleft:longint read imleft;
     property mtop:longint read imtop;
     property mright:longint read imright;
     property mbottom:longint read imbottom;
+
     //revert support
     procedure revertinit(xdata:tstr8;xenable:boolean);
+
     //spell
     property canspell:boolean read getcanspell write setcanspell;
     procedure spell;
+
     //find
     function canfind:boolean;
     procedure findpop;
     procedure find;
+
     //live wordcount
     property wordcount:longint read iwordcount;//approxmately only
+
     //io
     function ioget(xdata:tstr8;xformat:string):boolean;
-    function ioset(xdata:tstr8):boolean;
-    function ioset2(xdata:tstr8;xvpos_px,xvpos:longint):boolean;
-    function ioset3(xdata:tstr8;xvpos_px,xvpos,xhpos,xpos,xpos2:longint;xtransform,xwebimages:boolean):boolean;
-    function ioset4(xdata:tstr8;const dformat:string;xvpos_px,xvpos,xhpos,xpos,xpos2:longint;xtransform,xwebimages:boolean):boolean;//17feb2026
+    function ioset(const xdata:tstr8):boolean;
+    function ioset2(const xdata:tstr8;const xvpos_px,xvpos:longint):boolean;
+    function ioset3(const xdata:tstr8;const xvpos_px,xvpos,xhpos,xpos,xpos2:longint;const xtransform,xwebimages:boolean):boolean;
+    function ioset4(const xdata:tstr8;const dformat:string;const xvpos_px,xvpos,xhpos,xpos,xpos2:longint;const xtransform,xwebimages:boolean):boolean;//17feb2026
+    function setvals(const xvpos_px,xvpos,xhpos,xpos,xpos2:longint):boolean;//14nov2026
+
     //.txt
     function iogettxt(xdata:tstr8):boolean;
     function iosettxt(xdata:tstr8):boolean;
+
     //.bwd
     function iogetbwd(xdata:tstr8):boolean;
     function iosetbwd(xdata:tstr8):boolean;
+
     //.bwp
     function iogetbwp(xdata:tstr8):boolean;
     function iosetbwp(xdata:tstr8):boolean;
+
     //.htm
     function iogethtm(xdata:tstr8):boolean;
     function iosethtm(xdata:tstr8):boolean;
+
     //edit support
+
     //.can
     function xcan(x:string):boolean;
     function canundo:boolean;
@@ -2687,33 +2869,42 @@ type
     function candeleteall:boolean;//has undo
     function canclearall:boolean;//no undo
     property undoenabled:boolean read getundoenabled write setundoenabled;
+
     //.act
     function xact(x:string;var e:string):boolean;
+
     //.other
     procedure undoon;
     procedure undooff;
     procedure undoclear;
+
     //transformers
     function makereadonly:tbasicbwp;//17mar2025
     function makeviewonly:tbasicbwp;
+
     //makers - 12jun2022
+
     //.vifontsize + onefontname="$fontname" - 21jun2022
     procedure makeplaintext1;
     procedure maketxt1;
     procedure makebwd1;
     procedure makebwp1;
+
     //.vifontsize2 + onefontname="$fontname2" - 21jun2022
     procedure makeplaintext2;
     procedure maketxt2;
     procedure makebwd2;
     procedure makebwp2;
     procedure makepanel2;//27aug2025
+
     //.full version (all fonts, styles, images etc) -21jun2022
     procedure makebwpFull;
     procedure makebwpFull2;//14nov2023
     procedure makexxx(xformatlevel:longint;xuseonefont:longint;xviewurl:boolean);//31mar2025, 12jun2022
+
     //events
     property onact:tsimplestringeventb read fonact write fonact;//19jun2022
+
    end;
 
 
@@ -2721,28 +2912,45 @@ type
    tbwpbar=class(tbasiccontrol)
    private
 
-    itimer250:comp;
-    iref:string;
-    ibox:tbasicbwp;
-    imustWrapStyle,ihoverindex,idownindex,icount:longint;
-    iarea:array[0..19] of twinrect;
-    ipert:array[0..19] of longint;
-    icap:array[0..19] of string;
+    itimer250                   :longint64;
+    iref                        :string;
+    ibox                        :tbasicbwp;
+    imustWrapStyle              :longint32;
+    ihoverindex                 :longint32;
+    idownindex                  :longint32;
+    icount                      :longint32;
+    iarea                       :array[0..19] of twinrect;
+    ipert                       :array[0..19] of longint32;
+    icap                        :array[0..19] of string;
+    ihelp                       :array[0..19] of string;//15oct2026
+
     //index refs
-    iname,isize,icolor,inormal,ibold,iitalic,istrikeout,iunderline,ihighlight,ileft,icenter,iright,iwrap:longint;
+    iname                       :longint32;
+    isize                       :longint32;
+    icolor                      :longint32;
+    inormal                     :longint32;
+    ibold                       :longint32;
+    iitalic                     :longint32;
+    istrikeout                  :longint32;
+    iunderline                  :longint32;
+    ihighlight                  :longint32;
+    ileft                       :longint32;
+    icenter                     :longint32;
+    iright                      :longint32;
+    iwrap                       :longint32;
 
     procedure setbox(x:tbasicbwp);
-    function xnew(xcap:string;xpert:longint):longint;
+    function xnew(const xcap,xhelp:string;xpert:longint32):longint32;
 
    public
 
     //options
-    osysbox:boolean;//default=false=use specified box, true=use currently set box
-    ocancolor:boolean;
-    ocanalign:boolean;
-    ocanname:boolean;
-    ocansize:boolean;
-    opassiveWrap:boolean;//true=triggers proc "mustWrapStyle" to be used, false=directly adjusts textbox wrap style - 01mar2026
+    osysbox                     :boolean;//default=false=use specified box, true=use currently set box
+    ocancolor                   :boolean;
+    ocanalign                   :boolean;
+    ocanname                    :boolean;
+    ocansize                    :boolean;
+    opassiveWrap                :boolean;//true=triggers proc "mustWrapStyle" to be used, false=directly adjusts textbox wrap style - 01mar2026
 
     //create
     constructor create(xparent:tobject);
@@ -2767,38 +2975,59 @@ type
 {tbasiccolor}
    tbasiccolor=class(tbasiccontrol)
    private
-    icolor,ishadecolor:longint;
-    foncolor:tlongintevent;
-    ishadearea:twinrect;
-    iuse32,ishadeused:boolean;
-    ishadelist:tdynamicinteger;
-    procedure setcolor(x:longint);
+
+    icolor            :longint32;
+    ishadecolor       :longint32;
+    foncolor          :tlongintevent;
+    ishadearea        :twinrect;
+    iuse32            :boolean;
+    ishadeused        :boolean;
+    ishadelist        :tdynamicinteger;
+    iimage            :tbasicimage;
+
+    procedure setcolor(x:longint32);
     procedure xdomenu(xcode2:string);
-    procedure setcolor24(x:longint);
-    function getcolor24:longint;
-    function xshadecolor24:longint;//03feb2024
+    procedure setcolor24(x:longint32);
+    function  getcolor24                                                       :longint32;
+    function  xshadecolor24                                                    :longint32;//03feb2024
+    function  getc24                                                           :tcolor24;
+    procedure setc24(x:tcolor24);
+    function  getc32                                                           :tcolor32;
+    procedure setc32(x:tcolor32);
+
    public
+
     //options
-    opopcolor:boolean;//default=true=click to show colordlg
-    oshaderange:boolean;
-    osleek:boolean;//default=false
+    opopcolor         :boolean;//default=true=click to show colordlg
+    oshaderange       :boolean;
+    osleek            :boolean;//default=false
+
     //create
     constructor create(xparent:tobject;xcaption:string);
-    constructor create2(xparent:tobject;xstart:boolean;xcaption:string); virtual;
-    destructor destroy; override;
-    function getalignheight(xclientwidth:longint):longint; override;
-    function getalignwidth(xclientheight:longint):longint; override;
+    constructor create2(xparent:tobject;xstart:boolean;xcaption:string);        virtual;
+    destructor destroy;                                                         override;
+    function getalignheight(xclientwidth:longint):longint;                      override;//21jun2026
+    function getalignwidth(xclientheight:longint):longint;                      override;
+
     //information
-    property color:longint read icolor write setcolor;
-    property color24:longint read getcolor24 write setcolor24;
-    property use32:boolean read iuse32 write iuse32;
+    property color                                                              :longint32            read icolor                   write setcolor;
+    property color24                                                            :longint32            read getcolor24               write setcolor24;
+    property use32                                                              :boolean              read iuse32                   write iuse32;
+    property c32                                                                :tcolor32             read getc32                   write setc32;
+    property c24                                                                :tcolor24             read getc24                   write setc24;
+
+
     //workers
-    procedure showmenu; override;
+    procedure setRGB(const r,g,b:byte);
+    procedure setRGBA(const r,g,b,a:byte);
+    procedure showmenu;                                                         override;
+
     //events
-    procedure _onpaint(sender:tobject); override;
-    function  _onnotify(sender:tobject):boolean; override;
-    function  _onshortcut(sender:tobject):boolean; override;
+    procedure _onpaint(sender:tobject);                                         override;
+    function  _onnotify(sender:tobject):boolean;                                override;
+    function  _onshortcut(sender:tobject):boolean;                              override;
     property oncolor:tlongintevent read foncolor write foncolor;//26feb2021
+
    end;
 
 {tbasiccolormatrix}
@@ -2905,7 +3134,7 @@ type
     constructor create2(xparent:tobject;xstart:boolean); override;
     destructor destroy; override;
     procedure _ontimer(sender:tobject); override;
-    procedure _onpaint(sender:tobject); override;
+    procedure _onpaint(sender:tobject); override;//03may2026
     function _onnotify(sender:tobject):boolean; override;
     function getalignheight(xclientwidth:longint):longint; override;
     //information
@@ -2975,19 +3204,26 @@ type
 {tbasictitle}
    tbasictitle=class(tbasiccontrol)
    private
-    itimer250:comp;
-    iinforef,itext:string;
-    ilabel:boolean;
+
+    itimer250         :longint64;
+    iinforef          :string;
+    itext             :string;
+    ilabel            :boolean;
+
     procedure settext(x:string);
     function xtitleheight:longint;//text height
+
    public
+
     //options
-    olarge:boolean;//default=false=small
-    olargeheight:boolean;//default=olarge
-    ocentertext:boolean;//default=false - 19nov2023
-    oshadeback:boolean;//default=false - 19jul2024
-    otweakv:longint;//adjust text's vertical position
-    oindent:boolean;//default=true
+    olarge            :boolean;//default=false=small
+    olargeheight      :boolean;//default=olarge
+    ocentertext       :boolean;//default=false - 19nov2023
+    oshadeback        :boolean;//default=false - 19jul2024
+    otweakv           :longint;//adjust text's vertical position
+    oindent           :boolean;//default=true
+    obold             :boolean;//default="true" for title and "false" for label - 27may2026
+
     //create
     constructor create(xparent:tobject;xlarge,xlabel:boolean;xcaption:string);
     constructor create2(xparent:tobject;xstart,xlarge,xlabel:boolean;xcaption:string); virtual;
@@ -2995,10 +3231,13 @@ type
     procedure _ontimer(sender:tobject); override;
     procedure _onpaint(sender:tobject); override;//08apr2025: otab support
     function getalignheight(xclientwidth:longint):longint; override;//11may2025, 07sep2020
+
     //information
     property text:string read itext write settext;
+
     //makers
     procedure makesleek;
+
    end;
 
 {tbasicbreak}
@@ -3107,6 +3346,8 @@ type
 
     procedure setval(xval:longint);
     procedure xnorects;
+    function  gethlps(xindex:longint):string;
+    procedure sethlps(xindex:longint;xval:string);
     function getcaps(xindex:longint):string;
     procedure setcaps(xindex:longint;xval:string);
     function getnams(xindex:longint):string;
@@ -3127,40 +3368,41 @@ type
    public
 
     //options
-    oautoreload:boolean;
-    ovpad:longint;//default=0, set to Nxbordersize to pad vertical height to match other stacked controls - 21may2022
-    oshowtitle:boolean;//default=true - 25dec2022
+    oautoreload       :boolean;
+    ovpad             :longint32;//default=0, set to Nxbordersize to pad vertical height to match other stacked controls - 21may2022
+    oshowtitle        :boolean;//default=true - 25dec2022
 
     //create
-    constructor create(xparent:tobject); virtual;
-    constructor create2(xparent:tobject;xstart:boolean); virtual;
-    destructor destroy; override;
-    procedure _ontimer(sender:tobject); override;
-    function _onnotify(sender:tobject):boolean; override;
-    function getalignheight(xclientwidth:longint):longint; override;
+    constructor create(xparent:tobject);                                                                 virtual;
+    constructor create2(xparent:tobject;xstart:boolean);                                                 virtual;
+    destructor  destroy;                                                                                 override;
+    procedure   _ontimer(sender:tobject);                                                                override;
+    function    _onnotify(sender:tobject)                                      :boolean;                 override;
+    function    getalignheight(xclientwidth:longint)                           :longint;                 override;
 
     //workers
-    function linecount:longint;
-    property count:longint read icount;
-    function viscount:longint;//visible count
-    property itemsperline:longint read iitemsperline write setitemsperline;
+    function  linecount                                                        :longint;
+    property  count                                                            :longint                  read icount;
+    function  viscount:longint;//visible count
+    property  itemsperline                                                     :longint                  read iitemsperline      write setitemsperline;
     procedure xset(xindex:longint;xcap,xnam,xhlp:string;xval:boolean);
     procedure xset3(xindex:longint;xcap,xnam,xhlp:string;xval:boolean;xloadfromname:string);
-    property caps[xindex:longint]:string read getcaps write setcaps;
-    property nams[xindex:longint]:string read getnams write setnams;
-    property visb[xindex:longint]:boolean read getvisb write setvisb;
+    property  hlps[xindex:longint]                                             :string                   read gethlps            write sethlps;
+    property  caps[xindex:longint]                                             :string                   read getcaps            write setcaps;
+    property  nams[xindex:longint]                                             :string                   read getnams            write setnams;
+    property  visb[xindex:longint]                                             :boolean                  read getvisb            write setvisb;
     procedure setparams(xdef,xval:longint);
     procedure setparams2(xdef,xval,xitemsperline:longint);
-    property def:longint read idef;
-    property val:longint read ygetval write setval;
-    property vals[xindex:longint]:boolean read getvals write setvals;
-    property vals2[xname:string]:boolean read getvals2 write setvals2;//28feb2022
-    function findname(xname:string;var xindex:longint):boolean;
+    property  def                                                              :longint32                read idef;
+    property  val                                                              :longint32                read ygetval            write setval;
+    property  vals[xindex:longint]                                             :boolean                  read getvals            write setvals;
+    property  vals2[xname:string]                                              :boolean                  read getvals2           write setvals2;//28feb2022
+    function  findname(xname:string;var xindex:longint)                        :boolean;
     procedure reload;//uses "oloadfromname" to gain value - 07sep2020
 
     //events
-    procedure _onpaint(sender:tobject); override;
-    property onreadwriteval:tbasicset_onreadwriteval read fonreadwriteval write fonreadwriteval;
+    procedure _onpaint(sender:tobject);                                                                  override;
+    property onreadwriteval                                                    :tbasicset_onreadwriteval read fonreadwriteval    write fonreadwriteval;
 
     //makers
     procedure makesleek;
@@ -3173,95 +3415,117 @@ type
    tbasicsel=class(tbasiccontrol)
    private
 
-    icaps:array[0..31] of string;
-    inams:array[0..31] of string;
-    ihlps:array[0..31] of string;
-    istrs:array[0..31] of string;//host support only
-    irecs:array[0..31] of twinrect;
-    itep,ireloadid,icount,ilastitemsperline,ilastcount,iitemsperline,idownindex,ihoverindex,ipaintid,ivalid,ilastpaintid,ilastvalid,idef,ival,imax:longint;
-    iwasselected:boolean;
-    fonreadwriteval:tbasicsel_onreadwriteval;
-    fonclick:tnotifyevent;
-    itimer500:comp;
+    icaps                       :array[0..31] of string;
+    inams                       :array[0..31] of string;
+    ihlps                       :array[0..31] of string;
+    istrs                       :array[0..31] of string;//host support only
+    ivals                       :array[0..31] of longint32;//host support only - 23jun2026
+    irecs                       :array[0..31] of twinrect;
 
-    function getval2(xmin:longint):longint;
-    procedure setval2(xmin,xval:longint);
-    procedure setval(xval:longint);
-    procedure writeval(xval:longint);
-    function readval:longint;
+    itep                        :longint32;
+    ireloadid                   :longint32;
+    icount                      :longint32;
+    ilastitemsperline           :longint32;
+    ilastcount                  :longint32;
+    iitemsperline               :longint32;
+    idownindex                  :longint32;
+    ihoverindex                 :longint32;
+    ipaintid                    :longint32;
+    ivalid                      :longint32;
+    ilastpaintid                :longint32;
+    ilastvalid                  :longint32;
+    idef                        :longint32;
+    ival                        :longint32;
+    imax                        :longint32;
+    itimer500                   :longint64;
+    iwasselected                :boolean;
+    fonreadwriteval             :tbasicsel_onreadwriteval;
+    fonclick                    :tnotifyevent;
+
+    function  getval2(xmin:longint)                                             :longint32;
+    procedure setval2(xmin,xval:longint32);
+    procedure setval(xval:longint32);
+    procedure writeval(xval:longint32);
+    function  readval                                                           :longint32;
     procedure xnorects;
-    function getcaps(xindex:longint):string;
-    procedure setcaps(xindex:longint;xval:string);
-    function getnams(xindex:longint):string;
-    procedure setnams(xindex:longint;xval:string);
-    function gethlps(xindex:longint):string;//13mar2022
-    procedure sethlps(xindex:longint;xval:string);
-    function getstrs(xindex:longint):string;
-    procedure setstrs(xindex:longint;xval:string);
+    function  getcaps(xindex:longint32)                                         :string;
+    procedure setcaps(xindex:longint32;xval:string);
+    function  getnams(xindex:longint32)                                         :string;
+    procedure setnams(xindex:longint32;xval:string);
+    function  gethlps(xindex:longint32)                                         :string;//13mar2022
+    procedure sethlps(xindex:longint32;xval:string);
+    function  getstrs(xindex:longint32)                                         :string;
+    procedure setstrs(xindex:longint32;xval:string);
+    function  getvals(xindex:longint32)                                         :longint32;
+    procedure setvals(xindex:longint32;xval:longint32);
     procedure xsynccount;
-    procedure setitemsperline(x:longint);
-    procedure settep(x:longint);
-    function xrowheight:longint;
+    procedure setitemsperline(x:longint32);
+    procedure settep(x:longint32);
+    function  xrowheight                                                        :longint32;
 
    public
 
     //options
-    oloadfromname:string;//get value from a system value using a name
-    oautoreload:boolean;
-    ovalueclick:boolean;//default=false, true=onvalue is fired EACH TIME an item is selected EVEN if it is already selected - 29aug2021
-    omididevice:boolean;//running as a Midi Device selector - 05mar2022
-    owavedevice:boolean;//running as a Wave Device selector - 05mar2022
-    owinedevice:boolean;//maintains "wine" status label - 09sep2025
-    oboldhead:boolean;//default=false - 12mar2022
-    oshowtitle:boolean;//default=true
+    oloadfromname               :string;//get value from a system value using a name
+    oautoreload                 :boolean;
+    ovalueclick                 :boolean;//default=false, true=onvalue is fired EACH TIME an item is selected EVEN if it is already selected - 29aug2021
+    omididevice                 :boolean;//running as a Midi Device selector - 05mar2022
+    owavedevice                 :boolean;//running as a Wave Device selector - 05mar2022
+    owinedevice                 :boolean;//maintains "wine" status label - 09sep2025
+    oaccessiblitydevice         :boolean;//maintains "accessibility" status label - 16jul2026
+    oboldhead                   :boolean;//default=false - 12mar2022
+    oshowtitle                  :boolean;//default=true
 
     //create
-    constructor create(xparent:tobject); virtual;
-    constructor create2(xparent:tobject;xstart:boolean); virtual;
-    destructor destroy; override;
-    procedure _ontimer(sender:tobject); override;
-    function _onnotify(sender:tobject):boolean; override;
-    function getalignheight(xclientwidth:longint):longint; override;
+    constructor create(xparent:tobject);                                        virtual;
+    constructor create2(xparent:tobject;xstart:boolean);                        virtual;
+    destructor destroy;                                                         override;
+    procedure _ontimer(sender:tobject);                                         override;
+    function _onnotify(sender:tobject):boolean;                                 override;
+    function getalignheight(xclientwidth:longint):longint32;                    override;
     procedure xsyncmididevice(xforce:boolean); virtual;
     procedure xsyncwavedevice(xforce:boolean); virtual;
     procedure xsyncwinestatus;
+    procedure xsyncAccessibilityStatus;
 
     //workers
-    property tep:longint read itep write settep;
-    function linecount:longint;
-    property itemsperline:longint read iitemsperline write setitemsperline;
+    property  tep                                                              :longint32             read itep                     write settep;
+    function  linecount                                                        :longint32;
+    property  itemsperline                                                     :longint32             read iitemsperline            write setitemsperline;
     procedure xclear;
     procedure xadd(xcap,xnam,xhlp:string);
     procedure xadd2(xcap,xnam,xhlp,xstr:string);
-    property caps[xindex:longint]:string read getcaps write setcaps;
-    property nams[xindex:longint]:string read getnams write setnams;
-    property hlps[xindex:longint]:string read gethlps write sethlps;
-    property strs[xindex:longint]:string read getstrs write setstrs;
-    procedure setparams(xdef,xval:longint);
-    procedure setparams2(xdef,xval,xitemsperline:longint);
-    procedure setparams3(xdef,xval,xitemsperline:longint;xloadfromname:string);
-    property def:longint read idef;
-    property val:longint read ival write setval;
-    property val2[xmin:longint]:longint read getval2 write setval2;
-    property max:longint read imax;
+    property  caps[xindex:longint32]                                           :string                read getcaps                  write setcaps;
+    property  nams[xindex:longint32]                                           :string                read getnams                  write setnams;
+    property  hlps[xindex:longint32]                                           :string                read gethlps                  write sethlps;
+    property  strs[xindex:longint32]                                           :string                read getstrs                  write setstrs;
+    property  vals[xindex:longint32]                                           :longint32             read getvals                  write setvals;
+    procedure setparams(xdef,xval:longint32);
+    procedure setparams2(xdef,xval,xitemsperline:longint32);
+    procedure setparams3(xdef,xval,xitemsperline:longint32;xloadfromname:string);
+    property  def                                                              :longint32             read idef;
+    property  val                                                              :longint32             read ival                     write setval;
+    property  val2[xmin:longint32]                                             :longint32             read getval2                  write setval2;
+    property  max                                                              :longint32             read imax;
     procedure reload;//uses "oloadfromname" to gain value - 07sep2020
-    property wasselected:boolean read iwasselected;
+    property  wasselected                                                      :boolean               read iwasselected;
 
     //find
-    function findname(xnam:string;var xindex:longint):boolean;
+    function findname(xnam:string;var xindex:longint32)                        :boolean;
 
     //events
-    procedure _onpaint(sender:tobject); override;
-    property onreadwriteval:tbasicsel_onreadwriteval read fonreadwriteval write fonreadwriteval;
-    property onclick:tnotifyevent read fonclick write fonclick;//07mar2022
+    procedure _onpaint(sender:tobject);                                        override;
+    property onreadwriteval                                                    :tbasicsel_onreadwriteval read fonreadwriteval       write fonreadwriteval;
+    property onclick                                                           :tnotifyevent          read fonclick                 write fonclick;//07mar2022
 
     //makers
     procedure makesleek;
     procedure makesleek2;
-    function makemididevice:tbasicsel;//09sep2025, 21aug2025
-    function makewavedevice:tbasicsel;//21aug2025
+    function makemididevice                                                    :tbasicsel;//09sep2025, 21aug2025
+    function makewavedevice                                                    :tbasicsel;//21aug2025
 
    end;
+
 
 {tbasictea}
    tbasictea=class(tbasiccontrol)
@@ -3443,20 +3707,42 @@ type
    tbasictoolbar=class(tbasiccontrol)
    private
 
-    iformrect:twinrect;
-    iappxy:tpoint;
-    fonclick:tnotifyevent;
-    fonclick2:ttoolbarevent2;
-    icaption2,iinforef:string;
-    ihalign,ilastfindbycode2,irowcount,istyle,idownindex,ifocusindex,ihoverindex,iaddcount,itepheight,irowpad,ibuttonpad,ibuttonvpad:longint;
-    icountdown1000,itimer500,itimer250,itimer100:comp;
-    imustlink,iflash,ilastflash,ipause:boolean;
-
+    iformrect         :twinrect;
+    iappxy            :tpoint;
+    fonclick          :tnotifyevent;
+    fonclick2         :ttoolbarevent2;
+    icaption2         :string;
+    iinforef          :string;
+    ihalign           :longint32;
+    ilastfindbycode2  :longint32;
+    irowcount         :longint32;
+    istyle            :longint32;
+    idownindex        :longint32;
+    ifocusindex       :longint32;
+    ihoverindex       :longint32;
+    isubindex         :longint32;//for accessibility
+    iaddcount         :longint32;
+    itepheight        :longint32;
+    irowpad           :longint32;
+    ibuttonpad        :longint32;
+    ibuttonvpad       :longint32;
+    icountdown1000    :longint64;
+    itimer500         :longint64;
+    itimer250         :longint64;
+    itimer100         :longint64;
+    imustlink         :boolean;
+    iflash            :boolean;
+    ilastflash        :boolean;
+    ipause            :boolean;
+    
     //.animation support
-    ianitep:array[0..19] of longint;
-    ianims :array[0..19] of longint;
-    ianipos,ianicount:longint;
-    ianiplay64,ianinext64:comp;
+    ianitep           :array[0..19] of longint;
+    ianims            :array[0..19] of longint;
+
+    ianipos           :longint32;
+    ianicount         :longint32;
+    ianiplay64        :longint64;
+    ianinext64        :longint64;
 
     //.image
     piw       :array[0..99] of longint;
@@ -3493,8 +3779,15 @@ type
     icountdown:array[0..99] of longint;//in seconds -> "min32..0" = off, 1..max32 = seconds remaining - 05sep2020
 
     //window head support
-    iishead,iwmin,iwmax,iwclo,iwmen,iwfull,iappicon,iappcap:boolean;
-    iapptep:longint;
+    iishead           :boolean;
+    iwmin             :boolean;
+    iwmax             :boolean;
+    iwclo             :boolean;
+    iwmen             :boolean;
+    iwfull            :boolean;
+    iappicon          :boolean;
+    iappcap           :boolean;
+    iapptep           :longint32;
 
     procedure setstyle(x:longint);
     function xok(x:longint):boolean;
@@ -3518,6 +3811,7 @@ type
     procedure xsethelp(x:longint;y:string);
     function xgethelp(x:longint):string;
     procedure xsetvisibles(x:longint;y:boolean);
+    function xgetclickable(x:longint32):boolean;
     function xgetvisibles(x:longint):boolean;
     procedure xsetenableds(x:longint;y:boolean);
     function xgetenableds(x:longint):boolean;
@@ -3537,6 +3831,7 @@ type
     function xgetflash(x:longint):boolean;
     procedure xsethighlight(x:longint;y:boolean);//15mar2022
     function xgethighlight(x:longint):boolean;
+    function xgetclickable2(x:string):boolean;
     procedure xsetvisible2(x:string;y:boolean);
     function xgetvisible2(x:string):boolean;
     procedure xsetflash2(x:string;y:boolean);
@@ -3565,7 +3860,7 @@ type
     procedure setparentpage(x:string);
     procedure xclickbutton(xindex:longint);
     function xflashcount:longint;
-    function _onnotify2(sender:tobject;xdragonly:boolean):boolean;//28nov2025, 17aug2025 19jul2025
+    function _onnotify2(sender:tobject;xdragonly:boolean;xsetClickIndex:longint32):boolean;//10jul2026, 28nov2025, 17aug2025 19jul2025
 
     //.find support
     function findhelp(xindex:longint):string;
@@ -3576,44 +3871,48 @@ type
     procedure setcaption2(x:string);//27dec2024
     function xcountcap(xindex:longint):string;
 
+    //.accessible support
+    procedure xmakemap(var x:array of longint32);
+    function  xaccess__findnext(const xcode:longint32;const xfrom:longint32;var xindex:longint32)     :boolean;
+
    public
 
     //options
-    oclickthru:boolean;//default=false, true=transmit internally handled clicks to external host for analysis - 19jun2022
-    owrap:boolean;//default=true
-    odownsubtle:boolean;//default=false, true=draw background of "down" item with a subtle background shade - 11feb2023
-    ocountdown:boolean;//default=true=allow countdowns
-    ocountdown_dlgcheck:boolean;//default=true=countdown only if top dlg - 05sep2020
-    ovpad:longint;//default=2, set in range 0..N
-    ohpad:longint;//default=2, set in range 0..N
-    ohbutpad:longint;//default=8
-    ohbutpad1st:boolean;//default=true
-    ojump:longint;//default=2 amount button shifts during down click
+    oclickthru                  :boolean;//default=false, true=transmit internally handled clicks to external host for analysis - 19jun2022
+    owrap                       :boolean;//default=true
+    odownsubtle                 :boolean;//default=false, true=draw background of "down" item with a subtle background shade - 11feb2023
+    ocountdown                  :boolean;//default=true=allow countdowns
+    ocountdown_dlgcheck         :boolean;//default=true=countdown only if top dlg - 05sep2020
+    ovpad                       :longint32;//default=2, set in range 0..N
+    ohpad                       :longint32;//default=2, set in range 0..N
+    ohbutpad                    :longint32;//default=8
+    ohbutpad1st                 :boolean;//default=true
+    ojump                       :longint32;//default=2 amount button shifts during down click
 
     //oflatback:boolean;//default=false, true=paints background using background color - overrides other effects
-    ounderline:boolean;//default=true=underline text during hover/down, false=don't underline - 19jul2024
-    omodified:boolean;//marks caption with an "*" to indicate changes have been made
+    ounderline                  :boolean;//default=true=underline text during hover/down, false=don't underline - 19jul2024
+    omodified                   :boolean;//marks caption with an "*" to indicate changes have been made
 
     //.oequalwidths support
-    oequalwidths:boolean;//default=false=each button assumes it's own width, true=each button has the same width as the longest/widest button - 02jun2021
+    oequalwidths                :boolean;//default=false=each button assumes it's own width, true=each button has the same width as the longest/widest button - 02jun2021
 
     //.title support
-    otitle:boolean;//default=false, true=toolbar with caption
-    olarge:boolean;//default=false=small title caption, true=large title caption
+    otitle                      :boolean;//default=false, true=toolbar with caption
+    olarge                      :boolean;//default=false=small title caption, true=large title caption
 
     //.return values
-    oindex:longint;
-    ominrows:longint;//default=1
-    oheadalign:boolean;//default=false, true=uses system "headalign" value for halign
+    oindex                      :longint32;
+    ominrows                    :longint32;//default=1
+    oheadalign                  :boolean;//default=false, true=uses system "headalign" value for halign
 
     //.partline - 23mar2025
-    opartline:single;//0=none, 1=full line height, 0.5=50% line height, 0.3=30% (default)
-    oscaleh:single;
-    oscalevpad:single;
-    oscalesep:single;
+    opartline                   :single;//0=none, 1=full line height, 0.5=50% line height, 0.3=30% (default)
+    oscaleh                     :single;
+    oscalevpad                  :single;
+    oscalesep                   :single;
 
     //.support
-    otag2:longint;
+    otag2                       :longint32;
 
     //create
     constructor create2(xparent:tobject;xstart:boolean); override;
@@ -3623,6 +3922,10 @@ type
     function  _onnotify(sender:tobject):boolean; override;//17aug2025, 19jul2025
     function getalignheight(xclientwidth:longint):longint; override;
     procedure xdragthewindow;//force head to act as a window dragger - assuming mouse input matches up - 07mar2022
+
+    //accessiblity fetch and set value support - 19jul2026
+    procedure m_autoval(var x:tautoval);                                                              override;//this control -> values
+    procedure n_autoval(var x:tautoval);                                                              override;//this control.children -> values
 
     //information
     property count:longint read iaddcount;//14jul2025
@@ -3647,6 +3950,7 @@ type
     property bcountdown[xindex:longint]  :longint   read xgetcountdown write xsetcountdown;
     property bhelp[xindex:longint]       :string    read xgethelp      write xsethelp;
     property benabled[xindex:longint]    :boolean   read xgetenableds  write xsetenableds;
+    property bclickable[xindex:longint]  :boolean   read xgetclickable;
     property bvisible[xindex:longint]    :boolean   read xgetvisibles  write xsetvisibles;
     property bmarked[xindex:longint]     :boolean   read xgetmarked    write xsetmarked;
     property bhighlight[xindex:longint]  :boolean   read xgethighlight write xsethighlight;//15mar2022
@@ -3660,6 +3964,7 @@ type
     property bpert2[xcode2:string]       :double    read xgetpert2     write xsetpert2;
     property bhelp2[xcode2:string]       :string    read xgethelp2     write xsethelp2;//09jun2025
     property benabled2[xcode2:string]    :boolean   read xgetenabled2  write xsetenabled2;
+    property bclickable2[xcode2:string]  :boolean   read xgetclickable2;
     property bvisible2[xcode2:string]    :boolean   read xgetvisible2  write xsetvisible2;
     property bmarked2[xcode2:string]     :boolean   read xgetmarked2   write xsetmarked2;
     property bhighlight2[xcode2:string]  :boolean   read xgethighlight2 write xsethighlight2;
@@ -3696,7 +4001,7 @@ type
     function cadd3(xcap:string;xtep,xcode:longint;xcode2,xhelp:string;xenabled,xvisible,ximgright:boolean;xcountdown:longint):longint;
     function cadd4(xcap:string;xtep,xcode:longint;xcode2,xhelp:string;xenabled,xvisible,ximgright,xbutpad:boolean;xcountdown,xsize,xalign:longint):longint;
     function addsep:longint;
-    function addsep2(xcode2:string):longint;
+    function addsep2(const xcode2:string):longint;
     function addhline:longint;//draw horizontal line under current line - 26sep2022
     function newline:longint;//05jun2021
     function newpartline:longint;//23mar2024
@@ -3757,93 +4062,134 @@ type
 {tbasicmenu}
    tbasicmenu=class(tbasiccontrol)
    private
-    imanysel1,imanysel2:longint;//28sep2022
-    icountx,ireloadid,itep,iselstart,iselcount,idownpos,ilastitemindex,idownindex,ipos,ipad,imaxindentwidth,imaxttitepwidth,imaxtepwidth,imaxcapwidth,imaxtitcapwidth,imaxcutwidth,irowpad,icount,ihoverindex:longint;
-    ilastflash,iwasflashing,iflashing,icandrag:boolean;
-    idata:tstr8;//menu items as a realtime readable data block
-    iv:tbasicscrollbar;
-    fonclick,fondbclick:tnotifyevent;
-    fongetitem:tbasicmenu_getitem;
-    fongetitem2:tbasicmenu_getitem2;
+
+    imanysel1                   :longint32;
+    imanysel2                   :longint32;//28sep2022
+    icountx                     :longint32;
+    ireloadid                   :longint32;
+    itep                        :longint32;
+    iselstart                   :longint32;
+    iselcount                   :longint32;
+    idownpos                    :longint32;
+    ilastitemindex              :longint32;
+    idownindex                  :longint32;
+    ipos                        :longint32;
+    ipad                        :longint32;
+    imaxindentwidth             :longint32;
+    imaxttitepwidth             :longint32;
+    imaxtepwidth                :longint32;
+    imaxcapwidth                :longint32;
+    imaxtitcapwidth             :longint32;
+    imaxcutwidth                :longint32;
+    irowpad                     :longint32;
+    icount                      :longint32;
+    ihoverindex                 :longint32;
+    ilastflash                  :boolean;
+    iwasflashing                :boolean;
+    iflashing                   :boolean;
+    icandrag                    :boolean;
+    idata                       :tstr8;//menu items as a realtime readable data block
+    iv                          :tbasicscrollbar;
+    fonclick                    :tnotifyevent;
+    fondbclick                  :tnotifyevent;
+    fongetitem                  :tbasicmenu_getitem;
+    fongetitem2                 :tbasicmenu_getitem2;
+
     //.list of items painted on screen with their itemindex+vertical areas -> format: [itemindex/4]+[y.start/4]+[y.finish/4] => list of items and their click areas -> a mouse click in one of these areas equates to a menu item being actioned - 28mar2020
-    ilist:tstr8;//Note: list never shrinks for maximum stability
-    ilistcount:longint;//number of active items
+    ilist                       :tstr8;//Note: list never shrinks for maximum stability
+    ilistcount                  :longint32;//number of active items
+
     procedure setdata(x:tstr8);//17nov2024, 08jun2021
     procedure setpos(x:longint);
     procedure sethoverindex(x:longint);
-    function xrowpad:longint;//10dec2025
-    function xrowheight:longint;
-    function xrowcount:longint;
+    function xrowpad                                                              :longint;//10dec2025
+    function xrowheight                                                           :longint;
+    function xrowcount                                                            :longint;
     procedure _onpos(sender:tobject);
     procedure setselstart(x:longint);
     procedure setselcount(x:longint);
     procedure setcountx(x:longint);
     procedure setdownindex(x:longint);
-    function getitemindex:longint;
+    function getitemindex                                                         :longint;
     procedure setitemindex(x:longint);
+    function  xget__titleSepEnabled(const x:longint32;var xcaplabel:string;var xtitle,xsep,xenabled:boolean):boolean;
+    function  xclassname                                                          :string;
+    function  xitemClassname                                                      :string;
+
    public
 
     //options
-    ofast:boolean;//default=false=maxwidths are calculated, true=maxwidths are omitted and "_onpaint()" proc must work on the fly for maximum speed - use for large lists etc - 29mar2020
-    orows:boolean;//default=false, true=alternate the coloring of continous items, restarts after each title item - 07apr2020
-    ostyle:byte;//0(lsmenu)=menu, l(lslist)=single item highlight list, 2(lspanel)=view panel, 3(lsmany)=multi-select list
-    okeepopen:boolean;//default=false, true=menu stays open after a mouse click - 07apr2020
-    orowcount:longint;//default=0=off, 1..N=make # rows in height - 14aug2020
-    oautoclose:boolean;//default=true
-    ohoverunderline:boolean;//default=true=underline hover item, false=do not underline a hover item
-    onumberfrom:longint;//default=-1=off - 20mar2022
-    onumberfrom2:longint;//default=-1=off - 20mar2022
-    onumberfrom3:longint;//default=-1=off - 20mar2022
+    ofast                       :boolean;//default=false=maxwidths are calculated, true=maxwidths are omitted and "_onpaint()" proc must work on the fly for maximum speed - use for large lists etc - 29mar2020
+    orows                       :boolean;//default=false, true=alternate the coloring of continous items, restarts after each title item - 07apr2020
+    ostyle                      :byte;//0(lsmenu)=menu, l(lslist)=single item highlight list, 2(lspanel)=view panel, 3(lsmany)=multi-select list
+    okeepopen                   :boolean;//default=false, true=menu stays open after a mouse click - 07apr2020
+    orowcount                   :longint;//default=0=off, 1..N=make # rows in height - 14aug2020
+    oautoclose                  :boolean;//default=true
+    ohoverunderline             :boolean;//default=true=underline hover item, false=do not underline a hover item
+    onumberfrom                 :longint;//default=-1=off - 20mar2022
+    onumberfrom2                :longint;//default=-1=off - 20mar2022
+    onumberfrom3                :longint;//default=-1=off - 20mar2022
 
     //.list based options - 07sep2020
-    oloadfromname:string;
-    oautoreload:boolean;
-    oretainpos:boolean;//default=false, true=retain vertical position during "setdata()" - 04oct2020
-    oscaleh:single;//default=1.0
+    oloadfromname               :string;
+    oautoreload                 :boolean;
+    oretainpos                  :boolean;//default=false, true=retain vertical position during "setdata()" - 04oct2020
+    oscaleh                     :single;//default=1.0
 
     //create
-    constructor create2(xparent:tobject;xstart:boolean); override;
-    destructor destroy; override;
-    function getalignheight(xclientwidth:longint):longint; override;
-    function getalignwidth(xclientheight:longint):longint; override;
-    function xsetclientarea(a:twinrect):boolean; override;
+    constructor create2(xparent:tobject;xstart:boolean);                                              override;
+    destructor destroy;                                                                               override;
+    function getalignheight(xclientwidth:longint)                                 :longint;           override;
+    function getalignwidth(xclientheight:longint)                                 :longint;           override;
+    function xsetclientarea(a:twinrect)                                           :boolean;           override;
     function xgetitem(xindex:longint;var xtab:string;var xtep,xtepcolor:longint;var xcaption,xcaplabel,xhelp,xcode2:string;var xcode,xshortcut,xindent:longint;var xflash,xenabled,xtitle,xsep,xbold:boolean):boolean;//03oct2024, 20mar2022
     function xgetitem2(xindex:longint;var xtab:string;var xtep,xtepcolor,xtepcolor2:longint;var xcaption,xcaplabel,xhelp,xcode2:string;var xcode,xshortcut,xindent:longint;var xflash,xenabled,xtitle,xsep,xbold:boolean):boolean;//03oct2024, 20mar2022
-    function xgetval(xindex:longint;var xvalue:string):boolean;
-    function xgetval2(xindex:longint):string;//03mar2022
+    function xgetval(xindex:longint;var xvalue:string)                            :boolean;
+    function xgetval2(xindex:longint)                                             :string;//03mar2022
+
+    //accessiblity fetch and set value support - 19jul2026
+    procedure m_autoval(var x:tautoval);                                                              override;//this control -> values
+    procedure n_autoval(var x:tautoval);                                                              override;//this control.children -> values
+
     //information
-    property pos:longint read ipos write setpos;//scroll position
-    property hoverindex:longint read ihoverindex write sethoverindex;
-    property downindex:longint read idownindex write setdownindex;//22mar2021, 24feb2021
-    property countx:longint read icountx write setcountx;//-1=off (init only), 0..N=realtime dynamic list mode -> values sourced externally - 28spe2020
-    property count:longint read icount;//number of menu items
-    function vpos1:longint;//first visible item
-    function vpos2:longint;//last visible item
-    function vcount:longint;//visible count
-    function scount:longint;//scroll count
-    property data:tstr8 read idata write setdata;
-    property tep:longint read itep write itep;//fallback tep used when no tep specified
+    property pos                                                                  :longint            read ipos                     write setpos;//scroll position
+    property hoverindex                                                           :longint            read ihoverindex              write sethoverindex;
+    property downindex                                                            :longint            read idownindex               write setdownindex;//22mar2021, 24feb2021
+    property countx                                                               :longint            read icountx                  write setcountx;//-1=off (init only), 0..N=realtime dynamic list mode -> values sourced externally - 28spe2020
+    property count                                                                :longint            read icount;//number of menu items
+    function vpos1                                                                :longint;//first visible item
+    function vpos2                                                                :longint;//last visible item
+    function vcount                                                               :longint;//visible count
+    function scount                                                               :longint;//scroll count
+    property data                                                                 :tstr8              read idata                    write setdata;
+    property tep                                                                  :longint            read itep                     write itep;//fallback tep used when no tep specified
+
     //.special list support
-    property selstart:longint read iselstart write setselstart;
-    property selcount:longint read iselcount write setselcount;
-    function setsel(xselstart,xselcount:longint):boolean;
-    function xsetsel(xselstart,xselcount:longint):boolean;
-    property itemindex:longint read getitemindex write setitemindex;
-    property rowheight:longint read xrowheight;//11oct2022
+    property selstart                                                             :longint            read iselstart                write setselstart;
+    property selcount                                                             :longint            read iselcount                write setselcount;
+    function setsel(xselstart,xselcount:longint)                                  :boolean;
+    function xsetsel(xselstart,xselcount:longint)                                 :boolean;
+    property itemindex                                                            :longint            read getitemindex             write setitemindex;
+    property rowheight                                                            :longint            read xrowheight;//11oct2022
+
     //selectrange
-    function canselectrange:boolean;//28sep2022
+    function canselectrange                                                       :boolean;//28sep2022
     procedure selectrange;
     procedure selectoff;
+    procedure selectOffAtItemindex;//23may2026
+
     //.support
     procedure xselectrange(x1,x2:longint);
+
     //find
-    function xfindb(sx,sy:longint):longint;
-    function xfind(sx,sy:longint;var xindex:longint):boolean;//07apr2020
-    function xfindbycode2(xfindval:string;var xindex:longint):boolean;
-    function xfindbycaption(xfindval:string;var xindex:longint):boolean;//28sep2020
-    function xfindbycaption2(xfindval:string):longint;
-    function xfindnext(xfindpart:string;var xindex:longint):boolean;//06oct2020
-    function xok(x:longint):boolean;
+    function xfindb(sx,sy:longint)                                                :longint;
+    function xfind(sx,sy:longint;var xindex:longint)                              :boolean;//07apr2020
+    function xfindbycode2(xfindval:string;var xindex:longint)                     :boolean;
+    function xfindbycaption(xfindval:string;var xindex:longint)                   :boolean;//28sep2020
+    function xfindbycaption2(xfindval:string)                                     :longint;
+    function xfindnext(xfindpart:string;var xindex:longint)                       :boolean;//06oct2020
+    function xok(x:longint)                                                       :boolean;
+
     //makers
     procedure makemenu;
     procedure makelist;
@@ -3852,19 +4198,24 @@ type
     procedure makemany;
     procedure makepoplist;
     procedure makepopmany;
+
     //reload
     procedure reload;
+
     //events
-    property onclick:tnotifyevent read fonclick write fonclick;
-    property ondbclick:tnotifyevent read fondbclick write fondbclick;
-    property ongetitem:tbasicmenu_getitem read fongetitem write fongetitem;//1x tepcolor
-    property ongetitem2:tbasicmenu_getitem2 read fongetitem2 write fongetitem2;//2x tepcolor
-    procedure _ontimer(sender:tobject); override;
-    procedure _onpaint(sender:tobject); override;//15apr2026, 01dec2025, 15may2025, 20jul2024: soft back shade for title items
-    procedure _onalign(sender:tobject); override;
-    function  _onnotify(sender:tobject):boolean; override;
-    function  _onshortcut(sender:tobject):boolean; override;
+    property onclick                                                              :tnotifyevent       read fonclick                 write fonclick;
+    property ondbclick                                                            :tnotifyevent       read fondbclick               write fondbclick;
+    property ongetitem                                                            :tbasicmenu_getitem read fongetitem               write fongetitem;//1x tepcolor
+    property ongetitem2                                                           :tbasicmenu_getitem2 read fongetitem2             write fongetitem2;//2x tepcolor
+    procedure _ontimer(sender:tobject);                                                               override;
+    procedure _onpaint(sender:tobject);                                                               override;//23may2026, 15apr2026, 01dec2025, 15may2025, 20jul2024: soft back shade for title items
+    procedure _onalign(sender:tobject);                                                               override;
+    function  _onnotify(sender:tobject)                                           :boolean;           override;
+    function  _onnotify2(sender:tobject;const xclickindex:longint32)              :boolean;//13jul2026
+    function  _onshortcut(sender:tobject)                                         :boolean;           override;
+
    end;
+
 
 {tbasicscrollbar}
    tbasicscrollbar=class(tbasiccontrol)
@@ -3917,23 +4268,40 @@ type
    tbasicscroll=class(tbasiccontrol)
    private
 
-    itimer100,itimer250:comp;
-    ipageindex,irightgap,irightminwidth,irightmaxwidth,idownpos:longint;
-    ipage,iposref,iinforef:string;
-    iv:tbasicscrollbar;
-    irightvisible2,irightmax,istatic,iscroll:boolean;
+    itimer100                   :longint64;
+    itimer250                   :longint64;
+    ipageindex                  :longint32;
+    irightgap                   :longint32;
+    irightminwidth              :longint32;
+    irightmaxwidth              :longint32;
+    idownpos                    :longint32;
+    ipage                       :string;
+    iposref                     :string;
+    iinforef                    :string;
+    iv                          :tbasicscrollbar;
+    irightvisible2              :boolean;
+    irightmax                   :boolean;
+    istatic                     :boolean;
+    iscroll                     :boolean;
 
     //.built-in root controlls
-    ihead:tbasictoolbar;//27dec2024
-    imainhelp:tmainhelp;//24jul2021
-    itoolbar,itoolbar2,itoolbar3:tbasictoolbar;
-    igrad,igrad2,igrad3,igrad4:tbasicgradient;//19aug2024
-    ihigh,ihigh2:tbasicscroll;//automatic-height panels - 21feb2021
-    istatus,istatus2:tbasicstatus;
-    icols:tbasiccols;
-    ihelp:tbasichelp;
-    imenu:tbasicmenu;
-    iright:tbasicscroll;//optional - 24jul2021
+    ihead                       :tbasictoolbar;//27dec2024
+    imainhelp                   :tmainhelp;//24jul2021
+    itoolbar                    :tbasictoolbar;
+    itoolbar2                   :tbasictoolbar;
+    itoolbar3                   :tbasictoolbar;
+    igrad                       :tbasicgradient;
+    igrad2                      :tbasicgradient;
+    igrad3                      :tbasicgradient;
+    igrad4                      :tbasicgradient;//19aug2024
+    ihigh                       :tbasicscroll;
+    ihigh2                      :tbasicscroll;//automatic-height panels - 21feb2021
+    istatus                     :tbasicstatus;
+    istatus2                    :tbasicstatus;
+    icols                       :tbasiccols;
+    ihelp                       :tbasichelp;
+    imenu                       :tbasicmenu;
+    iright                      :tbasicscroll;//optional - 24jul2021
 
     function getpos:longint;
     procedure setpos(x:longint);
@@ -5174,7 +5542,6 @@ back_balls:array[0..42385] of byte=(
 //system variable support ------------------------------------------------------
 var
    //.system state support
-   system_started_gui    :boolean=false;//23jun2024
    sicloseprompting      :boolean=false;//26aug2021
    sicloseviapostDONE    :boolean=false;
    visyncing             :boolean=false;
@@ -5278,6 +5645,12 @@ var
    viLockposition        :boolean=false;
    viWinemode            :longint=0;//02feb2022
    viWine                :boolean=false;//determines whether or not the system should use wine
+
+   //.accessibility support - 23jul2026
+   viAccessibilityAllow  :boolean=false;//disable for now due to unstable COM framework - 29jul2026, 23jul2026
+   viAccessibility       :longint32=0;//16jul2026
+   viAccessibilityShow   :boolean=false;
+
    //.sleek level
    vimodern              :boolean=false;//27may2025
    visleekAssitedscroll  :boolean=false;//28sep2022
@@ -5286,7 +5659,6 @@ var
    visleekGradient       :boolean=false;
 
    viStartupdone         :boolean=false;//changes to TRUE when system has finished starting, e.g. loaded vars, aligned atleast once and displayed splash(if set)- 15nov2023
-   viMaster              :boolean=true;//set in siIint() proc - FALSE=means program does not write settings to folder - read only mode
 
    //.midi device
    vimididevice          :longint=mmsys_mid_midimapper;//09sep2025, 05mar2022
@@ -5508,12 +5880,15 @@ var
 
    //system fast references ----------------------------------------------------
    sysfast_root          :string='';
+   sysfast_storage       :string='';//06may2026
    sysfast_settings      :string='';
+   sysfast_images        :string='';
+   sysfast_cursors       :string='';
    sysfast_schemes       :string='';
+   sysfast_temp          :string='';//06may2026
    sysfast_startmenu     :string='';
    sysfast_desktop       :string='';
    sysfast_programs      :string='';
-   sysfast_blaiz         :string='';
 
    //system multi-tab support --------------------------------------------------
    //.optional -> used for general reference and return values for host application
@@ -5537,17 +5912,12 @@ var
    syssettings           :tvars8=nil;
    prgsettings           :tvars8=nil;
 
-   //EXE system storage --------------------------------------------------------
-   //Streams are set when EXE has data packed behind it, which switches it to
-   //slave mode with "viMaster=false"
-   usrdata               :tstr8=nil;
-   sysmore               :tvars8=nil;
-
    //sysbox
    sysbox                :tobject=nil;//tracks last active text box - 15feb2026, 14nov2023
 
    //system cursor support -----------------------------------------------------
    system_cursorname     :string='';
+   system_cusorUntempName:string='';//06may2026
    system_cursorcolor1   :longint=0;
    system_cursorcolor2   :longint=0;
    system_cursorsize     :longint=0;
@@ -5707,14 +6077,6 @@ function low__getcursordownpos(var x:tpoint):boolean;
 function low__getcursordownposb:tpoint;
 
 
-//.master support --------------------------------------------------------------
-procedure master__storevars(xvars:tvars8;xsyssettings,xprgsettings,xwidth,xheight,xcursor:boolean;xtitle:string);
-procedure master__size(swidth,sheight:longint;var dwidth,dheight:longint);
-procedure master__title;
-procedure master__cursor;//uses smore: "cursor"
-procedure master__cursorCLEAN;
-
-
 //.raw support -----------------------------------------------------------------
 function low__imgdraw2432(s:tobject;stransparent:boolean;d:tobject;dx,dy,dswapblack:longint;dclip:twinrect;xgreyscale,xfocus:boolean):boolean;
 
@@ -5769,7 +6131,7 @@ function curstr(x:currency):string;//27nov2017
 function extstr(x:extended):string;//17sep2018
 function bn(const x:boolean):byte;
 function nb(const x:byte):boolean;
-function fromnullstr(const a:pointer3264;const asize:longint64):string;
+function fromnullstr(const a:pauto;const asize:longint64):string;
 function low__nullstr(const x:longint64;const y:char):string;
 function low__rembinaryb(const x:string):string;//07apr2020
 function strint_filtered(const x:string):longint;//removes "comma,space" automatically
@@ -5784,24 +6146,7 @@ function low__firstnbl(xdata,xoutdata:tstr8):boolean;//first non-blank line
 function low__firstnbl2(const xtext:string):string;
 
 
-//.platform support ------------------------------------------------------------
-function low__plat(xcmd,xprgname:string;xrunaction:boolean):string;
-function low__platroot:string;
-function low__platfolder(xname:string):string;
-function low__platfolder2(xname:string;xcreate:boolean):string;//10feb2023
-function low__platsyssettings:string;//system settings
-function low__platprgsettings:string;//prorgam settings - 05oct2020
-function low__platimages:string;//images folder - 12feb2022
-function low__plattemp:string;//tep folder - 19feb2022
-function low__platonce:string;
-function low__platactive:string;
-function low__platsysext(xext:string):string;//29aug2021
-function low__platprgext(xext:string):string;//29aug2021
-function low__platDLLname(xname:string):string;//26sep2021
-
-
 //.system timer support --------------------------------------------------------
-//uuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuu//xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx//ttttttttttttttttttttttttttt
 function low__timerfound(xowner:tobject;x:tnotifyevent):boolean;
 function low__timerset(xowner:tobject;x:tnotifyevent;xdelay:comp):boolean;//auto create/maintain a timer
 function low__timerdelay(xowner:tobject;x:tnotifyevent;xnewdelay:comp):boolean;//set new delay of existing timer (if deleted, it won't be auto-created) - 19feb2021
@@ -5826,8 +6171,8 @@ function low__instouch2(xval,xtouchval:longint;xallowtouch:boolean):longint;//06
 //.text
 function clip__hasformat(xformat:uint32):boolean;
 function clip__cancopytext:boolean;//20mar2021
-function clip__copytext(const xdata:string):boolean;//26apr2025
-function clip__copytext2(xdata:pobject):boolean;//01jun2025, 26apr2025
+function clip__copytext(const xdata:string):boolean;//26may2026, 01sep2025, 26apr2025
+function clip__copytext2(xdata:pobject):boolean;//26may2026, 01sep2025, 01jun2025, 26apr2025
 
 function clip__canpastetext:boolean;//16mar2021
 function clip__pastetext(var xdata:string):boolean;//01sep2025, 27apr2025
@@ -5837,9 +6182,10 @@ function clip__pastetext2(xdata:pobject):boolean;//27apr2025
 //.image
 function clip__cancopyimage:boolean;//12apr2021
 function clip__copyimage(s:tobject):boolean;//10jun2025, 09jun2025, 26apr2025
+function clip__copyimage2(const s:tobject;const xaction:string):boolean;//26oct2026, 10jun2025, 09jun2025, 26apr2025
 
-function clip__copyimageAsArrayByte(const s:tobject;const dformat:string;const dShowSuccess:boolean):boolean;//18mar2026
-function clip__copyimageAsBase64(const s:tobject;dformat:string;const dShowSuccess:boolean):boolean;//18mar2026
+function clip__copyimageAsArrayByte(const s:tobject;const dformat:string;const dhighQuality,dShowSuccess:boolean):boolean;//18mar2026
+function clip__copyimageAsBase64(const s:tobject;dformat:string;const dhighQuality,dShowSuccess:boolean):boolean;//05jun2026, 18mar2026
 
 function clip__canpasteimage(const xenhancedformats:boolean):boolean;//18mar2026, 29apr2025
 function clip__pasteimage(const d:tobject;const xenhancedformats:boolean):boolean;//18mar2026, 12jun2025, 08jun2025, 01jun2025, 29apr2025
@@ -5975,7 +6321,8 @@ procedure dbimage1(s:tobject;szoom:longint;susealpha:boolean;smsg:string);
 procedure dbimage1b(s:tobject;szoom:longint;susealpha:boolean;smsg:string;sshowcolor:longint);//21nov2024: updated to handle sshowcolor properly, 18nov2024, 05aug2024
 procedure dbimage2(s,s2:tobject;szoom:longint);//strictly debug purposes only
 procedure dbimage3(s,s2:tobject;szoom:longint;xcap:string);//strictly debug purposes only - 30dec2022
-procedure dbstatus(p:longint;x:string);//16may2025
+procedure dbstatus32(const xslot,xvalue:longint32);//21nov2026
+procedure dbstatus(const xslot:longint;const xvalue:string);//21nov2026, 16may2025
 procedure dbstart;
 procedure dbstop;
 function dbtime:string;
@@ -6053,7 +6400,7 @@ function system__include(x:tbasicsystem):boolean;
 function system__exclude(x:tbasicsystem):boolean;
 procedure system__sync;
 function system__findbyformhandle(h:hauto;var x:tbasicsystem):boolean;
-function system__windowproc(h:hauto;m:msg_message;w:msg_wparam;l:msg_lparam):msg_result; stdcall;
+function system__windowproc(h:hauto;m:msg_message;w:msg_wparam;l:msg_lparam):msg_result; stdcall;//02jul2026
 
 
 //scale support ----------------------------------------------------------------
@@ -6081,6 +6428,31 @@ function scale__fontRatioCorrection:double;
 function scale__counterScaling(const xvalue:longint):longint;
 
 
+//cursor procs -----------------------------------------------------------------
+//note: control app's cursor
+
+procedure cursor__load(xforce:boolean);
+function cursor__colorinfo(xname:string;var s,d:longint):boolean;//06may2026
+procedure cursor__loadinfo(var xname,xfilename:string);
+procedure cursor__save(xname:string;xhost:tbasicsystem);//09mar2025, 24jan2025
+procedure cursor__softsaveandload;
+
+function cursor__canformat(const xcursordata:pobject;var xformat:string):boolean;
+function cursor__canformatb(const xcursordata:pobject):boolean;
+
+procedure cursor__usetemp(const xcursordata:pobject);
+function cursor__canuntemp:boolean;
+procedure cursor__untemp;
+
+//.screen cursor
+procedure cursor__reloadifsizehaschanged;
+procedure cursor__set(x:longint);
+procedure cursor__reapply;
+function cursor__handle:longint;
+function cursor__size:longint;
+function cursor__cursor:longint;
+
+
 //app support ------------------------------------------------------------------
 function gui__dpi:longint;//10dec2025
 procedure gui__zoom(var aw,ah:longint);//10dec2025
@@ -6093,25 +6465,14 @@ procedure gui__smallfont2(const xinfo:tvirtualinfo;const xscaleThreshold:double;
 
 procedure gui__timers;
 
-//.dynamic cursor
-procedure app__loadcursor(xforce:boolean);
-function app__cursorcolorinfo(xname:string;var s,d:longint):boolean;
-procedure app__loadcursorinfo(var xname,xfilename:string);
-procedure app__savecursor(xname:string;xhost:tbasicsystem);//09mar2025, 24jan2025
-procedure app__cursorSoftsaveandload;
-
-//.screen cursor
-procedure app__reloadcursorifsizehaschanged;
-function app__cursor:longint;
-procedure app__setcursor(x:longint);
-
-procedure app__cursorReapply;
-function app__cursorhandle:longint;
-function app__gui:tbasicsystem;
-function app__guiactive:tbasicsystem;
-function app__guihandle:hauto;
-function app__guiactivehandle:hauto;
-function app__cursorsize:longint;
+//.misc
+function  app__cursor:longint;
+function  app__gui:tbasicsystem;
+procedure app__gui_paintnow;//16jul2026
+procedure app__gui_paintallnow;//16jul2026
+function  app__guiactive:tbasicsystem;
+function  app__guihandle:hauto;
+function  app__guiactivehandle:hauto;
 
 //.realtime support - 25mar2022
 function app__realtimeOK:boolean;
@@ -6119,152 +6480,258 @@ procedure app__realtime;
 procedure app__realtimeSYNC;//internally called by system procs - 19apr2022
 
 
+//automation procs -------------------------------------------------------------
+
+function  auto__connect(const xcontrol:tbasiccontrol)                                                 :longint32;
+procedure auto__connectBySlot(const xcontrol:tbasiccontrol;const xslot:longint32);
+procedure auto__disconnect(const xcontrol:tbasiccontrol;var xcontrolSlot:longint32);
+function  auto__root(const xslot:longint32)                                                           :pautoslot;
+function  auto__wmgetobject(const g:tbasicsystem;var m:twinmessage)                                   :boolean;
+procedure auto__slowTimer;
+
+function  auto__takeKeystroke(const xgui:tobject;const xshortcut:boolean)                             :boolean;
+function  auto__editORtextControl(const s:tbasiccontrol)                                              :boolean;
+function  auto__focusedControl(var c:tbasiccontrol)                                                   :boolean;
+procedure auto__focusNext;
+procedure auto__focusPrev;
+procedure auto__focusNextF6;
+procedure auto__focusPrevF6;
+
+
+function auto__active                                                                                 :boolean;
+function auto__online                                                                                 :boolean;
+function auto__status(const xfull:boolean)                                                            :string;
+function auto__info                                                                                   :pautoinfo;
+
+//.value handlers
+function auto__filterhelp(const x:string)                                                             :string;
+
+function  auto__bol(var v:tautoval)                                                                   :boolean;
+function  auto__int(var v:tautoval)                                                                   :longint32;
+function  auto__str(var v:tautoval)                                                                   :string;
+function  auto__area(var v:tautoval)                                                                  :twinrect;
+procedure auto__setint(var v:tautoval;const xval:longint32);
+
+
 implementation
 
 uses main, gossteps, gossnet;
 
 
+var
+   system_started_gui           :boolean                      =false;//23jun2024
+   auto_list                    :array[-1..maxcore] of tautoslot;//18jul2026
+   auto_info                    :tautoinfo;
+
+
 //start-stop procs -------------------------------------------------------------
 procedure gossgui__start;
 var
-   p:longint;
-   cmp1:comp;
-   a,b:hrgn;
-   ar,br:twinrect;
+   p                            :longint32;
+   cmp1                         :longint64;
+   a                            :hrgn;
+   b                            :hrgn;
+   ar                           :twinrect;
+   br                           :twinrect;
+
 begin
-try
 
-//check
-if system_started_gui then exit else system_started_gui:=true;
-gui__running:=true;
 
-//debug init
-system_debugPaintcount:=0;
-system_debugPainttime:=slowms64;
-for p:=0 to high(system_debugrows) do system_debugrows[p]:='';
+//unit check
+if system_started_gui then exit
+else                       system_started_gui:=true;
 
-//.needed support - these can be disabled - 31may2022, 24may2022
+gui__running                    :=true;
+
+
+//automation node list - 18jul2026 ---------------------------------------------
+
+low__cls( @auto_info ,sizeof(auto_info) );
+low__cls( @auto_list ,sizeof(auto_list) );
+
+auto__connectBySlot( nil ,-1 );//init emergency fallback slot - 19jul2026
+
+
+//.memory check
+if (sizeof(tautoslot)>4096) then
+   begin
+
+   showerror('Performance Warning: tautoslot COM object exceeds 4096 bytes, 1 memory block.  Reduce size to regain performance.');
+
+   //-- Speed test performed on an Intel Core i5 2.5 GHz -----------------------
+   //
+   //1 memory block  = 2,000,000 instances per/sec
+   //2 memory blocks =    80,000 instances per/sec => speed drops to 4% (1/25 th)
+   //
+   //---------------------------------------------------------------------------
+
+   end;
+
+
+//debug init -------------------------------------------------------------------
+system_debugPaintcount          :=0;
+system_debugPainttime           :=slowms64;
+
+for p:=0 to high(system_debugrows) do
+begin
+
+system_debugrows[p]             :='';
+
+end;
+
+
+//need support checking -> 31may2022, 24may2022
 need_ico;
 need_gif;
 
+
 //system id -> unique for each running copy of program - 16jan2025, 19feb2022
-system_instanceidREF:=tobject.create;
-system_instanceid:=longint(system_instanceidREF);//use address of object for a unique number for each copy of app
+system_instanceidREF            :=tobject.create;
+system_instanceid               :=longint(system_instanceidREF);//use address of object for a unique number for each copy of app
+
 
 //form list
-for p:=0 to high(system_list) do system_list[p]:=nil;
+for p:=0 to high(system_list) do
+begin
+
+system_list[p]                  :=nil;
+
+end;
+
 
 //cursor list
 try
-system_cursorlist[0]:=0;//hidden => no cursor
-for p:=1 to high(system_cursorlist) do system_cursorlist[p]:=win____LoadCursor(0,idc_arrow);
-system_cursor:=scArrow;
-system_cursorREF:=0;
+
+system_cursorlist[0]            :=0;//hidden => no cursor
+
+for p:=1 to high(system_cursorlist) do
+begin
+
+system_cursorlist[p]            :=win____LoadCursor(0,idc_arrow);
+
+end;//p
+
+system_cursor                   :=scArrow;
+system_cursorREF                :=0;
 except;end;
 
-//system_plus0-N - 27jun2022
+
+//system_plus 0-N support -> 27jun2022
 for p:=0 to programplusmax do
 begin
-system_plus0[p]:=nil;
-system_plus1[p]:=nil;
-system_plus2[p]:=nil;
-system_plus3[p]:=nil;
-system_plus4[p]:=nil;
-system_plus5[p]:=nil;
-system_plus6[p]:=nil;
-system_plus7[p]:=nil;
-system_plus8[p]:=nil;
-system_plus9[p]:=nil;
+
+system_plus0[p]                 :=nil;
+system_plus1[p]                 :=nil;
+system_plus2[p]                 :=nil;
+system_plus3[p]                 :=nil;
+system_plus4[p]                 :=nil;
+system_plus5[p]                 :=nil;
+system_plus6[p]                 :=nil;
+system_plus7[p]                 :=nil;
+system_plus8[p]                 :=nil;
+system_plus9[p]                 :=nil;
+
 end;//p
+
 
 //colors
 sicolors;
 
+
 //frames
 siframes;
 
+
 //round corner patching under Windows - 01aug2024
 try
-a:=win____createroundrectrgn(1,1,10,10,viCornerA,viCornerB);
-b:=win____createrectrgn(1,1,10,10);
+
+a                               :=win____createroundrectrgn(1,1,10,10,viCornerA,viCornerB);
+b                               :=win____createrectrgn(1,1,10,10);
+
 track__inc(satRegion,2);//18dec2024
 win____getrgnbox(a,ar);
 win____getrgnbox(b,br);
 gui__delrgn(a);
 gui__delrgn(b);
-system_patchcornerw:=(ar.right-ar.left)<>(br.right-br.left);
-system_patchcornerh:=(ar.bottom-ar.top)<>(br.bottom-br.top);
+
+system_patchcornerw             :=(ar.right-ar.left)<>(br.right-br.left);
+system_patchcornerh             :=(ar.bottom-ar.top)<>(br.bottom-br.top);
+
 except;end;
 
 
-//system timer - 19feb2021
-cmp1:=slowms64;
+//system timers - 19feb2021
+cmp1                            :=slowms64;
+
 for p:=0 to high(systimer_event) do
 begin
-systimer_owner[p]  :=nil;
-systimer_event[p]  :=nil;
-systimer_busy[p]   :=false;
-systimer_delay[p]  :=0;//off
-systimer_ref64[p]  :=cmp1;
+
+systimer_owner[p]               :=nil;
+systimer_event[p]               :=nil;
+systimer_busy[p]                :=false;
+systimer_delay[p]               :=0;//off
+systimer_ref64[p]               :=cmp1;
+
 end;//p
 
+
 //syshis_nam - 21mar2021
-for p:=0 to high(syshis_nam) do syshis_nam[p]:='';
+for p:=0 to high(syshis_nam) do
+begin
+
+syshis_nam[p]                   :='';
+
+end;
 
 
 //init system vars
 
-//system storage handlers ------------------------------------------------------
-usrdata:=str__new8;
-sysmore:=vnew;
-
-//.program code checker - use code "-1745" to disable - 27sep2022, 28aug2021
-xcodecheck;
-
-//.viMaster - FALSE=means code is not connected to a folder - all settings strictly in RAM - e.g. a EXE Document
-if (sysmore.len>=1) or (blen(usrdata)>=1) then viMaster:=false;
 
 //WINE Support - 02feb2022 -----------------------------------------------------
-system_winepresent:=io__driveexists('z:\');
+system_winepresent              :=io__driveexists('z:\');
 
 
 //system settings handlers -----------------------------------------------------
-syssettings:=vnew2(953);
-prgsettings:=vnew2(954);
+syssettings                     :=vnew2(953);
+prgsettings                     :=vnew2(954);
 
 //special clipboard formats ----------------------------------------------------
 try
 
-cf_html            :=win____registerclipboardformat('HTML Format');//16feb2026 - supported by all browsers
+cf_html                         :=win____registerclipboardformat('HTML Format');//16feb2026 - supported by all browsers
 
-cf_rtf__RTFasText  :=win____registerclipboardformat('RTF As Text');//16feb2026
-cf_rtf             :=win____registerclipboardformat('Rich Text Format');//16feb2026
+cf_rtf__RTFasText               :=win____registerclipboardformat('RTF As Text');//16feb2026
+cf_rtf                          :=win____registerclipboardformat('Rich Text Format');//16feb2026
 
-cf_png             :=win____registerclipboardformat('PNG');//08aug2025
-cf_bwd             :=win____registerclipboardformat('Blaiz Writer Document');
-cf_bwp             :=win____registerclipboardformat('Blaiz Word Processor Document');
+cf_png                          :=win____registerclipboardformat('PNG');//08aug2025
+cf_bwd                          :=win____registerclipboardformat('Blaiz Writer Document');
+cf_bwp                          :=win____registerclipboardformat('Blaiz Word Processor Document');
 
 except;end;
 
+
 //string support ---------------------------------------------------------------
+
 //translated strings
-tsBytes:=ntranslate('bytes');
-tsB:=strup(translate('b'));//single byte - 24feb2016
-tsKB:=strup(translate('kb'));
-tsMB:=strup(translate('mb'));
-tsGB:=strup(translate('gb'));
+tsBytes                         :=ntranslate('bytes');
+tsB                             :=strup(translate('b'));//single byte - 24feb2016
+tsKB                            :=strup(translate('kb'));
+tsMB                            :=strup(translate('mb'));
+tsGB                            :=strup(translate('gb'));
+
 
 //sysarrays --------------------------------------------------------------------
+
 //.system menu
 for p:=0 to high(sysmenu_name) do
 begin
 
-sysmenu_name[p]        :='';
-sysmenu_pos[p]         :=0;
-sysmenu_hover[p]       :=-1;
-sysmenu_selstart[p]    :=0;
-sysmenu_selcount[p]    :=0;
-sysmenu_ref64[p]       :=0;
+sysmenu_name[p]                 :='';
+sysmenu_pos[p]                  :=0;
+sysmenu_hover[p]                :=-1;
+sysmenu_selstart[p]             :=0;
+sysmenu_selcount[p]             :=0;
+sysmenu_ref64[p]                :=0;
 
 end;//p
 
@@ -6279,27 +6746,43 @@ sysback__init;
 siLoadsyssettings;
 siLoadprgsettings;
 
-master__cursor;
-except;end;
+
 end;
 
 procedure gossgui__stop;
+var
+   p                            :longint32;
+
 begin
 try
 
-//check
-if not system_started_gui then exit else system_started_gui:=false;
+
+//unit check
+if not system_started_gui then exit
+else                           system_started_gui:=false;
+
 
 //Assumed to be safe to shutdown at this point, since "siClosing" will trigger ALL instances of "tbasicsystem" and the like to cancel menus etc OR wait till dialogs are done
 //        before calling this proc "siHalt;" - 03apr2021
 
+
 //main timer -> disable main timer so no new procs are fired etc - 03apr2021
-systimer_enabled:=false;
+systimer_enabled                :=false;
 
 
 //disconnect vital events
-visyncevent:=nil;
+visyncevent                     :=nil;
 //was: fasttimer__stop;//07oct2021
+
+
+//automation nodes -------------------------------------------------------------
+
+for p:=low(auto_list) to high(auto_list) do
+begin
+
+auto_list[p].cok                :=false;//disconnect controls from COM nodes
+
+end;//p
 
 
 //system helpers ---------------------------------------------------------------
@@ -6315,15 +6798,6 @@ siSavesyssettings;
 siSaveprgsettings;
 
 
-//master support cleanup -------------------------------------------------------
-master__cursorCLEAN;//15nov2023
-
-
-//system storage handlers ------------------------------------------------------
-str__free(@usrdata);
-freeobj(@sysmore);
-
-
 //system settings handlers #2 --------------------------------------------------
 freeobj(@viframecode);//23feb2022
 freeobj(@syssettings);//12dec2025
@@ -6336,7 +6810,7 @@ freeobj(@system_instanceidREF);
 except;end;
 
 //terminate
-gui__running:=false;
+gui__running                    :=false;
 
 end;
 
@@ -6360,8 +6834,8 @@ xname:=strlow(xname);
 if (strcopy1(xname,1,8)='gossgui.') then strdel1(xname,1,8) else exit;
 
 //get
-if      (xname='ver')        then result:='4.00.33310'
-else if (xname='date')       then result:='23apr2026'
+if      (xname='ver')        then result:='4.00.33841'
+else if (xname='date')       then result:='22nov2026'
 else if (xname='name')       then result:='GUI'
 else
    begin
@@ -6374,44 +6848,64 @@ end;
 
 //-- App Support - 30sep2021 ---------------------------------------------------
 //xxxxxxxxxxxxxxxxxxxxxxxxxxx//111111111111111111
-procedure app__cursorSoftsaveandload;
+procedure cursor__softsaveandload;
 var
    s,d:longint;
+
 begin
-app__cursorcolorinfo(system_cursorname,s,d);
-if (strcopy1(system_cursorname,1,1)='!') and ((system_cursorcolor1<>s) or (system_cursorcolor2<>d)) then app__savecursor(system_cursorname,nil);
-app__loadcursor(false);
+
+cursor__colorinfo(system_cursorname,s,d);
+
+if (strcopy1(system_cursorname,1,1)='!') and ((system_cursorcolor1<>s) or (system_cursorcolor2<>d)) then
+   begin
+
+   cursor__save(system_cursorname,nil);
+
+   end;
+
+cursor__load(false);
+
 end;
 
-function app__cursorcolorinfo(xname:string;var s,d:longint):boolean;
-      procedure xset(sr,sg,sb,dr,dg,db:longint);
+function cursor__colorinfo(xname:string;var s,d:longint):boolean;//06may2026
+
+      procedure xset(const sr,sg,sb,dr,dg,db:longint);
       begin
-      result:=true;
-      s:=rgba0__int(sr,sg,sb);
-      d:=rgba0__int(dr,dg,db);
+
+      result          :=true;
+      s               :=rgba0__int(sr,sg,sb);
+      d               :=rgba0__int(dr,dg,db);
+
       end;
 
-      procedure xset0(dr,dg,db:longint);
+      procedure xset0(const dr,dg,db:longint);
       begin
-      result:=true;
-      d:=rgba0__int(dr,dg,db);
-      s:=int__dif24(d,-100);
-      s:=int__makevis24(s,d,60);
+
+      result          :=true;
+      d               :=rgba0__int(dr,dg,db);
+      s               :=int__dif24(d,-100);
+      s               :=int__makevis24(s,d,60);
+
       end;
 
-      procedure xset1(x:longint);
+      procedure xset1(const x:longint);
       var
          a:tcolor32;
+
       begin
-      a:=inta__c32(x,255);
+
+      a               :=inta__c32(x,255);
       xset0(a.r,a.g,a.b);
+
       end;
+
 begin
+
 //defaults
-result:=false;
+result      :=false;
 
 //init
-xname:=strlow(xname);
+xname       :=strlow(xname);
 
 //get
 if      (xname='white')    then xset(0,0,0,255,255,255)
@@ -6426,11 +6920,23 @@ else if (xname='blue')     then xset0(150,211,255)
 else if (xname='green')    then xset0(154,255,122)
 else if (xname='grey')     then xset0(191,190,186)
 else if (xname='!title')   then xset1(vititle.background)
-else if (xname='!hover')   then xset1(vinormal.hover);
+else if (xname='!hover')   then xset1(vinormal.hover)
+
+else begin//06may2026
+
+   s        :=0;
+   d        :=0;
+
+   end;
+
 end;
 
-procedure app__savecursor(xname:string;xhost:tbasicsystem);//09mar2025, 24jan2025
+procedure cursor__save(xname:string;xhost:tbasicsystem);//09mar2025, 24jan2025
 var//Note: Saves data to disk, but for new cursor to take affect a call must be made to app__loadcursor() - 24jan2024
+   //
+   //Note: File name clarity: "sys-settings.cur" is used to create, cache, and load the built in colored cursors
+   //      of "red..white" and "adaptive *", whereas "prg-settings.cur" stores the "custom" cursor chosen by user - 06may2026
+
    n,sname,df,e:string;
    a:tstr8;
    b:tbasicimage;
@@ -6438,18 +6944,33 @@ var//Note: Saves data to disk, but for new cursor to take affect a call must be 
 
    procedure xusea;
    begin
-   try
+
    if (a=nil) then a:=str__new8;
+
    a.clear;
-   except;end;
+
    end;
 
    procedure xdefcursor;
    var
       e:string;
    begin
-   xname:='default';
-   io__tofilestr(low__platsysext('cur.inf'),xname,e);
+
+   xname    :='default';
+
+   io__tofilestr( app__settingsfile(sys_settings+'.cur.inf') ,xname,e);
+
+   end;
+
+   procedure xtmpcursor;//06may2026
+   var
+      e:string;
+   begin
+
+   xname    :='temp';
+
+   io__tofilestr( app__settingsfile(sys_settings+'.cur.inf') ,xname,e);
+
    end;
 
    procedure xsavecursor;
@@ -6460,24 +6981,32 @@ var//Note: Saves data to disk, but for new cursor to take affect a call must be 
       v,sw,sh,sx,sy:longint;
       sc,dc,c32:tcolor32;
       sr32:pcolorrow32;
+
    begin
-   try
+
    //defaults
-   a:=nil;
-   s:=nil;
+   a        :=nil;
+   s        :=nil;
+
+   try
 
    //init
-   a:=str__new8;
-   s:=misimg32(1,1);
-   df:=low__platsysext('cur');
-   sc:=inta__c32(ss,255);
-   dc:=inta__c32(dd,255);
+   a     :=str__new8;
+   s     :=misimg32(1,1);
+   df    :=app__settingsfile(sys_settings+'.cur');
+   sc    :=inta__c32(ss,255);
+   dc    :=inta__c32(dd,255);
 
    //load cursor template => red=transparent color, black=cursor outline, white=cursor inner area
    if system_osWin9X then a.aadd(cur_template_arrow32)//for Windows 95/98 which handles max 64x64 cursor but without alpha support
    else                   a.aadd(cur_template_arrow128);
 
-   if (io__anyformatb(@a)='ZIP') then low__decompress(@a);//25jan2025
+   if (io__anyformatb(@a)='ZIP') then
+      begin
+
+      low__decompress(@a);//25jan2025
+
+      end;
 
    //from image
    mis__fromdata(s,@a,e);
@@ -6485,240 +7014,556 @@ var//Note: Saves data to disk, but for new cursor to take affect a call must be 
    //color the cursor
    if misok32(s,sw,sh) then
       begin
+
       for sy:=0 to (sh-1) do
       begin
+
       if not misscan32(s,sy,sr32) then break;
 
       for sx:=0 to (sw-1) do
       begin
-      c32:=sr32[sx];
+
+      c32   :=sr32[sx];
 
       //.red = transparent background
       if (c32.r>c32.g) and (c32.r>c32.b) then
          begin
-         v:=255-c32.r;
-         c32.a:=v;
-         c32.r:=( (v*sc.r) + ((255-v)*(0)) ) div 256;
-         c32.g:=( (v*sc.g) + ((255-v)*(0)) ) div 256;
-         c32.b:=( (v*sc.b) + ((255-v)*(0)) ) div 256;
+
+         v            :=255-c32.r;
+
+         c32.a        :=v;
+         c32.r        :=( (v*sc.r) + ((255-v)*(0)) ) div 256;
+         c32.g        :=( (v*sc.g) + ((255-v)*(0)) ) div 256;
+         c32.b        :=( (v*sc.b) + ((255-v)*(0)) ) div 256;
+
          end
       else
          begin
-         v:=c32.r;
+
+         v            :=c32.r;
+
          if (c32.g>v) then v:=c32.g;
          if (c32.b>v) then v:=c32.b;
 
-         c32.r:=( (v*dc.r) + ((255-v)*(sc.r)) ) div 256;
-         c32.g:=( (v*dc.g) + ((255-v)*(sc.g)) ) div 256;
-         c32.b:=( (v*dc.b) + ((255-v)*(sc.b)) ) div 256;
+         c32.r        :=( (v*dc.r) + ((255-v)*(sc.r)) ) div 256;
+         c32.g        :=( (v*dc.g) + ((255-v)*(sc.g)) ) div 256;
+         c32.b        :=( (v*dc.b) + ((255-v)*(sc.b)) ) div 256;
 
          //if (v<=0) then c32.a:=120 else
-         c32.a:=255;
+         c32.a        :=255;
+
          end;
 
-      sr32[sx]:=c32;
+      sr32[sx]        :=c32;
+
       end;//dx
+
       end;//dy
+
       end;
 
    //save as cursor + auto hotspot
    cur32__todata(s,@a);//27may2025
 
    io__tofile(df,@a,e);
-   io__tofilestr(low__platsysext('cur.inf'),xname,e);
+   io__tofilestr(app__settingsfile(sys_settings+'.cur.inf'),xname,e);
+
    except;end;
-   try
+
+   //free
    str__free(@a);
    freeobj(@s);
-   except;end;
+
    end;
+
 begin
+
+//defaults
+a           :=nil;
+b           :=nil;
+
 try
+
 //init
-xname:=strlow(xname);
-sname:=xname;
-df:=low__platsysext('cur');
-a:=nil;
-b:=nil;
+xname       :=strlow(xname);
+sname       :=xname;
+df          :=app__settingsfile(sys_settings+'.cur');
 
 //get
 if      (xname='default')                           then xdefcursor
-else if app__cursorcolorinfo(xname,ss,dd)           then xsavecursor
+else if (xname='temp')                              then xtmpcursor//06may2026
+else if cursor__colorinfo(xname,ss,dd)              then xsavecursor
 else if (xname='custom') or (xname='custom.prompt') then
    begin
-   xname:='custom';
+
+   xname              :='custom';
 
    //prompt for custom cursor file
    if (sname='custom.prompt') and (xhost<>nil) and xhost.popopencur(sysfile_cursor,sysfile_cursor_openfilter,'',true) then
       begin
-      n:=io__readfileext_low(sysfile_cursor);
+
+      n               :=io__readfileext_low(sysfile_cursor);
 
       //.png
       if (n='png') then
          begin
+
          xusea;
-         b:=misimg32(1,1);
+         b            :=misimg32(1,1);
+
          if mis__fromfile(b,sysfile_cursor,e) then
             begin
+
             low__toico32(b,true,false,0,32,-1,-1,int1,int2,int3,a,e);
-            io__tofile(low__platprgext('cur'),@a,e);
+            io__tofile( app__settingsfile(prg_settings+'.cur') ,@a,e);
+
             end;
+
          end
+
       //.gif
       else if (n='gif') or (n='san') or (n='pic8') or (n='tea') or (n='img32') then//16sep2025
          begin
+
          xusea;
-         b:=misimg32(1,1);
-         b.ai.use32:=true;
+
+         b            :=misimg32(1,1);
+         b.ai.use32   :=true;
+
          if mis__fromfile(b,sysfile_cursor,e) then
             begin
+
             if b.ai.transparent then mask__feather(b,b,0,mispixel24VAL(b,0,0),int1);
+
             low__toani32(b,nil,'ani',false,0,b.ai.delay,-1,-1,true,a,e);
-            io__tofile(low__platprgext('cur'),@a,e);
+
+            io__tofile( app__settingsfile(prg_settings+'.cur') ,@a,e);
+
             end;
+
          end
+
       //.cur + ani
-      else io__copyfile(sysfile_cursor,low__platprgext('cur'),e);
+      else io__copyfile(sysfile_cursor, app__settingsfile(prg_settings+'.cur') ,e);
+
       end;
 
    //inform system we are using the custom cursor
-   io__tofilestr(low__platsysext('cur.inf'),xname,e);
+   io__tofilestr( app__settingsfile(sys_settings+'.cur.inf') ,xname,e);
 
    //load cursor - 09mar2025
-   app__loadcursor(true);
+   cursor__load(true);
+
    end
+
 else xdefcursor;
 
 //vars
 if (system_cursor=scArrow) then system_cursorchanged:=true;
+
 except;end;
-try
+
+//free
 str__free(@a);
 freeobj(@b);
-except;end;
+
 end;
 
-procedure app__loadcursorinfo(var xname,xfilename:string);
+procedure cursor__loadinfo(var xname,xfilename:string);
 var
    s,d:longint;
    e:string;
+
 begin
-try
+
 //get name from disk
-if not io__fromfilestr(low__platsysext('cur.inf'),xname,e) then xname:='default';
+if not io__fromfilestr( app__settingsfile(sys_settings+'.cur.inf') ,xname,e) then xname:='default';
 
 //decide
-xname:=strlow(xname);
+xname                        :=strlow(xname);
 
-if (xname='default') or (xname='custom') or app__cursorcolorinfo(xname,s,d) then
+if (xname='default') or (xname='temp') or (xname='custom') or cursor__colorinfo(xname,s,d) then
    begin
    //ok
    end
-else xname:='default';
+
+else xname                   :='default';
 
 //filename
 if      (xname='default')    then xfilename:=''
-else if (xname='custom')     then xfilename:=low__platprgext('cur') //program cursor
-else                              xfilename:=low__platsysext('cur');//system cursor
-except;end;
+else if (xname='custom')     then xfilename:=app__settingsfile(prg_settings +'.cur') //program cursor
+else if (xname='temp')       then xfilename:=app__settingsfile('temp'       +'.cur') //temp cursor
+else                              xfilename:=app__settingsfile(sys_settings +'.cur');//system cursor
+
 end;
 
-procedure app__loadcursor(xforce:boolean);
+procedure cursor__load(xforce:boolean);
 var
    xname,xfilename:string;
    s,d,xsize:longint;
+   xok:boolean;
+
 begin
-try
+
 //load info
-app__loadcursorinfo(xname,xfilename);
-app__cursorcolorinfo(xname,s,d);
+cursor__loadinfo(xname,xfilename);
+cursor__colorinfo(xname,s,d);
 
 //get
-xsize:=strint32(reg__readval(0,'Control Panel\Cursors\CursorBaseSize',true));
+xsize                        :=strint32(reg__readval(0,'Control Panel\Cursors\CursorBaseSize',true));
 
 if (xname<>system_cursorname) or ((strcopy1(xname,1,1)='!') and ((system_cursorcolor1<>s) or (system_cursorcolor2<>d)) ) or (system_cursorsize<>xsize) or xforce then
    begin
-   system_cursorname:=xname;
-   system_cursorcolor1:=s;
-   system_cursorcolor2:=d;
-   system_cursorsize:=xsize;
-   system_cursorref64:=slowms64+10000;//10s
-   xforce:=true;
+
+   system_cursorname         :=xname;
+   system_cursorcolor1       :=s;
+   system_cursorcolor2       :=d;
+   system_cursorsize         :=xsize;
+   system_cursorref64        :=slowms64+10000;//10s
+   xforce                    :=true;
+
    end;
 
 //set
 if xforce then
    begin
-   if (xfilename<>'') then system_cursorlist[scArrow]:=win____loadcursorfromfile(pchar(xfilename));
-   if (xfilename='') or (system_cursorlist[scArrow]=0) then system_cursorlist[scArrow]:=win____loadcursor(0,IDC_ARROW);
+
+   //init
+   xok                       :=(xfilename<>'') and io__fileexists( xfilename );//06may2026
+
+   //get
+   if xok                                         then system_cursorlist[scArrow]:=win____loadcursorfromfile(pchar(xfilename));
+   if (not xok) or (system_cursorlist[scArrow]=0) then system_cursorlist[scArrow]:=win____loadcursor(0,IDC_ARROW);
+
    end;
 
 //sync
 if (system_cursor=scArrow) and (xforce or system_cursorchanged) then
    begin
-   system_cursorchanged:=true;
-   app__setcursor(system_cursor);
+
+   system_cursorchanged      :=true;
+
+   cursor__set(system_cursor);
+
    end;
-except;end;
+
 end;
 
-procedure app__reloadcursorifsizehaschanged;
+function cursor__canformat(const xcursordata:pobject;var xformat:string):boolean;
+
+   function m(n:string):boolean;
+   begin
+
+   result:=strmatch(xformat,n);
+
+   end;
+
 begin
-if (not strmatch(system_cursorname,'default')) and (system_cursorsize<>strint32(reg__readval(0,'Control Panel\Cursors\CursorBaseSize',true))) then app__loadcursor(false);
+
+//defaults
+result      :=false;
+
+//check
+if not str__lock( xcursordata ) then exit;
+
+//get
+xformat     :=io__anyformatb( xcursordata );
+
+result      :=m('ico') or m('cur') or m('ani') or m('png') or m('gif') or m('png') or
+              m('san') or m('pic8') or m('tea') or m('img32');
+
+//free
+str__uaf( xcursordata );
+
+end;
+
+function cursor__canformatb(const xcursordata:pobject):boolean;
+var
+   str1:string;
+
+begin
+
+result      :=cursor__canformat( xcursordata ,str1 );
+
+end;
+
+function cursor__canusetemp(const xcursordata:pobject):boolean;
+begin
+
+result:=cursor__canformatb( xcursordata );
+
+end;
+
+procedure cursor__usetemp(const xcursordata:pobject);
+label
+   skipend;
+   
+var
+   xformat,e:string;
+   a:tstr8;
+   b:tbasicimage;
+   int1,int2,int3:longint32;
+   xok:boolean;
+
+   function m(n:string):boolean;
+   begin
+
+   result:=strmatch(xformat,n);
+
+   end;
+
+   procedure aclear;
+   begin
+
+   if (a=nil) then a:=str__new8;
+
+   a.clear;
+
+   end;
+
+   procedure bclear;
+   begin
+
+   if (b=nil) then b:=misimg32(1,1);
+
+   mis__clear(b);
+
+   end;
+
+begin
+
+//defaults
+a           :=nil;
+b           :=nil;
+xok         :=false;
+
+//check
+if not str__lock( xcursordata )               then exit;
+
+try
+
+//init
+if not cursor__canformat(xcursordata,xformat) then goto skipend;
+
+//store the current non-temp cursor name so we can revert back to it at a later stage
+if not strmatch(system_cursorname,'temp') then
+   begin
+
+   system_cusorUntempName:=system_cursorname;
+
+   end;
+
+//get -> write cursor data to temp.cur in app settings folder
+
+//.png
+if m('png') then
+   begin
+
+   aclear;
+   bclear;
+
+   if mis__fromdata(b,xcursorData,e) then
+      begin
+
+      low__toico32(b,true,false,0,32,-1,-1,int1,int2,int3,a,e);
+      io__tofile( app__settingsfile('temp.cur') ,@a,e);
+
+      xok:=true;
+
+      end;
+
+   end
+
+//.gif
+else if m('gif') or m('san') or m('pic8') or m('tea') or m('img32') then//16sep2025
+   begin
+
+   aclear;
+   bclear;
+
+   b.ai.use32   :=true;
+
+   if mis__fromdata(b,xcursorData,e) then
+      begin
+
+      if b.ai.transparent then mask__feather(b,b,0,mispixel24VAL(b,0,0),int1);
+
+      low__toani32(b,nil,'ani',false,0,b.ai.delay,-1,-1,true,a,e);
+
+      io__tofile( app__settingsfile('temp.cur') ,@a,e);
+
+      xok:=true;
+
+      end;
+
+   end
+
+//.cur + ani + ico
+else if m('ico') or m('cur') or m('ani') then
+   begin
+
+   io__tofile( app__settingsfile('temp.cur') ,xcursorData,e);
+
+   xok:=true;
+
+   end;
+
+//set
+if xok then
+   begin
+
+   io__tofilestr2( app__settingsfile(sys_settings+'.cur.inf') ,'temp' );
+
+   cursor__load( true );
+
+   end;
+
+skipend:
+
+except;end;
+
+//free
+str__uaf(xcursordata);
+if (b<>nil) then freeobj(@b);
+if (a<>nil) then str__free(@a);
+
+end;
+
+function cursor__canuntemp:boolean;
+begin
+
+result:=strmatch(system_cursorname,'temp') and (not strmatch(system_cusorUntempName,'temp'));//double check
+
+end;
+
+procedure cursor__untemp;
+begin
+
+if cursor__canuntemp then
+   begin
+
+   io__tofilestr2( app__settingsfile(sys_settings+'.cur.inf') ,system_cusorUntempName );
+
+   cursor__load( true );
+
+   end;
+
+end;
+
+procedure cursor__reloadifsizehaschanged;
+begin
+
+if (not strmatch(system_cursorname,'default')) and (system_cursorsize<>strint32(reg__readval(0,'Control Panel\Cursors\CursorBaseSize',true))) then cursor__load(false);
+
+end;
+
+function cursor__cursor:longint;
+begin
+
+result      :=system_cursor;
+
 end;
 
 function app__cursor:longint;
 begin
-result:=system_cursor;
+
+result      :=system_cursor;
+
 end;
 
-procedure app__setcursor(x:longint);
+procedure cursor__set(x:longint);
 begin
-x:=frcrange32(x,0,high(system_cursorlist));
+
+x                        :=frcrange32(x,0,high(system_cursorlist));
+
 if (x<>system_cursor) or (system_cursorlist[x]<>system_cursorREF) or system_cursorchanged then
    begin
+
    //catch any invalid cursors and replace with system arrow
    if (x>scNone) and (system_cursorlist[x]=0) then system_cursorlist[x]:=win____loadcursor(0,idc_arrow);
-   system_cursor:=x;
-   system_cursorREF:=system_cursorlist[x];
-   system_cursorchanged:=false;
-   app__cursorReapply;
+
+   system_cursor         :=x;
+   system_cursorREF      :=system_cursorlist[x];
+   system_cursorchanged  :=false;
+
+   cursor__reapply;
+
    end;
+
 end;
 
-procedure app__cursorReapply;
+procedure cursor__reapply;
 begin
+
 win____setcursor(system_cursorlist[system_cursor]);
+
 end;
 
-function app__cursorhandle:longint;
+function cursor__handle:longint;
 begin
-result:=system_cursorlist[system_cursor];
+
+result      :=system_cursorlist[system_cursor];
+
 end;
 
 function app__gui:tbasicsystem;
 begin
-result:=system_guifirst;
+
+result      :=system_guifirst;
+
+end;
+
+procedure app__gui_paintnow;//16jul2026
+var
+   g        :tbasicsystem;
+
+begin
+
+g           :=system_guifirst;
+
+if (g<>nil) then g.paintnow;
+
+end;
+
+procedure app__gui_paintallnow;//16jul2026
+var
+   g        :tbasicsystem;
+
+begin
+
+g           :=system_guifirst;
+
+if (g<>nil) then g.paintallnow;
+
 end;
 
 function app__guiactive:tbasicsystem;
 begin
-result:=system_guiactive;
+
+result      :=system_guiactive;
+
 end;
 
 function app__guihandle:hauto;
 begin
-if (system_guifirst<>nil) then result:=system_guifirst.handle else result:=0;
+
+if (system_guifirst<>nil) then result:=system_guifirst.handle
+else                           result:=0;
+
 end;
 
 function app__guiactivehandle:hauto;
 begin
+
 if (system_guiactive<>nil) then result:=system_guiactive.handle else result:=0;
+
 end;
 
-function app__cursorsize:longint;
+function cursor__size:longint;
 begin
-result:=system_cursorsize;
+
+result      :=system_cursorsize;
+
 end;
 
 function gui__dpi:longint;
@@ -6741,7 +7586,9 @@ end;
 
 procedure gui__smallfont(const xinfo:tvirtualinfo;var xfontindex,xfontheight:longint);
 begin
+
 gui__smallfont2(xinfo,1.0,xfontindex,xfontheight);
+
 end;
 
 procedure gui__smallfont2(const xinfo:tvirtualinfo;const xscaleThreshold:double;var xfontindex,xfontheight:longint);
@@ -6908,7 +7755,7 @@ if (v64>=systimer64) then
 if (slowms64>=system_cursorref64) then
    begin
 
-   app__reloadcursorifsizehaschanged;
+   cursor__reloadifsizehaschanged;
    system_cursorref64:=slowms64+10000;//10s
 
    end;
@@ -7034,11 +7881,12 @@ end;
 //-- cursor support ------------------------------------------------------------
 function low__clienttoscreen(x:tobject;s:tpoint):tpoint;
 begin
-try
-result:=s;
+
+result      :=s;
+
 //was: if (x is tcommonform) then win____clienttoscreen((x as tcommonform).handle,result);
 if (x<>nil) and (x is tbasicsystem) then win____clienttoscreen((x as tbasicsystem).handle,result);
-except;end;
+
 end;
 
 
@@ -7156,7 +8004,7 @@ var
    s1(bkmHwobble,0);
    s1(bkmVwobble,0);
    s1(bkmFwobble,0);
-   s1(bkmCrate,0);//17apr2026
+   s0(bkmCrate,0);//off - 06may2026, 17apr2026
 
    end;
 
@@ -8408,6 +9256,7 @@ else if   (n='32bit')          then result:=bnc(vi32bit)//09may2021
 else if   (n='lockposition')   then result:=bnc(viLockposition)//27feb2022
 else if   (n='winemode')       then result:=intstr32(viwinemode)//02feb2022
 else if   (n='wine')           then result:=bnc(viwine)//02feb2022
+else if   (n='accessibility')  then result:=intstr32(viaccessibility)//16jul2026   
 else if   (n='safearea')       then result:=bnc(visafearea)
 else if   (n='splash')         then result:=bnc(visplash)
 else if   (n='help')           then result:=bnc(vihelp)
@@ -8431,7 +9280,7 @@ else if   (n='unfocusedopacity')  then result:=intstr32(viunfocusedopacity)
 else if   (n='opacityspeed')      then result:=intstr32(viopacityspeed)
 else if   (n='bordersize')     then result:=intstr32(vibordersize__root)
 else if   (n='scrollsize')     then result:=intstr32(viscrollsize__root)
-else if   (n='cursorname')     then app__loadcursorinfo(result,str1)//load name only - 29aug2021
+else if   (n='cursorname')     then cursor__loadinfo(result,str1)//load name only - 29aug2021
 else if   (n='backname')       then result:=vibackname//21jul2024
 else if   (n='framename')      then result:=viframename//23feb2022
 else if   (n='fontnameraw')    then result:=vifontnameraw//26mar2022
@@ -9166,14 +10015,14 @@ var
 
    try
    //get
-   n:=low__platfolder('schemes')+x+'.'+cnFileEXT;
+   n:=app__folderSchemes(true)+x+'.'+cnFileEXT;
 
    case xchecknameonly of
    true:result:=io__fileexists(n);
    else begin
       a:=str__new8;
 
-      if io__fromfile(low__platfolder('schemes')+x+'.'+cnFileEXT,@a,e) then
+      if io__fromfile(app__folderSchemes(true)+x+'.'+cnFileEXT,@a,e) then
          begin
 
          xdata:=a.text;
@@ -9479,296 +10328,6 @@ begin
 result:=(sysprogram<>nil) and sysprogram.gui.xstatustopped;
 end;
 
-
-//platform support -------------------------------------------------------------
-function low__plat(xcmd,xprgname:string;xrunaction:boolean):string;
-var
-   xprgnameORG,v,xval:string;
-   p:longint;
-
-   function xstoragefolder:string;
-   begin
-   result:=app__folder2('',false);//don't create the folder here
-   end;
-
-   function xnospaces(const x:string):string;//02may2022
-   var
-      p:longint;
-   begin
-   result:=x;
-   for p:=1 to low__len32(result) do if (strcopy1(result,p,1)=#32) or (strcopy1(result,p,1)=#160) or (strcopy1(result,p,1)=#9) then result[p-1+stroffset]:=#32;
-   low__remchar(result,#32);
-   end;
-
-   function xvisit(xname,xmore:string):string;
-   begin
-   result:=app__info(xname+xmore);
-   if xrunaction and (result<>'') then runlow(result,'');
-   end;
-begin
-//defaults
-result:='';
-
-try
-//init
-xcmd:=strlow(xcmd);
-xval:='';
-xprgnameORG:=xprgname;
-if (xprgname='') then xprgname:=programwebname;
-//.split
-if (xcmd<>'') then
-   begin
-   for p:=1 to low__len32(xcmd) do if (strcopy1(xcmd,p,1)='.') then
-      begin
-      xval:=strcopy1(xcmd,p+1,low__len32(xcmd));
-      xcmd:=strcopy1(xcmd,1,p-1);
-      break;
-      end;//p
-   end;
-
-//get
-if      (xcmd='newinstance') then
-   begin
-   result:=io__exename;
-   if xrunaction then
-      begin
-      siSaveallsettings;
-      runLOW(result,'');
-      end;
-   end
-//.folder
-else if (xcmd='folder') then
-   begin
-   result:=xstoragefolder;//this folder and up we own
-   //filter
-   if (xprgname<>'') then
-      begin
-      xprgname:=io__safefilename(xprgname,true);
-      result:=io__asfolder(result+xprgname);
-      end;
-   //get
-   if xrunaction and viMaster and (not io__folderexists(result)) then io__makefolder(result);
-   end
-//.folderbe
-else if (xcmd='folderbe') then
-   begin
-   result:=xstoragefolder;//this folder and up we own
-   if xrunaction and viMaster and (not io__folderexists(result)) then io__makefolder(result);
-   end
-else if (xcmd='root') then result:=io__asfolder(io__extractfilepath(io__exename))
-else if (xcmd='showroot') then
-   begin
-   result:=io__asfolder(io__extractfilepath(io__exename));
-   runlow(result,'');
-   end
-
-//.help
-else if (xcmd='showhelp') then low__showhelp(not vihelp_show)
-
-//.websites and web links
-else if (xcmd='portal')       then result:=xvisit('url.portal','')
-else if (xcmd='contact')      then result:=xvisit('url.contact','')
-else if (xcmd='software')     then result:=xvisit('url.software','')
-else if (xcmd='instagram')    then result:=xvisit('url.instagram','')
-else if (xcmd='facebook')     then result:=xvisit('url.facebook','')
-else if (xcmd='mastodon')     then result:=xvisit('url.mastodon','')//11dec2023
-else if (xcmd='twitter')      then result:=xvisit('url.twitter','')
-else if (xcmd='sourceforge')  then result:=xvisit('url.sourceforge','')
-else if (xcmd='github')       then result:=xvisit('url.github','')//02dec2023
-else if (xcmd='nprogram') or (xcmd='program') then result:=xvisit('url.software','')
-else if (xcmd='nprogramzip') or (xcmd='programzip') then result:=xvisit('url.software.zip','')
-
-//.start menu
-else if (xcmd='startmenu') then
-   begin
-   result:=io__winprograms+app__info('linkname');
-   //.create
-   if      (xval='') or (xval='create') then
-      begin
-      if xrunaction and (not io__fileexists(result)) then io__createlink(result,io__exename,'','');
-      end
-   //.del
-   else if (xval='del') then
-      begin
-      if xrunaction then io__remfile(result);
-      end
-   //.exists
-   else if (xval='exists') then result:=bnc(io__fileexists(result))
-   //.toggle
-   else if (xval='toggle') then
-      begin
-      case io__fileexists(result) of
-      true:low__plat(xcmd+'.del',xprgname,xrunaction);//delete existing
-      else low__plat(xcmd,xprgname,xrunaction);//create new
-      end;//case
-      end
-   //.error
-   else showerror('Unknown directive "'+xcmd+'.'+xval+'" [006]');
-   end
-//.desktop
-else if (xcmd='desktop') then
-   begin
-   result:=io__windesktop+app__info('linkname');
-   //.create
-   if      (xval='') or (xval='create') then
-      begin
-      //init
-      if viwine then v:=io__remlastext(result)+'.desktop' else v:='';
-      //get
-      if xrunaction and ( (not io__fileexists(result)) and (not io__fileexists(v)) ) then
-         begin
-         io__createlink(result,io__exename,'','');
-         //Note: Wine writes the ".lnk" and makes it's own ".desktop" files -> only the ".desktop" works as a link so we should delete the ".lnk" as it just wastes desktop space - 05feb2022
-         if viwine and io__fileexists(result) and (v<>'') then
-            begin
-            //slight delay on a Windowed Ubuntu v20 - so try 20 times 100ms apart - 05feb2022
-            for p:=1 to 20 do
-            begin
-            if io__fileexists(v) then
-               begin
-               io__remfile(result);
-               break;
-               end;
-            win____sleep(100);
-            end;//p
-            end;
-         end;
-      end
-   //.del
-   else if (xval='del') then
-      begin
-      if xrunaction then
-         begin
-         io__remfile(result);
-         //Note: Wine generates a duplicate file ending with ".desktop" - 05feb2022
-         if viwine then io__remfile(io__remlastext(result)+'.desktop');
-         end;
-      end
-   //.exists
-   else if (xval='exists') then result:=bnc(io__fileexists(result))
-   //.toggle
-   else if (xval='toggle') then
-      begin
-      case io__fileexists(result) of
-      true:low__plat(xcmd+'.del',xprgname,xrunaction);//delete existing
-      else low__plat(xcmd,xprgname,xrunaction);//create new
-      end;//case
-      end
-   //.error
-   else showerror('Unknown directive "'+xcmd+'.'+xval+'" [006]');
-   end
-//.startup (auto startup) link
-else if (xcmd='startup') then
-   begin
-   result:=io__winstartup+io__safefilename(io__exename,false)+'.lnk';
-   //.create
-   if      (xval='') or (xval='create') then
-      begin
-      if xrunaction and (not io__fileexists(result)) then io__createlink(result,io__exename,'','');
-      end
-   //.del
-   else if (xval='del') then
-      begin
-      if xrunaction then io__remfile(result);
-      end
-   //.exists
-   else if (xval='exists') then result:=bnc(io__fileexists(result))
-   //.toggle
-   else if (xval='toggle') then
-      begin
-      case io__fileexists(result) of
-      true:low__plat(xcmd+'.del',xprgname,xrunaction);//delete existing
-      else low__plat(xcmd,xprgname,xrunaction);//create new
-      end;//case
-      end
-   //.error
-   else showerror('Unknown directive "'+xcmd+'.'+xval+'" [007]');
-   end
-else showerror('Unknown directive "'+xcmd+'" [007]');
-except;end;
-end;
-
-function low__platroot:string;
-begin
-result:=low__plat('root','',true);
-end;
-
-function low__platfolder(xname:string):string;//06oct2020
-begin
-case (xname<>'') of
-true:result:=low__plat('folder',xname,true);
-else result:=low__plat('folderbe','',true);
-end;
-end;
-
-function low__platfolder2(xname:string;xcreate:boolean):string;//10feb2023
-begin
-case (xname<>'') of
-true:result:=low__plat('folder',xname,xcreate);
-else result:=low__plat('folderbe','',xcreate);
-end;
-end;
-
-function low__plattemp:string;
-begin
-result:=low__platfolder('temp');
-end;
-
-function low__platDLLname(xname:string):string;//26sep2021
-begin
-//was: result:=low__platfolder('settings')+strlow(xname)+insstr('-',xname<>'')+io__ownname+'.dll';
-result:=low__platfolder('settings')+strlow(xname)+'.'+'d'+'ll';
-end;
-
-function low__platsyssettings:string;
-begin
-//was: result:=low__platfolder('settings')+'sys-'+io__ownname+'.ini';
-result:=low__platfolder('settings')+'sys-settings.ini';
-end;
-
-function low__platprgsettings:string;
-begin
-//was: result:=low__platfolder('settings')+'prg-'+io__ownname+'.ini';
-result:=low__platfolder('settings')+'prg-settings.ini';
-end;
-
-function low__platonce:string;
-begin
-//was: result:=low__platfolder('settings')+io__ownname+'.one';
-result:=low__platfolder('settings')+'active.one';
-end;
-
-function low__platactive:string;
-begin
-//was: result:=low__platfolder('settings')+io__ownname+'.act';
-result:=low__platfolder('settings')+'active.act';
-end;
-
-function low__platimages:string;
-begin
-result:=low__platfolder('images');
-end;
-
-function low__platsysext(xext:string):string;//29aug2021
-begin
-xext:=strlow(xext);
-case viMaster of
-//was: true:result:=low__platfolder('settings')+'sys-'+io__ownname+insstr('.',xext<>'')+xext;
-true:result:=low__platfolder('settings')+'sys-settings'+insstr('.',xext<>'')+xext;
-else result:=io__wintemp+'sys-'+intstr32(system_instanceid)+insstr('.',xext<>'')+xext;
-end;
-end;
-
-function low__platprgext(xext:string):string;//29aug2021
-begin
-xext:=strlow(xext);
-case viMaster of
-//was: true:result:=low__platfolder('settings')+'prg-'+io__ownname+insstr('.',xext<>'')+xext;
-true:result:=low__platfolder('settings')+'prg-settings'+insstr('.',xext<>'')+xext;
-else result:=io__wintemp+'prg-'+intstr32(system_instanceid)+insstr('.',xext<>'')+xext;
-end;
-end;
-
 function low__t(x:boolean):longint;
 begin
 if x then result:=tepOn else result:=tepOff;
@@ -9807,7 +10366,8 @@ end;
 
 function clip__openedAndclear(var xopened:boolean):boolean;//01sep2025
 var
-   p,h:longint;
+   p,h:longint32;
+   
 begin
 
 for p:=1 to 10 do
@@ -9890,11 +10450,11 @@ begin
 result:=true;
 end;
 
-function clip__copytext(const xdata:string):boolean;//01sep2025, 26apr2025
+function clip__copytext(const xdata:string):boolean;//26may2026, 01sep2025, 26apr2025
 var
    d:tstr8;
-   p:longint3264;
-   xlen:longint64;
+   p:iauto;
+   xlen:longint32;
    xopened:boolean;
 
 begin
@@ -9916,8 +10476,8 @@ if d.setlen(xlen+1) and clip__openedAndclear(xopened) then
    begin
 
    //get
-   for p:=1 to int64__3264(xlen) do d.pbytes[p-1]:=byte(xdata[p-1+stroffset]);
-   d.pbytes[ int64__3264(xlen) ]:=0;
+   for p:=1 to xlen do d.pbytes[p-1]:=byte(xdata[p-1+stroffset]);
+   d.pbytes[ xlen ]:=0;
 
    //set
    result:=(0<>win____setclipboarddata(CF_TEXT,d.handle));
@@ -9935,13 +10495,14 @@ if xopened then win____CloseClipboard;
 
 end;
 
-function clip__copytext2(xdata:pobject):boolean;//01sep2025, 01jun2025, 26apr2025
+function clip__copytext2(xdata:pobject):boolean;//26may2026, 01sep2025, 01jun2025, 26apr2025
 var
    d:tstr8;
-   xlen:longint64;
-   p:longint3264;
+   xlen:longint32;
+   p:iauto;
    xopened:boolean;
 begin
+
 //defaults
 result      :=false;
 xopened     :=false;
@@ -9952,17 +10513,19 @@ try
 if str__lock(xdata) then
    begin
 
-   d    :=str__new8;
+   d        :=str__new8;
+
    d.makeglobal;//15may2025
-   xlen :=str__len32(xdata);//01jun2025
+
+   xlen     :=str__len32(xdata);//01jun2025
 
    //get
    if d.setlen(xlen+1) and clip__openedAndclear(xopened) then
       begin
 
       //get
-      for p:=0 to int64__3264(xlen-1) do d.pbytes[p]:=str__pbytes0(xdata,p);
-      d.pbytes[ int64__3264(xlen) ]:=0;
+      for p:=0 to pred(xlen) do d.pbytes[p]:=str__pbytes0( xdata ,p );
+      d.pbytes[ xlen ]:=0;
 
       //set
       result:=(0<>win____setclipboarddata(CF_TEXT,d.handle));
@@ -9990,7 +10553,7 @@ end;
 
 function clip__pastetext(var xdata:string):boolean;//01sep2025, 27apr2025
 var
-   h:longint3264;
+   h:iauto;
    xopened:boolean;
 begin
 //defaults
@@ -10039,7 +10602,7 @@ function clip__pastetext2(xdata:pobject):boolean;//27apr2025
 label
    skipend;
 var
-   h:longint3264;
+   h:iauto;
    xopened:boolean;
 begin
 //defaults
@@ -10084,7 +10647,7 @@ function clip__pasteformat(xformat:word;xout:pobject):boolean;//27apr2025
 label
    skipend;
 var
-   h:longint3264;
+   h:iauto;
    slist:pdlbyte;
    p,xlen:longint;
    xopened:boolean;
@@ -10222,7 +10785,7 @@ if (not result) and clip__hasformat(cf_dibv5) then
    a.makeglobalFROM( win____GetClipboardData(cf_dibv5) , false);
    if (a.len>=1) then
       begin
-      result:=bmp32__fromdata2(d,@a,true);//allow the "dib_patch_12" mode
+      result:=bmp32__fromdata2( d ,@a ,'' ,true );//allow the "dib_patch_12" mode
       a.ejectcore;
       end;
    except;end;
@@ -10236,7 +10799,7 @@ if (not result) and clip__hasformat(cf_dib) then
    a.makeglobalFROM( win____GetClipboardData(cf_dib) , false);
    if (a.len>=1) then
       begin
-      result:=bmp32__fromdata(d,@a);
+      result:=bmp32__fromdata( d ,@a ,'' );
       a.ejectcore;
       end;
    except;end;
@@ -10546,10 +11109,13 @@ begin
 result:=true;
 end;
 
-function clip__copyimageAsArrayByte(const s:tobject;const dformat:string;const dShowSuccess:boolean):boolean;//18mar2026
+function clip__copyimageAsArrayByte(const s:tobject;const dformat:string;const dhighQuality,dShowSuccess:boolean):boolean;//18mar2026
 var
-   d,dtmp:tstr8;
-   e:string;
+   d        :tstr8;
+   dtmp     :tstr8;
+   e        :string;
+   ia       :string;
+
 begin
 
 //defaults
@@ -10565,7 +11131,13 @@ try
 //dformat - e.g. "png"
 d        :=str__new8;
 dtmp     :=str__new8;
-mis__todata(s,@dtmp,dformat,e);
+
+case dhighQuality and strmatch(dformat,'jpg') of
+true:ia     :=ia__add( '' ,ia_highquality );//high-quality JPEG image - 05jun2026
+else ia     :='';
+end;//case
+
+mis__todata2(s,@dtmp,dformat,ia,e);
 
 //array
 if str__toarrayBYTE( @dtmp ,@d) and clip__copytext2( @d ) then
@@ -10586,10 +11158,12 @@ str__free(@d);
 
 end;
 
-function clip__copyimageAsBase64(const s:tobject;dformat:string;const dShowSuccess:boolean):boolean;//18mar2026
+function clip__copyimageAsBase64(const s:tobject;dformat:string;const dhighQuality,dShowSuccess:boolean):boolean;//05jun2026, 18mar2026
 var
-   d:tstr8;
-   e:string;
+   d        :tstr8;
+   e        :string;
+   ia       :string;
+
 begin
 
 //defaults
@@ -10604,12 +11178,17 @@ try
 //dformat - e.g. "png"
 d        :=str__new8;
 
-case strmatch(dformat,'gif') or strmatch(dformat,'ico') or strmatch(dformat,'png') of
+case strmatch(dformat,'gif') or strmatch(dformat,'ico') or strmatch(dformat,'png') or strmatch(dformat,'jpg') of
 true:;
 else dformat:='png';
 end;//case
 
-mis__todata(s,@d,dformat,e);
+case dhighQuality and strmatch(dformat,'jpg') of
+true:ia     :=ia__add( '' ,ia_highquality );//high-quality JPEG image - 05jun2026
+else ia     :='';
+end;//case
+
+mis__todata2(s,@d,dformat,ia,e);
 
 //base64
 if str__tob64(@d,@d,0) and d.sins('data:'+net__mimefind(dformat)+';base64,',0) and clip__copytext2( @d ) then
@@ -10629,53 +11208,80 @@ str__free(@d);
 
 end;
 
-function clip__copyimage(s:tobject):boolean;//10jun2025, 09jun2025, 26apr2025
+function clip__copyimage(s:tobject):boolean;//26oct2026
+begin
+
+result                :=clip__copyimage2( s ,'' );
+
+end;
+
+function clip__copyimage2(const s:tobject;const xaction:string):boolean;//26oct2026, 10jun2025, 09jun2025, 26apr2025
 label
    skipend;
+
 var
-   e:string;
-   d:tstr8;
-   sbits,sw,sh:longint;
-   xopened,shasai:boolean;
+   e                            :string;
+   d                            :tstr8;
+   sbits                        :longint32;
+   sw                           :longint32;
+   sh                           :longint32;
+   xopened                      :boolean;
+   shasai                       :boolean;
+
 begin
+
 //defaults
-result      :=false;
-xopened     :=false;
-d           :=nil;
+result                          :=false;
+xopened                         :=false;
+d                               :=nil;
 
 try
+
 //open clipboard
 if not clip__openedAndclear(xopened) then goto skipend;
 
 //init
 if not misinfo(s,sbits,sw,sh,shasai) then goto skipend;
-d:=str__new8;
+
+d                               :=str__new8;
 
 //write PNG - only if image has transparent pixels - MS Paint for Win11 requires PNG, whereas Gimp v2.10.34 accepts PNG/DIB
-if mask__hasTransparency32(s) then
+if mask__hasTransparency32(s) or ia__found(xaction,ia_32bitPLUS) then
    begin
+
    d.makeglobal;
-   if not png__todata(s,@d,e)                      then goto skipend;
+
+   if not png__todata2( s ,@d ,xaction ,e )        then goto skipend;
+
    if (0=win____setclipboarddata(cf_png,d.handle)) then goto skipend;
+
    d.ejectcore;
+
    end;
 
 //write DIBv5
 d.makeglobal;
+
 //if not bmp32__todata3(s,@d,false,hsV05,low__aorb(32,24,misb(s)=24)) then goto skipend;
-if not bmp32__todata3(s,@d,false,hsV05,32)          then goto skipend;
+if not bmp32__todata3(s,@d,xaction,false,hsV05,32) then goto skipend;
+
 if (0=win____setclipboarddata(cf_dibv5,d.handle))   then goto skipend;//11jun2025: fixed
+
 d.ejectcore;
 
 //write DIBv1
 d.makeglobal;
-if not bmp32__todata3(s,@d,false,hsW95,24)      then goto skipend;//use old V1 header which has no transparency for backward compatibility such as WordPad on Win11 - 09jun2025
+
+if not bmp32__todata3(s,@d,'',false,hsW95,24)   then goto skipend;//use old V1 header which has no transparency for backward compatibility such as WordPad on Win11 - 09jun2025
+
 if (0=win____setclipboarddata(cf_dib,d.handle)) then goto skipend;
+
 d.ejectcore;
 
 //successful
-result:=true;
+result                          :=true;
 skipend:
+
 except;end;
 
 //free
@@ -11635,10 +12241,10 @@ a      :=nil;
 try
 //init
 a      :=str__new8;
-result :=io__fromfile(low__platsyssettings,@a,e);
+result :=io__fromfile(app__folderSettings(true)+sys_settings+'.ini',@a,e);
 
 //get
-if viMaster then result:=io__fromfile(low__platsyssettings,@a,e) else result:=a.add(sysmore.d['_syssettings']);
+if viMaster then result:=io__fromfile(app__folderSettings(true)+sys_settings+'.ini',@a,e);//06may2026
 
 if viMaster and (not result) then viAppFirstRun:=true;
 
@@ -11674,7 +12280,7 @@ try
 //init
 a     :=str__new8;
 
-if viMaster then result:=io__fromfile(low__platprgsettings,@a,e) else result:=a.add(sysmore.d['_prgsettings']);
+if viMaster then result:=io__fromfile(app__folderSettings(true)+prg_settings+'.ini',@a,e);//06may2026
 
 if zzok(prgsettings,1042) then
    begin
@@ -11762,7 +12368,7 @@ begin
 
 if (app__gui<>nil) then app__gui.xsavePosSize;//13dec2025
 
-result:=zzok(syssettings,1046) and zzok(syssettings,1047) and viMaster and io__tofile(low__platsyssettings,cache__ptr(syssettings.data),e);
+result:=zzok(syssettings,1046) and zzok(syssettings,1047) and viMaster and io__tofile(app__folderSettings(true)+sys_settings+'.ini',cache__ptr(syssettings.data),e);
 
 end;
 
@@ -11770,7 +12376,7 @@ function siSaveprgsettings:boolean;
 var
    e:string;
 begin
-result:=zzok(prgsettings,1048) and zzok(prgsettings,1049) and viMaster and io__tofile(low__platprgsettings,cache__ptr(prgsettings.data),e);
+result:=zzok(prgsettings,1048) and zzok(prgsettings,1049) and viMaster and io__tofile(app__folderSettings(true)+prg_settings+'.ini',cache__ptr(prgsettings.data),e);
 end;
 
 procedure siSaveallsettings;//23mar2022
@@ -11940,6 +12546,8 @@ bset('32bit',true,a.b['32bit']);//09may2021
 
 //was: bset('lockposition',false,a.b['lockposition']);//27feb2022
 iset('winemode',0,2,0,a.i['winemode']);//0=auto, 1=enable, 2=disable - 02feb2022
+iset('accessibility',0,3,0,a.i['accessibility']);//0=auto, 1=enable, 2=auto hide, 3=disable - 23jul2026
+
 bset('realtimehelp',strbol(app__info('realtimehelp')),a.b['realtimehelp']);
 bset('hint',strbol(app__info('hint')),a.b['hint']);//25dec2024
 bset('ontop',false,a.b['ontop']);
@@ -11970,7 +12578,7 @@ iset('scrollsize',5,72,strint32(app__info('scroll.size')),a.i['scrollsize']);//2
 iset('fontfeather',0,4,1,a.i['fontfeather']);//0=none, 1=low, 2=medium, 3=high, 4=ultra
 bset('emboss',strbol(app__info('emboss')),a.b['emboss']);//19nov2023
 bset('safearea',true,a.b['safearea']);
-bset('splash',true,a.b['splash']);
+bset('splash',strbol(app__info('splash.show')),a.b['splash']);
 
 
 //.system background support - 08mar2025 ---------------------------------------
@@ -12164,14 +12772,19 @@ if zzok(syssettings,1050) then s.data:=zzvars(syssettings,140).data;
 siFiltersettings(s);
 zzvars(s,141);//re-check
 
-
 //get
+
+//.accessibility
+viaccessibility       :=frcrange32(s.i['accessibility'],0,3);//0=automatic, 1=enable, 2=auto hide, 3=disable - 23jul2026
+
 
 //.wine -> not supported for Store Apps - 30mar2022
 if not system_msix then
    begin
+
    viwinemode :=frcrange32(s.i['winemode'],0,2);//0=automatic, 1=enable, 2=disable - 02feb2022
    viwine     :=(viwinemode=1) or ((viwinemode=0) and system_winepresent);
+
    end;
 
 viminimiseeffect:=not viwine;//11mar2025
@@ -12488,22 +13101,29 @@ if (int1<>viwavedevice) then
    end;
 viwavedeviceNEW:=int1;//update any "nwavedevice" control
 
-//sync system links - 10dec2025, 30mar2022
-low__plat('startmenu.'+low__aorbstr('del','create',vistartlink),'',true);
-low__plat('desktop.'+low__aorbstr('del','create',videsktoplink),'',true);
-low__plat('startup.'+low__aorbstr('del','create',vistartuplink),'',true);//09dec2023
+
+//sync system links - 06may2026, 10dec2025, 30mar2022 --------------------------
+
+link__startmenu( low__aorb(la_delete,la_create,vistartlink  ) );
+link__desktop  ( low__aorb(la_delete,la_create,videsktoplink) );
+link__startup  ( low__aorb(la_delete,la_create,vistartuplink) );
+
 
 //sync mainhelp
 low__showhelp(vihelp_show);//24jul2021
 
+
 //sync cursor - 29aug2021
-app__cursorSoftsaveandload;
+cursor__softsaveandload;
+
 
 //on tops
 system__setontop(viontop);
 
+
 //background
 if (app__gui<>nil) then app__gui.backgroundname:=vibackname;
+
 
 //inc
 low__iroll(vidataid,1);
@@ -12603,13 +13223,18 @@ end;
 
 function viclientinfo(var x:tclientinfo;s:tbasiccontrol;xnormal:boolean):boolean;//18may2025
 begin
+
 //check
 result:=(s<>nil);
+
 if not result then exit;
 
 //get
 x.n            :=xnormal;
-if x.n then x.info:=@vinormal else x.info:=@vititle;
+
+if x.n then x.info:=@vinormal
+else        x.info:=@vititle;
+
 x.cs           :=s.clientspace;
 x.cw           :=s.clientwidth;
 x.ch           :=s.clientheight;
@@ -12683,18 +13308,21 @@ x.mustborder   :=x.info.mmustborder;
 //.override handlers
 if x.e and vispecialcolors then
    begin
+
    //.primary override
    if (s.ospbackcolor<>clnone) then
       begin
       x.back:=s.ospbackcolor;
       x.font:=int__dif24(x.back,-140);
       end
+
    //.secondary override
    else if (s.ospbackname<>'') then
       begin
       x.back:=int__splice24(0.85,x.back,inta0__findcolor(s.ospbackname) );//19may2025
       x.font:=int__dif24(x.back,-140);
       end
+
    end;
 
 if (s.otextcolor<>clnone) then x.font:=s.otextcolor;
@@ -13449,15 +14077,21 @@ begin
 result:=(strcopy1(x,1,1)=intdisk_char);
 end;
 
-procedure low__reloadfastvars;
+procedure low__reloadfastvars;//06may2026
 begin
-sysfast_root        :=low__platroot;
-sysfast_settings    :=low__platfolder('settings');
-sysfast_schemes     :=low__platfolder('schemes');
+
+sysfast_root        :=app__folderRoot(true);//06may2026
+sysfast_storage     :=app__folderStorage(true);
+sysfast_temp        :=app__folderTemp(true);
+sysfast_images      :=app__folderImages(true);
+sysfast_cursors     :=app__folderCursors(true);
+sysfast_settings    :=app__folderSettings(true);
+sysfast_schemes     :=app__folderSchemes(true);
+
 sysfast_startmenu   :=io__winstartmenu;
 sysfast_desktop     :=io__windesktop;
 sysfast_programs    :=io__winprograms;
-sysfast_blaiz       :=low__platfolder('');
+
 end;
 
 
@@ -13772,9 +14406,18 @@ except;end;
 }
 end;
 
-procedure dbstatus(p:longint;x:string);//16may2025
+procedure dbstatus32(const xslot,xvalue:longint32);//21nov2026
 begin
-if (app__gui<>nil) then app__gui.debug(p,x);
+
+if (app__gui<>nil) then app__gui.debug( xslot ,ms64str+'.'+k64(xslot)+' => '+k64(xvalue) );
+
+end;
+
+procedure dbstatus(const xslot:longint;const xvalue:string);//21nov2026, 16may2025
+begin
+
+if (app__gui<>nil) then app__gui.debug( xslot ,xvalue );
+
 end;
 
 procedure dbstart;
@@ -14102,7 +14745,7 @@ try
 
 if (xlen<1) then exit;
 if (xpos<0) then xpos:=0;
-result:=copy(x, int64__3264(xpos+stroffset) ,int64__3264(xlen) );
+result:=copy(x, iautoRange(xpos+stroffset) ,iautoRange(xlen) );
 
 except;end;
 
@@ -14127,7 +14770,7 @@ try
 
 if (xlen<1) then exit;
 if (xpos<1) then xpos:=1;
-result:=copy(x, int64__3264(xpos-1+stroffset) ,int64__3264(xlen) );
+result:=copy(x, iautoRange(xpos-1+stroffset) ,iautoRange(xlen) );
 
 except;end;
 
@@ -14144,7 +14787,7 @@ try
 
 if (xpos<1) then xpos:=1;
 xlen:=low__len32(x);
-if (xlen>=1) and (xpos<=xlen) then result:=byte(x[ int64__3264(xpos-1+stroffset) ]);
+if (xlen>=1) and (xpos<=xlen) then result:=byte(x[ iautoRange(xpos-1+stroffset) ]);
 
 except;end;
 
@@ -14289,9 +14932,9 @@ begin
 result:=(x=1);
 end;
 
-function fromnullstr(const a:pointer3264;const asize:longint64):string;
+function fromnullstr(const a:pauto;const asize:longint64):string;
 var
-   p:longint3264;
+   p:iauto;
    b:pdlBYTE;
 begin
 
@@ -14304,7 +14947,7 @@ low__setlen(result,asize);
 b:=a;
 
 //get
-for p:=0 to int64__3264(asize-1) do
+for p:=0 to iautoRange(asize-1) do
     begin
 
     result[ p+stroffset ]:=chr(b[p]);
@@ -14324,14 +14967,14 @@ end;
 
 function low__nullstr(const x:longint64;const y:char):string;
 var//speed: 8-9Mb/sec, tested at 9Mb=1,000ms @ 200Mhz
-   p:longint3264;
+   p:iauto;
 begin
 result:='';
 
 try
 
 low__setlen(result,x);
-for p:=int64__3264(low__len32(result)-1) downto 0 do result[ p+stroffset ]:=y;
+for p:=iautoRange(low__len32(result)-1) downto 0 do result[ p+stroffset ]:=y;
 
 except;end;
 end;
@@ -14378,7 +15021,7 @@ end;
 function low__firstline(var _data:string):string;//08oct2018
 var//Now supports #10, #13 and #13#10 combinations
    ok:boolean;
-   p:longint3264;
+   p:iauto;
    v:byte;
 begin
 
@@ -14389,7 +15032,7 @@ ok     :=false;
 try
 
 //get
-for p:=1 to int64__3264(low__len32(_data)) do
+for p:=1 to iautoRange(low__len32(_data)) do
 begin
 
 v:=strbyte1(_data,p);
@@ -14928,24 +15571,24 @@ ipert[p]    :=0;
 
 end;
 
-iname       :=xnew('name',30);
-xnew('-',1);
-isize       :=xnew('size',10);
-xnew('-',1);
-icolor      :=xnew('Color',15);
-xnew('-',2);
-inormal     :=xnew('N',4);
-ibold       :=xnew('B',4);
-iitalic     :=xnew('I',4);
-iunderline  :=xnew('U',4);
-istrikeout  :=xnew('S',4);
-ihighlight  :=xnew('H',4);
-xnew('-',2);
-ileft       :=xnew('L',4);
-icenter     :=xnew('C',4);
-iright      :=xnew('R',4);
-xnew('-',2);
-iwrap       :=xnew('W',4);
+iname       :=xnew('name','Font name',30);
+xnew('-','',1);
+isize       :=xnew('size','Font size',10);
+xnew('-','',1);
+icolor      :=xnew('Color','Font color',15);
+xnew('-','',2);
+inormal     :=xnew('N','Remove style',4);
+ibold       :=xnew('B','Toggle bold',4);
+iitalic     :=xnew('I','Toggle italic',4);
+iunderline  :=xnew('U','Toggle underline',4);
+istrikeout  :=xnew('S','Toggle strikeout',4);
+ihighlight  :=xnew('H','Toggle highlight',4);
+xnew('-','',2);
+ileft       :=xnew('L','Left align',4);
+icenter     :=xnew('C','Center',4);
+iright      :=xnew('R','Right align',4);
+xnew('-','',2);
+iwrap       :=xnew('W','Toggle word wrap',4);
 
 //controls
 //clientheight:=20;
@@ -14987,11 +15630,12 @@ else
 end;
 
 
-function tbwpbar.xnew(xcap:string;xpert:longint):longint;
+function tbwpbar.xnew(const xcap,xhelp:string;xpert:longint):longint;
 begin
 
 result                :=frcrange32(icount,0,high(iarea));
 icap[result]          :=xcap;
+ihelp[result]         :=xhelp;
 ipert[result]         :=xpert;
 
 inc(icount);
@@ -15128,22 +15772,24 @@ end;
 
 procedure tbwpbar._ontimer(sender:tobject);
 var
-   xmustpaint:boolean;
-   b:tobject;
-   int1,int2:longint;
+   xmustpaint                   :boolean;
+   b                            :tobject;
+   int1                         :longint32;
+   int2                         :longint32;
+
 begin
-try
+
 //defaults
-xmustpaint:=false;
+xmustpaint                      :=false;
 
 //.itimer250
 if (slowms64>itimer250) then
    begin
 
    //box data has changed
-   b     :=findbox2;
-   int1  :=-1;
-   int2  :=-1;
+   b                            :=findbox2;
+   int1                         :=-1;
+   int2                         :=-1;
 
    if (b<>nil) then
       begin
@@ -15151,24 +15797,28 @@ if (slowms64>itimer250) then
       if (b is tbasicbwp) then
          begin
 
-         int1:=(b as tbasicbwp).core.cursorpos;
-         int2:=(b as tbasicbwp).core.dataid3;
+         int1                   :=(b as tbasicbwp).core.cursorpos;
+         int2                   :=(b as tbasicbwp).core.dataid3;
 
          end;
 
       end;
 
-   if low__setstr(iref,bolstr(ocanalign)+bolstr(ocancolor)+'|'+intstr32(int1)+'-'+intstr32(int2)) then xmustpaint:=true;
+   if low__setstr(iref,bolstr(ocanalign)+bolstr(ocancolor)+'|'+intstr32(int1)+'-'+intstr32(int2)) then
+      begin
+
+      xmustpaint                :=true;
+
+      end;
 
    //reset
-   itimer250:=slowms64+250;
+   itimer250                    :=slowms64 + 250;
 
    end;
 
 //paint
 if xmustpaint then paintnow;
 
-except;end;
 end;
 
 procedure tbwpbar.setbox(x:tbasicbwp);
@@ -15230,8 +15880,16 @@ if gui.mousedown and (not gui.mousewasdown) then
    end;
 
 //hover index
-if low__setint(ihoverindex,findindex(mousemovexy.x,mousemovexy.y)) then xmustpaint:=true;
+if low__setint(ihoverindex,findindex(mousemovexy.x,mousemovexy.y)) then
+   begin
 
+   xmustpaint:=true;
+
+   //.help - 15oct2026
+   if (ihoverindex>=0) and (ihoverindex<icount) then help2:=ihelp[ihoverindex]
+   else                                              help2:='';
+
+   end;
 
 //mouse up
 if (not gui.mousedown) and gui.mousewasdown then
@@ -15469,135 +16127,6 @@ for p:=(icount-1) downto 0 do xdraw(p);
 //frame
 xframeSimple( s );
 
-end;
-
-
-//-- Master Support - 15nov2023 ------------------------------------------------
-procedure master__storevars(xvars:tvars8;xsyssettings,xprgsettings,xwidth,xheight,xcursor:boolean;xtitle:string);
-var
-   n,e:string;
-   a:tstr8;
-begin
-try
-//init
-a:=nil;
-//check
-if (xvars=nil) then exit;
-//init
-a:=str__new8;
-//get
-if xsyssettings then xvars.d['_syssettings']:=syssettings.data;
-if xprgsettings then xvars.d['_prgsettings']:=prgsettings.data;
-if (sysprogram<>nil) then
-   begin
-   if xwidth       then xvars.i['_width']:=frcmin32(sysprogram.rootwin.clientwidth,0);
-   if xheight      then xvars.i['_height']:=frcmin32(sysprogram.rootwin.clientheight,0);
-   end;
-if (xtitle<>'') then xvars.value['_title']:=xtitle;
-//.cursor
-if xcursor then
-   begin
-   //init
-   io__fromfile(low__platsysext('cur.inf'),@a,e);
-   n:=strlow(a.text);
-   //get
-   xvars.value['_curinf']:=n;
-   //.system cursor
-   if (n<>'default') and (n<>'custom') then
-      begin
-      io__fromfile(low__platsysext('cur'),@a,e);
-      xvars.d['_syscur']:=a;
-      end
-   else xvars.value['_syscur']:='';
-   //.custom cursor
-   if (n='custom') then
-      begin
-      io__fromfile(low__platprgext('cur'),@a,e);
-      xvars.d['_prgcur']:=a;
-      end
-   else xvars.value['_prgcur']:='';
-   end;
-except;end;
-
-//free
-freeobj(@a);
-
-end;
-
-procedure master__size(swidth,sheight:longint;var dwidth,dheight:longint);//uses smore: "width" and "height"
-const
-   xmin=32;
-var
-   int1:longint;
-begin
-try
-//range
-int1:=frcmin32(vizoom,1);
-swidth:=frcmin32(swidth,xmin);
-sheight:=frcmin32(sheight,xmin);
-//decide
-if not viMaster then
-   begin
-   if sysmore.found('_width')  then swidth:=frcmin32(sysmore.i['_width'],xmin);
-   if sysmore.found('_height') then sheight:=frcmin32(sysmore.i['_height'],xmin);
-   end;
-dwidth:=swidth div int1;
-dheight:=sheight div int1;
-except;end;
-end;
-
-procedure master__title;//uses smore: "title"
-var
-   str1:string;
-begin
-try
-if (not viMaster) and (sysprogram<>nil) and (app__gui<>nil) then
-   begin
-   str1:=sysmore.value['_title'];
-   if sysprogram.rootwin.xhavehead then sysprogram.rootwin.xhead.caption:=str1;
-   app__gui.caption:=str1;
-   end;
-except;end;
-end;
-
-procedure master__cursor;//uses smore: "cursor"
-var
-   a:tstr8;
-   e:string;
-begin
-try
-//init
-a:=nil;
-if not viMaster then
-   begin
-   //init
-   a:=str__new8;
-   //get
-   if sysmore.dget('_prgcur',a) and (a.len>=1) then io__tofile(low__platprgext('cur'),@a,e);
-   if sysmore.dget('_syscur',a) and (a.len>=1) then io__tofile(low__platsysext('cur'),@a,e);
-   io__tofile(low__platsysext('cur.inf'),cache__ptr(sysmore.d['_curinf']),e);
-   end;
-except;end;
-
-//free
-str__free(@a);
-
-end;
-
-procedure master__cursorCLEAN;
-begin
-try
-
-if not viMaster then
-   begin
-
-   io__remfile(low__platprgext('cur'));
-   io__remfile(low__platsysext('cur'));
-   io__remfile(low__platsysext('cur.inf'));
-
-   end;
-
-except;end;
 end;
 
 
@@ -16964,7 +17493,7 @@ for p:=0 to high(system_list) do if (system_list[p]<>nil) and (h=system_list[p].
    end;
 end;
 
-function system__windowproc(h:hauto;m:msg_message;w:msg_wparam;l:msg_lparam):msg_result; stdcall;
+function system__windowproc(h:hauto;m:msg_message;w:msg_wparam;l:msg_lparam):msg_result;//02jul2026
 var
    wf:tbasicsystem;
    wm:twinmessage;
@@ -17044,12 +17573,16 @@ var
    procedure whittest;
    begin
    d;
-   if wfind and (wf.state='n') then wf.form__wmnchittest(wm) else wm.r:=htclient;
+
+   if wfind and (wf.state='n') then wf.form__wmnchittest(wm)
+   else                             wm.r:=htclient;
 
    //.need to reload cursor if it's size has changed -> else Windows displays a corrupted cursor on Win11
    if (wm.r=htcaption) then
       begin
-      app__reloadcursorifsizehaschanged;
+
+      cursor__reloadifsizehaschanged;
+
       end;
 
    end;
@@ -17075,17 +17608,18 @@ var
 
    end;
 begin
-//defaults
-result:=0;
-wm.m:=m;
-wm.w:=w;
-wm.l:=l;
-wm.r:=0;
 
-try
+//defaults
+result         :=0;
+wm.m           :=m;
+wm.w           :=w;
+wm.l           :=l;
+wm.r           :=0;
+
+//get
 case m of
+
 wm_erasebkgnd  :werasebkgnd;
-wm_nchittest   :whittest;
 wm_mousewheel  :if wfind then wf.form__wmmousewheel(wm);
 wm_dropfiles   :if wfind then wf.form__wmacceptfiles(wm);
 wm_entersizemove:if wfind then wf.form__wmentersizemove;
@@ -17100,6 +17634,7 @@ wm_setcursor   :begin
 wm_activate    :if wfind then wf.form__wmactive(wm);
 wm_activateapp :if wfind then wf.form__wmactivateapp(wm);
 wm_syscommand  :if wfind then wsyscommand;
+
 //.mouse
 wm_mousemove  :if wfind then wf.form__wmmousemove(wm);
 wm_lbuttondown:if wfind then wf.form__wmmousedown(1,wm);
@@ -17108,6 +17643,7 @@ wm_rbuttondown:if wfind then wf.form__wmmousedown(3,wm);
 wm_lbuttonup  :if wfind then wf.form__wmmouseup(1,wm);
 wm_mbuttonup  :if wfind then wf.form__wmmouseup(2,wm);
 wm_rbuttonup  :if wfind then wf.form__wmmouseup(3,wm);
+
 //.keyboard
 wm_keydown     :if wfind then wf.form__wmkeydown(wm);
 wm_keyup       :if wfind then wf.form__wmkeyup(wm);
@@ -17116,13 +17652,28 @@ wm_syskeyup    :if wfind then wf.form__wmsyskeyup(wm);
 wm_char        :if wfind then wf.form__wmchar(wm);
 wm_syschar     :if wfind then wf.form__wmsyschar(wm);
 wm_close       :if wfind then wf.form__wmclose(wm);
-//disable non-client processing - 20jan2025
+
+wm_nchittest   :whittest;
+
+//.disable non-client processing - 20jan2025
 wm_nccalcsize:;
 wm_ncactivate:begin
    l:=-1;//don't paint non-client area BUT allow activation information to be processed - 20jan2025
    d;
    end;
 wm_ncpaint:;
+
+wm_getobject:begin
+
+   //automation message handler
+   if (not wfind) or (not auto__wmgetobject( wf ,wm )) then
+      begin
+
+      d;//19jul2026
+
+      end;
+
+   end
 
 else
    begin
@@ -17136,17 +17687,18 @@ else
    //full area paint -> required (prevents form from being only partially painted)
    if (m=wm_windowposchanged) and bit__hasval32(pwindowpos( msg_l32(wm.l) ).flags,32768) and wfind then//SWP_STATECHANGED =0x8000 => Winehq source
       begin
+
       wf.paintallnow;
+
       end;
 
    end;
 end;//case
 
 //return result
-result:=wm.r;
-except;end;
-end;
+result      :=wm.r;
 
+end;
 
 //scale procs ------------------------------------------------------------------
 
@@ -17944,7 +18496,7 @@ begin
 result:=(sysback_datafromfile[iuse_itemindex]<>'');
 end;
 
-function tbackgroundmanager.selectimage:boolean;
+function tbackgroundmanager.selectimage:boolean;//06may2026
 var
    a:tbasicimage;
    e:string;
@@ -17955,7 +18507,7 @@ a:=nil;
 
 try
 //get
-if canselectimage and gui.popopenimg(sysfile_background,sysfile_background_openfilter,'images') then
+if canselectimage and gui.popopenimg(sysfile_background,sysfile_background_openfilter,app__folderimages(true)) then
    begin
    a:=misimg32(1,1);
 
@@ -18551,7 +19103,7 @@ iform_active             :=false;
 iform_cornersREF         :='';
 iform_fullscreen         :=false;
 iform_sizeref            :='';
-iform_handle             :=form__create(true);
+iform_handle             :=form__create( true );
 iform_lastdpi            :=getdpi;//requires above form handle to function - 10dec2025
 iform_sizecheckcount     :=0;
 form__setcaption(app__info('name'));
@@ -18659,6 +19211,7 @@ istatuswin               :=nil;
 istatustime              :=slowms64;
 istatuspert              :=0;
 istatusrowcount          :=0;
+istatusscale             :=1.0;//05may2026
 istatustab               :=tbDefault;//05oct2022 -> unrestricted second column
 
 for p:=0 to high(istatustext) do
@@ -18675,13 +19228,11 @@ istatusstopped           :=false;
 
 //gui state
 iwinemaximised           :=false;//supports PROPER maximise display in Wine - 05feb2022
-inormalarea              :=area__make(0,0,100,100);
 
 //show modes
 smnone                   :=0;
 smmodal                  :=1;
 smwait                   :=2;
-//xxxxxxxxxxishowmode:=smnone;
 
 //index styles
 xsnone                   :=0;//nothing is selected
@@ -18704,6 +19255,7 @@ idragstart               :=-1;
 isizeindex               :=-1;
 isizestart               :=-1;
 idragging_fullwin        :=false;//15apr2021
+ilastScale               :=0;
 
 //32bit buffer for "twinbmp" is slightly faster -> e.g. upto 25% faster...............//??????????????
 ibuffer                  :=miswin(24,1,1);//starts off as 24bit, when it changes to 32bit make sure to set alpha to 255 as no integrated(attached to tbasicsystem) fastdraw proc will
@@ -18863,12 +19415,13 @@ end;
 
 destructor tbasicsystem.destroy;
 var
-   p:longint;
+   p        :longint;
+
 begin
 try
 
 //init
-istable:=2;
+istable     :=2;
 
 //store pos / size in system settings
 xsavePosSize;
@@ -18915,7 +19468,7 @@ freeobj(@ihintlines);
 freeobj(@ibackgroundmanager);
 
 //.iform
-win____destroywindow(iform_handle);
+win____destroywindow( iform_handle    );
 
 //self
 low__sysdel(self);
@@ -18925,6 +19478,27 @@ inherited destroy;
 if classnameis('tbasicsystem') then track__inc(satSystem,-1);
 
 except;end;
+end;
+
+function tbasicsystem.mask__findval(const sx,sy:longint32):longint32;//06may2026
+var
+   sr8      :pcolorrows8;
+begin
+
+//defaults
+result      :=-1;
+
+//check
+if not imasking then exit;
+
+//find
+if (sx>=0) and (sy>=0) and (sx<imask.width) and (sy<imask.height) then
+   begin
+
+   result   :=imask.mval2(sx,sy);
+
+   end;
+
 end;
 
 procedure tbasicsystem.xsavePosSize;
@@ -18938,7 +19512,7 @@ if (syssettings<>nil) and (state='n') then
    syssettings.i['top']      :=top;
    syssettings.i['width']    :=width;
    syssettings.i['height']   :=height;
-   syssettings.i['wh.scale'] :=round32( viscale*100 );//17dec2025
+   syssettings.i['wh.scale'] :=round32( viscale * 100 );//17dec2025
 
    end;
 
@@ -18986,7 +19560,7 @@ end;
 
 procedure tbasicsystem.setcursor(x:longint);
 begin
-app__setcursor(x);
+cursor__set(x);
 end;
 
 function tbasicsystem.haverootwin:boolean;
@@ -18996,29 +19570,40 @@ end;
 
 function tbasicsystem.rootwin:tbasicscroll;
 begin
-if (irootwin=nil) then irootwin:=nfullwin;
-result:=irootwin;
+
+if (irootwin=nil) then
+   begin
+
+   irootwin :=nfullwin;
+
+   end;
+
+result      :=irootwin;
+
 end;
 
 function tbasicsystem.form__create(xacceptfiles:boolean):hauto;//01jun2025, 28may2025
 const
-   xclassname='basicsystem';
+   xclassname         ='basicsystem';
+
 var
-   a:twndclassex;
-   s:longint;
+   a                  :twndclassex;
+   s                  :longint;
 begin
 
 low__cls(@a,sizeof(a));//05oct2025
 
 with a do
 begin
-cbsize          :=sizeof(a);
-lpfnWndProc     :=@system__windowproc;
+
+cbsize                :=sizeof(a);
+lpfnWndProc           :=@system__windowproc;
 //lpszMenuName    :=nil;
-lpszClassName   :=pchar(xclassname);
-hIcon           :=win____loadicon(app__hinstance,pchar('MAINICON'));//app icon - 28may2025
-hCursor         :=win____loadcursor(0,IDC_ARROW);
-hinstance       :=app__hinstance;
+lpszClassName         :=pchar(xclassname);
+hIcon                 :=win____loadicon(app__hinstance,pchar('MAINICON'));//app icon - 28may2025
+hCursor               :=win____loadcursor(0,IDC_ARROW);
+hinstance             :=app__hinstance;
+
 end;
 
 win____registerclassexa(a);
@@ -19027,13 +19612,18 @@ win____registerclassexa(a);
 //was: result:=win____createwindowex( WS_EX_APPWINDOW or insint(WS_EX_ACCEPTFILES,xacceptfiles) or insint(WS_EX_LAYERED,app__cansetwindowalpha) ,pchar(xclassname),'',ws_popup or ws_minimizebox,0,0,0,0,0,0,app__hinstance,nil);
 
 //create a minimal resizable window for Win10/11 etc - 03dec2025
-s:=or32(ws_popup,ws_minimizebox);
+s                     :=or32( ws_popup ,ws_minimizebox );
 
 //Win98: Additional styles "ws_thickframe, ws_sysmenu" required for Win98 (OS=v4) -> ws_sysmenu: puts an icon on the taskbar but disables window resizing, ws_thickframe re-enables window resizing, but under Win10/11 causes momentary blackness during window resizing - 01jun2025
-if system_osWin9X then s:=s or ws_thickframe or ws_sysmenu;
+if system_osWin9X then
+   begin
+
+   s                  :=s or ws_thickframe or ws_sysmenu;
+
+   end;
 
 //create window
-result:=win____createwindowex( WS_EX_APPWINDOW or insint(WS_EX_ACCEPTFILES,xacceptfiles) or insint(WS_EX_LAYERED,app__cansetwindowalpha) ,pchar(xclassname),'',s,0,0,0,0,0,0,app__hinstance,nil);
+result                :=win____createwindowex( WS_EX_APPWINDOW or insint(WS_EX_ACCEPTFILES,xacceptfiles) or insint(WS_EX_LAYERED,app__cansetwindowalpha) ,pchar(xclassname),'',s,0,0,0,0,0,0,app__hinstance,nil);
 
 end;
 
@@ -19090,7 +19680,7 @@ end;
 
 function tbasicsystem.form__getontop:boolean;
 begin
-result:=bit__hasval32(win____GetWindowLong(iform_handle,GWL_EXSTYLE),WS_EX_TOPMOST);
+result:=bit__hasval32(win__GetWindowLong32(iform_handle,GWL_EXSTYLE),WS_EX_TOPMOST);
 end;
 
 procedure tbasicsystem.form__setontop(x:boolean);
@@ -19287,11 +19877,15 @@ end;
 
 procedure tbasicsystem.form__wmsetcursor(var m:twinmessage);
 begin
+
 if (tint4( msg_l32(m.l) ).bytes[0]=htclient) or (tint4( msg_l32(m.l) ).bytes[0]=htcaption) then
    begin
-   app__cursorReapply;
+
+   cursor__reapply;
    m.r:=1;
+
    end;
+
 end;
 
 procedure tbasicsystem.form__wmentersizemove;
@@ -19307,27 +19901,39 @@ end;
 
 procedure tbasicsystem.form__wmsize(var m:twinmessage);
 var
-   a:twinrect;
-   v:char;
+   a        :twinrect;
+   v        :char;
+
 begin
 
-v:=state;
+v           :=state;
+ilastscale  :=scale__calculate; //used to cancel "xsync_scalechanged" in "xtimer()" proc -> as Microsoft calls this proc when a
+                                //monitor's scaling is changed.
 
 if (v='+') then
    begin
 
-   a:=monitors__workarea_auto(monitorindex);
+   a        :=monitors__workarea_auto(monitorindex);
+
    setbounds(a.left,a.top,a.right-a.left+1,a.bottom-a.top+1);
 
    end
+
 else if (v='f') then
    begin
 
-   a:=monitors__area_auto(monitorindex);
+   a        :=monitors__area_auto(monitorindex);
+
    setbounds(a.left,a.top,a.right-a.left+1,a.bottom-a.top+1);
 
    end
-else if (v='n') then form__sizeSync;
+
+else if (v='n') then
+   begin
+
+   form__sizeSync;
+
+   end;
 
 end;
 
@@ -19360,23 +19966,28 @@ end;
 
 procedure tbasicsystem.setbounds(dx,dy,dw,dh:longint);
 begin
+
 form__setbounds2(dx,dy,dw,dh,false);
+
 end;
 
 procedure tbasicsystem.setbounds2(dx,dy,dw,dh:longint;xforcerepaint:boolean);
 begin
+
 form__setbounds2(dx,dy,dw,dh,xforcerepaint);
+
 end;
 
 procedure tbasicsystem.form__setbounds2(dx,dy,dw,dh:longint;xforcerepaint:boolean);//05may2025
 var
-   a:twinrect;
+   a        :twinrect;
+
 begin
 
 //range
-a:=area;
-dw:=frcmax32( frcmin32( dw, (2*form__bordersize)+ form__minwidth  ), monitors__areatotalwidth);
-dh:=frcmax32( frcmin32( dh, (2*form__bordersize)+ form__minheight ), monitors__areatotalheight);
+a           :=area;
+dw          :=frcmax32( frcmin32( dw, (2*form__bordersize)+ form__minwidth  ), monitors__areatotalwidth);
+dh          :=frcmax32( frcmin32( dh, (2*form__bordersize)+ form__minheight ), monitors__areatotalheight);
 
 //get
 form__move(iform_handle,dx,dy,dw,dh, xforcerepaint or (dw<>(a.right-a.left+1)) or (dh<>(a.bottom-a.top+1)) );
@@ -19386,22 +19997,25 @@ end;
 
 procedure tbasicsystem.form__sizeSync;
 var
-   a:twinrect;
-   dw,dh:longint;
+   a        :twinrect;
+   dw       :longint32;
+   dh       :longint32;
+
 begin
 
 //read actual width/height
-a:=area;
-dw:=frcmin32(a.right-a.left+1,0);
-dh:=frcmin32(a.bottom-a.top+1,0);
+a           :=area;
+dw          :=frcmin32( a.right -a.left+1 ,0 );
+dh          :=frcmin32( a.bottom-a.top +1 ,0 );
 
 if (dw<>iform_width) or (dh<>iform_height) then
    begin
 
-   iform_width:=dw;
-   iform_height:=dh;
-   imustalign:=2;
-   imustpaint:=2;
+   iform_width        :=dw;
+   iform_height       :=dh;
+   imustalign         :=2;
+   imustpaint         :=2;
+
    form__paintnow;
    app__turbo;
 
@@ -19568,6 +20182,13 @@ var
    else if (m.r=htclient) then m.r:=low__aorb(htclient,htcaption,xcanmove)
    else                        m.r:=htclient;
 
+   //window is being dragged by its caption (header)
+   if (m.r=htcaption) and xcanmove then
+      begin
+      
+
+      end;
+
    end;
 begin
 
@@ -19591,6 +20212,7 @@ if haverootwin then
 
       end;
    end;
+
 end;
 
 
@@ -19658,30 +20280,38 @@ if (istable=0) then
 except;end;
 end;
 
-procedure tbasicsystem.form__wmacceptfiles(var m:twinmessage);//08oct2024, 14feb2024: updated, drag&drop files - 24APR2011, 07DEC2009
+procedure tbasicsystem.form__wmacceptfiles(var m:twinmessage);//22nov2026, 08oct2024, 14feb2024: updated, drag&drop files - 24APR2011, 07DEC2009
 label
    skipend;
+
 const
-   flimit=1024;
+   flimit             =1024;
+
 var
-   a:tbasiccontrol;
-   b:tpoint;
-   p,count:longint;
-   f:array [0..flimit] of char;
-   ffolder,fstr:string;
+   a                  :tbasiccontrol;
+   b                  :tpoint;
+   p                  :longint32;
+   count              :longint32;
+   f                  :array [0..flimit] of char;
+   ffolder            :string;
+   fstr               :string;
+
 begin
 try
+
 //init
-fillchar(f,sizeof(f),#0);//23APR2011
+low__cls( @f, sizeof(f) );//23APR2011
+
 //find out how many files we're accepting
-//was: count:=win____dragqueryfile(m.w,$FFFFFFFF,f,flimit);
-count:=win____dragqueryfile( msg_w32(m.w) ,-1,f,flimit);
+count                 :=win____dragqueryfile( msg_w32(m.w) ,uint32($FFFFFFFF),f,flimit);//22nov2026
+
 //get control
-b:=low__mouse(self,'m');
+b                     :=low__mouse(self,'m');
+
 if not xacceptfindbyxy(b.x,b.y,a) then goto skipend;
 
 //query Windows one at a time for the file name
-for p:=0 to (count-1) do
+for p:=0 to pred(count) do
 begin
 
 ///check
@@ -19691,24 +20321,39 @@ if (istable<>0) or gui__closing then break;//03apr2021
 win____dragqueryfile( msg_w32(m.w) ,p,f,flimit);
 
 //.filename
-fstr:=fromnullstr(@f,sizeof(f));
+fstr                  :=fromnullstr(@f,sizeof(f));
 
 //.foldername
 case io__folderexists(fstr) of
+
 true:begin//dropped item is a folder
-   ffolder:=io__asfolder(fstr);
-   fstr:=ffolder;//ensure supplied filename is converted to a folder - 24APR2011
+
+   ffolder            :=io__asfolder(fstr);
+   fstr               :=ffolder;//ensure supplied filename is converted to a folder - 24APR2011
+
    end;
-else ffolder:=io__asfolder(io__extractfilepath(fstr));//dropped item is a file
-end;
+
+else begin
+
+   ffolder            :=io__asfolder(io__extractfilepath(fstr));//dropped item is a file
+
+   end;
+
+end;//case
 
 //.set
 if (a=nil) or (not a.accept_passthru(self,ffolder,fstr,p,count)) then break;
-end;
+
+end;//p
+
 skipend:
 except;end;
+try
+
 //let Windows know that we're done
-try;win____dragfinish( msg_w32(m.w) );except;end;
+win____dragfinish( msg_w32(m.w) );
+
+except;end;
 end;
 
 procedure tbasicsystem.form__wmactivateapp(var m:twinmessage);
@@ -19807,19 +20452,25 @@ end;
 
 procedure tbasicsystem.form__wmmousedown(xbut:longint;var m:twinmessage);
 begin
+
 if not assigned(igamemode_onmouse) then win____SetCapture(iform_handle);//capture the mouse
 form__mouse(0,xbut,m);
+
 end;
 
 procedure tbasicsystem.form__wmmousemove(var m:twinmessage);
 begin
+
 form__mouse(1,0,m);
+
 end;
 
 procedure tbasicsystem.form__wmmouseup(xbut:longint;var m:twinmessage);
 begin
+
 form__mouse(2,xbut,m);
 if not assigned(igamemode_onmouse) then win____ReleaseCapture;//release captured mouse
+
 end;
 
 procedure tbasicsystem.form__wmkeydown(var m:twinmessage);//23jan2025
@@ -19942,36 +20593,54 @@ closeunlock;
 except;end;
 end;
 
-procedure tbasicsystem.showappmenu(xallwinbuttons:boolean);//07sep2025, 27dec2024
+procedure tbasicsystem.showappmenu(xallwinbuttons:boolean);//06may2026, 07sep2025, 27dec2024
 var
    a:tstr8;
    xcode:longint;
-   xcode2,xhint1:string;
+   hv,xcode2,xhint1,xhint2:string;
    bol1:boolean;
+
+   function h(const n:string):boolean;
+   begin
+
+   result   :=( app__info(n)<>'' );
+   hv       :=n;
+
+   end;
+
 begin
 
 //defaults
-a    :=nil;
+a           :=nil;
 
 try
+
 //init
-a    :=str__new8;
+a           :=str__new8;
 low__menuinit(a);
+
+
+//online resources ------------------------------------------------------------
 
 low__menutitle(a,tepnone,'Online Resources','');
 
-xhint1:='External Content|View webpage in browser';
+xhint1      :='External Content|View webpage in browser';
+xhint2      :='External Content|Contact us via our contact form';
 
-if (app__info('url.software')<>'')    then low__menuitem2(a,strint32(app__info('software.tep')),'App Website',xhint1,'nprogram',100,aknone,true);
-if (app__info('url.portal')<>'')      then low__menuitem2(a,strint32(app__info('portal.tep')),app__info('portal.name'),xhint1,'be',100,aknone,true);
-if (app__info('url.github')<>'')      then low__menuitem2(a,tepGitHub20,'GitHub',xhint1,'github',100,aknone,true);
-if (app__info('url.sourceforge')<>'') then low__menuitem2(a,tepSourceforge20,'Sourceforge',xhint1,'sourceforge',100,aknone,true);
-if (app__info('url.mastodon')<>'')    then low__menuitem2(a,tepMastodon20,'Mastodon',xhint1,'mastodon',100,aknone,true);
-if (app__info('url.facebook')<>'')    then low__menuitem2(a,tepFacebook20,'Facebook',xhint1,'facebook',100,aknone,true);
-if (app__info('url.twitter')<>'')     then low__menuitem2(a,tepTwitter20,'X',xhint1,'twitter',100,aknone,true);
-if (app__info('url.instagram')<>'')   then low__menuitem2(a,tepInstagram20,'Instagram',xhint1,'instagram',100,aknone,true);
-if (app__info('url.contact')<>'')     then low__menuitem2(a,tepTXT20,'Contact Us','External Content|Contact us via our contact form','contact',100,aknone,true);//07sep2025
+if h('url.software'     )  then low__menuitem2(a ,strint32(app__info('software.tep'))  ,'App Website'             ,xhint1 ,hv,100,aknone,true);
+if h('url.portal'       )  then low__menuitem2(a ,strint32(app__info('portal.tep'))    ,app__info('portal.name')  ,xhint1 ,hv,100,aknone,true);
+if h('url.github'       )  then low__menuitem2(a ,tepGitHub20                          ,'GitHub'                  ,xhint1 ,hv,100,aknone,true);
+if h('url.sourceforge'  )  then low__menuitem2(a ,tepSourceforge20                     ,'Sourceforge'             ,xhint1 ,hv,100,aknone,true);
+if h('url.mastodon'     )  then low__menuitem2(a ,tepMastodon20                        ,'Mastodon'                ,xhint1 ,hv,100,aknone,true);
+if h('url.facebook'     )  then low__menuitem2(a ,tepFacebook20                        ,'Facebook'                ,xhint1 ,hv,100,aknone,true);
+if h('url.twitter'      )  then low__menuitem2(a ,tepTwitter20                         ,'X'                       ,xhint1 ,hv,100,aknone,true);
+if h('url.instagram'    )  then low__menuitem2(a ,tepInstagram20                       ,'Instagram'               ,xhint1 ,hv,100,aknone,true);
+if h('url.contact'      )  then low__menuitem2(a ,tepTXT20                             ,'Contact Us'              ,xhint2 ,hv,100,aknone,true);//07sep2025
+
 low__menuitem2(a,tepAbout20,'About','About|About this app','about',100,aknone,true);
+
+
+//settings and information -----------------------------------------------------
 
 low__menutitle(a,tepnone,'Settings and Information','');
 low__menuitem2(a,tepCapture20,'Capture Snapshot','Snapshot|Capture a snapshot of app and copy to Clipboard','snapshot.program',100,aknone,true);
@@ -19980,17 +20649,41 @@ low__menuitem2(a,tep__yes(viTouch),'Touch','Touch|Toggle touch mode for larger c
 low__menuitem2(a,tep__yes(viHint),'Hints','Hints | Toggle display of popup hints','toggle.hint',100,aknone,true);
 low__menuitem2(a,tep__yes(viHelp),'Realtime Help','Realtime Help | Toggle display of scrolling realtime help','toggle.realtimehelp',100,aknone,true);
 
-if viMaster then low__menuitem2(a,tepOptions20,'Options','App Options|Adjust app coloring, font size and other settings','options',100,aknone,true);
+if viMaster then
+   begin
 
-if viMaster and ((sizeof(apphelp)>=2) or (sizeof(syshelp)>=2)) then low__menuitem2(a,tepHelp20,'Help','App Help|Toggle app help panel, or press the "F1" key to show','help',100,aknone,true);//24jul2021
+   low__menuitem2(a,tepOptions20,'Options','App Options|Adjust app coloring, font size and other settings','options',100,aknone,true);
 
-if mm_ok or mid_ok or wav_ok then low__menuitem2(a,tepVol20,'Volume Mixer','External App|Show Volume Mixer','mixer',100,aknone,low__canshowvol);
+   end;
+
+if viMaster and ((sizeof(apphelp)>=2) or (sizeof(syshelp)>=2)) then
+   begin
+
+   low__menuitem2(a,tepHelp20,'Help','App Help|Toggle app help panel, or press the "F1" key to show','help',100,aknone,true);//24jul2021
+
+   end;
+
+if mm_ok or mid_ok or wav_ok then
+   begin
+
+   low__menuitem2(a,tepVol20,'Volume Mixer','External App|Show Volume Mixer','mixer',100,aknone,low__canshowvol);
+
+   end;
 
 low__menuitem2(a,tepRefresh20,'Restore Default Scale','Defaults|Restore default scale','defaultscale',100,aknone,viscale<>1.0);
-if viMaster then low__menuitem2(a,tepRefresh20,'Restore Defaults...','Defaults|Restore default settings or press the "F2" key','defaults',100,aknone,true);
 
-//.position
-bol1:=canposition;
+if viMaster then
+   begin
+
+   low__menuitem2(a,tepRefresh20,'Restore Defaults...','Defaults|Restore default settings or press the "F2" key','defaults',100,aknone,true);
+
+   end;
+
+
+//position ---------------------------------------------------------------------
+
+bol1        :=canposition;
+
 low__menutitle(a,tepnone,'Position','Position app on screen');
 low__menuitem2(a,tepTop20,'Top of Screen','App|Position app window at top of screen','position.t',100,aknone,bol1);
 low__menuitem2(a,tepLeft20,'Left of Screen','App|Position app window at left of screen','position.l',100,aknone,bol1);
@@ -19999,20 +20692,34 @@ low__menuitem2(a,tepBottom20,'Bottom of Screen','App|Position app window at bott
 //was: low__menuitem2(a,tep__yes(vilockposition),'Lock Position','Ticked: Lock main window in place - disallow resize, disallow move | Not Ticked: Allow main window to resize and move','position.lt',100,aknone,bol1);
 
 low__menutitle(a,tepnone,'Window','Window options');
+
 if xallwinbuttons then
    begin
+
    if (state='n') then low__menuitem2(a,tepmax,'Maximise','App|Maximise app window','win.max',100,aknone,true)
    else                low__menuitem2(a,tepnor,'Normalise','App|Normalise app window','win.nor',100,aknone,true);
+
    end;
+
 low__menuitem2(a,tepmin,'Minimise','App|Minimise app window','win.min',100,aknone,xallwinbuttons and (state<>'-'));
 low__menuitem2(a,tepclo,'Close','App|Close app','win.clo',100,aknone,true);
 
-//.additional
+
+//additional -------------------------------------------------------------------
+
 low__menutitle(a,tepnone,'Additional','');
-if programnewinstance then low__menuitem2(a,tepexe20,'New App Instance','App|Launch a new instance of this app','newinstance',100,aknone,true);
+
+if programnewinstance then
+   begin
+
+   low__menuitem2(a,tepexe20,'New App Instance','App|Launch a new instance of this app','newinstance',100,aknone,true);
+
+   end;
+
 low__menuitem2(a,tepFolder20,'Show App Folder','App|Show the folder which contains this app','folder',100,aknone,true);
 
-//.finalise
+
+//finalise ---------------------------------------------------------------------
 low__menuend(a);
 
 //.pop
@@ -20026,54 +20733,92 @@ str__free(@a);
 end;
 
 function tbasicsystem.__onappmenu(sender:tbasiccontrol;xstyle:string;xcode:longint;xcode2:string;xtepcolor:longint):boolean;
+var
+   v:string;
+   v32:longint32;
+
+   procedure u(const n:string);//run url
+   var
+      v:string;
+
+   begin
+
+   v        :=app__info( n );
+   if (v<>'') then runlow( v ,'' );
+
+   end;
+
+   function m(const n:string):boolean;
+   begin
+
+   result:=strmatch(n,xcode2);
+
+   end;
+
+   function mv(const x:string):boolean;
+   begin
+
+   result:=strm(xcode2,x,v,v32);
+
+   end;
+
 begin
+
 //defaults
-result:=true;//handled
+result      :=true;//handled
 
 try
+
 //information
-if (xcode2='about') then xshowabout
-else if (xcode2='toggle.ontop') then
+if m('about') then xshowabout
+else if m('toggle.ontop') then
    begin
    syssettings.b['ontop']:=not syssettings.b['ontop'];
    viSyncandsave;
    end
-else if (xcode2='toggle.touch') then//27mar2022
+else if m('toggle.touch') then//27mar2022
    begin
    syssettings.b['touch']:=not syssettings.b['touch'];
    viSyncandsave;
    end
-else if (xcode2='toggle.hint') then//27dec2024
+else if m('toggle.hint') then//27dec2024
    begin
    syssettings.b['hint']:=not syssettings.b['hint'];
    viSyncandsave;
    end
-else if (xcode2='toggle.realtimehelp') then//09mar2025
+else if m('toggle.realtimehelp') then//09mar2025
    begin
    syssettings.b['realtimehelp']:=not syssettings.b['realtimehelp'];
    viSyncandsave;
    end
-else if (xcode2='snapshot.program') then xsnapshot//03nov2023
-else if (xcode2='options') then xshowoptions
-else if (xcode2='mixer') then low__showvol//06nov2022
-else if (xcode2='help') then xshowhelp
-else if (xcode2='defaultscale') then xdefaultscale//10dec2025
-else if (xcode2='defaults') then xdefaults
-//visit blaiz enterprises
-else if (xcode2='be') then low__plat('portal','',true)
-else if (xcode2='contact') then low__plat('contact','',true)
-else if (xcode2='vintage') then low__plat('vintage','',true)
-else if (xcode2='software') then low__plat('software','',true)
-else if (xcode2='nprogram') then low__plat('nprogram','',true)//new program
-else if (xcode2='vprogram') then low__plat('vprogram','',true)//vintage program
-else if (xcode2='instagram') then low__plat('instagram','',true)
-else if (xcode2='facebook') then low__plat('facebook','',true)
-else if (xcode2='mastodon') then low__plat('mastodon','',true)
-else if (xcode2='twitter') then low__plat('twitter','',true)
-else if (xcode2='sourceforge') then low__plat('sourceforge','',true)//02dec2023
-else if (xcode2='github') then low__plat('github','',true)//02dec2023
+else if m('snapshot.program') then xsnapshot//03nov2023
+else if m('options') then xshowoptions
+else if m('mixer') then low__showvol//06nov2022
+else if m('help') then xshowhelp
+else if m('defaultscale') then xdefaultscale//10dec2025
+else if m('defaults') then xdefaults
+
+//url links
+else if mv('url.')            then u( xcode2 )
+
+{
+else if m('be')               then u('url.portal')
+else if m('contact')          then u('url.contact')
+else if m('instagram')        then u('url.instagram')
+else if m('facebook')         then u('url.facebook')
+else if m('mastodon')         then u('url.mastodon')
+else if m('twitter')          then u('url.twitter')
+else if m('sourceforge')      then u('url.sourceforge')
+else if m('github')           then u('url.github')
+else if m('vintage')          then u('url.software')
+else if m('software')         then u('url.software')
+else if m('nprogram')         then u('url.software')
+else if m('vprogram')         then u('url.software')
+{}
+
 //position
 else if strmatch(strcopy1(xcode2,1,9),'position.') then position(xcode2)//27feb2022
+
 //window - 06nov2022
 else if (xcode2='win.max') then
    begin
@@ -20086,8 +20831,16 @@ else if (xcode2='win.clo') then
    if mainwindow then siCloseprompt(self);//18feb2025
    end
 //additional
-else if (xcode2='newinstance') then low__plat('newinstance','',true)
-else if (xcode2='folder') then low__plat('showroot','',true)
+else if (xcode2='newinstance') then
+   begin
+
+   siSaveallsettings;
+   runlow(  io__exename ,'' );
+
+   end
+
+else if (xcode2='folder')      then runlow( app__folderroot(true) ,'' )//06may2026
+
 //not handled
 else result:=false;
 except;end;
@@ -20661,10 +21414,6 @@ a.xhead.caption        :=ntranslate('Options');
 
 ishowoptions_maintoolbar:=a.xhead;
 
-a.xgrad;
-a.xtoolbar2.add(ntranslate('Restore Defaults...'),tepRefresh20,2,'defaults',rthtranslate('Restore default settings | Click to restore defaults, or press the "F2" key'));
-a.xtoolbar2.cadd(ntranslate('OK'),tepYes20,1,scdlg,rthtranslate('Close window'),low__aorb(60*5,system_onshowoptionsCLOSEDELAY,system_onshowoptionsCLOSEDELAY>=1));//12nov2022
-
 //.host system > open - 06nov2022
 if assigned(system_onshowoptions1) then system_onshowoptions1(a);
 
@@ -21071,8 +21820,10 @@ xhost:=xhost0;
 //cursor
 with dsel3('Cursor','cursorname','',0,'cursorname') do
 begin
-osepv:=vsp;
-itemsperline:=5;
+
+osepv                 :=vsp;
+itemsperline          :=5;
+
 xadd('Default','default','Cursor | Use the default mouse pointer');
 xadd('Adaptive - Hover','!hover','Adaptive Cursor | A mouse pointer that color harmonises to the app''s color scheme');
 xadd('Adaptive - Title','!title','Adaptive Cursor | A mouse pointer that color harmonises to the app''s color scheme');
@@ -21088,9 +21839,12 @@ xadd('Grey','grey',cursor_builtin_hint('grey'));
 xadd('Black','black',cursor_builtin_hint('black'));
 xadd('White','white',cursor_builtin_hint('white'));
 xadd('Custom','custom','Custom Cursor | User definable mouse pointer. Select to use, and select again to choose a new cursor.');
+
 reload;
-ovalueclick:=true;
-ospbackname:='blue';
+
+ovalueclick           :=true;
+ospbackname           :='blue';
+
 end;
 
 
@@ -21158,8 +21912,56 @@ end;
 end;//cols2
 xhost:=xhost0;//revert
 
+//.Accessibility and Wine options - 16jul2026
+xhost0                :=xhost;
+dcols2.osepv          :=vsp;
 
-//.wine options -> not supported for Store Apps - 10dec2025, 30mar2022
+
+with dcols2 do
+begin
+
+//.use columns only if both Accessibility and Wine are visible/usable
+if viAccessibilityAllow and (not system_msix) then
+   begin
+
+   xhost              :=cols2[0,50,false].client;
+
+   end;
+
+//.Accessibility options
+if viAccessibilityAllow then
+   begin
+
+   with dsel3('','accessibility','Accessibility',0,'accessibility') do
+   begin
+
+   xsyncAccessibilityStatus;
+
+   oaccessiblitydevice   :=true;
+   osepv                 :=vsp;
+
+   xadd('Automatic'   ,'0','Accessibility | Automatically engage accessibility support when requested, i.e. by a screen reader');
+   xadd('Enable'      ,'1','Accessibility | Manually engage accessibility support');
+   xadd('Auto Hide'   ,'2','Accessibility | Manually engage accessibility support and automatically hide keyboard indicators after a short period of inactivity');
+   xadd('Disable'     ,'3','Accessibility | Disable accessibility support');
+
+   reload;
+   ospbackname :='red';
+
+   end;
+
+   end;
+
+
+//.use columns only if both Accessibility and Wine are visible/usuable
+if viAccessibilityAllow and (not system_msix) then
+   begin
+
+   xhost              :=cols2[1,50,false].client;
+
+   end;
+
+//.Wine options -> not supported for Store Apps - 10dec2025, 30mar2022
 if not system_msix then
    begin
 
@@ -21182,6 +21984,10 @@ if not system_msix then
    end;
 
    end;
+
+end;
+xhost                 :=xhost0;//revert
+
 
 end;//end-settings
 
@@ -21216,9 +22022,10 @@ ishowoptions_snooplist.pos             :=ishowoptions_snoop_vpos;
 end;//end-stats
 
 
-
-
-
+//bottom toolbar last -> for inorder visuals - 13jul2026
+a.xgrad;
+a.xtoolbar2.add(ntranslate('Restore Defaults...'),tepRefresh20,2,'defaults',rthtranslate('Restore default settings | Click to restore defaults, or press the "F2" key'));
+a.xtoolbar2.cadd(ntranslate('OK'),tepYes20,1,scdlg,rthtranslate('Close window'),low__aorb(60*5,system_onshowoptionsCLOSEDELAY,system_onshowoptionsCLOSEDELAY>=1));//12nov2022
 
 //reload
 xshowoptions_reload;
@@ -21557,7 +22364,7 @@ for p:=0 to (cnCustomLimit-1) do badd('Custom '+intstr32(1+p),'custom'+intstr32(
 //files
 baddtitle('Saved');
 if (ishowoptions_list<>nil) then ishowoptions_list.onumberfrom3:=bcount;
-nav__list(a,nlName,low__platfolder('schemes'),'*.'+cnFileEXT,'',false,false,true);
+nav__list(a,nlName,app__folderSchemes(true),'*.'+cnFileEXT,'',false,false,true);
 for p:=0 to max32 do
 begin
 case nav__get(a,p,xstyle,xtep,xsize,xname,xlabel) of
@@ -21574,8 +22381,11 @@ low__menuend(b);
 //set
 if zzok(ishowoptions_list,7100) then
    begin
+
    ishowoptions_list.data:=b;
+
    if (ishowoptions_list.oloadfromname<>'') then ishowoptions_list.reload;
+
    end;
 
 
@@ -21792,12 +22602,12 @@ var
       else if (xcode2='darken') and zzok(ishowoptions_colors,7104) then ishowoptions_colors.tosys('?darken.hex',true)
       else if (xcode2='paste') and zzok(ishowoptions_colors,7104) then ishowoptions_colors.tosys('?paste.hex',true)
       else if (xcode2='pastenew') and zzok(ishowoptions_colors,7104) then ishowoptions_colors.tosys('?pastenew.hex',true)
-      else if (xcode2='folder') then runlow(low__platfolder('schemes'),'')
+      else if (xcode2='folder') then runlow(app__folderSchemes(true),'')
       else if (xcode2='save') then
          begin
-         if (sysfile_colorscheme='') then sysfile_colorscheme:=low__platfolder('schemes')+'Untitled.'+cnFileEXT;
+         if (sysfile_colorscheme='') then sysfile_colorscheme:=app__folderSchemes(true)+'Untitled.'+cnFileEXT;
          daction:='';
-         if popsave(sysfile_colorscheme,pebcs,low__platfolder('schemes'),daction) then
+         if popsave(sysfile_colorscheme,pebcs,app__folderSchemes(true),daction) then
             begin
             b:=str__new8;
             b.text:=low__getcolors(@vinormal,@vititle,@vimorecolors);//25may2021
@@ -21816,12 +22626,14 @@ var
    end;
 begin
 try
+
 //defaults
-n:='';
-v:='';
-str1:='';
+n           :='';
+v           :='';
+str1        :='';
+
 //init
-xname:=strlow(xname);
+xname       :=strlow(xname);
 
 
 //get
@@ -21898,6 +22710,7 @@ else if (sender is tbasicsel) then
          end;//case
 
          end
+
       else if (n='fontname') or (n='fontname2') then
          begin
          str1:=(sender as tbasicsel).nams[int1];
@@ -21911,6 +22724,7 @@ else if (sender is tbasicsel) then
             else goto skipend;
             end;
          end
+
       else if (n='cursorname') then
          begin
 
@@ -21924,9 +22738,12 @@ else if (sender is tbasicsel) then
       //set
       if (str1<>'') then
          begin
-         if (n='cursorname') then app__savecursor(str1,(sender as tbasicsel).gui)//24jan2025, 29aug2021
-         else syssettings.s[n]:=str1;
+
+         if (n='cursorname') then cursor__save(str1,(sender as tbasicsel).gui)//24jan2025, 29aug2021
+         else                     syssettings.s[n]:=str1;
+
          end
+
       else syssettings.i[n]:=int1;
 
       vimustsync:=true;
@@ -22019,9 +22836,11 @@ if (ishowoptions_options<>nil) and (ishowoptions_frameoptions<>nil) then
 except;end;
 end;
 
-procedure tbasicsystem.xshowhelp;
+procedure tbasicsystem.xshowhelp;//06may2026
 begin
-low__plat('showhelp','',false);
+
+low__showhelp(not vihelp_show);
+
 end;
 
 procedure tbasicsystem.xdefaults;//10dec2025
@@ -22036,7 +22855,7 @@ xstartbw(true);
 if not popquery22('Restore Defaults','To restore default settings for appearance, background, font, settings etc, click the "Restore Defaults" button below or press the "Enter" key.','','Restore Defaults',false,false) then goto skipend;
 
 //get
-app__savecursor('default',nil);
+cursor__save('default',nil);
 siLoadsyssettingsfrom(nil);
 
 skipend:
@@ -22203,42 +23022,54 @@ end;
 
 function tbasicsystem.dragging:boolean;//21nov2024
 begin//dragging a floating window or resizing a window
+
 result:=(idragindex>=0) or idragging_fullwin;
+
 end;
 
 function tbasicsystem.dragging_an_internal_window:boolean;//28nov2024
 begin//dragging a floating window
+
 result:=(idragindex>=0);
+
 end;
 
 procedure tbasicsystem.dragstart_fullwin;//this relates to external OS only and NOT to our internal system - 15apr2021
 begin
-idragging_fullwin:=true;
+
+if not idragging_fullwin then
+   begin
+
+   idragging_fullwin            :=true;
+
+   end;
+
 end;
 
 procedure tbasicsystem.dragstop;
 var
-   xmustpaint:boolean;
+   xmustpaint                   :boolean;
+
 begin
 
 //init
-xmustpaint:=false;
+xmustpaint                      :=false;
 
 //get
 if (idragindex>=0) then
    begin
 
-   idragindex:=-1;
-   idragstart:=-1;
-   xmustpaint:=true;
+   idragindex                   :=-1;
+   idragstart                   :=-1;
+   xmustpaint                   :=true;
 
    end;
 
 if idragging_fullwin then
    begin
 
-   idragging_fullwin:=false;
-   xmustpaint:=true;
+   idragging_fullwin            :=false;
+   xmustpaint                   :=true;
 
    end;
 
@@ -22323,55 +23154,115 @@ end;
 function tbasicsystem.xwinfindlayer(xcoreindex:longint;var xlayer:longint):boolean;
 var
    p:longint;
-begin
-//defaults
-result:=false;
 
-try
-xlayer:=-1;//not found
+begin
+
+//defaults
+result      :=false;
+xlayer      :=-1;//not found
+
 //find
 if (xcoreindex>=0) and (xcoreindex<icorecount) and (winlist.count>=1) then
    begin
+
    for p:=0 to (winlist.count-1) do if (xcoreindex=winlist.list[p]) then
       begin
+
       xlayer:=p;
       result:=true;
+
       break;
+
       end;//p
+
    end;
-except;end;
+
 end;
 
 function tbasicsystem.xwinfindbyxy(sx,sy:longint;var xcoreindex,xwinlayer:longint):boolean;
-var
-   p,i:longint;
 begin
-//defaults
-result:=false;
 
-try
-xcoreindex:=0;
-xwinlayer:=0;
+result:=window__findxy(sx,sy,xcoreindex,xwinlayer);
+
+end;
+
+function tbasicsystem.window__findxy(const sx,sy:longint;var xcoreindex,xwinlayer:longint32):boolean;//06may2026
+var
+   i,p:longint;
+
+begin
+
+//defaults
+result      :=false;
+xcoreindex  :=0;
+xwinlayer   :=0;
+
 //check
 if (winlist.count<=0) then exit;
+
 //find
 for p:=(winlist.count-1) downto 0 do
 begin
-i:=winlist.list[p];
+
+i           :=winlist.list[p];
+
 if xinuse(i) and (icore[i].winstyle>wmcontrol) and icore[i].visible then
    begin
+
    if (sx>=icore[i].paintarea.left) and (sx<=icore[i].paintarea.right) and (sy>=icore[i].paintarea.top) and (sy<=icore[i].paintarea.bottom) then
       begin
-      xcoreindex:=i;
-      xwinlayer:=p;
-      result:=true;
+
+      xcoreindex      :=i;
+      xwinlayer       :=p;
+      result          :=true;
+
       break;
+
       end;
+
    //.dialog -> go no further than topmost dialog
    if (icore[i].winstyle=wmdialog) then break;
+
    end;
+
 end;//p
-except;end;
+
+end;
+
+function tbasicsystem.control__fastfindxy(const sx,sy:longint;var xcoreindex:longint):boolean;//07may2026
+var
+   p:longint;
+
+begin
+
+//defaults
+result                :=false;
+xcoreindex            :=-1;//not found
+
+
+//find control on the window
+for p:=pred(icorecount) downto 0 do
+begin
+
+if (icore[p]<>nil) and icore[p].visible and area__within( icore[p].paintarea ,sx ,sy ) then
+   begin
+
+   result             :=true;
+   xcoreindex         :=p;
+
+   break;
+
+   end;
+
+end;//p
+
+end;
+
+function tbasicsystem.control__fastfindxyb(const sx,sy:longint):longint32;
+begin
+
+control__fastfindxy(sx,sy,result);
+
 end;
 
 function tbasicsystem.xfindwinname(xwinname:string;var x:tbasicscroll):boolean;
@@ -22399,6 +23290,7 @@ if (winlist.count>=1) then
    end;
 except;end;
 end;
+
 
 function tbasicsystem.xacceptfindbyxy(sx,sy:longint;var xout:tbasiccontrol):boolean;//updated - 20mar2022
 var
@@ -23021,7 +23913,7 @@ ph          :=round(vinormal.fsH*0.75);
 //get
 ha.left     :=ihintxy.x;
 ha.right    :=ha.left;
-ha.top      :=ihintxy.y+app__cursorsize;
+ha.top      :=ihintxy.y+cursor__size;
 ha.bottom   :=ha.top+(2*ph);
 w           :=0;
 
@@ -23071,7 +23963,7 @@ if (ihintxy.y>(height div 2)) then
    begin
 
    v        :=ha.bottom-ha.top+1;
-   ha.top:=ihintxy.y-v-app__cursorsize;
+   ha.top:=ihintxy.y-v-cursor__size;
    ha.bottom:=ha.top+v;
 
    end;
@@ -24887,6 +25779,7 @@ if (xmustalign>=1) then
    begin
 
    low__iroll(ialignid,1);
+
    for p:=0 to (icorecount-1) do if xrootok(icore[p]) then icore[p].xalign;
 
    end;
@@ -25272,13 +26165,13 @@ begin
 
 if not itiming then
    begin
-   itiming:=true;
 
-   try
-   xtimer;
-   except;end;
+   itiming  :=true;
 
-   itiming:=false;
+   try;xtimer;except;end;
+
+   itiming  :=false;
+
    end;
 
 end;
@@ -25286,9 +26179,7 @@ end;
 procedure tbasicsystem.__ontimer2(sender:tobject);
 begin
 
-try
-xtimer;
-except;end;
+try;xtimer;except;end;
 
 end;
 
@@ -25296,12 +26187,16 @@ procedure tbasicsystem.pumptimer2;//forceably drive the timer - 15jul2021
 begin//Warning: Use of this proc can cause out of order mouse messages etc via the "anext" proc being called simultaneously
 
 app__timers;//24jan2025, 19feb2021
+
 __ontimer2(self);
 
 if (slowms64>=ipumptimer2) then
    begin
+
    app__processallmessages;
-   ipumptimer2:=slowms64+100;
+
+   ipumptimer2        :=add64(slowms64,100);
+
    end;
 
 end;
@@ -25348,9 +26243,25 @@ if (v64>=sysflash_timer) then
 if vimustsync and (not visyncing) then
    begin
 
-   vimustsync:=false;
+   vimustsync                   :=false;
 
-   if (app__gui<>nil) then visync;
+   if (app__gui<>nil) then
+      begin
+
+      //sync
+      visync;
+
+      //scale changed - 15oct2026
+      if (ilastscale<>viscale) then
+         begin
+
+         xsync_scaleChanged( ilastscale ,viscale );
+
+         ilastscale             :=viScale;
+
+         end;
+
+      end;
 
    alignallnow;
    paintallnow;
@@ -25405,6 +26316,9 @@ if (v64>=itimer100) then
 //itimer250
 if (v64>=itimer250) then
    begin
+
+   //automation timer proc - 19jul2026
+   auto__slowTimer;
 
    //wound rates
    xwoundcalc(iwoundlastx,iwoundlasty);//30sep2022
@@ -25679,6 +26593,32 @@ if (v64>=iopacitytimer) and (ipaintfirst or (not xnormalmode)) then
 except;end;
 end;
 
+procedure tbasicsystem.xsync_scaleChanged(const xoldscale,xnewscale:double);//15oct2026
+var//Note: This proc is required when the main app window is dragged from one monitor to
+   //      another monitor with different scaling.
+   //
+   //Important: When a monitor's scaling is changed (e.g. via user input from OS)
+   //           Microsoft automatically resizes the app's window, so this proc is not
+   //           required to fire under this condition.
+   a                            :twinrect;
+   dw                           :longint32;
+   dh                           :longint32;
+
+begin
+
+//check
+if (xoldscale<=0) or (xnewscale<=0) or (xoldscale=xnewscale) or (state<>'n') then exit;//scale changes only apply to app window when in normal mode
+
+//get
+a                               :=form__area;
+dw                              :=round32( width  * (xnewscale/xoldscale) );
+dh                              :=round32( height * (xnewscale/xoldscale) );
+
+//set
+form__setbounds2( a.left ,a.top ,dw ,dh ,false );
+
+end;
+
 procedure tbasicsystem.xsync_opacity;//02dec2024: streamlined viopacityspeed
 const
    m=100;
@@ -25687,6 +26627,7 @@ var
    xmustupdate:boolean;
 begin
 try
+
 //check
 if (iform_handle=0) or (not app__cansetwindowalpha) or (not showing) then exit;
 
@@ -25963,27 +26904,33 @@ sysstatus_blaizfolder:=-1;
 sysstatus_blaizfolder_setpert:=false;
 end;
 
-procedure tbasicsystem.xstatusstart(xrowcount:longint);
+procedure tbasicsystem.xstatusstart(const xscale:double;const xrowcount:longint);
 begin//note: *=reuse current tab setting - 15may2022
-xstatusstart3(xrowcount,'*',true);
+xstatusstart3(xscale,xrowcount,'*',true);
 end;
 
-procedure tbasicsystem.xstatusstart2(xrowcount:longint;const xtab:string);
+procedure tbasicsystem.xstatusstart2(const xscale:double;const xrowcount:longint;const xtab:string);
 begin
-xstatusstart3(xrowcount,xtab,true);
+xstatusstart3(xscale,xrowcount,xtab,true);
 end;
 
-procedure tbasicsystem.xstatusstart3(xrowcount:longint;const xtab:string;xresetcancel:boolean);//20may2022
+procedure tbasicsystem.xstatusstart3(const xscale:double;const xrowcount:longint;const xtab:string;xresetcancel:boolean);//20may2022
 begin
+
 if (xtab<>'') and (xtab<>'*') then istatustab:=xtab;
 
 if xresetcancel then
    begin
+
    istatusstopped:=false;
    xstatus_sysstatus_alloff;//low level support - 04oct2022
+
    end;
-istatusrowcount:=frcrange32(xrowcount,0,high(istatustext)+1);
-istatustime:=slowms64;
+
+istatusscale          :=frcminD64(xscale,0.1);            
+istatusrowcount       :=frcrange32(xrowcount,0,high(istatustext)+1);
+istatustime           :=slowms64;
+
 end;
 
 procedure tbasicsystem.xstatustab(const xtab:string);
@@ -26071,7 +27018,7 @@ if xshow and (istatuswin<>nil) then
 case xshow of
 true:begin
 
-   xstatusstart3(istatusrowcount,'*',false);
+   xstatusstart3(istatusscale,istatusrowcount,'*',false);
 
    if (istatuswin=nil) then
       begin
@@ -26085,7 +27032,7 @@ true:begin
       amouseupfinalise;
 
       //create
-      istatuswin:=nstatus(istatustitle);
+      istatuswin:=nstatus(istatustitle,istatusscale);
       istatuswin.xmenu.orowcount:=istatusrowcount;
       istatuswin.xmenu.ofast:=true;
       istatuswin.xmenu.orows:=true;
@@ -26151,7 +27098,7 @@ pumptimer2;
 except;end;
 end;
 
-function tbasicsystem.nstatus(xtitle:string):tbasicscroll;
+function tbasicsystem.nstatus(xtitle:string;xscale:double):tbasicscroll;//05may2026
 const
    xcancelcap='';
 var
@@ -26163,6 +27110,10 @@ begin
 result                 :=nil;
 
 try
+
+//range
+if (xscale<0.1) then xscale:=0.1;//05may2026
+
 //get
 result                 :=tbasicscroll.create(self);
 result.tag             :=winfocus;//remember previous focus
@@ -26192,7 +27143,7 @@ result.xhelp;//every normal window has help by default
 result.oautoheight     :=true;
 
 //.da
-gui__scale3(400,320,100,50,dw,dh);//11dec2025
+gui__scale3( round32(400*xscale) ,320 ,100 ,50 ,dw ,dh );//11dec2025
 
 da.left                :=(width-dw) div 2;
 da.top                 :=(height-dh) div 2;
@@ -26245,25 +27196,33 @@ end;
 
 function tbasicsystem.xhavewaitfocusLOOSE:boolean;//06apr2021
 begin//Yes, "syswait_focus=nil" is valid -> esentially we assume we have focus control if "syswait_focus" is not set to a valid control other than ourselves hence the nil=ok=no other control has taken waitfocus - 06apr2021
+
 result:=(syswait_focus=nil) or (syswait_focus=self);
+
 end;
 
 procedure tbasicsystem.xwaitfocus;
 begin
+
 syswait_focus:=self;
+
 end;
 
 function tbasicsystem.xshowwait(a:tbasicscroll;xpreviouscontrol:tbasiccontrol;xpreviousfocus:longint):boolean;
 begin
+
 result:=xshowwait2(a,xpreviouscontrol,xpreviousfocus,0);
+
 end;
 
 function tbasicsystem.xshowwait2(a:tbasicscroll;xpreviouscontrol:tbasiccontrol;xpreviousfocus,xtimeout:longint):boolean;
 begin
+
 result:=xshowwait3(a,xpreviouscontrol,xpreviousfocus,xtimeout,true);
+
 end;
 
-function tbasicsystem.xshowwait3(a:tbasicscroll;xpreviouscontrol:tbasiccontrol;xpreviousfocus,xtimeout:longint;xlimitsize:boolean):boolean;//09dec2024
+function tbasicsystem.xshowwait3(a:tbasicscroll;xpreviouscontrol:tbasiccontrol;xpreviousfocus,xtimeout:longint;xlimitsize:boolean):boolean;//13jul2026, 09dec2024
 var//Note: xlimitsize=true=window can't be larger than actual screen so limit it's size to the screen or less - 08mar2021
    //Now supports "non-softclose" mode override when in Black and White mode (system_blackwhitecount>=1) - 09dec2024
    xautoclose:comp;
@@ -26290,6 +27249,9 @@ if xlimitsize then a.xlimitsize;
 
 //.force focus if it's been lost - 19mar2025
 winfocus    :=a.coreindex;
+
+//.absorb last keystroke -> e.g. Enter key -> prevent dialog windows from closing down by mistake - 13jul2026
+nokey;
 
 //get
 while true do
@@ -27241,14 +28203,22 @@ end;
 
 function tbasicsystem.popmenu(xpopstyle,ximagealign:longint;xmenudata:tstr8;var xcode:longint;var xcode2:string;var xtepcolor:longint):boolean;
 var
-   xoutpos,xouthover,xoutselstart,xoutselcount:longint;
+   xoutpos            :longint32;
+   xouthover          :longint32;
+   xoutselstart       :longint32;
+   xoutselcount       :longint32;
+
 begin
-result:=popmenu3(xpopstyle,ximagealign,xmenudata,nil,0,0,-1,0,0,xoutpos,xouthover,xoutselstart,xoutselcount,xcode,xcode2,xtepcolor);
+
+result      :=popmenu3(xpopstyle,ximagealign,xmenudata,nil,0,0,-1,0,0,xoutpos,xouthover,xoutselstart,xoutselcount,xcode,xcode2,xtepcolor);
+
 end;
 
 function tbasicsystem.popmenu2(xpopstyle,ximagealign:longint;xmenudata:tstr8;xmenuname:string;xstyle:longint;var xcode:longint;var xcode2:string;var xtepcolor:longint):boolean;
 begin
-result:=popmenu2b(xpopstyle,ximagealign,xmenudata,nil,xmenuname,xstyle,xcode,xcode2,xtepcolor);
+
+result      :=popmenu2b(xpopstyle,ximagealign,xmenudata,nil,xmenuname,xstyle,xcode,xcode2,xtepcolor);
+
 end;
 
 function tbasicsystem.popmenu2b(xpopstyle,ximagealign:longint;xmenudata:tstr8;xcontrol:tbasiccontrol;xmenuname:string;xstyle:longint;var xcode:longint;var xcode2:string;var xtepcolor:longint):boolean;
@@ -27420,26 +28390,33 @@ else if (a.xmenu.ostyle=lslist)  then a.xmenu.makepoplist
 else if (a.xmenu.ostyle=lspanel) then a.xmenu.makepoplist
 else if (a.xmenu.ostyle=lsmany)  then a.xmenu.makepopmany;
 
-a.xmenu.data:=xmenudata;//allowed -> takes a copy
+a.xmenu.data          :=xmenudata;//allowed -> takes a copy
 
 //.optional -> highlight item in list by searching for "xcode2" via "xfindbycode2" - 07jul2021
 if (xfindbycode2<>'') and a.xmenu.xfindbycode2(xfindbycode2,xindex) then
    begin
-   a.xmenu.itemindex:=xindex;
+
+   a.xmenu.itemindex  :=xindex;
+
    end
 else
    begin
-   a.xmenu.pos:=frcmin32(xpos,0);//07jul2021
+
+   a.xmenu.pos        :=frcmin32(xpos,0);//07jul2021
    a.xmenu.xsetsel(xselstart,xselcount);
+
    end;
 
-a.xmenu.hoverindex:=xhover;
-a.xmenu.oautofocus:=true;
+a.xmenu.hoverindex    :=xhover;
+a.xmenu.oautofocus    :=true;
 
 //int1 + int2
-int1:=2*a.findbordersize;
-if a.xhavehead then inc(int1,a.xhead.getalignheight(0));//here just incase it's ever used - 01mar2021
-if a.xhavehelp and xshowhelp then int2:=a.xhelp.getalignheight(0) else int2:=0;
+int1                  :=2*a.findbordersize;
+
+if a.xhavehead               then inc(int1,a.xhead.getalignheight(0));//here just incase it's ever used - 01mar2021
+if
+a.xhavehelp and xshowhelp then int2:=a.xhelp.getalignheight(0)
+else                           int2:=0;
 
 //.focus the control -> provides wheel ++ support to control - 21may2020
 focuscontrol:=a.xmenu;
@@ -27644,10 +28621,12 @@ pesan+//16sep2025
 perle6+
 perle8+
 perle32+
+pewmf+
+peemf+
 peany;
 
 //get
-result:=xpopnav3(xfilename,xfilterindex,xfilterlist,strdefb(xcommonfolder,low__platimages),'open','','Open Image',daction,true);
+result:=xpopnav3(xfilename,xfilterindex,xfilterlist,strdefb(xcommonfolder,app__folderImages(true)),'open','','Open Image',daction,true,false);
 except;end;
 end;
 
@@ -27723,7 +28702,7 @@ else
    end;
 
 //get
-result:=xpopnav3(xfilename,xfilterindex,xfilterlist,strdefb(xcommonfolder,low__platimages),'save','','Save Image'+xtitle2,daction,true);
+result:=xpopnav3(xfilename,xfilterindex,xfilterlist,strdefb(xcommonfolder,app__folderImages(true)),'save','','Save Image'+xtitle2,daction,true,false);
 except;end;
 end;
 
@@ -27763,7 +28742,7 @@ if xmore then
    end;
 
 //get
-result:=xpopnav3(xfilename,xfilterindex,xfilterlist,strdefb(xcommonfolder,low__platfolder('cursors')),'open','','Open Cursor',daction,xcanpreview);
+result:=xpopnav3(xfilename,xfilterindex,xfilterlist,strdefb(xcommonfolder,app__folderCursors(true)),'open','','Open Cursor',daction,xcanpreview,false);
 except;end;
 end;
 
@@ -27782,7 +28761,7 @@ var
    daction:string;
 begin
 daction:='';
-result:=xpopnav3(xfilename,xfilterindex,xfilterlist,xcommonfolder,'open','','Open'+insstr(#32,xtitle2<>'')+xtitle2,daction,xcanpreview);
+result:=xpopnav3(xfilename,xfilterindex,xfilterlist,xcommonfolder,'open','','Open'+insstr(#32,xtitle2<>'')+xtitle2,daction,xcanpreview,false);
 end;
 
 function tbasicsystem.popsave(var xfilename:string;xfilterlist,xcommonfolder:string;var daction:string):boolean;
@@ -27792,15 +28771,15 @@ end;
 
 function tbasicsystem.popsave2(var xfilename:string;xfilterlist,xcommonfolder,xtitle2:string;var daction:string):boolean;
 begin
-result:=popsave3(xfilename,xfilterlist,xcommonfolder,xtitle2,daction,false);
+result:=popsave3(xfilename,xfilterlist,xcommonfolder,xtitle2,daction,false,false);
 end;
 
-function tbasicsystem.popsave3(var xfilename:string;xfilterlist,xcommonfolder,xtitle2:string;var daction:string;xcanpreview:boolean):boolean;
+function tbasicsystem.popsave3(var xfilename:string;xfilterlist,xcommonfolder,xtitle2:string;var daction:string;const xcanpreview,xAllowUnknownFileTypes:boolean):boolean;
 var
    xfilterindex:longint;
 begin
 xfilterindex:=0;
-result:=xpopnav3(xfilename,xfilterindex,xfilterlist,xcommonfolder,'save','','Save'+insstr(#32,xtitle2<>'')+xtitle2,daction,xcanpreview);
+result:=xpopnav3(xfilename,xfilterindex,xfilterlist,xcommonfolder,'save','','Save'+insstr(#32,xtitle2<>'')+xtitle2,daction,xcanpreview,xAllowUnknownFileTypes);
 end;
 
 function tbasicsystem.popfolder(var xfilename:string;const xcommonfolder:string):boolean;
@@ -27820,7 +28799,7 @@ var
 begin
 int1:=0;
 daction:='';
-result:=xpopnav3(xfilename,int1,xmasklist,xcommonfolder,low__aorbstr('folder','folder2',xshowfiles),'','',daction,xcanpreview);
+result:=xpopnav3(xfilename,int1,xmasklist,xcommonfolder,low__aorbstr('folder','folder2',xshowfiles),'','',daction,xcanpreview,false);
 end;
 
 function tbasicsystem.popnewfolder(xfolder:string;var xoutfolder:string):boolean;//14apr2021
@@ -27989,12 +28968,13 @@ end;
 
 function tbasicsystem.xpopnav2(var xvalue:string;var xfilterindex:longint;xfilterlist,xcommonfolder,xstyle,xhisname,xtitle:string;var daction:string):boolean;
 begin
-result:=xpopnav3(xvalue,xfilterindex,xfilterlist,xcommonfolder,xstyle,xhisname,xtitle,daction,false);
+result:=xpopnav3(xvalue,xfilterindex,xfilterlist,xcommonfolder,xstyle,xhisname,xtitle,daction,false,false);
 end;
 
-function tbasicsystem.xpopnav3(var xvalue:string;var xfilterindex:longint;xfilterlist,xcommonfolder,xstyle,xhisname,xtitle:string;var daction:string;xcanpreview:boolean):boolean;
+function tbasicsystem.xpopnav3(var xvalue:string;var xfilterindex:longint;xfilterlist,xcommonfolder,xstyle,xhisname,xtitle:string;var daction:string;const xcanpreview,xAllowUnknownFileTypes:boolean):boolean;//08may2026
 label
    redo;
+
 var
    a:tbasicscroll;
    b:tbasicnav;
@@ -28002,45 +28982,60 @@ var
    xpreviousfocus,dw,dh:longint;
    xpreviouscontrol:tbasiccontrol;
    xcap:string;
+
 begin
+
 //defaults
-result:=false;
+result                :=false;
+a                     :=nil;
 
 try
-xpreviousfocus:=winfocus;
-xpreviouscontrol:=focuscontrol;
-a:=nil;
+
+//init
+xpreviousfocus        :=winfocus;
+xpreviouscontrol      :=focuscontrol;
+
 //init
 if (xstyle='nav') then
    begin
+
    dw:=600;
    dh:=550;
+
    end
+
 else if (xstyle='fav') then
    begin
+
    dw:=500;
    dh:=450;
+
    end
 else
    begin
+
    dw:=800;
    dh:=650;//21dec2024 - was: 550;
+
    end;
 
 //was: low__winzoom(dw,dh);//17mar2021
 gui__scale4(1.1 ,dw ,dh ,560 ,0 ,dw ,dh );//11dec2025
 
-da.left:=(width-dw) div 2;
-da.top:=(height-dh) div 2;
-da.right:=da.left+dw-1;
-da.bottom:=da.top+dh-1;
+da.left               :=(width-dw) div 2;
+da.top                :=(height-dh) div 2;
+da.right              :=da.left+dw-1;
+da.bottom             :=da.top+dh-1;
 
 //get
-a:=ndlg(da,false);
-a.oborderstyle:=bsSystem100;
-a.static:=true;
-b:=a.nnav;
-b.oautoheight:=true;
+a                            :=ndlg(da,false);
+a.oborderstyle               :=bsSystem100;
+a.static                     :=true;
+
+b                            :=a.nnav;
+b.oautoheight                :=true;
+b.oAllowUnknownFileTypes     :=xAllowUnknownFileTypes;//05may2026
+
 a.xhelp;
 a.xgrad;
 
@@ -28048,47 +29043,61 @@ a.xgrad;
 redo:
 if      (xstyle='open') then
    begin
-   xhisname:=strdefb(xhisname,'opensave');
-   xcap:=strdefb(xtitle,'Open');
-   b.ohead:=true;
-   b.syspreview:=true;//22may2022
-   b.canpreview:=xcanpreview;
+
+   xhisname           :=strdefb(xhisname,'opensave');
+   xcap               :=strdefb(xtitle,'Open');
+   b.ohead            :=true;
+   b.syspreview       :=true;//22may2022
+   b.canpreview       :=xcanpreview;
+
    b.makeopen;
    b.xfromsys('opensave');
-   b.ocommonfolder:=xcommonfolder;
-   b.filterlist:=xfilterlist;
-   b.filterindex:=xfilterindex;//set BEFORE value - 09mar2021
-   b.value:=xvalue;
-   b.favfolder:=xvalue;//folder to be added if user clicks "add" -> "add to favs list"
+
+   b.ocommonfolder    :=xcommonfolder;
+   b.filterlist       :=xfilterlist;
+   b.filterindex      :=xfilterindex;//set BEFORE value - 09mar2021
+   b.value            :=xvalue;
+   b.favfolder        :=xvalue;//folder to be added if user clicks "add" -> "add to favs list"
+
    b.xfocusname;//11feb2023
+
    end
 else if (xstyle='save') then
    begin
-   xhisname:=strdefb(xhisname,'opensave');
-   xcap:=strdefb(xtitle,'Save As');
-   b.ohead:=true;
-   b.syspreview:=true;//22may2022
-   b.canpreview:=xcanpreview;
+
+   xhisname           :=strdefb(xhisname,'opensave');
+   xcap               :=strdefb(xtitle,'Save As');
+   b.ohead            :=true;
+   b.syspreview       :=true;//22may2022
+   b.canpreview       :=xcanpreview;
+
    b.makesave;
    b.xfromsys('opensave');
-   b.ocommonfolder:=xcommonfolder;
-   b.filterlist:=xfilterlist;
+
+   b.ocommonfolder    :=xcommonfolder;
+   b.filterlist       :=xfilterlist;
    b.filterfromfilename:=xvalue;//18jun2021
 //was: b.filterindex:=xfilterindex;//set BEFORE value - 09mar2021
-   b.value:=xvalue;
-   b.favfolder:=xvalue;//folder to be added if user clicks "add" -> "add to favs list"
+   b.value            :=xvalue;
+   b.favfolder        :=xvalue;//folder to be added if user clicks "add" -> "add to favs list"
+
    b.xfocusname;//11feb2023
+
    end
 else if (xstyle='folder') or (xstyle='folder2') then
    begin
-   xhisname:=strdefb(xhisname,'folder');
-   xcap:=strdefb(xtitle,'Select Folder');
-   b.ohead:=true;
+
+   xhisname           :=strdefb(xhisname,'folder');
+   xcap               :=strdefb(xtitle,'Select Folder');
+   b.ohead            :=true;
+
    if (xstyle='folder2') then
       begin
-      b.syspreview:=true;//22may2022
-      b.canpreview:=xcanpreview;
+
+      b.syspreview    :=true;//22may2022
+      b.canpreview    :=xcanpreview;
       b.makefolder2;
+
       end
    else b.makefolder;
 
@@ -28096,68 +29105,98 @@ else if (xstyle='folder') or (xstyle='folder2') then
    if (xfilterlist<>'') then b.omasklist:=xfilterlist;
 
    b.xfromsys('folder');
-   b.ocommonfolder:=xcommonfolder;
-   b.value:=xvalue;
-   b.favfolder:=xvalue;//folder to be added if user clicks "add" -> "add to favs list"
+   b.ocommonfolder    :=xcommonfolder;
+   b.value            :=xvalue;
+   b.favfolder        :=xvalue;//folder to be added if user clicks "add" -> "add to favs list"
+
    end
 else if (xstyle='nav') then
    begin
-   xhisname:=strdefb(xhisname,'nav');
-   xcap:=strdefb(xtitle,'Navigate');
+
+   xhisname           :=strdefb(xhisname,'nav');
+   xcap               :=strdefb(xtitle,'Navigate');
+
    b.makenav;
    b.xfromsys('nav');
-   b.ocommonfolder:=xcommonfolder;
-   b.value:=xvalue;
-   b.favfolder:=xvalue;//folder to be added if user clicks "add" -> "add to favs list"
+
+   b.ocommonfolder    :=xcommonfolder;
+   b.value            :=xvalue;
+   b.favfolder        :=xvalue;//folder to be added if user clicks "add" -> "add to favs list"
+
    end
 else if (xstyle='fav') then
    begin
-   xhisname:='';//not used
-   xcap:=strdefb(xtitle,'Favourites');
-   b.ohead:=true;
+
+   xhisname           :='';//not used
+   xcap               :=strdefb(xtitle,'Favourites');
+   b.ohead            :=true;
+
    b.makefav;
-   b.sortstyle:=nlName;
-   b.ocommonfolder:='';
+
+   b.sortstyle        :=nlName;
+   b.ocommonfolder    :='';
+
    b.xautoclose(true);
-   b.favfolder:=xvalue;//folder to be added if user clicks "add" -> "add to favs list"
+
+   b.favfolder        :=xvalue;//folder to be added if user clicks "add" -> "add to favs list"
+
    end
 else
    begin
-   xstyle:='open';
+
+   xstyle             :='open';
+
    goto redo;
+
    end;
+
 //set
 if not b.ohead then b.make__backgroundhead;//03dec2023
-b.hisname:=xhisname;
-a.xhead.caption:=xcap;
-result:=xshowwait(a,xpreviouscontrol,xpreviousfocus);
+
+b.hisname             :=xhisname;
+a.xhead.caption       :=xcap;
+result                :=xshowwait(a,xpreviouscontrol,xpreviousfocus);
+
 if result then
    begin
-   xvalue:=b.value;
+
+   xvalue             :=b.value;
+
    //.daction
    if (b.action<>'') then daction:=ia__add(daction,b.action);
+
    end;
-xfilterindex:=b.filterindex;//always return this even on a "cancel" - 10mar2021
+
+xfilterindex          :=b.filterindex;//always return this even on a "cancel" - 10mar2021
+
 //.sortstyle
 if (xstyle='open') or (xstyle='save') then
    begin
+
    b.xtosys('opensave');
    viSync;
    siSavesyssettings;
+
    end
 else if (xstyle='nav') then
    begin
+
    b.xtosys('nav');
    viSync;
    siSavesyssettings;
+
    end
 else if (xstyle='folder') or (xstyle='folder2') then
    begin
+
    if result and (b.selectedfolder<>'') then xvalue:=b.selectedfolder;
+
    b.xtosys('folder');
    viSync;
    siSavesyssettings;
+
    end;
+
 except;end;
 
 //free
@@ -28374,7 +29413,7 @@ if xaddonly and (xvalue>=0) then
 
 //load
 xdata:=str__new8;
-io__fromfile(low__platfolder('settings')+'colhis.txt',@xdata,e);
+io__fromfile(app__folderSettings(true)+'colhis.txt',@xdata,e);
 //.edit
 if xeditonly then
    begin
@@ -28441,7 +29480,7 @@ if xaddonly or xeditonly then
       xdata.sadd(low__digpad11(c32.r,3)+','+low__digpad11(c32.g,3)+','+low__digpad11(c32.b,3)+','+low__digpad11(c32.a,3)+rcode);
       end;//p
       end;
-   if not io__tofile(low__platfolder('settings')+'colhis.txt',@xdata,e) then goto skipend;
+   if not io__tofile(app__folderSettings(true)+'colhis.txt',@xdata,e) then goto skipend;
    result:=true;
    goto skipend;
    end;
@@ -29130,30 +30169,45 @@ end;
 
 procedure tbasicsystem._onnotify(sender:tobject;xstyle:char);//06jan2025
 var
-   s:tbasiccontrol;
-   xfocusstyle,xhoverstyle,xfocussizemodex,xfocussizemodey:longint;
-   xnormalmode:boolean;
+   s                  :tbasiccontrol;
+   xfocusstyle        :longint32;
+   xhoverstyle        :longint32;
+   xfocussizemodex    :longint32;
+   xfocussizemodey    :longint32;
+   xnormalmode        :boolean;
 
    procedure xnotify(s:tbasiccontrol);
    label
       skipend,redo;
+
    var
-      xonce,xhandled:boolean;
-      xhint,xhelp:string;
-      a:tbasicscroll;
+      xonce           :boolean;
+      xhandled        :boolean;
+      xhint           :string;
+      xhelp           :string;
+      a               :tbasicscroll;
+
    begin
+
    //defaults
-   xhandled:=false;
-   xonce:=true;
-   xhelp:='';
-   xhint:='';
+   xhandled           :=false;
+   xonce              :=true;
+   xhelp              :='';
+   xhint              :='';
 
    //gamemode
    if not xnormalmode then
       begin
 
-      ihintTimeout:=-1;//disable hint
-      if assigned(igamemode_onnotify) then xhandled:=igamemode_onnotify(self);
+      ihintTimeout    :=-1;//disable hint
+
+      if assigned(igamemode_onnotify) then
+         begin
+
+         xhandled     :=igamemode_onnotify(self);
+
+         end;
+
       exit;
 
       end;
@@ -29163,22 +30217,31 @@ var
 
    //get
    redo:
+
    if s.visible then
       begin
 //was:      xhandled:=s._onnotify(self);
-      xhandled:=s._onnotify(s);//06dec2024
+      xhandled        :=s._onnotify(s);//06dec2024
+
       if xonce then
          begin
-         xonce:=false;
-         xhelp:=s.helpline;
-         xhint:=str__from32(s.coreindex)+s.hintline;//detect hints of the same value but of different controls -> first four bytes records the control coreindex (or id)
+
+         xonce        :=false;
+         xhelp        :=s.helpline;
+         xhint        :=str__from32(s.coreindex) + s.hintline;//detect hints of the same value but of different controls -> first four bytes records the control coreindex (or id)
+
          end;
       end;
+
    if (not xhandled) and zzok(s.parent,7150) then
       begin
-      s:=s.parent;
+
+      s               :=s.parent;
+
       goto redo;
+
       end;
+
    //last -> form based handler -> used for shortcuts etc or for doing something above and beyond the controls themselves -> hence the "ok=true=handled" - 31mar2020
    skipend:
 
@@ -29186,26 +30249,41 @@ var
    _onnotifylast(self,xhandled);
 
    //update realtime help - 07sep2020
-   if zzok(s,7151) and s.visible and s.xwindow2(a) and a.xhavehelp then a.xhelp.text:=xhelp;
+   if zzok(s,7151) and s.visible and s.xwindow2(a) and a.xhavehelp then
+      begin
+
+      a.xhelp.text    :=xhelp;
+
+      end;
 
    //hint - 25dec2024
    if low__setstr(ihint,xhint) then
       begin
-      ihintxy:=mousemovexy;
+
+      ihintxy         :=mousemovexy;
+
       hint__format;
+
       end;
 
-   if mousedown or mouseupstroke then ihintTimeout:=-1;//disable hint
+   if mousedown or mouseupstroke then
+      begin
+
+      ihintTimeout    :=-1;//disable hint
+
+      end;
 
    end;
 
    procedure xshortcut(s:tbasiccontrol);
    var
-      p:longint;
-      xhandled:boolean;
+      p               :longint32;
+      xhandled        :boolean;
+
    begin
+
    //defaults
-   xhandled:=false;
+   xhandled           :=false;
 
    //check
    if not low__shortcutok(ikey) then exit;
@@ -29213,77 +30291,150 @@ var
    //game mode
    if not xnormalmode then
       begin
-      if assigned(igamemode_onshortcut) then xhandled:=igamemode_onshortcut(self);
+
+      if assigned(igamemode_onshortcut) then
+         begin
+
+         xhandled     :=igamemode_onshortcut(self);
+
+         end;
+
       exit;
+
       end;
 
    //s "focused control" as priority
-   if (not xhandled) and zzok(s,7152) and s._onshortcut(s) then xhandled:=true;//09dec2024
+   if (not xhandled) and zzok(s,7152) and s._onshortcut(s) then
+      begin
+
+      xhandled        :=true;//09dec2024
+
+      end;
 
    //all other controls as second priority
    if (not xhandled) and (icorecount>=1) then
       begin
+
       for p:=0 to (icorecount-1) do if zzok(icore[p],7154) and (icore[p]<>s) and icore[p]._onshortcut(icore[p]) then//09dec2024
          begin
-         xhandled:=true;
+
+         xhandled     :=true;
+
          break;
+
          end;//p
+
       end;
 
    //root form
-   if (not xhandled) then xhandled:=_onshortcut(self);
-   if (not xhandled) and assigned(fonshortcut) then xhandled:=fonshortcut(self);//11feb2023
+   if (not xhandled) then
+      begin
+
+      xhandled        :=_onshortcut(self);
+
+      end;
+
+   if (not xhandled) and assigned(fonshortcut) then
+      begin
+
+      xhandled        :=fonshortcut(self);//11feb2023
+
+      end;
 
    //last
    _onshortcutlast(self);
+
    end;
+
 begin
-try
+
 //defaults
-xfocusstyle:=indexstyle(ifocusindex);
-xhoverstyle:=indexstyle(ihoverindex);
-xfocussizemodex:=ifocussizemodex;
-xfocussizemodey:=ifocussizemodey;
-xnormalmode:=not igamemode;
+xfocusstyle           :=indexstyle(ifocusindex);
+xhoverstyle           :=indexstyle(ihoverindex);
+xfocussizemodex       :=ifocussizemodex;
+xfocussizemodey       :=ifocussizemodey;
+xnormalmode           :=not igamemode;
+
 
 //-- mouse ---------------------------------------------------------------------
+
 if (xstyle='m') or (xstyle='M') then
    begin
+
    if mouseupstroke then sizestop;//stop
 
    if imousedown then
       begin
+
       if (xfocusstyle=xscontrol) and zzok(core[ifocusindex],7157) then
          begin
+
          if (xfocussizemodex<>sbnone) or (xfocussizemodey<>sbnone) then core[ifocusindex].xresizer else xnotify(core[ifocusindex]);
+
          end
       else xnotify(nil);
+
       end
    else
       begin
+
       if      (xhoverstyle=xscontrol) and zzok(core[ihoverindex],7158) then xnotify(core[ihoverindex])
       else                                                                  xnotify(nil);
+
       end;
+
    end
+
+
 //-- keyboard ------------------------------------------------------------------
+
 else if (xstyle='k') or (xstyle='K') then
    begin
-   //init
-   if (xfocusstyle=xscontrol) and zzok(core[ifocusindex],7159) then s:=core[ifocusindex] else s:=nil;
-   //get
-   case low__shortcutok(ikey) of
-   true :xshortcut(s);//key is a shortcut -> use shortcut handler instead of "_onnotify()" procs
-   else xnotify(s);//fire normal "_onnotify()" procs
-   end;
+
+   //accessibility priority - 23jul2026, 10jul2026
+   if auto__takeKeystroke( self ,low__shortcutok(ikey) ) then
+      begin
+
+      //?????????????????????????????????????????????????????????????????
+      //accessibility took control of the keystrokes
+
+      end
+
+   //normal keyboard support
+   else begin
+
+      //init
+      if (xfocusstyle=xscontrol) and zzok(core[ifocusindex],7159) then s:=core[ifocusindex]
+      else                                                             s:=nil;
+
+      //get
+      case low__shortcutok(ikey) of
+      true     :xshortcut(s);//key is a shortcut -> use shortcut handler instead of "_onnotify()" procs
+      else      xnotify(s);//fire normal "_onnotify()" procs
+      end;//case
+
+      end;
+
    end
+
+
 //-- wheel ---------------------------------------------------------------------
+
 else if (xstyle='w') or (xstyle='W') then
    begin
+
    if (xfocusstyle=xscontrol) and zzok(core[ifocusindex],7160) then xnotify(core[ifocusindex])
-   else xnotify(nil);
+   else                                                             xnotify(nil);
+
    end;
 
-except;end;
+end;
+
+procedure tbasicsystem.nokey;//13jul2026
+begin
+
+ikey        :=aknone;
+
 end;
 
 procedure tbasicsystem.hint__none;
@@ -29438,33 +30589,44 @@ akreturn:if xdlg(x) and x.mkreturn then
 end;//case
 end;
 
-procedure tbasicsystem.setfocusindex(x:longint);
+procedure tbasicsystem.setfocusindex(x:longint32);
 var
-   xwas:longint;
-   a:tbasiccontrol;
+   xwas               :longint32;
+   a                  :tbasiccontrol;
 begin
-try
-//get
+
+//check
 if (x=ifocusindex) then exit;
-xwas:=ifocusindex;
-ifocusindex:=x;
-//.winfocus/layer
-if xinuse(x) then icore[x].xwindow(a) else a:=nil;
+
+//init
+xwas                  :=ifocusindex;
+ifocusindex           :=x;
+
+//winfocus/layer
+if xinuse(x) then icore[x].xwindow(a)
+else              a   :=nil;
+
 if zzok(a,7161) then
    begin
-   iwinfocus:=a.coreindex;
+
+   iwinfocus          :=a.coreindex;
    xwinfindlayer(a.coreindex,iwinfocuslayer);
+
    end
 else
    begin
-   iwinfocus:=-1;
-   iwinfocuslayer:=-1;
+
+   iwinfocus          :=-1;
+   iwinfocuslayer     :=-1;
+
    end;
+
 //was
 if zzok(core[xwas],7162)    then core[xwas]._onfocus(self);
+
 //new
 if zzok(core[x],7163)       then core[x]._onfocus(self);
-except;end;
+
 end;
 
 procedure tbasicsystem.setwinfocus(x:longint);
@@ -29761,7 +30923,8 @@ end;
 function tbasicsystem.getcore(const x:longint):tbasiccontrol;
 begin
 
-if (x>=0) and (x<=high(icore)) and (x<icorecount) then result:=icore[x] else result:=nil;
+if (x>=0) and (x<=high(icore)) and (x<icorecount) then result:=icore[x]
+else                                                   result:=nil;
 
 end;
 
@@ -29868,22 +31031,1365 @@ result:=ibuffer2.rows;
 end;
 
 
+//## tautonode #################################################################
+//aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa//?????????????????????
+
+//.iunknown procs -------------------------------------------------------------
+
+function auto__iunknown__addref(self:pauto):longint32;stdcall;
+begin
+
+result                :=2;
+rollid32( auto_info.ucount );
+
+end;
+
+function auto__iunknown__queryinterface(self:pauto;const iid:tguid;out obj):longint32;stdcall;
+begin
+
+rollid32( auto_info.ucount );
+
+//find interface
+if com__guidMatch( iid ,iid_unknown    ) or
+   com__guidMatch( iid ,iid_dispatch   ) or
+   com__guidMatch( iid ,iid_accessible ) then
+
+   begin
+
+   rollid32( auto_info.qcount );
+
+   result             :=s_ok;
+   pauto(obj)         :=self;
+
+   end
+
+else begin
+
+   //interface not found
+   result             :=e_nointerface;
+
+   end;
+
+end;
+
+function auto__iunknown__release(self:pauto):longint32;stdcall;
+begin
+
+result                :=1;
+rollid32( auto_info.ucount );
+
+end;
+
+//.idispatch procs -------------------------------------------------------------
+
+function auto__idispatch__GetTypeInfoCount(self:pauto;out count:longint32):longint32;stdcall;
+begin
+
+result                :=E_NOTIMPL;
+rollid32( auto_info.dcount );
+
+end;
+
+function auto__idispatch__GetTypeInfo(self:pointer;index,localeid:longint32;out typeinfo):longint32;stdcall;
+begin
+
+result                :=E_NOTIMPL;
+rollid32( auto_info.dcount );
+
+end;
+
+function auto__idispatch__GetIDsOfNames(self:pointer;const IID:TGUID;names:pointer;nameCount,localeid:longint32;dispids:pointer):longint32;stdcall;
+begin
+
+result                :=E_NOTIMPL;
+rollid32( auto_info.dcount );
+
+end;
+
+function auto__idispatch__Invoke(self:pauto;dispid:longint32;const IID:TGUID;localeid:longint32;inteflags:word;var Params;varresult,excepinfo,argerr:pointer):longint32;stdcall;
+begin
+
+result                :=E_NOTIMPL;
+rollid32( auto_info.dcount );
+
+end;
+
+//.iaccessible procs -----------------------------------------------------------
+
+function auto__get_accParent(self:pauto;out ppdispParent:IDispatch):longint32;stdcall;
+begin
+
+//defaults
+rollid32( auto_info.acount );
+result                :=s_false;
+
+//get
+
+if (system_state<=ssStopping) and pautoslot(self).cok and (pautoslot(self).c.parent<>nil) then
+   begin
+
+   result             :=s_ok;
+   ppdispParent       :=idispatch( auto__root( pautoslot(self).c.parent.autoslot ) );
+
+   end;
+
+end;
+
+//D7: function Get_accChildCount: Integer; safecall
+function auto__get_accChildCount(self:pauto;out pcountChildren:longint32):longint32;stdcall;
+begin
+
+//defauls
+rollid32( auto_info.acount );
+result                :=s_ok;
+pcountChildren        :=0;
+
+//get
+if (system_state<=ssStopping) and pautoslot(self).cok and (pautoslot(self).c.winstyle=wmFullWin) then
+   begin
+
+   result             :=s_ok;
+   pcountChildren     :=pautoslot(self).c.gui.corecount;
+
+   end;
+
+end;
+
+function auto__get_accChild(self:pointer;vChild:tmsvar;out ppdispChild:IDispatch):longint32;stdcall;
+var
+   i                  :longint32;
+
+begin
+
+//defauls
+rollid32( auto_info.acount );
+result                :=s_ok;
+ppdispChild           :=nil;
+
+//get
+if (system_state<=ssStopping) and (vchild.vt=vt_i4) and pautoslot(self).cok then
+   begin
+
+   //0=self and 1..N=child
+   if (vchild.ival=0) then
+      begin
+
+      ppdispChild     :=IDispatch(self);
+      result          :=s_ok;
+
+      end
+
+   else begin
+
+      dec( vchild.ival );
+
+      if (vchild.ival>=0) and (vchild.ival<pautoslot(self).c.ownlist.count) then
+         begin
+
+//         i            :=punknown(self).root.c.ownlist.list[ vchild.ival ];
+
+         i              :=vchild.ival;
+
+         if (pautoslot(self).c.gui.core[i]<>nil) then
+            begin
+
+            ppdispChild         :=idispatch( auto__root( pautoslot(self).c.gui.core[i].autoslot ) );
+            result              :=s_ok;
+
+            end;
+
+         end;
+
+      end;
+
+   end;
+
+end;
+
+function auto__get_accName(self:pointer;vChild:tmsvar;out pszName:widestring):longint32;stdcall;
+begin//pszName: use com__makeBstr
+
+//defauls
+rollid32( auto_info.acount );
+
+//result                :=s_false;
+//exit;
+
+   pszName:='name.....'+k64(random(1000));
+   result:=s_ok;//????????
+
+exit;
+
+//get
+if (system_state<=ssStopping) and pautoslot(self).cok then
+   begin
+
+   pszName:='name.....'+k64(random(1000));
+   result:=s_ok;//????????
+
+   end;
+
+end;
+
+
+function auto__get_accValue(self:pointer;vChild:oleVariant;out pszValue:widestring):longint32;stdcall;
+begin
+
+//defauls
+rollid32( auto_info.acount );
+result                :=DISP_E_MEMBERNOTFOUND;
+
+exit;
+
+//get
+if (system_state<=ssStopping) and pautoslot(self).cok then
+   begin
+
+
+   end;
+
+end;
+
+function auto__get_accDescription(self:pointer;vChild:oleVariant;out pszDescription:widestring):longint32;stdcall;
+begin
+
+//defauls
+rollid32( auto_info.acount );
+result                :=DISP_E_MEMBERNOTFOUND;
+
+end;
+
+//D7: function Get_accRole(varChild: OleVariant): OleVariant; safecall;
+function auto__get_accRole(self:pointer;vChild:oleVariant;out pvarRole:oleVariant):longint32;stdcall;
+begin
+
+//defauls
+rollid32( auto_info.acount );
+result                :=E_INVALIDARG;
+exit;
+
+//get
+if (system_state<=ssStopping) and pautoslot(self).cok then
+   begin
+
+   case pautoslot(self).c.winstyle of
+   wmFullwin: pvarRole           :=ROLE_SYSTEM_APPLICATION;
+   else       pvarRole           :=ROLE_SYSTEM_PushButton;
+   end;//case
+
+   result             :=s_ok;
+
+
+   end;
+
+end;
+
+function auto__get_accState(self:pointer;vChild:oleVariant;out pvarState:oleVariant):longint32;stdcall;
+begin
+
+//defauls
+rollid32( auto_info.acount );
+result                :=DISP_E_MEMBERNOTFOUND;//E_INVALIDARG;
+exit;
+
+//get
+if (system_state<=ssStopping) and pautoslot(self).cok then
+   begin
+
+
+   end;
+
+end;
+
+function auto__get_accHelp(self:pointer;vChild:oleVariant;out pszHelp:widestring):longint32;stdcall;
+begin
+
+//defauls
+rollid32( auto_info.acount );
+result                :=DISP_E_MEMBERNOTFOUND;
+exit;
+
+//get
+if (system_state<=ssStopping) and pautoslot(self).cok then
+   begin
+
+
+   end;
+
+end;
+
+function auto__get_accHelpTopic(self:pointer;out pszHelpFile:widestring;vChild:oleVariant;out pidTopic:longint32):longint32;stdcall;
+begin                                       //????????????????
+
+//defauls
+rollid32( auto_info.acount );
+result                :=DISP_E_MEMBERNOTFOUND;
+exit;
+
+//get
+if (system_state<=ssStopping) and pautoslot(self).cok then
+   begin
+
+
+   end;
+
+end;
+
+function auto__get_accKeyboardShortcut(self:pointer;vChild:oleVariant;out pszShortcut:widestring):longint32;stdcall;
+begin
+
+//defauls
+rollid32( auto_info.acount );
+result                :=DISP_E_MEMBERNOTFOUND;
+exit;
+
+//get
+if (system_state<=ssStopping) and pautoslot(self).cok then
+   begin
+
+
+   end;
+
+end;
+
+function auto__get_accFocus(self:pointer):oleVariant;safecall;
+begin
+
+//defauls
+rollid32( auto_info.acount );
+result                :=DISP_E_MEMBERNOTFOUND;
+exit;
+
+//get
+if (system_state<=ssStopping) and pautoslot(self).cok then
+   begin
+
+
+   end;
+
+end;
+
+function auto__get_accSelection(self:pointer;out pvarChildren:oleVariant):longint32;stdcall;
+begin
+
+//defauls
+rollid32( auto_info.acount );
+result                :=DISP_E_MEMBERNOTFOUND;
+exit;
+//pvarChildren.vt       :=vt_empty;
+
+//get
+if (system_state<=ssStopping) and pautoslot(self).cok then
+   begin
+
+
+   end;
+
+end;
+
+function auto__get_accDefaultAction(self:pointer;vChild:oleVariant;out pszDefaultAction:widestring):longint32;stdcall;
+begin
+
+//defauls
+rollid32( auto_info.acount );
+result                :=s_false;
+exit;
+
+//get
+if (system_state<=ssStopping) and pautoslot(self).cok then
+   begin
+
+
+   end;
+
+end;
+
+function auto__accSelect(self:pauto;flagsSelect:longint32;varChild:OleVariant):longint32;stdcall;
+begin
+
+//defauls
+rollid32( auto_info.acount );
+result                :=s_false;//or DISP_E_MEMBERNOTFOUND;
+exit;
+
+//get
+if (system_state<=ssStopping) and pautoslot(self).cok then
+   begin
+
+
+   end;
+
+end;
+
+function auto__accLocation(self:pauto;out pxLeft,pyTop,pcxWidth,pcyHeight:longint32;out varChild:oleVariant):longint32;stdcall;
+begin
+
+//defauls
+rollid32( auto_info.acount );
+result                :=DISP_E_MEMBERNOTFOUND;
+exit;
+
+pxleft                :=0;
+pytop                 :=0;
+pcxwidth              :=0;
+pcyheight             :=0;
+
+//get
+if (system_state<=ssStopping) and pautoslot(self).cok then
+   begin
+
+   result             :=s_ok;
+   pxLeft             :=pautoslot(self).c.gui.form__area.left;
+   pytop              :=pautoslot(self).c.gui.form__area.top;
+   pcxWidth           :=100;
+   pcyHeight          :=233;
+
+   end;
+
+end;
+
+function auto__accNavigate(self:pauto;navDir:longint32;varStart:OleVariant;out pvarEndUpAt:oleVariant):longint32;stdcall;
+begin
+
+//defauls
+rollid32( auto_info.acount );
+result                :=s_false;//or DISP_E_MEMBERNOTFOUND;
+exit;
+
+//get
+if (system_state<=ssStopping) and pautoslot(self).cok then
+   begin
+
+   end;
+
+end;
+
+function auto__accHitTest(self:pauto;xLeft,yTop:longint32;out pvarChild:oleVariant):longint32;stdcall;
+begin
+
+//defauls
+rollid32( auto_info.acount );
+result                :=s_false;//or DISP_E_MEMBERNOTFOUND;
+exit;
+
+//pvarChild.vt          :=vt_empty;
+
+//get
+if (system_state<=ssStopping) and pautoslot(self).cok then
+   begin
+
+
+   end;
+
+end;
+
+function auto__accDoDefaultAction(self:pauto;varChild:OleVariant):longint32;stdcall;
+begin
+
+//defauls
+rollid32( auto_info.acount );
+result                :=DISP_E_MEMBERNOTFOUND;
+exit;
+
+//get
+if (system_state<=ssStopping) and pautoslot(self).cok then
+   begin
+
+
+   end;
+
+end;
+
+function auto__put_accName(self:pauto;varChild:oleVariant;const pszName:widestring):longint32;stdcall;
+begin
+
+rollid32( auto_info.acount );
+result                :=E_NOTIMPL;//discontinued
+
+end;
+
+function auto__put_accValue(self:pauto;vChild:oleVariant;const pszName:widestring):longint32;stdcall;
+begin
+
+//defauls
+rollid32( auto_info.acount );
+result                :=DISP_E_MEMBERNOTFOUND;
+exit;
+
+//get
+if (system_state<=ssStopping) and pautoslot(self).cok then
+   begin
+
+
+   end;
+
+end;
+
+//aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa//xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+function auto__connect(const xcontrol:tbasiccontrol):longint32;
+var
+   p                  :longint32;
+
+begin
+
+//defaults
+result                :=-1;
+
+//check
+if (not viAccessibilityAllow) or (xcontrol=nil) then exit;
+
+
+//find a free slot for the control ---------------------------------------------
+
+//.find existing
+for p:=0 to high(auto_list) do
+begin
+
+if auto_list[p].cok and (auto_list[p].c=xcontrol) then
+   begin
+
+   result             :=p;
+   exit;
+
+   end;
+
+end;//p
+
+//.find new
+for p:=0 to high(auto_list) do
+begin
+
+if not auto_list[p].cok then
+   begin
+
+   result             :=p;
+   break;
+
+   end;
+
+end;//p
+
+//check -> at capacity
+if (result=-1) then exit;
+
+//connect
+auto__connectBySlot( xcontrol ,result );
+
+end;
+
+procedure auto__connectBySlot(const xcontrol:tbasiccontrol;const xslot:longint32);
+var
+   findex                       :longint32;
+
+   procedure fadd(const f:pauto);//add function
+   begin
+
+   if ( findex <= high(auto_list[0].flist) ) then
+      begin
+
+      if (f<>nil) then
+         begin
+
+         auto_list[xslot].flist[ findex ] :=f;
+
+         inc( findex );
+
+         end;
+
+      end
+
+   else begin
+
+      showerror('Warning: COM function exceeds capacity for tautoslot');
+
+      end;
+
+   end;
+
+begin
+
+//check
+if (xslot<low(auto_list)) or (xslot>high(auto_list)) or (not viAccessibilityAllow) then exit;
+
+
+//set root vars ----------------------------------------------------------------
+
+auto_list[xslot].c              :=xcontrol;
+auto_list[xslot].cok            :=(xcontrol<>nil);
+
+
+//add COM interfaces -----------------------------------------------------------
+
+//.unknown
+with auto_list[xslot] do
+begin
+
+vtable                          :=@flist[0];
+flist[0]                        :=@auto__iunknown__queryinterface;
+flist[1]                        :=@auto__iunknown__addref;
+flist[2]                        :=@auto__iunknown__release;
+
+//set -> to next free function slot
+findex                          :=3;
+
+end;
+
+//.dispatch
+fadd( @auto__idispatch__GetTypeInfoCount    );
+fadd( @auto__idispatch__GetTypeInfo         );
+fadd( @auto__idispatch__GetIDsOfNames       );
+fadd( @auto__idispatch__Invoke              );
+
+//.accessible
+fadd( @auto__get_accParent                  );
+fadd( @auto__get_accChildCount              );
+fadd( @auto__get_accChild                   );
+fadd( @auto__get_accName                    );
+fadd( @auto__get_accValue                   );
+fadd( @auto__get_accDescription             );
+fadd( @auto__get_accRole                    );
+fadd( @auto__get_accState                   );
+fadd( @auto__get_accHelp                    );
+fadd( @auto__get_accHelpTopic               );
+fadd( @auto__get_accKeyboardShortcut        );
+fadd( @auto__get_accFocus                   );
+fadd( @auto__get_accSelection               );
+fadd( @auto__get_accDefaultAction           );
+fadd( @auto__accSelect                      );
+fadd( @auto__accLocation                    );
+fadd( @auto__accNavigate                    );
+fadd( @auto__accHitTest                     );
+fadd( @auto__accDoDefaultAction             );
+fadd( @auto__put_accName                    );
+fadd( @auto__put_accValue                   );
+
+end;
+
+procedure auto__disconnect(const xcontrol:tbasiccontrol;var xcontrolSlot:longint32);
+var
+   p                  :longint32;
+
+begin
+
+//check
+if (xcontrol=nil) then exit;
+
+//fast -> via provided controlSlot
+if (xcontrolSlot>=0) and (xcontrolSlot<=high(auto_list)) and (auto_list[xcontrolSlot].cok) and (auto_list[xcontrolSlot].c=xcontrol) then
+   begin
+
+   auto_list[xcontrolSlot].cok  :=false;
+   auto_list[xcontrolSlot].c    :=nil;
+   xcontrolSlot                 :=-1;
+
+   exit;
+
+   end;
+
+//find
+for p:=0 to high(auto_list) do
+begin
+
+if auto_list[p].cok and (auto_list[p].c=xcontrol) then
+   begin
+
+   auto_list[p].cok   :=false;
+   auto_list[p].c     :=nil;
+   xcontrolSlot       :=-1;
+
+   exit;
+
+   end;
+
+end;//p
+
+//fallback
+xcontrolSlot          :=-1;
+
+end;
+
+function auto__root(const xslot:longint32):pautoslot;
+begin
+
+if (xslot>=0) and (xslot<=high(auto_list)) and auto_list[xslot].cok then result:=@auto_list[xslot]
+else                                                                     result:=@auto_list[-1];//emergency fallback slot
+
+end;
+
+//aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa//xxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+function auto__wmgetobject(const g:tbasicsystem;var m:twinmessage):boolean;
+begin//29jul2026: COM framework not yet stable, so disable until further notice
+
+//defaults
+result                          :=false;
+
+//check
+if not viAccessibilityAllow then exit;//29jul2026
+
+//iaccessible
+if (m.l=OBJID_CLIENT) and (g.rootwin<>nil) and (viAccessibility<=2) then
+   begin
+
+   //return interface to rootwin -> main window
+   result                       :=true;
+   m.r                          :=win____LresultFromObject( iid_accessible ,m.w ,iunknown( auto__root( g.rootwin.autoslot ) ) );
+
+   //inc
+   rollid32( auto_info.mcount );
+
+   //active
+   auto_info.lasttime           :=ms64;
+   auto_info.active             :=true;
+
+   end;
+
+end;
+
+procedure auto__slowTimer;
+var
+   p                            :longint32;
+   sc                           :longint32;
+
+begin
+
+auto_info.active                :=(  add64( auto_info.lasttime ,5000 ) >= slowms64  );
+
+//timer1000
+if (slowms64>=auto_info.timer1000) then
+   begin
+
+   //counters
+   sc                              :=0;//slot count
+
+   for p:=0 to high(auto_list) do
+   begin
+
+   if auto_list[p].cok then
+      begin
+
+      inc( sc );
+
+      end;
+
+   end;//p
+
+   auto_info.slotCount             :=sc;
+
+   //reset timer
+   auto_info.timer1000             :=add64( slowms64 ,1000 );
+
+   end;
+
+end;
+
+function auto__takeKeystroke(const xgui:tobject;const xshortcut:boolean):boolean;
+var
+   g                  :tbasicsystem;
+   c                  :tbasiccontrol;
+   t                  :boolean;
+
+   procedure xnotidle;
+   begin
+
+   auto__active;
+
+   end;
+
+   procedure f6(const xforward:boolean);
+   begin
+
+   result             :=true;
+
+   xnotidle;
+
+   if xforward then auto__focusNextF6
+   else             auto__focusPrevF6;
+
+   end;
+
+   procedure tab(const xforward:boolean);
+   begin
+
+   result             :=true;
+
+   xnotidle;
+
+   if xforward then auto__focusNext
+   else             auto__focusPrev;
+
+   end;
+
+   procedure enter;
+   begin
+
+   result          :=true;
+
+   xnotidle;
+
+   c.b_autovalSet( av_click ,-1 ,true );
+
+   end;
+
+   procedure space;
+   begin
+
+   result          :=true;
+
+   xnotidle;
+
+   c.b_autovalSet( av_click ,-1 ,true );
+
+   end;
+
+   function ncan(const xcode:longint32):boolean;
+   begin
+
+   result             :=c.b_autoval( xcode ,-1 );
+
+   end;
+
+   procedure n(const xcode:longint32);
+   begin
+
+   result             :=true;
+
+   xnotidle;
+
+   c.b_autovalSet( xcode ,-1 ,true );
+
+   end;
+
+begin
+
+//defaults
+result                :=false;
+
+
+//disabled -> do nothing
+if (viaccessibility>=3) or (not viAccessibilityAllow) then exit;
+
+//mark not idle
+if (viaccessibility>=1) then
+   begin
+
+   xnotidle;
+
+   end;
+
+
+//check
+if not auto__focusedControl( c ) then exit;
+if ( c.gui <> xgui )             then exit;
+
+//.t
+g                     :=c.gui;
+t                     :=auto__editORtextControl( c );
+
+
+//get
+if xshortcut then
+   begin
+
+   case g.key of
+
+   akf6     :f6( not g.shiftok );
+
+   end;//case
+
+   end
+
+else begin
+
+   case g.key of
+
+   akTab    :if not t then tab( not g.shiftok );
+   akHome   :if not t then n( av_first );
+   akEnd    :if not t then n( av_last );
+   akLeft   :if not t then n( av_prev );
+   akRight  :if not t then n( av_next );
+
+   akUp     :if not t then
+            begin
+
+            if ncan( av_up ) then n( av_up  )
+            else                  n( av_up2 );//control specific version
+
+            end;
+
+   akDown   :if not t then
+            begin
+
+            if ncan( av_down ) then n( av_down  )
+            else                    n( av_down2 );
+
+            end;
+
+   akReturn :if not t then enter;//exclude text controls
+   akSpace  :if not t then space;//exclude text controls
+
+   end;//case
+
+   end;
+
+
+if result then
+   begin
+
+   app__gui_paintnow;
+
+   end;
+
+end;
+
+function auto__editORtextControl(const s:tbasiccontrol):boolean;
+begin
+
+result                :=( (s is tbasicedit) and (not (s as tbasicedit).oreadonly) ) or
+                        ( (s is tbasicbwp)  and (not (s as tbasicbwp).core.readonly) );
+
+end;
+
+function auto__focusedControl(var c:tbasiccontrol):boolean;
+begin
+
+//defaults
+result                :=false;
+c                     :=nil;
+
+//get
+if (app__gui<>nil) then
+   begin
+
+   c                  :=app__gui.focusControl;
+
+   //fallback to main window
+   if (c=nil) then
+      begin
+
+      c               :=app__gui.rootwin;
+
+      end;
+
+   end;
+
+//set
+result                :=(c<>nil) and (c.gui<>nil);
+
+end;
+
+procedure auto__focusNext;
+var
+   c        :tbasiccontrol;
+   w        :tbasiccontrol;
+   wi       :longint32;
+   p        :longint32;
+
+   function cok(const i:longint32):boolean;
+   begin
+
+   result   := (c.gui.core[i]<>nil) and
+               c.gui.core[i].b_autoval(av_support,-1) and
+               c.gui.core[i].visible and
+               ((wi=-1) or (wi=c.gui.core[ i ].xwindowindex));
+
+   end;
+
+begin
+
+//check
+if not auto__focusedControl( c ) then exit;
+
+//init
+if c.xwindow( w ) and (w.winstyle=wmDialog) then wi:=c.xwindowindex//stay on dialog window OR close it
+else                                             wi:=-1;//any window
+
+//find next for same window
+for p:=succ(c.coreindex) to pred(c.gui.corecount) do
+begin
+
+if cok(p) then
+   begin
+
+   c.gui.focuscontrol :=c.gui.core[ p ];
+   c.gui.focuscontrol.b_autovalSet( av_tabEnter ,-1 ,true );
+   c.gui.paintallnow;
+
+   exit;
+
+   end;
+
+end;//p
+
+//fallback -> search from first to last
+for p:=0 to pred(c.gui.corecount) do
+begin
+
+if cok(p) then
+   begin
+
+   c.gui.focuscontrol :=c.gui.core[ p ];
+   c.gui.focuscontrol.b_autovalSet( av_tabEnter ,-1 ,true );
+   c.gui.paintallnow;
+
+   exit;
+
+   end;
+
+end;//p
+
+end;
+
+procedure auto__focusPrev;
+var
+   c        :tbasiccontrol;
+   w        :tbasiccontrol;
+   wi       :longint32;
+   p        :longint32;
+
+   function cok(const i:longint32):boolean;
+   begin
+
+   result   := (c.gui.core[i]<>nil) and
+               c.gui.core[i].b_autoval(av_support,-1) and
+               c.gui.core[i].visible and
+               ((wi=-1) or (wi=c.gui.core[ i ].xwindowindex));
+
+   end;
+
+begin
+
+//check
+if not auto__focusedControl( c ) then exit;
+
+//init
+if c.xwindow( w ) and (w.winstyle=wmDialog) then wi:=c.xwindowindex//stay on dialog window OR close it
+else                                             wi:=-1;//any window
+
+//find prev
+for p:=pred(c.coreindex) downto 0 do
+begin
+
+if cok(p) then
+   begin
+
+   c.gui.focuscontrol :=c.gui.core[ p ];
+   c.gui.focuscontrol.b_autovalSet( av_tabExit ,-1 ,true );
+   c.gui.paintallnow;
+
+   exit;
+
+   end;
+
+end;//p
+
+//fallback -> last to first
+for p:=pred(c.gui.corecount) downto 0 do
+begin
+
+if cok(p) then
+   begin
+
+   c.gui.focuscontrol :=c.gui.core[ p ];
+   c.gui.focuscontrol.b_autovalSet( av_tabExit ,-1 ,true );
+   c.gui.paintallnow;
+
+   exit;
+
+   end;
+
+end;//p
+
+end;
+
+procedure auto__focusNextF6;
+var
+   c        :tbasiccontrol;
+   w        :tbasiccontrol;
+   wi       :longint32;
+   p        :longint32;
+
+   function cok(const i:longint32):boolean;
+   begin
+
+   result   := (c.gui.core[i]<>nil) and
+               c.gui.core[i].b_autoval(av_support,-1) and
+               c.gui.core[i].visible and
+               ((wi=-1) or (wi=c.gui.core[ i ].xwindowindex));
+
+   end;
+
+begin
+
+//check
+if not auto__focusedControl( c ) then exit;
+
+//init
+if c.xwindow( w ) and (w.winstyle=wmDialog) then wi:=c.xwindowindex//stay on dialog window OR close it
+else                                             wi:=-1;//any window
+
+//find next for same window
+for p:=succ(c.coreindex) to pred(c.gui.corecount) do
+begin
+
+if cok(p) then
+   begin
+
+   c.gui.focuscontrol :=c.gui.core[ p ];
+   c.gui.focuscontrol.b_autovalSet( av_f6Enter ,-1 ,true );
+   c.gui.paintallnow;
+
+   exit;
+
+   end;
+
+end;//p
+
+//fallback -> search from first to last
+for p:=0 to pred(c.gui.corecount) do
+begin
+
+if cok(p) then
+   begin
+
+   c.gui.focuscontrol :=c.gui.core[ p ];
+   c.gui.focuscontrol.b_autovalSet( av_f6Enter ,-1 ,true );
+   c.gui.paintallnow;
+
+   exit;
+
+   end;
+
+end;//p
+
+end;
+
+procedure auto__focusPrevF6;
+var
+   c        :tbasiccontrol;
+   w        :tbasiccontrol;
+   wi       :longint32;
+   p        :longint32;
+
+   function cok(const i:longint32):boolean;
+   begin
+
+   result   := (c.gui.core[i]<>nil) and
+               c.gui.core[i].b_autoval(av_support,-1) and
+               c.gui.core[i].visible and
+               ((wi=-1) or (wi=c.gui.core[ i ].xwindowindex));
+
+   end;
+
+begin
+
+//check
+if not auto__focusedControl( c ) then exit;
+
+//init
+if c.xwindow( w ) and (w.winstyle=wmDialog) then wi:=c.xwindowindex//stay on dialog window OR close it
+else                                             wi:=-1;//any window
+
+//find prev
+for p:=pred(c.coreindex) downto 0 do
+begin
+
+if cok(p) then
+   begin
+
+   c.gui.focuscontrol :=c.gui.core[ p ];
+   c.gui.focuscontrol.b_autovalSet( av_f6Exit ,-1 ,true );
+   c.gui.paintallnow;
+
+   exit;
+
+   end;
+
+end;//p
+
+//fallback -> last to first
+for p:=pred(c.gui.corecount) downto 0 do
+begin
+
+if cok(p) then
+   begin
+
+   c.gui.focuscontrol :=c.gui.core[ p ];
+   c.gui.focuscontrol.b_autovalSet( av_f6Exit ,-1 ,true );
+   c.gui.paintallnow;
+
+   exit;
+
+   end;
+
+end;//p
+
+end;
+
+function auto__active:boolean;
+begin
+
+result                          :=auto_info.active;
+
+end;
+
+function auto__online:boolean;
+begin
+
+result                          :=viAccessibilityAllow and (auto_info.mcount>=1) and (viAccessibility<=2);
+
+end;
+
+function auto__status(const xfull:boolean):string;
+
+   function xsubstatus:string;
+   begin
+
+   result   :=low__aorbstr( 'Idle' ,'Active' ,auto__active );
+
+   if xfull and (viaccessibility=2) then
+      begin
+
+      result:=result +', Indicators '+low__aorbstr( 'Hidden' ,'Showing' ,viAccessibilityShow );
+
+      end;
+
+   end;
+
+begin
+
+if viAccessibilityAllow then
+   begin
+
+   case viAccessibility of
+   0           :result:=low__aorbstr( 'Offline' ,xsubstatus ,auto__online );
+   3           :result:='Disabled';
+   else         result:=xsubstatus;
+   end;
+
+   end
+else begin
+
+   result             :='Disabled';
+
+   end;
+
+end;
+
+function auto__info:pautoinfo;
+begin
+
+result                :=@auto_info;
+
+end;
+
+function auto__filterhelp(const x:string):string;
+begin
+
+result      :=x;
+
+if (result<>'') then
+   begin
+
+   swapstrs(result ,'|*|' ,#32 );
+   swapstrs(result ,'|'   ,#32 );
+
+   end;
+
+end;
+
+function auto__bol(var v:tautoval):boolean;
+begin
+
+case v.style of
+
+as_b        :result    :=v.b;
+as_i        :result    :=(v.i<>0);
+as_s        :result    :=strbol(v.s);
+as_a        :result    :=(v.a.left<v.a.right) and (v.a.top<v.a.bottom);
+else         result    :=false;
+
+end;//case
+
+end;
+
+function auto__int(var v:tautoval):longint32;
+begin
+
+case v.style of
+
+as_b        :if v.b then result:=1 else result:=0;
+as_i        :result    :=v.i;
+as_s        :result    :=strint32(v.s);
+as_a        :result    :=0;
+else         result    :=0;
+
+end;//case
+
+end;
+
+function auto__str(var v:tautoval):string;
+begin
+
+case v.style of
+
+as_b        :result    :=bolstr(v.b);
+as_i        :result    :=intstr32(v.i);
+as_s        :result    :=v.s;
+as_a        :result    :='';
+else         result    :='';
+
+end;//case
+
+end;
+
+function auto__area(var v:tautoval):twinrect;
+begin
+
+case v.style of
+
+as_a        :result    :=v.a;
+else         result    :=area__make( 0 ,0 ,0 ,0 );
+
+end;//case
+
+end;
+
+procedure auto__setint(var v:tautoval;const xval:longint32);
+begin
+
+v.style               :=as_i;
+v.i                   :=xval;
+
+end;
+
+
 //## tbasiccontrol #############################################################
+
 constructor tbasiccontrol.create(xparent:tobject);
 begin
+
 create2(xparent,true);
+
 end;
 
 constructor tbasiccontrol.create2(xparent:tobject;xstart:boolean);
 begin
+
 //self
 zzadd(self);
+
+iautoslot                :=-1;
+
+oaccess                  :=false;//13jul2026
+oaccessF6                :=false;
+oaccessName              :='';
 
 oinputcolorise.use       :=false;//20apr2025
 oinputcolorise.backTRUE  :=cllime;
 oinputcolorise.backFALSE :=clred;
 oinputcolorise.minlen    :=0;
 oinputcolorise.code      :=icNone;//default behaviour
+
 tag                      :=0;
 tag2                     :=0;
 tagstr                   :='';
@@ -30026,6 +32532,9 @@ if zzok(iparent,7173) and (iparent is tbasiccontrol) then iparentcoreindex:=(ipa
 enabled                  :=true;
 visible                  :=true;
 
+//automation -> connect this control to a COM automation node - 18jul2026 ------
+iautoslot                :=auto__connect(self);
+
 //start
 if xstart then start;
 
@@ -30037,6 +32546,9 @@ try
 
 //stop
 istable                  :=2;//26dec2025
+
+//automation -> disconnect this control from it's COM automation node ----------
+auto__disconnect( self, iautoslot );
 
 //external events
 fontimer2                :=nil;//01mar2021
@@ -30089,6 +32601,188 @@ begin
 //called after "destroychildren", use to destroy special support controls etc
 
 end;
+
+//xxxxxxxxxxxxxxxxxxxxxxxxxxx//aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa//??????????????????????????
+procedure tbasiccontrol.b_autovalSet(const xcode,xsubpos:longint32;const xval:boolean);
+var
+   v        :tautoval;
+
+begin
+
+//init
+v.av_code   :=xcode;
+v.subpos    :=xsubpos;
+v.style     :=as_b;
+v.b         :=xval;
+v.setval    :=true;//set value
+
+//get
+if (xsubpos<=-1) then m_autoval( v )
+else                  n_autoval( v );//sub-value
+
+end;
+
+function tbasiccontrol.b_autoval(const xcode,xsubpos:longint32):boolean;
+var
+   v        :tautoval;
+
+begin
+
+//init
+v.av_code   :=xcode;
+v.subpos    :=xsubpos;
+v.style     :=as_none;
+v.setval    :=false;//get value
+
+//get
+if (xsubpos<=-1) then m_autoval( v )
+else                  n_autoval( v );//sub-value
+
+//set
+result      :=auto__bol( v );
+
+end;
+
+function tbasiccontrol.i_autoval(const xcode,xsubpos:longint32):longint32;
+var
+   v        :tautoval;
+
+begin
+
+//init
+v.av_code   :=xcode;
+v.subpos    :=xsubpos;
+v.style     :=as_none;
+v.setval    :=false;//get value
+
+//get
+if (xsubpos<=-1) then m_autoval( v )
+else                  n_autoval( v );//sub-value
+
+//set
+result      :=auto__int( v );
+
+end;
+
+function tbasiccontrol.s_autoval(const xcode,xsubpos:longint32):string;
+var
+   v        :tautoval;
+
+begin
+
+//init
+v.av_code   :=xcode;
+v.subpos    :=xsubpos;
+v.style     :=as_none;
+v.setval    :=false;//get value
+
+//get
+if (xsubpos<=-1) then m_autoval( v )
+else                  n_autoval( v );//sub-value
+
+//set
+result      :=auto__str( v );
+
+end;
+
+function tbasiccontrol.a_autoval(const xcode,xsubpos:longint32):twinrect;
+var
+   v        :tautoval;
+
+begin
+
+//init
+v.av_code   :=xcode;
+v.subpos    :=xsubpos;
+v.style     :=as_none;
+v.setval    :=false;//get value
+
+//get
+if (xsubpos<=-1) then m_autoval( v )
+else                  n_autoval( v );//sub-value
+
+//set
+result      :=auto__area( v );
+
+end;
+
+procedure tbasiccontrol.m_autoval(var x:tautoval);//this control -> values
+
+   procedure b(const v:boolean);
+   begin
+
+   x.b                :=v;
+   x.style            :=as_b;
+
+   end;
+
+   procedure s(const v:string);
+   begin
+
+   x.s                :=v;
+   x.style            :=as_s;
+
+   end;
+
+   procedure a(const v:twinrect);
+   begin
+
+   x.a                :=v;
+   x.style            :=as_a;
+
+   end;
+
+begin
+
+
+//set value --------------------------------------------------------------------
+
+if x.setval then
+   begin
+
+
+   end
+
+
+//get value --------------------------------------------------------------------
+
+else begin
+
+   case x.av_code of
+
+   av_support            :b( oaccess and (istable=0)             );
+
+   av_class              :s( st_control                          );
+   av_value              :;
+   av_name               :s( caption                             );
+   av_help               :s( help                                );
+
+   av_area               :a( ipaintarea                          );
+
+   av_keyboard           :b( false                               );
+   av_first              :b( false                               );
+   av_last               :b( false                               );
+   av_prev               :b( false                               );
+   av_next               :b( false                               );
+   av_up                 :b( false                               );
+   av_down               :b( false                               );
+   av_up2                :b( false                               );
+   av_down2              :b( false                               );
+
+   end;//case
+
+   end;
+
+
+end;
+
+procedure tbasiccontrol.n_autoval(var x:tautoval);//this control.children -> values
+begin
+
+//nil
+
+end;
+
 
 //-- shared handlers -----------------------------------------------------------
 procedure tbasiccontrol.make__backgroundhead;//????????????????????
@@ -31242,6 +33936,37 @@ if (x<>iparent) then
    end;
 end;
 
+function tbasiccontrol.findclasstohost(const c:tclass):tbasiccontrol;//28may2026
+var
+   x:tbasiccontrol;
+
+begin
+
+//defaults
+result                :=nil;
+x                     :=self;
+
+//get
+while true do
+begin
+
+if      (x=nil)         then break
+
+else if (c=x.classType) then
+   begin
+
+   result             :=x;
+
+   break;
+
+   end
+
+else x                :=x.parent;
+
+end;//loop
+
+end;
+
 function tbasiccontrol.visibletohost:boolean;
 label
    redo;
@@ -31357,11 +34082,12 @@ begin
 
 if (x<>ivisible) then
    begin
-   ivisible:=x;
+
+   ivisible :=x;
 
    //.tell paint system to repaint screen area the window "had" occupied - 21may2020
    if (winstyle>wmcontrol) and (not x) then gui.paintallnow
-   else parentpaintnow;
+   else                                     parentpaintnow;
 
    end;
 
@@ -31369,26 +34095,38 @@ end;
 
 procedure tbasiccontrol.setenabled(x:boolean);
 begin
+
 if (x<>ienabled) then
    begin
-   ienabled:=x;
+
+   ienabled :=x;
+
    parentpaintnow;
+
    end;
+
 end;
 
 function tbasiccontrol.setbounds(x,y,w,h:longint):boolean;
 begin
+
 if zzok(parent,7181) then
    begin
+
    inc(x,parent.clientarea.left);
    inc(y,parent.clientarea.top);
+
    end;
-result:=xsetclientarea(area__make(x,y,x+w-1,y+h-1));
+
+result      :=xsetclientarea(area__make(x,y,x+w-1,y+h-1));
+
 end;
 
 procedure tbasiccontrol.setclientarea(a:twinrect);
 begin
+
 xsetclientarea(a);
+
 end;
 
 function tbasiccontrol.xsetclientarea(a:twinrect):boolean;
@@ -31598,9 +34336,13 @@ end;
 
 function tbasiccontrol.xwindowindex:longint;
 var
-   a:tbasiccontrol;
+   a                  :tbasiccontrol;
+
 begin
-if xwindow(a) then result:=a.coreindex else result:=-1;
+
+if xwindow(a) then result:=a.coreindex
+else               result:=-1;
+
 end;
 
 function tbasiccontrol.gethelpline:string;
@@ -31807,6 +34549,21 @@ procedure tbasiccontrol.xframeSimple(const s:tclientinfo);//29mar2026
 begin
 
 if (s.bs>=1) then fframeSimple( s.cs ,s.bs ,s.border ,255 ,false ,s.r );
+
+end;
+
+procedure tbasiccontrol.xaccessDrawFocus(const s:tclientinfo;const x:twinrect);//16jul2026
+var
+   p                  :longint32;
+
+begin
+
+for p:=0 to pred( 2 * vizoom ) do
+begin
+
+foutlineArea(  area__grow( x ,-p ) ,s.font ,s.r );
+
+end;//p
 
 end;
 
@@ -32126,17 +34883,28 @@ end;
 
 function tbasiccontrol.focused:boolean;
 begin
+
 result:=(gui.focuscontrol=self);
+
 end;
 
 procedure tbasiccontrol.setfocus;
 begin
-if visible and enabled then gui.focuscontrol:=self;
+
+if visible and enabled then
+   begin
+
+   gui.focuscontrol:=self;
+
+   end;
+   
 end;
 
 procedure tbasiccontrol.setfocusforce;
 begin
+
 gui.focuscontrol:=self;
+
 end;
 
 
@@ -32451,6 +35219,16 @@ fast__draw3(ipaintarea,d,sa,iclientarea.left+dx,iclientarea.top+dy,dw,dh,dcol1,d
 
 end;
 
+procedure tbasiccontrol.frdraw(const d:tobject;const dx,dy,dcol,dpower255:longint;const denabled,dround:boolean);
+begin
+
+case dround of
+true:fast__rdraw(ipaintarea,d,iclientarea.left+dx,iclientarea.top+dy,dcol, fast__calcPower255(dpower255,denabled) ,xcornerCode ,xcornerMode ,false ,false ,true );
+else fast__draw (ipaintarea,d,iclientarea.left+dx,iclientarea.top+dy,dcol, fast__calcPower255(dpower255,denabled) ,false ,false );
+end;//case
+
+end;
+
 
 //## tbasicimgview #############################################################
 constructor tbasicimgview.create2(xparent:tobject;xstart:boolean);
@@ -32461,6 +35239,7 @@ inherited create2(xparent,false);
 
 //vars
 inewimagedata         :=nil;
+ohighspeed            :=false;
 ishown                :=true;
 fonevent              :=nil;
 icanevent             :=false;
@@ -32480,6 +35259,7 @@ ifadepower            :=0;
 icountcolors          :=false;
 ifillback             :=false;
 ianimate              :=true;
+fonmustcode           :=nil;
 
 //.image info
 iwidth                :=0;
@@ -32760,8 +35540,10 @@ var
 
    function xanimate(s:tobject):comp;
    var
-      int1:longint;
-      a:panimationinformation;
+      int1            :longint32;
+      a               :panimationinformation;
+      xnewdelay       :longint32;
+
    begin
 
    if ximgok(s) then
@@ -32776,7 +35558,15 @@ var
       if low__setint(a.itemindex,int1) then xmustpaint:=true;
 
       //set
-      result:=add64(xms64,frcrange32(a.delay,50,1000));
+      xnewdelay       :=frcrange32( a.delay ,low__aorb(50,5,ohighspeed) ,1000 );
+      result          :=add64(xms64,xnewdelay);
+
+      if ohighspeed and (xnewdelay<=50) then
+         begin
+
+         app__turbo;
+
+         end;
 
       end
 
@@ -33450,7 +36240,7 @@ var
       xrender__dual( misb(ibuf32) ,misw(ibuf32) ,mish(ibuf32) ,c24.r ,c24.g ,c24.b ,0 ,
                      ibuf32.prows24 ,a ,b ,fa ,fb ,da ,db ,daa ,dbb ,a255 ,b255 ,aa255 ,bb255 ,atrans ,btrans ,atc ,btc );
 
-      fdraw(ibuf32,ci.left,ci.top,clnone,power_enabled ,true);//02apr2026
+      fdraw(ibuf32,ci.left,ci.top,clnone,power_enabled ,true );//02apr2026
 
       end;
 
@@ -33529,22 +36319,34 @@ if not xrender then
 
 end;
 
-function tbasicimgview._onnotify(sender:tobject):boolean;
+function tbasicimgview._onnotify(sender:tobject):boolean;//29may2026
 begin
+
 //defaults
-result:=false;//handled
+result      :=false;//handled
 
 try
 
 if gui.mousedown and (not gui.mousewasdown) then
    begin
-   if      (mousedownxy.x<round(clientwidth*0.3)) then imustmode:=-1//prev
-   else if (mousedownxy.x>round(clientwidth*0.7)) then imustmode:=1//next
-   else                                                imustmode:=0;//none
+
+   if      (mousedownxy.x<round(clientwidth*0.3)) then imustcode:=mc_prevFile
+   else if (mousedownxy.x>round(clientwidth*0.7)) then imustcode:=mc_nextFile
+   else                                                imustcode:=mc_none;
+
+   //event
+   if assigned(fonmustcode) then
+      begin
+
+      fonmustcode(self,imustcode);
+
+      end;
+
    end;
 
 //event
 if assigned(onnotify) then result:=onnotify(sender);
+
 except;end;
 end;
 
@@ -35437,7 +38239,7 @@ oclsarea             :=true;//29mar2026
 ofullalignpaint      :=false;
 otopspace            :=0;
 iscroll              :=xscroll;
-istatic              :=false;
+istatic              :=true;//23jul2026
 ofirstpos            :=min32;//off
 osmallchange         :=10;
 olargechange         :=50;
@@ -36251,6 +39053,7 @@ iv.xsetclientarea(area__make(ca.right-(sw-1)-bs,cy1,ca.right-bs,cy2));
 
 //controls
 xnextinit;
+
 dy         :=cy1-iv.pos;//vertical shift pos
 dx         :=0;
 xright     :=ca.right-sw-bs;
@@ -36297,69 +39100,110 @@ function tbasicscroll._onnotify(sender:tobject):boolean;
 
    function xinsideclientinner:boolean;
    var
-      a:tbasiccontrol;
-      b:twinrect;
-      sx,sy:longint;
+      a               :tbasiccontrol;
+      b               :twinrect;
+      sx              :longint32;
+      sy              :longint32;
+
    begin
+
    if xwindow(a) and (gui.winhover=a.coreindex) then//cursor is on our form
       begin
-      sx:=gui.mousedownxy.x;
-      sy:=gui.mousedownxy.y;
-      b:=clientinner2(nil);
-      result:=(sx>=b.left) and (sx<=b.right) and (sy>=b.top) and (sy<=b.bottom);
-      end
-   else result:=false;
-   end;
-begin
-//defaults
-result:=true;
 
-try
+      sx              :=gui.mousedownxy.x;
+      sy              :=gui.mousedownxy.y;
+      b               :=clientinner2(nil);
+      result          :=(sx>=b.left) and (sx<=b.right) and (sy>=b.top) and (sy<=b.bottom);
+
+      end
+
+   else result        :=false;
+
+   end;
+
+begin
+
+//defaults
+result                :=true;
+
+
 //wheel
 if (gui.wheel<>0) then
    begin
+
    if enabled then
       begin
-      pos:=pos-(gui.wheel*xsmall);
+
+      pos             :=pos-(gui.wheel*xsmall);
+
       xwound_wheel(gui.wheel*70);
+
       end;
+
    end;
 
 //key
 if (gui.key<>aknone) then
    begin
+
    if enabled then
       begin
+
       case gui.key of
-      akhome:pos:=0;
-      akend:pos:=iv.max;
-      akleft,akup:pos:=pos-xsmall;
-      akright,akdown:pos:=pos+xsmall;
-      akprev:pos:=pos-xlarge;
-      aknext:pos:=pos+xlarge;
+
+      akhome          :pos      :=0;
+      akend           :pos      :=iv.max;
+      akleft,akup     :pos      :=pos-xsmall;
+      akright,akdown  :pos      :=pos+xsmall;
+      akprev          :pos      :=pos-xlarge;
+      aknext          :pos      :=pos+xlarge;
+
       end;//case
+
       end;
+
    end;
 
 //mousedownstroke
 if gui.mousedownstroke then
    begin
-   idownpos:=pos;
+
+   idownpos           :=pos;
+
    end;
 
 //mouse move
 if gui.mousedown and gui.mousemoved and (not gui.mousedownstroke) then
    begin
+
 //was: if enabled and xinsideclientinner then pos:=round(idownpos-(gui.mousemovexy.y-gui.mousedownxy.y));
-   if enabled then pos:=round(idownpos-(gui.mousemovexy.y-gui.mousedownxy.y));//allows cursor to be outside of the scrollbox while down and dragging and still work - 27feb2021
+   if enabled then
+      begin
+
+      pos             :=round(idownpos-(gui.mousemovexy.y-gui.mousedownxy.y));//allows cursor to be outside of the scrollbox while down and dragging and still work - 27feb2021
+
+      end;
+
    end;
 
 //mouse up - wound support - 04oct2022
-if gui.mouseupstroke and gui.mousedragging and gui.mouseleft then xwound_mousevert(3000,true);
+if gui.mouseupstroke and gui.mousedragging and gui.mouseleft then
+   begin
+
+   xwound_mousevert(3000,true);
+
+   end;
 
 //external event override - 01feb2021
-if assigned(fonnotify) then fonnotify(sender);
-except;end;
+if assigned(fonnotify) then
+   begin
+   try
+
+   fonnotify(sender);
+
+   except;end;
+   end;
+
 end;
 
 function tbasicscroll.getpos:longint;
@@ -37420,6 +40264,7 @@ end;
 
 
 //## tbasicbwp #################################################################
+
 constructor tbasicbwp.create(xparent:tobject);
 begin
 create2(xparent,true);
@@ -37433,6 +40278,7 @@ if classnameis('tbasicbwp') then track__inc(satBWP,1);
 inherited create2(xparent,false);
 
 //vars
+oaccess              :=true;//16jul2026 
 fonact               :=nil;//19jun2022
 imustscrollv         :=-1;//off
 imustscrollv_px      :=-1;//off
@@ -37516,6 +40362,150 @@ if classnameis('tbasicbwp') then track__inc(satBWP,-1);
 except;end;
 end;
 
+procedure tbasicbwp.m_autoval(var x:tautoval);//this control -> values
+var
+   v                  :longint32;
+
+   procedure b(const v:boolean);
+   begin
+
+   x.b                :=v;
+   x.style            :=as_b;
+
+   end;
+
+   procedure i(const v:longint32);
+   begin
+
+   x.i                :=v;
+   x.style            :=as_i;
+
+   end;
+
+   procedure s(const v:string);
+   begin
+
+   x.s                :=v;
+   x.style            :=as_s;
+
+   end;
+
+   procedure a(const v:twinrect);
+   begin
+
+   x.a                :=v;
+   x.style            :=as_a;
+
+   end;
+
+   procedure xsetsubindex(x:longint32);//0..N-1 -> 1..N
+   begin
+
+   icore.cursorpos    :=1 + frcrange32( x ,0 ,frcmin32(pred(icore.data.len32),0) )
+
+   end;
+
+begin
+
+
+//set value --------------------------------------------------------------------
+
+if x.setval then
+   begin
+
+   case x.av_code of
+
+   av_click              :setfocus;//????????????
+   av_first              :xsetsubindex( 0 );
+   av_last               :xsetsubindex( pred(icore.data.len32) );
+   av_prev               :xsetsubindex( pred(icore.cursorpos) );
+   av_next               :xsetsubindex( succ(icore.cursorpos) );
+   av_up                 :icore.up;
+   av_down               :icore.down;
+   av_subindex           :xsetsubindex( auto__int(x) );//0..N-1 -> 1..N
+
+   end;//case
+
+   end
+
+
+//get value --------------------------------------------------------------------
+
+else begin
+
+   case x.av_code of
+
+   av_support            :b( oaccess and (istable=0)                                                  );
+   av_keyboard           :b( true                                                                     );
+   av_class              :s( st_textbox                                                               );
+   av_name               :s( caption                                                                  );
+   av_value              :;
+   av_help               :s( auto__filterhelp( helpline )                                             );
+   av_area               :a( ipaintarea                                                               );
+   av_subindex           :i( pred(icore.cursorpos)                                                    );//convert 1..N -> 0..N-1
+   av_subcount           :i( icore.data.len32                                                         );
+
+   av_click              :b( enabled and visible                                                      );//can click
+
+   av_f6                 :b( oaccessF6                                                                );
+//   av_tabNext            :b( xaccess__findnext( av_next ,isubindex ,v )                               );
+//   av_tabPrev            :b( xaccess__findnext( av_prev ,isubindex ,v )                               );
+//   av_tabEnter           :b( true                                                                     );
+//   av_tabExit            :b( true                                                                     );
+   av_f6Enter            :b( true                                                                     );
+   av_f6Exit             :b( true                                                                     );
+
+   av_first              :b( icore.cursorpos > 1                                                      );
+   av_last               :b( icore.cursorpos < icore.data.len32                                       );
+   av_prev               :b( icore.cursorpos > 1                                                      );
+   av_next               :b( icore.cursorpos < icore.data.len32                                       );
+
+   av_up                 :b( icore.canup                                                              );
+   av_down               :b( icore.candown                                                            );
+
+   end;//case
+
+   end;
+
+
+end;
+
+procedure tbasicbwp.n_autoval(var x:tautoval);//this control.children -> values
+
+   procedure b(const v:boolean);
+   begin
+
+   x.b                :=v;
+   x.style            :=as_b;
+
+   end;
+
+begin
+
+
+//set value --------------------------------------------------------------------
+
+if x.setval then
+   begin
+
+   end
+
+
+//get value --------------------------------------------------------------------
+
+else begin
+
+   case x.av_code of
+
+   av_click              :b( (x.subpos>=0) and (x.subpos<icore.data.len32)                            );
+
+   end;//case
+
+   end;
+
+
+end;
+
 function tbasicbwp.xvaluefromhost32(const n:string):longint32;//25mar2026
 begin
 
@@ -37524,7 +40514,6 @@ else if (n='mline') then result:=info.mline
 else                     result:=0;
 
 end;
-
 
 procedure tbasicbwp.setstyle(x:longint);
 var
@@ -38202,27 +41191,28 @@ icore.readonly:=true;
 icore.showcursor:=false;
 end;
 
-function tbasicbwp.ioset(xdata:tstr8):boolean;
+function tbasicbwp.ioset(const xdata:tstr8):boolean;
 begin
 result:=ioset3(xdata,-1,-1,-1,-1,-1,false,false);
 end;
 
-function tbasicbwp.ioset2(xdata:tstr8;xvpos_px,xvpos:longint):boolean;
+function tbasicbwp.ioset2(const xdata:tstr8;const xvpos_px,xvpos:longint):boolean;
 begin
 result:=ioset3(xdata,xvpos_px,xvpos,-1,-1,-1,false,false);
 end;
 
-function tbasicbwp.ioset3(xdata:tstr8;xvpos_px,xvpos,xhpos,xpos,xpos2:longint;xtransform,xwebimages:boolean):boolean;
+function tbasicbwp.ioset3(const xdata:tstr8;const xvpos_px,xvpos,xhpos,xpos,xpos2:longint;const xtransform,xwebimages:boolean):boolean;
 begin
 result:=ioset4(xdata,'',xvpos_px,xvpos,xhpos,xpos,xpos2,xtransform,xwebimages);
 end;
 
-function tbasicbwp.ioset4(xdata:tstr8;const dformat:string;xvpos_px,xvpos,xhpos,xpos,xpos2:longint;xtransform,xwebimages:boolean):boolean;//17feb2026
+function tbasicbwp.ioset4(const xdata:tstr8;const dformat:string;const xvpos_px,xvpos,xhpos,xpos,xpos2:longint;const xtransform,xwebimages:boolean):boolean;//17feb2026
 begin
 
 result:=true;
 
 icore.clear2;//leaves UNDO alone - 27sep2022
+
 icore.iosetdata2(xdata,dformat);
 
 if xtransform then icore.transform(xwebimages,false,nil);//25mar2026, 16feb2026
@@ -38245,6 +41235,32 @@ if (xvpos_px>=0) or (xvpos>=0) or (xhpos>=0) or (xpos>=0) or (xpos2>=0) then scr
 itimersync_fastcount:=20;//20 fast cycles
 
 end;
+
+function tbasicbwp.setvals(const xvpos_px,xvpos,xhpos,xpos,xpos2:longint):boolean;//14nov2026
+begin
+
+result                :=true;//pass-thru
+
+icore.cursorpos       :=0;
+
+case (xvpos_px>=0) of
+
+true:icore.vpos_px    :=frcmin32(xvpos_px,0);
+else icore.vpos       :=frcmin32(xvpos,0);
+
+end;//case
+
+icore.hpos            :=frcmin32(xhpos,0);
+
+xsync;//12mar2021
+
+//.delayed scroll - 18dec2021
+if (xvpos_px>=0) or (xvpos>=0) or (xhpos>=0) or (xpos>=0) or (xpos2>=0) then scrollto( xvpos_px ,xvpos ,xhpos ,xpos ,xpos2 ,true );
+
+itimersync_fastcount  :=20;//20 fast cycles
+
+end;
+
 
 function tbasicbwp.ioget(xdata:tstr8;xformat:string):boolean;
 begin
@@ -38809,53 +41825,68 @@ end;
 
 constructor tbasiccolor.create2(xparent:tobject;xstart:boolean;xcaption:string);
 begin
+
 //self
 if classnameis('tbasiccolor') then track__inc(satColor,1);
 inherited create2(xparent,false);
+
 //vars
-foncolor:=nil;
-ishadearea:=nilrect;
-ishadeused:=false;
-opopcolor:=true;
-oshaderange:=true;//false;
-osleek:=false;
-inormal:=true;
-iuse32:=false;
-icolor:=int_255_255_255;
-ibordersize:=1;
-ishadelist:=tdynamicinteger.create;
+foncolor              :=nil;
+ishadearea            :=nilrect;
+ishadeused            :=false;
+iimage                :=nil;
+opopcolor             :=true;
+oshaderange           :=true;//false;
+osleek                :=false;
+inormal               :=true;
+iuse32                :=false;
+icolor                :=int_255_255_255;
+ibordersize           :=1;
+ishadelist            :=tdynamicinteger.create;
+
 //defaults
-clientheight:=20;
+clientheight          :=20;
+
 //start
 if xstart then start;
+
 end;
 
 destructor tbasiccolor.destroy;
 begin
 try
-//controls
+
+//free
 freeobj(@ishadelist);
+freeobj(@iimage);
+
 //self
 inherited destroy;
 if classnameis('tbasiccolor') then track__inc(satColor,-1);
+
 except;end;
 end;
 
-procedure tbasiccolor.setcolor24(x:longint);
+procedure tbasiccolor.setcolor24(x:longint32);
 var
    s,d:tcolor32;
+
 begin
-s:=int__c32(icolor);
-d:=int__c32(x);
-color:=rgba__int(d.r,d.g,d.b,s.a);//retain s.a alpha value - 17nov2023
+
+s           :=int__c32(icolor);
+d           :=int__c32(x);
+color       :=rgba__int( d.r ,d.g ,d.b ,s.a );//retain s.a alpha value - 17nov2023
+
 end;
 
-function tbasiccolor.getcolor24:longint;
+function tbasiccolor.getcolor24:longint32;
 begin
+
 result:=inta__int(icolor,255);
+
 end;
 
-procedure tbasiccolor.setcolor(x:longint);
+procedure tbasiccolor.setcolor(x:longint32);
 var
    bol1,bol2:boolean;
 begin
@@ -38870,16 +41901,63 @@ if bol1 or bol2 then
 except;end;
 end;
 
-function tbasiccolor.getalignheight(xclientwidth:longint):longint;
-var
-   int1:longint;
+function tbasiccolor.getc24:tcolor24;
 begin
-//was: try;result:=frcmin32((2*findbordersize)+(2*vifontheight),0);except;end;
-if osleek then int1:=1 else int1:=2;
-result:=frcmin32(frcmin32(2+(int1*vifontheight)+(2*frcmin32(findbordersize,1)),ominheight),int1*20);//matches "tbasicint" height - 27feb2021
+
+result      :=int__c24( icolor );
+
 end;
 
-function tbasiccolor.getalignwidth(xclientheight:longint):longint;
+procedure tbasiccolor.setc24(x:tcolor24);
+begin
+
+setcolor24( c24__int(x) );
+
+end;
+
+function tbasiccolor.getc32:tcolor32;
+begin
+
+result      :=int__c32( icolor );
+
+if not iuse32 then
+   begin
+
+   result.a :=255;
+
+   end;
+
+end;
+
+procedure tbasiccolor.setc32(x:tcolor32);
+begin
+
+setcolor ( c32__int(x) );
+
+end;
+
+procedure tbasiccolor.setRGB(const r,g,b:byte);
+begin
+
+color24     :=rgba0__int( r ,g ,b );
+
+end;
+
+procedure tbasiccolor.setRGBA(const r,g,b,a:byte);
+begin
+
+color       :=rgba__int( r ,g ,b ,a );
+
+end;
+
+function tbasiccolor.getalignheight(xclientwidth:longint32):longint32;//21jun2026
+begin
+
+result:=frcmin32( (2*virowheight20orLESS) + (2*frcmin32(findbordersize,1)), scale__px0(ominheight) );
+
+end;
+
+function tbasiccolor.getalignwidth(xclientheight:longint32):longint32;
 begin
 result:=100;
 end;
@@ -38913,7 +41991,7 @@ end;
 
 function tbasiccolor._onnotify(sender:tobject):boolean;
 var
-   int1:longint;
+   int1:longint32;
 begin
 //handled
 result:=true;//take control -> cancels system drag up/down and allows for screen color grab based dragging - 28jul2020
@@ -38970,7 +42048,7 @@ procedure tbasiccolor.showmenu;
 var
    m:tstr8;
    bol1:boolean;
-   xcode,xtepcolor:longint;
+   xcode,xtepcolor:longint32;
    xcode2:string;
 begin
 try
@@ -39094,10 +42172,10 @@ except;end;
 freeobj(@c);
 end;
 
-function tbasiccolor.xshadecolor24:longint;//03feb2024
+function tbasiccolor.xshadecolor24:longint32;//03feb2024
 var
    a:tpoint;
-   w,i:longint;
+   w,i:longint32;
 begin
 if validarea(ishadearea) and (ishadelist.count>=1) then
    begin
@@ -39117,16 +42195,27 @@ end;
 
 procedure tbasiccolor._onpaint(sender:tobject);
 const
-   sp=2;
-var
-   s:tclientinfo;
-   tw,tc,pcount,xcolor,xshadecolor,int1,dx:longint;
-   a1,a2:twinrect;
-   c32:tcolor32;
+   sp                 =2;
 
-   procedure pdraw(sc,dc:longint);
+var
+   s                  :tclientinfo;
+   tw                 :longint32;
+   tc                 :longint32;
+   pcount             :longint32;
+   xcolor             :longint32;
+   xshadecolor        :longint32;
+   int1               :longint32;
+   dx                 :longint32;
+   a1                 :twinrect;
+   a2                 :twinrect;
+   c32                :tcolor32;
+
+   procedure pdraw(sc,dc:longint32);
    var
-      c,ppert,p:longint;
+      c               :longint32;
+      ppert           :longint32;
+      p               :longint32;
+
    begin
 
    //range
@@ -39152,21 +42241,11 @@ var
    end;
 
 begin
-try
 
 //init
 infovars(s);
-xcolor      :=icolor;
-xshadecolor :=ishadecolor;
-
-//apply alpha when use32=true - 17nov2023
-if iuse32 then
-   begin
-
-   c32      :=int__c32(xcolor);
-   xcolor   :=int__splice24((255-c32.a)/255,rgba0__int(c32.r,c32.g,c32.b),int_255_255_255);
-
-   end;
+xcolor                :=icolor;
+xshadecolor           :=ishadecolor;
 
 //cls
 if oshaderange then
@@ -39186,7 +42265,39 @@ if oshaderange then
    ishadelist.clear;//cache shade colors for direct color grab - 03feb2025
 
    //actual color
-   ffillArea(a1,xcolor,false);
+   case iuse32 of
+   true:begin
+
+      if (iimage=nil) then
+         begin
+
+         iimage       :=misimg32(1,1);
+
+         end;
+
+      c32             :=int__c32( xcolor );
+
+      missize( iimage ,a1.right-a1.left+1 ,a1.bottom-a1.top+1 );
+      mis__checkerAndcolor( iimage ,c32.r ,c32.g ,c32.b ,c32.a );
+
+      fdraw( iimage ,a1.left ,a1.top ,clnone ,255 ,true );
+
+      end;
+
+   else begin
+
+      ffillArea(a1,xcolor,false);
+
+      if (iimage<>nil) then
+         begin
+
+         freeobj(@iimage);
+
+         end;
+
+      end;
+      
+   end;//case
 
    //shade ranges
    dx                 :=s.ci.left;
@@ -39208,16 +42319,19 @@ else
 if (caption<>'') then
    begin
 
-   tc       :=int__colorlabel(xcolor);
-   tw       :=fast__textwidth('',caption,s.Rfn);
-   ftext(s.back,s.cs,s.cs.left + ((s.cw-tw) div 2), s.cs.top + ((s.ch-s.fnH) div 2), tc, '',caption,s.Rfn ,true);
+   tw                 :=fast__textwidth('',caption,s.Rfn);
+
+   //black text
+   ftext( s.back ,s.cs ,1 + s.cs.left + ((s.cw-tw) div 2) ,1 + s.cs.top + ((s.ch-s.fnH) div 2) ,0 ,'' ,caption ,s.Rfn, true );
+
+   //white text
+   ftext( s.back ,s.cs ,s.cs.left + ((s.cw-tw) div 2) ,s.cs.top + ((s.ch-s.fnH) div 2) ,rgba0__int(255,255,255) ,'' ,caption ,s.Rfn ,true );
 
    end;
 
 //frame
 xframeSimple( s );
 
-except;end;
 end;
 
 
@@ -39482,6 +42596,7 @@ inherited create2(xparent,false);
 ohead                 :=false;
 ominsize              :=min64;
 omaxsize              :=max64;
+oAllowUnknownFileTypes:=false;//05may2026
 ifolderid             :=0;
 onumber               :=false;
 ipreview              :=false;//22may2022
@@ -40247,7 +43362,7 @@ begin
 if low__setint(isortstyle,frcrange32(x,0,nlMax)) then imustreload:=true;
 end;
 
-procedure tbasicnav.setfilterlist(x:string);//18sep2025
+procedure tbasicnav.setfilterlist(x:string);//05may2026, 18sep2025
 var//Note: expects a list of KNOWN extensions e.g. "bat;txt;bmp;tea" etc
    dcount,dindex,xlen,lp,p:longint;
    dlabel,dext,dmask:string;
@@ -40280,7 +43395,7 @@ if (xlen>=1) then
       begin
 
       //add
-      if io__findext(strcopy1(x,lp,p-lp),dlabel,dext,dmask) then
+      if io__findext2(strcopy1(x,lp,p-lp),dlabel,dext,dmask,oAllowUnknownFileTypes) then
          begin
 
          if (dcount>=high(fcap)) then break;
@@ -40404,7 +43519,7 @@ imustname:=xmustname;
 except;end;
 end;
 
-function tbasicnav.xfiltername(xnewname:string;xaddfilterext:boolean):string;
+function tbasicnav.xfiltername(xnewname:string;xaddfilterext:boolean):string;//05may2026
 var
    xfilter:string;
 
@@ -40427,33 +43542,50 @@ var
    except;end;
    end;
 begin
-result:='';
+
+//defaults
+result      :='';
 
 try
+
 //init
-xfilter:=filter;
+xfilter     :=filter;
+
 //get
 case xmultimaskORanymask of
 true:begin
-   result:=io__safename(io__extractfilename(xnewname));//filename with extension assumed
+
+   result   :=io__safename(io__extractfilename(xnewname));//filename with extension assumed
+
    end;
 else begin
+
    case xaddfilterext of
    true:begin
+
       result:=io__safename(io__extractfilename(xnewname));
+
       if (xfilter<>'') and (not strmatch(xfilter,io__lastext(result))) then
          begin
+
          result:=result+'.?';//fake ext for "low__forceext2()" to work with - 09mar2021
-         result:=io__forceext2(result,xfilter,false);//use currently active filter - 03mar2021
+         result:=io__forceext2(result,xfilter,false,oAllowUnknownFileTypes);//use currently active filter - 05may2026, 03mar2021
+
          end;
+
       end;
+
    else result:=io__safename(io__remlastext(io__extractfilename(xnewname)));
+
    end;//case
+
 //   if not xaddfilterext then result:=io__remlastext(result);//only remove ext if value is being assigned to internal "iname.value" else it might be a name with a user defined extension that must be preserved - 09mar2021
 //   result:=io__safename(result);
 //   if xaddfilterext and (xfilter<>'') then result:=low__forceext2(result,xfilter,false);//use currently active filter - 03mar2021
    end;
+
 end;//case
+
 except;end;
 end;
 
@@ -41810,7 +44942,7 @@ if zzok(ifav,7303) and zzok(ifavcore,7304) then
    //get
    a                  :=str__new8;
 
-   io__fromfile(low__platfolder('settings')+'fav.txt',@a,e);
+   io__fromfile(app__folderSettings(true)+'fav.txt',@a,e);
 
    ifavcore.text      :=low__limitlines(low__remdup2(a.text,true,false,false),ifavlimit);//11sep2021
 
@@ -41846,7 +44978,7 @@ function tbasicnav.savefav(xdata:tstr8):boolean;
 var
    e:string;
 begin
-result:=io__tofile(low__platfolder('settings')+'fav.txt',@xdata,e);
+result:=io__tofile(app__folderSettings(true)+'fav.txt',@xdata,e);
 end;
 
 procedure tbasicnav.addfav(xfolder:string);
@@ -41879,7 +45011,7 @@ if zzok(ifav,7305) and zzok(ifavcore,7306) and (xfolder<>'') then
    xfolder:=io__makeportablefilename(xfolder);//make folder portable!!! - 11sep2021
    a:=str__new8;
    b:=str__new8;
-   io__fromfile(low__platfolder('settings')+'fav.txt',@b,e);
+   io__fromfile(app__folderSettings(true)+'fav.txt',@b,e);
    str1:=b.text;
    a.text:=low__limitlines(low__remdup2(xfolder+insstr(rcode,str1<>'')+str1,true,false,false),ifavlimit);
    savefav(a);
@@ -43490,88 +46622,115 @@ end;
 //## tbasictitle ###############################################################
 constructor tbasictitle.create(xparent:tobject;xlarge,xlabel:boolean;xcaption:string);
 begin
+
 create2(xparent,true,xlarge,xlabel,xcaption);
+
 end;
 
 constructor tbasictitle.create2(xparent:tobject;xstart,xlarge,xlabel:boolean;xcaption:string);
 begin
+
 //self
 if classnameis('tbasictitle') then track__inc(satTitle,1);
 inherited create2(xparent,false);
+
 //vars
-oindent      :=true;
-otweakv      :=0;
-itimer250    :=slowms64;
-olargeheight :=false;
+oindent               :=true;
+otweakv               :=0;
+itimer250             :=slowms64;
+olargeheight          :=false;
 
 case xlabel of
 true:begin
-   ilabel:=true;
-   inormal:=true;
-   ibordersize:=0;
+
+   ilabel             :=true;
+   inormal            :=true;
+   ibordersize        :=0;
+   obold              :=false;
+
    end;
 else begin
-   ilabel:=false;
-   inormal:=false;
-   ibordersize:=0;
+
+   ilabel             :=false;
+   inormal            :=false;
+   ibordersize        :=0;
+   obold              :=true;
+
    end;
 end;
 
-itext        :=xcaption;
-iinforef     :='';
-olarge       :=xlarge;
-ocentertext  :=false;
-oflatback    :=false;
-oshadeback   :=false;
+itext                 :=xcaption;
+iinforef              :='';
+olarge                :=xlarge;
+ocentertext           :=false;
+oflatback             :=false;
+oshadeback            :=false;
 
 //controls
-clientheight :=20;
+clientheight          :=20;
 
 //start
 if xstart then start;
+
 end;
 
 destructor tbasictitle.destroy;
 begin
 try
+
+//self
 inherited destroy;
 if classnameis('tbasictitle') then track__inc(satTitle,-1);
+
 except;end;
 end;
 
 procedure tbasictitle.makesleek;
 begin
-oflatback:=true;
+
+oflatback   :=true;
+
 end;
 
 procedure tbasictitle._ontimer(sender:tobject);
 var
    xmustpaint:boolean;
+
 begin
 try
+
 //defaults
-xmustpaint:=false;
+xmustpaint            :=false;
 
 //.itimer250
 if (slowms64>itimer250) then
    begin
+
    //control info
-   if low__setstr(iinforef,bnc(olarge)+pcrefsep+bnc(inormal)+pcrefsep+bnc(ilabel)) then
+   if low__setstr(iinforef,bolstr(obold)+bolstr(olarge)+bolstr(inormal)+bolstr(ilabel)) then
       begin
-      xmustpaint:=true;
+
+      xmustpaint      :=true;
+
       end;
+
    //reset
-   itimer250:=slowms64+250;
+   itimer250          :=slowms64+250;
+
    end;
 
 //paint
 if xmustpaint then paintnow;
+
 except;end;
 end;
 
 function tbasictitle.xtitleheight:longint;//text height
 begin
-if ilabel then result:=vifontheight else result:=low__aorb(vititleheight,vititleheight2,olarge);
+
+if ilabel then result:=vifontheight
+else           result:=low__aorb(vititleheight,vititleheight2,olarge);
+
 end;
 
 function tbasictitle.getalignheight(xclientwidth:longint):longint;//04sep2025, 16may2025, 07sep2020
@@ -43583,7 +46742,9 @@ end;
 
 procedure tbasictitle.settext(x:string);
 begin
+
 if low__setstr(itext,x) then paintnow;
+
 end;
 
 procedure tbasictitle._onpaint(sender:tobject);//08apr2025: otab support
@@ -43591,16 +46752,11 @@ var
    s:tclientinfo;
    dx,dh,fc:longint;
 begin
-try
+
 //init
 infovars(s);
-dh  :=frcmin32(s.ch-(2*s.bs),1);
-
-//.font
-case ilabel of
-true:fc:=s.Rfn;
-else fc:=s.Rfb;
-end;
+dh          :=frcmin32(s.ch-(2*s.bs),1);
+fc          :=low__aorb( s.Rfn ,s.Rfb ,obold );//27may2026
 
 //cls
 if visleekHighlight then ffillArea(s.cs,s.back,false)//15may2025
@@ -43609,7 +46765,7 @@ else if oshadeback  then background__toolbar(s.cs,s.back,s.back,false)
 else                     ffillArea(s.cs,s.back,false);
 
 //text
-dx:=s.bs+insint(8*vizoom,oindent);
+dx          :=s.bs+insint(8*vizoom,oindent);
 
 if (otab='') then
    begin
@@ -43617,10 +46773,10 @@ if (otab='') then
    if ocentertext then
       begin
 
-      dx:=frcmin32((s.cw-fast__textwidth('',itext,fc)) div 2,dx);
+      dx    :=frcmin32((s.cw-fast__textwidth('',itext,fc)) div 2,dx);
 
       end;
-      
+
    ftext(s.back,s.ci,dx,s.ci.top+((dh-resfont__height(fc) ) div 2),s.font,'',itext,fc ,true);//up 1px - 01feb2025, 24feb2021
 
    end
@@ -43634,7 +46790,6 @@ else
 //frame
 xframeSimple( s );
 
-except;end;
 end;
 
 
@@ -43780,7 +46935,7 @@ v:=2*findbordersize;
 result:=frcmin32(v+4+vifontheight,v+(static_lineheight36*vizoom));
 end;
 
-procedure tbasicstatus._onpaint(sender:tobject);
+procedure tbasicstatus._onpaint(sender:tobject);//03may2026
 const
    sp=3;
 var
@@ -43897,7 +47052,7 @@ for p:=0 to high(icellwidth) do if (icellwidth[p]>=1) or (icelltext[0]<>'') or (
 
    //vertical dividers -> 2px wide
    px:=da.right;
-   if (p<xlast) and (xsepwidth>=1) then
+   if (p<xlast) and (xsepwidth>=1) and (icellwidth[p]>=2) then//now hides dividers for narrow/not used cells - 03may2026
       begin
       for p2:=1 to xsepwidth do ffillArea(area__make(da.right+p2,s.bs,da.right+p2,s.ch-1-s.bs),s.sep,false);//26may2025
       px:=da.right+xsepwidth;
@@ -44019,99 +47174,105 @@ end;
 //## tbasictoolbar ##############################################################
 constructor tbasictoolbar.create2(xparent:tobject;xstart:boolean);
 var
-   p:longint;
-begin                      
+   p                  :longint32;
+
+begin
 
 //self
 if classnameis('tbasictoolbar') then track__inc(satToolbar,1);
 inherited create2(xparent,false);
 
 //options
+
+oaccess               :=true;
+oaccessF6             :=true;
+
 //.window head related
-omodified :=false;
-otag2     :=0;
-opartline :=0.3;
-oscaleh   :=1;//24mar2025
-oscalevpad:=1;//16may2025
-oscalesep :=1;//04jun2025
-iishead   :=false;
-iwmin     :=false;
-iwmax     :=false;
-iwclo     :=false;
-iwmen     :=false;
-iwfull    :=false;
-iappicon  :=false;
-iappcap   :=false;
-iformrect :=area__make(0,0,0,0);
-iapptep   :=tepNone;
-iappxy.x  :=0;
-iappxy.y  :=0;
+omodified             :=false;
+otag2                 :=0;
+opartline             :=0.3;
+oscaleh               :=1;//24mar2025
+oscalevpad            :=1;//16may2025
+oscalesep             :=1;//04jun2025
+iishead               :=false;
+iwmin                 :=false;
+iwmax                 :=false;
+iwclo                 :=false;
+iwmen                 :=false;
+iwfull                :=false;
+iappicon              :=false;
+iappcap               :=false;
+iformrect             :=area__make(0,0,0,0);
+iapptep               :=tepNone;
+iappxy.x              :=0;
+iappxy.y              :=0;
 
 //.animated icon
-ianicount :=0;//30apr2022
-ianipos   :=0;
-ianiplay64:=0;
-ianinext64:=0;
+ianicount             :=0;//30apr2022
+ianipos               :=0;
+ianiplay64            :=0;
+ianinext64            :=0;
 
 //.title support            `
-otitle    :=false;
-olarge    :=false;
+otitle                :=false;
+olarge                :=false;
 
 //.other
-oflatback :=false;
-oclickthru:=false;
-ominrows  :=1;
-oequalwidths:=false;
-ocountdown:=true;
-ocountdown_dlgcheck:=true;
-oautoheight:=true;
-odownsubtle:=false;
-owrap     :=true;
-oheadalign:=true;//16may2025
-oindex    :=-1;
-ocode     :=0;
-ocode2    :='';
-otepcolor :=clnone;
-otepcolor2:=clnone;
-ounderline:=true;
+oflatback             :=false;
+oclickthru            :=false;
+ominrows              :=1;
+oequalwidths          :=false;
+ocountdown            :=true;
+ocountdown_dlgcheck   :=true;
+oautoheight           :=true;
+odownsubtle           :=false;
+owrap                 :=true;
+oheadalign            :=true;//16may2025
+oindex                :=-1;
+ocode                 :=0;
+ocode2                :='';
+otepcolor             :=clnone;
+otepcolor2            :=clnone;
+ounderline            :=true;
 
 //vars
-ihalign:=0;
-fonclick:=nil;
-fonclick2:=nil;
-ilastfindbycode2:=-1;//07mar2021
-imustlink:=false;
-istyle:=0;
-irowpad:=0;
-irowcount:=1;
-idownindex  :=-1;
-ifocusindex :=-1;
-ihoverindex :=-1;
-ibuttonpad:=5;
-ibuttonvpad:=2;
-ovpad:=0;
-ohpad:=2;
-ohbutpad:=8;
-ohbutpad1st:=true;
-ojump:=1;//16may2025
-iinforef:='';
-inormal:=false;
-iaddcount:=tsiUser;
-itepheight:=systepHeight20;
-ibordersize:=2;//looks better than 3 - 17mar2021
-icountdown1000:=slowms64;
-itimer500:=slowms64;
-itimer250:=slowms64;
-itimer100:=slowms64;
-iflash:=false;
-ilastflash:=sysflash;
-ipause:=false;
+ihalign               :=0;
+fonclick              :=nil;
+fonclick2             :=nil;
+ilastfindbycode2      :=-1;//07mar2021
+imustlink             :=false;
+istyle                :=0;
+irowpad               :=0;
+irowcount             :=1;
+idownindex            :=-1;
+ifocusindex           :=-1;
+ihoverindex           :=-1;
+isubindex             :=-1;
+ibuttonpad            :=5;
+ibuttonvpad           :=2;
+ovpad                 :=0;
+ohpad                 :=2;
+ohbutpad              :=8;
+ohbutpad1st           :=true;
+ojump                 :=1;//16may2025
+iinforef              :='';
+inormal               :=false;
+iaddcount             :=tsiUser;
+itepheight            :=systepHeight20;
+ibordersize           :=2;//looks better than 3 - 17mar2021
+icountdown1000        :=slowms64;
+itimer500             :=slowms64;
+itimer250             :=slowms64;
+itimer100             :=slowms64;
+iflash                :=false;
+ilastflash            :=sysflash;
+ipause                :=false;
 
 for p:=0 to high(icap) do clear1(p);//13jul2025
 
 //controls
-bordersize:=0;//03dec2023
-clientheight:=20;
+bordersize            :=0;//03dec2023
+clientheight          :=20;
 
 //start
 if xstart then start;
@@ -44129,6 +47290,411 @@ fonclick2:=nil;
 inherited destroy;
 if classnameis('tbasictoolbar') then track__inc(satToolbar,-1);
 except;end;
+end;
+
+//xxxxxxxxxxxxxxxxxxxxxxxxxxx//aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa//??????????????????????????
+procedure tbasictoolbar.m_autoval(var x:tautoval);//this control -> values
+var
+   v                  :longint32;
+
+   function xatleastOneItemVisible:boolean;
+   var
+      p               :longint32;
+
+   begin
+
+   //defaults
+   result                :=false;
+
+   //get
+   for p:=0 to pred(iaddcount) do
+   begin
+
+   if ivisibles[p] then
+      begin
+
+      result          :=true;
+
+      break;
+
+      end;
+
+   end;//p
+
+   end;
+
+   procedure b(const v:boolean);
+   begin
+
+   x.b                :=v;
+   x.style            :=as_b;
+
+   end;
+
+   procedure i(const v:longint32);
+   begin
+
+   x.i                :=v;
+   x.style            :=as_i;
+
+   end;
+
+   procedure s(const v:string);
+   begin
+
+   x.s                :=v;
+   x.style            :=as_s;
+
+   end;
+
+   procedure a(const v:twinrect);
+   begin
+
+   x.a                :=v;
+   x.style            :=as_a;
+
+   end;
+
+   procedure xsetsubindex(const x:longint32);
+   begin
+
+   if low__setint( isubindex ,frcrange32( x ,0 ,frcmin32(pred(iaddcount),0) )  ) then paintnow;
+
+   end;
+
+begin
+
+
+//set value --------------------------------------------------------------------
+
+if x.setval then
+   begin
+
+   case x.av_code of
+
+   av_click           :begin
+
+                      setfocus;
+
+                      if b_autoval(av_click,isubindex) then _onnotify2( self ,false ,isubindex );
+
+                      end;
+
+   av_tabNext         :if xaccess__findnext( av_next ,isubindex ,v ) then xsetsubindex( v );
+   av_tabPrev         :if xaccess__findnext( av_prev ,isubindex ,v ) then xsetsubindex( v );
+
+   av_tabEnter        :begin; x.av_code:=av_first; m_autoval( x ); end;
+   av_tabExit         :begin; x.av_code:=av_last ; m_autoval( x ); end;
+   av_f6Enter         :begin; x.av_code:=av_first; m_autoval( x ); end;
+   av_f6Exit          :begin; x.av_code:=av_last ; m_autoval( x ); end;
+
+   av_first           :if xaccess__findnext( x.av_code ,isubindex ,v ) then xsetsubindex( v );
+   av_last            :if xaccess__findnext( x.av_code ,isubindex ,v ) then xsetsubindex( v );
+   av_next            :if xaccess__findnext( x.av_code ,isubindex ,v ) then xsetsubindex( v );
+   av_prev            :if xaccess__findnext( x.av_code ,isubindex ,v ) then xsetsubindex( v );
+
+   av_up2             :auto__focusPrev;//fast shortcut
+   av_down2           :auto__focusNext;//fast shortcut
+
+   av_subindex        :xsetsubindex( auto__int(x) );
+
+   end;//case
+
+   end
+
+
+//get value --------------------------------------------------------------------
+
+else begin
+
+   case x.av_code of
+
+   av_support            :b( oaccess and (istable=0) and xatleastOneItemVisible                       );
+   av_keyboard           :b( true                                                                     );
+   av_class              :s( st_toolbar                                                               );
+   av_name               :s( caption                                                                  );
+   av_value              :;
+   av_help               :s( auto__filterhelp( helpline )                                             );
+   av_area               :a( ipaintarea                                                               );
+   av_subindex           :i( isubindex                                                                );
+   av_subcount           :i( iaddcount                                                                );
+
+   av_click              :b( enabled and visible                                                      );//can click
+
+   av_f6                 :b( oaccessF6                                                                );
+   av_tabNext            :b( xaccess__findnext( av_next ,isubindex ,v )                               );
+   av_tabPrev            :b( xaccess__findnext( av_prev ,isubindex ,v )                               );
+   av_tabEnter           :b( true                                                                     );
+   av_tabExit            :b( true                                                                     );
+   av_f6Enter            :b( true                                                                     );
+   av_f6Exit             :b( true                                                                     );
+
+   av_first              :b( xaccess__findnext( x.av_code ,isubindex ,v )                             );
+   av_last               :b( xaccess__findnext( x.av_code ,isubindex ,v )                             );
+   av_next               :b( xaccess__findnext( x.av_code ,isubindex ,v )                             );
+   av_prev               :b( xaccess__findnext( x.av_code ,isubindex ,v )                             );
+
+   av_up2                :b( true                                                                     );//jump to previous control (not this control)
+   av_down2              :b( true                                                                     );//jump to next control (not this control)
+
+   end;//case
+
+   end;
+
+
+end;
+
+procedure tbasictoolbar.n_autoval(var x:tautoval);//this control.children -> values
+
+   procedure b(const v:boolean);
+   begin
+
+   x.b                :=v;
+   x.style            :=as_b;
+
+   end;
+
+   procedure i(const v:longint32);
+   begin
+
+   x.i                :=v;
+   x.style            :=as_i;
+
+   end;
+
+   procedure s(const v:string);
+   begin
+
+   x.s                :=v;
+   x.style            :=as_s;
+
+   end;
+
+   procedure a(const v:twinrect);
+   begin
+
+   x.a                :=v;
+   x.style            :=as_a;
+
+   end;
+
+   function xsetsubindex(const x:longint32):boolean;
+   begin
+
+   result             :=true;//pass-thru
+   
+   if low__setint( isubindex ,frcrange32( x ,0 ,frcmin32(pred(iaddcount),0) )  ) then paintnow;
+
+   end;
+
+begin
+
+
+//set value --------------------------------------------------------------------
+
+if x.setval then
+   begin
+
+   case x.av_code of
+
+   av_click    :if xsetsubindex(x.subpos) and b_autoval(av_click,isubindex) then _onnotify2( self ,false ,isubindex );
+
+   end;//case
+
+   end
+
+
+//get value --------------------------------------------------------------------
+
+else begin
+
+   case x.av_code of
+
+   av_support            :b( oaccess and (istable=0) and (iaddcount>=1) );
+   av_keyboard           :b( true                                       );
+
+   av_class              :begin
+
+      case x.subpos of
+      tsiAppicon            :s( st_image  );
+      tsiAppcap             :s( st_label  );
+      tsiMenu               :s( st_button );
+      tsiFull               :s( st_button );
+      tsiMin                :s( st_button );
+      tsiMax                :s( st_button );
+      tsiClose              :s( st_button );
+      else                   s( st_button );
+      end;//case
+
+      end;
+
+   av_name               :begin
+
+      case x.subpos of
+      tsiAppicon            :s( 'app icon'                              );
+      tsiAppcap             :s( strdefb( bcap[x.subpos] ,'app title' )  );
+      tsiMenu               :s( 'show app menu'                         );
+      tsiFull               :s( 'make app full screen'                  );
+      tsiMin                :s( 'minimise app'                          );
+      tsiMax                :s( 'maximise app'                          );
+      tsiClose              :s( 'close app'                             );
+      else                   s( bcap[isubindex]                         );
+      end;//case
+
+      end;
+
+   av_value              :;
+   av_help               :s( auto__filterhelp( bhelp[x.subpos] )                                      );
+   av_area               :a( poa[ frcrange32( x.subpos ,0 ,frcmin32(pred(iaddcount),0) ) ]            );
+
+   av_click              :b( bvisible[x.subpos] and benabled[x.subpos] and bclickable[x.subpos]       );//can click
+
+   end;//case
+
+   end;
+
+
+end;
+
+procedure tbasictoolbar.xmakemap(var x:array of longint32);
+var
+   dpos               :longint32;
+   p                  :longint32;
+
+   procedure a(const vpos:longint32);
+   begin
+
+   if (dpos<=high(x)) then
+      begin
+
+      x[ dpos ]:=vpos;
+
+      inc( dpos );
+
+      end;
+
+   end;
+
+begin
+
+//init
+dpos                  :=0;
+
+//get
+if iappicon then a( tsiAppIcon );
+if iappcap  then a( tsiAppCap  );
+
+for p:=tsiUser to pred(iaddcount) do
+begin
+
+a( p );
+
+end;//p
+
+//finalise
+if iwmen    then a( tsiMenu    );
+if iwfull   then a( tsiFull    );
+if iwmin    then a( tsiMin     );
+if iwmax    then a( tsiMax     );
+if iwclo    then a( tsiClose   );
+
+end;
+
+function tbasictoolbar.xaccess__findnext(const xcode:longint32;const xfrom:longint32;var xindex:longint32):boolean;
+var
+   xmap               :array[0..high(icap)] of longint32;
+   p                  :longint32;
+   xfound             :boolean;
+
+   function s(var x:boolean):boolean;
+   var
+      v               :tautoval;
+   begin
+
+   result             :=b_autoval( av_click ,xmap[p] );
+
+   if result then
+      begin
+
+      x               :=true;
+      xindex          :=xmap[p];
+
+      end;
+
+   end;
+
+begin
+
+//defaults
+result                :=false;
+xindex                :=0;
+
+//init -> map buttons to visual layout - 13jul2026
+xmakemap( xmap );
+
+
+//last
+if (xcode=av_last) then
+   begin
+
+   for p:=pred(iaddcount) downto 0 do
+   begin
+
+   if s(result) then break;
+
+   end;//p
+
+   end
+
+//first
+else if (xcode=av_first) then
+   begin
+
+   for p:=0 to pred(iaddcount) do
+   begin
+
+   if s(result) then break;
+
+   end;//p
+
+   end
+
+//next
+else if (xcode=av_next) then
+   begin
+
+   //init
+   xfound             :=false;
+
+   //get
+   for p:=0 to pred(iaddcount) do
+   begin
+
+   if     (xmap[p]=xfrom)       then xfound:=true
+   else if xfound and s(result) then break;
+
+   end;//p
+
+   end
+
+//prev
+else if (xcode=av_prev) then
+   begin
+
+   //init
+   xfound             :=false;
+
+   //get
+   for p:=pred(iaddcount) downto 0 do
+   begin
+
+   if     (xmap[p]=xfrom)       then xfound:=true
+   else if xfound and s(result) then break;
+
+   end;//p
+
+   end;
+
 end;
 
 procedure tbasictoolbar.copyitemsfrom(x:tbasictoolbar);//14jul2025
@@ -44388,39 +47954,56 @@ end;
 
 procedure tbasictoolbar._ontimer(sender:tobject);//20jul2025, 14jul2025
 var
-   xmustalign,xmustpaint:boolean;
-   int1,p:longint;
-   xpp,str1:string;
-   xvisible,xonce,xmustcount,bol1:boolean;
-   a,b:tbasiccontrol;
+   xmustalign         :boolean;
+   xmustpaint         :boolean;
+   int1               :longint32;
+   p                  :longint32;
+   xpp                :string;
+   str1               :string;
+   xvisible           :boolean;
+   xonce              :boolean;
+   xmustcount         :boolean;
+   bol1               :boolean;
+   a                  :tbasiccontrol;
+   b                  :tbasiccontrol;
+
 begin
 try
+
 //defaults
-xvisible  :=visible;
-xmustalign:=false;
-xmustpaint:=false;
-xmustcount:=false;
+xvisible              :=visible;
+xmustalign            :=false;
+xmustpaint            :=false;
+xmustcount            :=false;
 
 //flash
 if (sysflash<>ilastflash) then
    begin
-   ilastflash:=sysflash;
+
+   ilastflash         :=sysflash;
+
    if (xflashcount=0) then
       begin
+
       if low__setbol(iflash,false) then xmustpaint:=true;
+
       end
    else
       begin
-      iflash:=sysflash;
-      xmustpaint:=true;
+
+      iflash          :=sysflash;
+      xmustpaint      :=true;
+
       end;
+
    end;
 
 //.itimer250
 if (slowms64>itimer250) or imustlink then
    begin
+
    //imustlink
-   imustlink:=false;
+   imustlink          :=false;
 
    //window state
    if iwmax or iwfull then xcmd(min32);
@@ -44428,17 +48011,20 @@ if (slowms64>itimer250) or imustlink then
    //countdown
    if (slowms64>=icountdown1000) then
       begin
-      xmustcount:=enabled and ocountdown and (not ipause) and xvisible;
-      icountdown1000:=slowms64+1000;
+
+      xmustcount      :=enabled and ocountdown and (not ipause) and xvisible;
+      icountdown1000  :=slowms64+1000;
+
       end;
 
    //cellref
    //was: if (not ipause) then
    if (not ipause) and xvisible then
       begin
-      bol1:=false;
-      xpp:=parentpage;
-      xonce:=true;
+
+      bol1            :=false;
+      xpp             :=parentpage;
+      xonce           :=true;
 
       for p:=0 to (iaddcount-1) do//was: high(icap) do - 20jul2025
       begin
@@ -44450,41 +48036,59 @@ if (slowms64>itimer250) or imustlink then
          //.once only
          if xonce then
             begin
-            xonce:=false;
+
+            xonce     :=false;
+
             if xmustcount and ocountdown_dlgcheck then//might be time consuming -> do only ONCE and only when we have 1 or MORE countdowns to process - 05sep2020
                begin
+
                gui.xdlg(a);
                xwindow(b);
                if (zzok(a,7312) and (a<>b)) then xmustcount:=false;
+
                end;
+
             end;
 
          //.mustcount
          if xmustcount then
             begin
-            icountdown[p]:=frcmin32(icountdown[p]-1,0);
+
+            icountdown[p]       :=frcmin32(icountdown[p]-1,0);
             //.auto trigger click event for link/button
             if (icountdown[p]=0) then xclickbutton(p);
+
             end;
+
          end;
 
       //special internally managed links
-      if (icode2[p]<>'') and strmatch(strcopy1(icode2[p],1,low__len32(scpage)),scpage) then imarked[p]:=strmatch(strcopy1(icode2[p],low__len32(scpage)+1,low__len32(icode2[p])),xpp);
+      if (icode2[p]<>'') and strmatch(strcopy1(icode2[p],1,low__len32(scpage)),scpage) then
+         begin
+
+         imarked[p]   :=strmatch(strcopy1(icode2[p],low__len32(scpage)+1,low__len32(icode2[p])),xpp);
+
+         end;
 
       //refs
-      str1:=intstr32(isize[p])+pcrefsep+bolstr(ititle[p])+bolstr(ihighlight[p])+bolstr(ienableds[p])+bolstr(ivisibles[p])+bolstr(iflasher[p])+bolstr(imarked[p])+pcrefsep+intstr32(icolor[p])+pcrefsep+intstr32(itep[p])+pcrefsep+intstr32(low__len32(icap[p]))+pcrefsep+icap[p]+pcrefsep+intstr32(icountdown[p])+pcrefsep+intstr32(low__len32(ibuthelp[p]))+pcrefsep+ibuthelp[p];
+      str1            :=intstr32(isize[p])+pcrefsep+bolstr(ititle[p])+bolstr(ihighlight[p])+bolstr(ienableds[p])+bolstr(ivisibles[p])+bolstr(iflasher[p])+bolstr(imarked[p])+pcrefsep+intstr32(icolor[p])+pcrefsep+intstr32(itep[p])+pcrefsep+intstr32(low__len32(icap[p]))+pcrefsep+icap[p]+pcrefsep+intstr32(icountdown[p])+pcrefsep+intstr32(low__len32(ibuthelp[p]))+pcrefsep+ibuthelp[p];
+
       if (str1<>iref[p]) then
          begin
-         iref[p]:=str1;
-         bol1:=true;
+
+         iref[p]      :=str1;
+         bol1         :=true;
+
          end;
 
       end;//p
 
       if bol1 then
          begin
-         xmustalign:=true;
-         xmustpaint:=true;
+
+         xmustalign   :=true;
+         xmustpaint   :=true;
+
          end;
 
       end;
@@ -44494,12 +48098,15 @@ if (slowms64>itimer250) or imustlink then
    //was: if xvisible and low__setstr(iinforef,bolstr(omodified)+bolstr(xishead and (gui.state='f'))+intstr32(find__halign)+pcrefsep+intstr32(istyle)+pcrefsep+bnc(vitouch)+bnc(ocountdown)+pcrefsep+bnc(viround)+pcrefsep+bnc(owrap)+pcrefsep+bnc(enabled)+pcrefsep+bnc(inormal)+pcrefsep+intstr32(findbordersize)+pcrefsep+intstr32(vifontheight)+pcrefsep+intstr32(itepheight)+pcrefsep+intstr32(irowpad)+pcrefsep+intstr32(ibuttonpad)+pcrefsep+intstr32(frcmin32(ovpad,0))+pcrefsep+intstr32(ibuttonvpad)+insstr(bnc(olarge)+caption,otitle)) then
    if xvisible and low__setstr(iinforef,bolstr(omodified)+bolstr(xishead and (gui.laststate='f'))+intstr32(find__halign)+pcrefsep+intstr32(istyle)+pcrefsep+bnc(vitouch)+bnc(ocountdown)+pcrefsep+bnc(viround)+pcrefsep+bnc(owrap)+pcrefsep+bnc(enabled)+pcrefsep+bnc(inormal)+pcrefsep+intstr32(findbordersize)+pcrefsep+intstr32(vifontheight)+pcrefsep+intstr32(itepheight)+pcrefsep+intstr32(irowpad)+pcrefsep+intstr32(ibuttonpad)+pcrefsep+intstr32(frcmin32(ovpad,0))+pcrefsep+intstr32(ibuttonvpad)+insstr(bnc(olarge)+caption,otitle)) then
       begin
-      xmustalign:=true;
-      xmustpaint:=true;
+
+      xmustalign      :=true;
+      xmustpaint      :=true;
+
       end;
 
    //reset
-   itimer250:=slowms64+250;
+   itimer250          :=slowms64+250;
+
    end;
 
 //.itimer500
@@ -44507,23 +48114,32 @@ if xvisible and (slowms64>itimer500) then
    begin
 
    //special built-in system links - 15mar2022
-   if xfindbycode2b(scMixer,int1) then benabled[int1]:=low__canshowvol;//07mar2022
+   if xfindbycode2b(scMixer,int1) then
+      begin
+
+      benabled[int1]  :=low__canshowvol;//07mar2022
+
+      end;
 
    if xfindbycode2b(scOntop,int1) then
       begin
+
       bhighlight[int1]:=viontop;
-      bflash[int1]:=viontop;
+      bflash[int1]    :=viontop;
+
       end;
 
    if xfindbycode2b(scMax,int1) then
       begin
+
       //was: bmarked[int1]:=(gui.state='f');
-      bmarked[int1]:=(gui.laststate='f');
-      bflash[int1]:=bmarked[int1];//25dec2024
+      bmarked[int1]   :=(gui.laststate='f');
+      bflash[int1]    :=bmarked[int1];//25dec2024
+
       end;
 
    //reset
-   itimer500:=slowms64+500;
+   itimer500          :=add64(slowms64,500);
    end;
 
 //.aniPlay
@@ -44532,24 +48148,37 @@ if xvisible and (ianicount>=1) and (ianiplay64<>0) then
 
    if (slowms64>ianiplay64) then//stopped
       begin
-      ianiplay64:=0;//stop
-      ianipos:=0;
-      tep:=ianitep[0];//restore default icon - 1st in the set
+
+      ianiplay64      :=0;//stop
+      ianipos         :=0;
+      tep             :=ianitep[0];//restore default icon - 1st in the set
+
       end
+
    else if (slowms64>=ianinext64) then
       begin
-      p:=ianipos+1;
+
+      p               :=ianipos+1;
+
       if (p>=ianicount) then p:=0;
-      ianinext64:=add64(slowms64,ianims[p]);
-      ianipos:=p;
-      tep:=ianitep[p];//paint new icon
+
+      ianinext64      :=add64(slowms64,ianims[p]);
+      ianipos         :=p;
+      tep             :=ianitep[p];//paint new icon
+
       end;
 
    end;
 
 //paint - 14jul2025
 //was: if xmustalign or xmustpaint then alignpaintnow__heightcheck(xmustalign,xmustpaint,clientwidth);
-if xvisible and (xmustalign or xmustpaint) then alignpaintnow__heightcheck(xmustalign,xmustpaint,clientwidth);
+if xvisible and (xmustalign or xmustpaint) then
+   begin
+
+   alignpaintnow__heightcheck(xmustalign,xmustpaint,clientwidth);
+
+   end;
+
 except;end;
 end;
 
@@ -44661,51 +48290,64 @@ end;
 
 procedure tbasictoolbar.xdragthewindow;//force head to act as a window dragger - assuming mouse input matches up - 07mar2022
 begin
-_onnotify2(nil,true);
+_onnotify2(nil,true,min32);
 end;
 
 function tbasictoolbar._onnotify(sender:tobject):boolean;
 begin
-result:=_onnotify2(sender,false);
+
+result:=_onnotify2(sender,false,min32);
+
 end;
 
-function tbasictoolbar._onnotify2(sender:tobject;xdragonly:boolean):boolean;//28nov2025, 17aug2025 19jul2025
+function tbasictoolbar._onnotify2(sender:tobject;xdragonly:boolean;xsetClickIndex:longint32):boolean;//10jul2026, 28nov2025, 17aug2025 19jul2025
 var
-   xwinstyle,xclickindex,int1:longint;
-   xmustreset,xmustpaint:boolean;
-   a:tbasiccontrol;
+   xwinstyle          :longint32;
+   xclickindex        :longint32;
+   int1               :longint32;
+   xmustreset         :boolean;
+   xmustpaint         :boolean;
+   a                  :tbasiccontrol;
+   xcustomclick       :boolean;
+
 begin
 
 //defaults
-result       :=true;//handled - 17aug2025
-xmustpaint   :=false;
-xmustreset   :=false;
-xclickindex  :=-1;
+result                :=true;//handled - 17aug2025
+xmustpaint            :=false;
+xmustreset            :=false;
+xclickindex           :=-1;
+xcustomclick          :=(xsetClickIndex<>min32);
 
 try
 
 //focus
-if gui.mousedown and (not gui.mousewasdown) then
+if (gui.mousedown and (not gui.mousewasdown)) or xcustomclick then
    begin
 
-   iappxy.x:=gui.left;
-   iappxy.y:=gui.top;
+   iappxy.x           :=gui.left;
+   iappxy.y           :=gui.top;
 
-   if xdragonly then int1:=-1 else int1:=xfindb(mousedownxy.x,mousedownxy.y);
+   if     xcustomclick            then int1         :=xsetClickIndex//10jul2026
+   else if xdragonly              then int1         :=-1
+   else                                int1         :=xfindb( mousedownxy.x ,mousedownxy.y );
 
    if (int1<>idownindex) then
       begin
 
       if (int1>=0) and ( (not ienableds[int1]) or ((int1>=tsiUser) and (icap[int1]='-')) ) then int1:=-1;
-      idownindex:=int1;
-      xmustpaint:=true;
+
+      idownindex      :=int1;
+      xmustpaint      :=true;
 
       end;
 
    end;
 
 //hover
-if xdragonly then int1:=-1 else int1:=xfindb(mousemovexy.x,mousemovexy.y);
+if     xcustomclick            then int1  :=xsetClickIndex//10jul2026
+else if xdragonly              then int1  :=-1
+else                                int1  :=xfindb(mousemovexy.x,mousemovexy.y);
 
 if (int1<>ihoverindex) then
    begin
@@ -44719,10 +48361,11 @@ if (int1<>ihoverindex) then
    end;
 
 //help
-if gui.mousemoved and (not gui.mousedown) then
+if (gui.mousemoved and (not gui.mousedown)) or xcustomclick then
    begin
 
-   if xok(int1) then help2:=findhelp(int1) else help2:='';
+   if xok(int1) then help2:=findhelp(int1)
+   else              help2:='';
 
    end;
 
@@ -44731,9 +48374,15 @@ if ((idownindex=-1) or (idownindex=tsiAppicon) or (idownindex=tsiAppcap)) and gu
    begin
 
    //init
-   xwinstyle:=wmcontrol;
+   xwinstyle          :=wmcontrol;
    xwindow(a);
-   if zzok(a,7195) then xwinstyle:=a.winstyle;
+
+   if zzok(a,7195) then
+      begin
+
+      xwinstyle       :=a.winstyle;
+
+      end;
 
    //get
    if zzok(a,7196) and (xwinstyle>wmcontrol) then
@@ -44771,20 +48420,25 @@ if ((idownindex=-1) or (idownindex=tsiAppicon) or (idownindex=tsiAppcap)) and gu
          //move
          if gui.screendraggingfine then
             begin
+
             a.setbounds(iformrect.left+(gui.screenmovexy.x-gui.screendownxy.x),iformrect.top+(gui.screenmovexy.y-gui.screendownxy.y),iformrect.right,iformrect.bottom);
             gui.dragstart(a.coreindex);
             alignallnow;
             paintallnow;
+
             end;
 
          end;
       end;//case
+
       end;
+
    end;
 
 //mouse up
-if (not gui.mousedown) and gui.mousewasdown then
+if ((not gui.mousedown) and gui.mousewasdown) or xcustomclick then
    begin
+
    //drag stop
    gui.dragstop;
 
@@ -44798,37 +48452,53 @@ if (not gui.mousedown) and gui.mousewasdown then
 }//xxxxxxxxxxxxxxxxxxxx
 
    //click + reset + paint
-   xclickindex:=idownindex;
-   idownindex:=-1;//release the button -> prevents painting of button down action whilst another dialog is ontop - 05sep2020
-   ihoverindex:=-1;
-   xmustpaint:=true;
+   xclickindex        :=idownindex;
+   isubindex          :=idownindex;//retain
+   idownindex         :=-1;//release the button -> prevents painting of button down action whilst another dialog is ontop - 05sep2020
+   ihoverindex        :=-1;
+   xmustpaint         :=true;
 
    setfocus;//14jul2025
+   
    end;
 
 //xmustpaint
-if xmustpaint then paintnow;
-except;end;
+if xmustpaint then
+   begin
+
+   paintnow;
+
+   end;
 
 //click the button -> ignore drag status for "tsiClose" and "tsiAppIcon..tsiAppCap" -> makes toolbar buttons more usable under user load - 19jul2025
-try
-if gui.mouseupstroke and (xclickindex>=0) and enabled and xok(xclickindex) and ienableds[xclickindex] and ivisibles[xclickindex] and gui.mouseleft and ( (not gui.mousedragging) or ((xclickindex>tsiAppcap) and (xclickindex<>tsiClose)) ) then
+if (gui.mouseupstroke or xcustomclick) and (xclickindex>=0) and enabled and xok(xclickindex) and ienableds[xclickindex] and ivisibles[xclickindex] and (gui.mouseleft or xcustomclick) and ( (not gui.mousedragging) or ((xclickindex>tsiAppcap) and (xclickindex<>tsiClose)) ) then
    begin
-   xmustreset:=true;
+
+   xmustreset         :=true;
+
    xclickbutton(xclickindex);
+
    end;
-except;end;
-try
+
 //external event override - 01mar2021
-if assigned(fonnotify) then fonnotify(sender);
+if assigned(fonnotify) then
+   begin
+
+   fonnotify(sender);
+
+   end;
 
 //xmustreset -> resets AND repaints the toolbar after a click event -> removes highlight text color in some color schemes restoring the toolbar back to pre-click visuals - 20mar2022
 if xmustreset then
    begin
-   idownindex:=-1;
-   ihoverindex:=-1;
+
+   idownindex         :=-1;
+   ihoverindex        :=-1;
+
    paintnow;
+
    end;
+
 except;end;
 end;
 
@@ -44861,13 +48531,20 @@ var
 
    procedure xclicks;
    begin
+
    gui.closelock;//prevent shutdown of system while proc in use - 03apr2021
+
    try
+
    if assigned(fonclick) then fonclick(self);
    if assigned(fonclick2) then fonclick2(self,'',ocode,ocode2,otepcolor);
+
    except;end;
+
    gui.closeunlock;
+
    end;
+
 begin
 try
 
@@ -44935,6 +48612,7 @@ if enabled and xok(xindex) and ienableds[xindex] and ivisibles[xindex] then
    if xmustclick or oclickthru then xclicks;//19jun2022
 
    end;
+
 except;end;
 end;
 
@@ -45072,9 +48750,11 @@ end;
 
 function tbasictoolbar.findhelp(xindex:longint):string;
 begin
+
 if (xindex=tsiAppicon) or (xindex=tsiAppcap) then result:=helpline
 else if (xindex>=0) and (xindex<=high(puse)) then result:=ibuthelp[xindex]
 else                                              result:='';
+
 end;
 
 function tbasictoolbar.xishead:boolean;
@@ -45690,25 +49370,50 @@ end;
 
 procedure tbasictoolbar._onpaint(sender:tobject);//05jun2025, 15may2025
 const
-   teph=24;
+   teph               =24;
 
 var
-   s:tclientinfo;
-   ppa,doa,da:twinrect;
-   dbold,dflash,xflash,denabled,ddown,xhavefocus,xactive:boolean;
-   dcolor,dcolorb,aw,ah,p,pad1,pad2,xshiftby:longint;
+   s                  :tclientinfo;
+   ppa                :twinrect;
+   doa                :twinrect;
+   da                 :twinrect;
+   dbold              :boolean;
+   dflash             :boolean;
+   xflash             :boolean;
+   denabled           :boolean;
+   ddown              :boolean;
+   xhavefocus         :boolean;
+   xactive            :boolean;
+   xsubfocus          :boolean;
+   dcolor             :longint32;
+   dcolorb            :longint32;
+   aw                 :longint32;
+   ah                 :longint32;
+   p                  :longint32;
+   pad1               :longint32;
+   pad2               :longint32;
+   xshiftby           :longint32;
 
 begin
 try
+
 //init
 xroundMode_StartOverride(rmAll);
 infovars(s);
 
-pad1       :=scale__px1(4,0);//space between image and caption (if both present)
-pad2       :=scale__px1(ohbutpad,0);//space between last item and next item
+if oinputcolorise.use then
+   begin
 
-xshiftby    :=frcrange32(ojump,0,ohpad)*s.zoom;//space to shift down and to right when "down" or "marked"
-xflash      :=iflash;
+   s.back             :=inputcolorise__backcolor(oinputcolorise,0.1,0,s.back);//03may2026
+
+   end;
+
+pad1                  :=scale__px1(4,0);//space between image and caption (if both present)
+pad2                  :=scale__px1(ohbutpad,0);//space between last item and next item
+
+xshiftby              :=frcrange32(ojump,0,ohpad)*s.zoom;//space to shift down and to right when "down" or "marked"
+xflash                :=iflash;
+
 
 //.toggle head.active mode - 23jan2025
 if   xishead then xactive:=gui.active and (xwindowindex=gui.winfocus)
@@ -45727,7 +49432,11 @@ begin
 if puse[p] then
    begin
 
-   xhavefocus    :=((p=ihoverindex) or (p=idownindex) or imarked[p] or ihighlight[p]) and (p<>tsiAppicon) and (p<>tsiAppcap) and s.e and ienableds[p];
+   xsubfocus     :=(p=isubindex) and focused and auto__active;
+
+                    //color Close button if Accessibilty is highlighting it - 16jul2026
+   xhavefocus    :=( (xsubfocus and (p=tsiClose)) or (p=ihoverindex) or (p=idownindex) or imarked[p] or ihighlight[p] ) and (p<>tsiAppicon) and (p<>tsiAppcap) and s.e and ienableds[p];
+
    ddown         :=xhavefocus and ((p=idownindex) or imarked[p]) and (not ititle[p]);
    dbold         :=ititle[p];
    doa           :=poa[p];
@@ -45752,6 +49461,14 @@ if puse[p] then
       begin
 
       ffillArea(doa,low__aorb(s.hover,clred,p=tsiClose),s.r);
+
+      end;
+
+   //subfocus highlight
+   if xsubfocus and viAccessibilityShow then
+      begin
+
+      xaccessDrawFocus( s ,doa );
 
       end;
 
@@ -46030,47 +49747,65 @@ end;
 
 function tbasictoolbar.addsep:longint;
 begin
-result:=add3('-',tepnone,0,'','',true,true,false);
+
+result:=add3(tstSep,tepnone,0,'','',true,true,false);
+
 end;
 
-function tbasictoolbar.addsep2(xcode2:string):longint;
+function tbasictoolbar.addsep2(const xcode2:string):longint;
 begin
-result:=add3('-',tepnone,0,xcode2,'',true,true,false);
+
+result:=add3(tstSep,tepnone,0,xcode2,'',true,true,false);
+
 end;
 
 function tbasictoolbar.addhline:longint;//draw horizontal line under current line - 26sep2022
 begin
-result:=add3('*',tepnone,0,'','',true,true,false);
+
+result:=add3(tstDrawhorzline,tepnone,0,'','',true,true,false);
+
 end;
 
 function tbasictoolbar.newline:longint;//05jun2021
 begin
-result:=add3('+',tepnone,0,'','',true,true,false);
+
+result:=add3(tstNewline,tepnone,0,'','',true,true,false);
+
 end;
 
 function tbasictoolbar.newpartline:longint;//23mar2024
 begin
+
 result:=add3(tstNewpartline,tepnone,0,'','',true,true,false);
+
 end;
 
 function tbasictoolbar.xok(x:longint):boolean;
 begin
+
 result:=(x>=0) and (x<=high(icap));
+
 end;
 
 function tbasictoolbar.uok(x:longint):boolean;//user range
 begin
+
 result:=(x>=tsiUser) and (x<=high(icap));
+
 end;
 
 procedure tbasictoolbar.xsetcap(x:longint;y:string);
 begin
+
 if uok(x) then icap[x]:=y;
+
 end;
 
 function tbasictoolbar.xgetcap(x:longint):string;
 begin
+
 if xok(x) then result:=icap[x] else result:='';
+
 end;
 
 procedure tbasictoolbar.xsettep(x:longint;y:longint);
@@ -46171,6 +49906,13 @@ begin
 if xok(x) then result:=ibuthelp[x] else result:='';
 end;
 
+function tbasictoolbar.xgetclickable(x:longint32):boolean;
+begin
+
+result      :=xok(x) and (icap[x]<>tstSep) and (icap[x]<>tstNewpartline) and (icap[x]<>tstNewline) and (icap[x]<>tstDrawhorzline);
+
+end;
+
 procedure tbasictoolbar.xsetvisibles(x:longint;y:boolean);
 begin
 if uok(x) then ivisibles[x]:=y;
@@ -46250,6 +49992,17 @@ for p:=0 to high(ivisibles) do if ivisibles[p] then result[p+stroffset]:='1' els
 end;
 
 //by code2 names ---------------------------------------------------------------
+function tbasictoolbar.xgetclickable2(x:string):boolean;
+var
+   int1     :longint32;
+   
+begin
+
+if xfindbycode2b(x,int1) then result:=xgetclickable(int1)
+else                          result:=false;
+
+end;
+
 procedure tbasictoolbar.xsetvisible2(x:string;y:boolean);
 var
    int1:longint;
@@ -46446,6 +50199,7 @@ if classnameis('tbasicmenu') then track__inc(satMenu,1);
 inherited create2(xparent,false);
 
 //options
+oaccess            :=true;
 oscaleh            :=1.0;
 imanysel1          :=0;
 imanysel2          :=0;
@@ -46536,6 +50290,305 @@ freeobj(@ilist);
 if classnameis('tbasicmenu') then track__inc(satMenu,-1);
 
 except;end;
+end;
+
+function tbasicmenu.xclassname:string;
+begin
+
+case ostyle of
+
+lsmenu   :result:=st_menu;
+lslist   :result:=st_list;
+lspanel  :result:=st_panel;
+lsmany   :result:=st_list;
+else      result:=st_list;
+
+end;//case
+
+end;
+
+function tbasicmenu.xitemClassname:string;
+begin
+
+case ostyle of
+
+lsmenu   :result:=st_menuitem;
+lslist   :result:=st_listitem;
+lspanel  :result:=st_panelitem;
+lsmany   :result:=st_listitem;
+else      result:=st_listitem;
+
+end;//case
+
+end;
+
+procedure tbasicmenu.m_autoval(var x:tautoval);//this control -> values
+var
+   v                  :longint32;
+   xcaplabel          :string;
+   xtitle             :boolean;
+   xsep               :boolean;
+   xenabled           :boolean;
+
+   function m(const xindex:longint32):boolean;
+   begin
+
+   result             :=xget__titleSepEnabled( xindex ,xcaplabel ,xtitle ,xsep ,xenabled );
+
+   end;
+
+   procedure b(const v:boolean);
+   begin
+
+   x.b                :=v;
+   x.style            :=as_b;
+
+   end;
+
+   procedure i(const v:longint32);
+   begin
+
+   x.i                :=v;
+   x.style            :=as_i;
+
+   end;
+
+   procedure s(const v:string);
+   begin
+
+   x.s                :=v;
+   x.style            :=as_s;
+
+   end;
+
+   procedure a(const v:twinrect);
+   begin
+
+   x.a                :=v;
+   x.style            :=as_a;
+
+   end;
+
+   procedure xsetsubindex(const x:longint32);
+   begin
+
+   itemindex          :=frcmin32( x ,0 );
+
+   end;
+
+   procedure xclick;
+   begin
+
+   _onnotify2( self ,itemindex );
+
+   notidle;
+
+   end;
+
+begin
+
+
+//set value --------------------------------------------------------------------
+
+if x.setval then
+   begin
+
+   case x.av_code of
+
+   av_first              :xsetsubindex( 0                                                             );
+   av_last               :xsetsubindex( icount                                                        );
+   av_next               :xsetsubindex( succ(itemindex)                                               );
+   av_prev               :xsetsubindex( pred(itemindex)                                               );
+
+   av_tabnext            :xsetsubindex( succ(itemindex)                                               );
+   av_tabprev            :xsetsubindex( pred(itemindex)                                               );
+
+   av_tabEnter           :if (ostyle=lsMenu) then xsetsubindex( 0                                     );
+   av_tabExit            :if (ostyle=lsMenu) then xsetsubindex( pred(icount)                          );
+
+   av_up                 :xsetsubindex( pred(itemindex)                                               );
+   av_down               :xsetsubindex( succ(itemindex)                                               );
+
+   av_click              :begin
+
+                         setfocus;
+
+                         //automatic click for lists -> each highlight with arrow keys triggers a click, identical to clicking with mouse - 16jul2026
+                         if (ostyle=lsList) then xclick;
+
+                         end;
+
+   av_subindex           :begin
+
+                         xsetsubindex( auto__int(x) );//must use "itemindex" to avoid cyclic loop
+
+                         //automatic click for lists -> each highlight with arrow keys triggers a click, identical to clicking with mouse - 16jul2026
+                         if (ostyle=lsList) then xclick;
+
+                         end;
+
+   end;//case
+
+   end
+
+
+//get value --------------------------------------------------------------------
+
+else begin
+
+   case x.av_code of
+
+   av_support            :b( oaccess and (istable=0) and (count>=1)                                   );//accessibility support is available
+   av_keyboard           :b( true                                                                     );
+
+   av_class              :s( xclassname                                                               );
+   av_name               :s(  strdefb( oaccessName ,xclassname )                                      );
+   av_value              :if m(itemindex) then s( xcapLabel ) else s( '' );
+   av_help               :s( auto__filterhelp( helpline )                                             );
+   av_area               :a( ipaintarea                                                               );
+   av_subindex           :i( itemindex                                                                );
+   av_subcount           :i( icount                                                                   );
+
+   av_click              :b( visibleToHost and enabledToHost                                          );//can click
+
+//???????????   av_f6                 :b( oaccessF6                                                                );
+   av_tabnext            :b( (ostyle=lsmenu) and (itemindex<pred(icount))                             );
+   av_tabprev            :b( (ostyle=lsmenu) and (itemindex>0           )                             );
+   av_tabEnter           :b( true                                                                     );
+   av_tabExit            :b( true                                                                     );
+   av_f6Enter            :b( true                                                                     );
+   av_f6Exit             :b( true                                                                     );
+
+   av_first              :b( itemindex>0                                                              );
+   av_last               :b( itemindex<pred(icount)                                                   );
+   av_next               :b( itemindex<pred(icount)                                                   );
+   av_prev               :b( itemindex>0                                                              );
+
+   av_up                 :b( itemindex>0                                                              );
+   av_down               :b( itemindex<pred(icount)                                                   );
+
+   end;//case
+
+   end;
+
+
+end;
+
+procedure tbasicmenu.n_autoval(var x:tautoval);//this control.children -> values
+var
+   xcaplabel          :string;
+   xtitle             :boolean;
+   xsep               :boolean;
+   xenabled           :boolean;
+
+   function m(const xindex:longint32):boolean;
+   begin
+
+   result             :=xget__titleSepEnabled( xindex ,xcaplabel ,xtitle ,xsep ,xenabled );
+
+   end;
+
+   procedure b(const v:boolean);
+   begin
+
+   x.b                :=v;
+   x.style            :=as_b;
+
+   end;
+
+   procedure i(const v:longint32);
+   begin
+
+   x.i                :=v;
+   x.style            :=as_i;
+
+   end;
+
+   procedure s(const v:string);
+   begin
+
+   x.s                :=v;
+   x.style            :=as_s;
+
+   end;
+
+   procedure a(const v:twinrect);
+   begin
+
+   x.a                :=v;
+   x.style            :=as_a;
+
+   end;
+
+   function xcanclick:boolean;
+   begin
+
+   result             :=m(x.subpos) and xenabled and (not xsep) and (not xtitle);
+
+   end;
+
+   procedure xclick;
+   begin
+
+   if xcanclick then _onnotify2( self ,x.subpos );
+
+   notidle;
+
+   end;
+
+
+begin
+
+
+//set value --------------------------------------------------------------------
+
+if x.setval then
+   begin
+
+   case x.av_code of
+
+   av_click              :xclick;
+
+   end;//case
+
+   end
+
+
+//get value --------------------------------------------------------------------
+
+else begin
+
+   case x.av_code of
+
+   av_class              :s( xclassname                                                               );
+
+   av_click              :b( xcanclick                                                                );
+
+   end;//case
+
+   end;
+
+
+end;
+
+function  tbasicmenu.xget__titleSepEnabled(const x:longint32;var xcaplabel:string;var xtitle,xsep,xenabled:boolean):boolean;
+var
+   xtep               :longint32;
+   xtepcolor          :longint32;
+   xtab               :string;
+   xvalue             :string;
+   xhelp              :string;
+   xcode2             :string;
+   xcode              :longint32;
+   xshortcut          :longint32;
+   xindent            :longint32;
+   xflash             :boolean;
+   xbold              :boolean;
+
+begin
+
+result      :=xgetitem(x,xtab,xtep,xtepcolor,xvalue,xcaplabel,xhelp,xcode2,xcode,xshortcut,xindent,xflash,xenabled,xtitle,xsep,xbold);
+
 end;
 
 function tbasicmenu.xfindbycode2(xfindval:string;var xindex:longint):boolean;//04dec2025
@@ -47008,8 +51061,10 @@ var
    xmustpaint:boolean;
 begin
 try
+
 //defaults
 xmustpaint:=false;
+
 //reload - 07sep2020
 if oautoreload and (ireloadid<>viloadid) and (not visyncing) and (not gui.mousedown) then
    begin
@@ -47137,7 +51192,6 @@ xsep         :=false;
 xflash       :=false;
 xbold        :=false;
 
-try
 //check
 if (xindex<0) or (xindex>=icount) then exit;
 
@@ -47169,7 +51223,6 @@ else
 //set
 if (xcaplabel='') then xcaplabel:=xcaption;//27mar2022
 
-except;end;
 end;
 
 function tbasicmenu._onshortcut(sender:tobject):boolean;
@@ -47181,28 +51234,60 @@ gui.popshortcut:=gui.key;
 {}
 end;
 
-function tbasicmenu._onnotify(sender:tobject):boolean;
+function tbasicmenu._onnotify(sender:tobject):boolean;//23jul2026, 13jul2026
+begin
+
+result      :=_onnotify2( sender ,max32 );
+
+end;
+
+function tbasicmenu._onnotify2(sender:tobject;const xclickindex:longint32):boolean;//13jul2026
 var
-   int1,xkey,xnewhoverindex:longint;
-   xmustpaint:boolean;
-   xtab,xcaption,xcaplabel,xhelp,xcode2:string;
-   xtep,xtepcolor,xtepcolor2,xcode,xshortcut,xindent:longint;
-   xclickonce,xkeyok,xflash,xenabled,xtitle,xsep,xbold:boolean;
+   int1                         :longint32;
+   xkey                         :longint32;
+   xnewhoverindex               :longint32;
+   xmustpaint                   :boolean;
+   xtab                         :string;
+   xcaption                     :string;
+   xcaplabel                    :string;
+   xhelp                        :string;
+   xcode2                       :string;
+   xtep                         :longint32;
+   xtepcolor                    :longint32;
+   xtepcolor2                   :longint32;
+   xcode                        :longint32;
+   xshortcut                    :longint32;
+   xindent                      :longint32;
+   xclickonce                   :boolean;
+   xkeyok                       :boolean;
+   xflash                       :boolean;
+   xenabled                     :boolean;
+   xtitle                       :boolean;
+   xsep                         :boolean;
+   xbold                        :boolean;
 
    procedure xselect;//list support
    var
-      int1,int2:longint;
+      int1                      :longint32;
+      int2                      :longint32;
+
    begin
+
    if (ostyle=lsmenu) or ((gui.mousedownstroke and gui.mouseleft and ((ostyle<=lsmany) or (not icandrag)) ) or (xkeyok and (not gui.shiftok)) ) then
       begin
+
       if xsetsel(ihoverindex,1) then xmustpaint:=true;
+
       end
    else if (ostyle>lsmany) and ( (gui.mousedown and gui.mouseleft and (not icandrag)) or (xkeyok and gui.shiftok) ) then
       begin
+
       int1:=smallest32(ihoverindex,idownindex);
       int2:=largest32(ihoverindex,idownindex);
       if xsetsel(int1,(int2-int1+1)) then xmustpaint:=true;
+
       end;
+
    end;
 
    procedure xclick;
@@ -47212,7 +51297,7 @@ var
    if (ihoverindex>=0) and xgetitem2(ihoverindex,xtab,xtep,xtepcolor,xtepcolor2,xcaption,xcaplabel,xhelp,xcode2,xcode,xshortcut,xindent,xflash,xenabled,xtitle,xsep,xbold) and xenabled and (not xtitle) then
       begin
 
-      if (ostyle=lsmenu) or (iselcount<=0) or (gui.key=akspace) then xselect;//list support
+      if (ostyle=lsmenu) or (iselcount<=0) or (gui.key=akspace) or (xclickindex<>max32) then xselect;//list support
 
       ocode      :=xcode;
       ocode2     :=xcode2;
@@ -47285,9 +51370,34 @@ xmustpaint      :=false;
 xnewhoverindex  :=max32;//off
 xkeyok          :=false;
 
+
 try
 
-if gui.mousedownstroke then icandrag:=(ostyle<=lsmany);//was: or (mousex>=(round(0.5*iv.left)));
+//clickindex for accessibility -> 13jul2026
+if (xclickindex<>max32) then
+   begin
+
+   if xok(xclickindex) then
+      begin
+
+      itemindex       :=xclickindex;
+      ihoverindex     :=xclickindex;
+
+      xclick;
+
+      end;
+
+   exit;
+
+   end;
+
+//can drag
+if gui.mousedownstroke then
+   begin
+
+   icandrag:=(ostyle<=lsmany);//was: or (mousex>=(round(0.5*iv.left)));
+
+   end;
 
 //wheel
 if (gui.wheel<>0) then
@@ -47328,16 +51438,7 @@ if (xkey<>aknone) then
    akleft,akup:begin
 
       notidle;
-{//was:
-      if      (iselstart>(pos+vcount-1)) then xnewhoverindex:=frcmin32(pos+vcount-1,0)
-      else if (iselstart<pos) then xnewhoverindex:=pos
-      else if (iselstart>pos) then xnewhoverindex:=iselstart-1
-      else
-         begin
-         pos:=pos-1;
-         xnewhoverindex:=pos;
-         end;
-{}
+
       if      (ihoverindex>(pos+vcount-1)) then xnewhoverindex:=frcmin32(pos+vcount-1,0)
       else if (ihoverindex<pos)            then xnewhoverindex:=pos
       else if (ihoverindex>pos)            then xnewhoverindex:=ihoverindex-1
@@ -47356,17 +51457,6 @@ if (xkey<>aknone) then
    akright,akdown,aktab:begin
 
       notidle;
-
-   {was:
-      if      (iselstart>(pos+vcount-1)) then xnewhoverindex:=frcmin32(pos+vcount-1,0)
-      else if (iselstart<pos) then xnewhoverindex:=pos
-      else if (iselstart<(pos+vcount-1)) then xnewhoverindex:=iselstart+1
-      else
-         begin
-         pos:=pos+1;
-         xnewhoverindex:=pos+frcmin32(vcount-1,0);
-         end;
-{}
 
       if      (ihoverindex>(pos+vcount-1)) then xnewhoverindex:=frcmin32(pos+vcount-1,0)
       else if (ihoverindex<pos)            then xnewhoverindex:=pos
@@ -47452,7 +51542,12 @@ if (xkey<>aknone) then
    end;
 
 //hover - 24jul2021
-if (not gui.mousedragging) and (not gui.mousewasdown) and (gui.wheel=0) and (gui.key=aknone) then xnewhoverindex:=xfindb(mousemovexy.x,mousemovexy.y);
+if (not gui.mousedragging) and (not gui.mousewasdown) and (gui.wheel=0) and (gui.key=aknone) then
+   begin
+
+   xnewhoverindex:=xfindb(mousemovexy.x,mousemovexy.y);
+
+   end;
 
 //xnewhoverindex
 if (xnewhoverindex<>max32) then
@@ -47512,12 +51607,18 @@ if gui.mousedown and gui.mousedragging and icandrag then
    begin
 
    notidle;
+
    pos:=idownpos+((gui.screendownxy.y-gui.screenmovexy.y) div xrowheight);
 
    end;
 
 //mouse up - wound support - 04oct2022
-if gui.mouseupstroke and icandrag and gui.mousedragging and gui.mouseleft then xwound_mousevert(3000,true);
+if gui.mouseupstroke and icandrag and gui.mousedragging and gui.mouseleft then
+   begin
+
+   xwound_mousevert(3000,true);
+
+   end;
 
 //mouse up
 if gui.mouseupstroke and ((not gui.mousedragging) or (not icandrag) ) and gui.mouseleft then
@@ -47533,7 +51634,12 @@ if gui.mouseupstroke and ((not gui.mousedragging) or (not icandrag) ) and gui.mo
    end;
 
 //additional paint events
-if gui.mousedownstroke or gui.mouseupstroke then xmustpaint:=true;
+if gui.mousedownstroke or gui.mouseupstroke then
+   begin
+
+   xmustpaint:=true;
+
+   end;
 
 //showmenu
 autoshowmenu;
@@ -47559,9 +51665,20 @@ end;
 
 procedure tbasicmenu.selectoff;
 begin
-imanysel1:=-1;
-imanysel2:=-1;
-ilastitemindex:=-2;
+
+imanysel1             :=-1;
+imanysel2             :=-1;
+ilastitemindex        :=-2;
+
+end;
+
+procedure tbasicmenu.selectOffAtItemindex;
+begin
+
+imanysel1             :=iselstart;
+imanysel2             :=iselstart;
+ilastitemindex        :=-2;
+
 end;
 
 procedure tbasicmenu.xselectrange(x1,x2:longint);
@@ -47599,33 +51716,79 @@ begin
 result:=(x>=0) and (x<icount);
 end;
 
-procedure tbasicmenu._onpaint(sender:tobject);//15apr2026, 01dec2025, 15may2025, 20jul2024: soft back for title items
+procedure tbasicmenu._onpaint(sender:tobject);//23may2026, 15apr2026, 01dec2025, 15may2025, 20jul2024: soft back for title items
 label
    redo;
 
 const
-   xpad=5;
+   xpad               =5;
+
    //color modes
-   mnor=0;
-   mdis=1;
-   mhov=2;
+   mnor               =0;
+   mdis               =1;
+   mhov               =2;
 
 var
    //infovars
-   s:tclientinfo;
-   ra:twinrect;
-   cw,ch,findex:longint;
-   xtepType,xoff,yoff,drowpad,xfont,xback,xteptmp,ximagealign,xtep,xtepcolor,xtepcolor2,th,xmaxcutwidth,xmaxindentwidth,xmaxtepwidth,xmaxcapwidth,int1,int2,int3,vc,xcode,xshortcut,xindent,rh,p,dx,dy:longint;
-   xtab,str1,str2,xcaption,xcaplabel,xhelp,xcode2:string;
-   xenabled,xmarkrow,xflashON,xflash,xflashing,xrowbol,xrows,xtitle,xsep,xbold:boolean;
-   xstyle:byte;
-   xlist:tstr8;
-   v:byte;
+   s                  :tclientinfo;
+   ra                 :twinrect;
+   xhoverindex        :longint32;
+   cw                 :longint32;
+   ch                 :longint32;
+   findex             :longint32;
+   xtepType           :longint32;
+   xoff               :longint32;
+   yoff               :longint32;
+   drowpad            :longint32;
+   xfont              :longint32;
+   xback              :longint32;
+   xteptmp            :longint32;
+   ximagealign        :longint32;
+   xtep               :longint32;
+   xtepcolor          :longint32;
+   xtepcolor2         :longint32;
+   th                 :longint32;
+   xmaxcutwidth       :longint32;
+   xmaxindentwidth    :longint32;
+   xmaxtepwidth       :longint32;
+   xmaxcapwidth       :longint32;
+   int1               :longint32;
+   int2               :longint32;
+   int3               :longint32;
+   vc                 :longint32;
+   xcode              :longint32;
+   xshortcut          :longint32;
+   xindent            :longint32;
+   rh                 :longint32;
+   p                  :longint32;
+   dx                 :longint32;
+   dy                 :longint32;
+   xtab               :string;
+   str1               :string;
+   str2               :string;
+   xcaption           :string;
+   xcaplabel          :string;
+   xhelp              :string;
+   xcode2             :string;
+   xsubfocus          :boolean;
+   xenabled           :boolean;
+   xmarkrow           :boolean;
+   xflashON           :boolean;
+   xflash             :boolean;
+   xflashing          :boolean;
+   xrowbol            :boolean;
+   xrows              :boolean;
+   xtitle             :boolean;
+   xsep               :boolean;
+   xbold              :boolean;
+   xstyle             :byte;
+   xlist              :tstr8;
+   v                  :byte;
 
    function xrowarea:twinrect;
    begin
 
-   result:=area__make(xoff+s.bs,yoff+dy+drowpad,xoff+cw-1-s.bs,yoff+dy+rh-1-drowpad);
+   result             :=area__make(xoff+s.bs,yoff+dy+drowpad,xoff+cw-1-s.bs,yoff+dy+rh-1-drowpad);
 
    end;
 
@@ -47639,13 +51802,17 @@ var
    end;
 
 begin
-try
 
 //defaults
-xlist      :=nil;
-xflashing  :=false;
-xflashON   :=not sysflash;
-drowpad    :=xrowpad;
+xlist                 :=nil;
+xflashing             :=false;
+xflashON              :=not sysflash;
+drowpad               :=xrowpad;
+
+case auto__active of
+true:xhoverindex      :=-1;
+else xhoverindex      :=ihoverindex;
+end;//case
 
 //init
 infovars(s);
@@ -47690,13 +51857,15 @@ if (p>=0) and (p<icount) and (dy<=(ch-1-s.bs)) and xtepColorsNULL and xgetitem2(
    begin
 
    //down
-   case xenabled and (p=ihoverindex) and gui.mousedown and focused of
+   case xenabled and (p=xhoverindex) and gui.mousedown and focused of
    true:xoff:=2*vilineVsep1orLESS;
    else xoff:=0;
    end;//case
 
    yoff     :=xoff;
 
+   //.access based highlight
+   xsubfocus     :=(p=itemindex) and focused and auto__active;
 
    //init
    case xbold  of
@@ -47726,11 +51895,13 @@ if (p>=0) and (p<icount) and (dy<=(ch-1-s.bs)) and xtepColorsNULL and xgetitem2(
    //.disabled
    else if not xenabled then
       begin
+
       //nil
+
       end
 
    //.hover
-   else if (xstyle=lsmenu) and (p=ihoverindex) then
+   else if (xstyle=lsmenu) and ((p=xhoverindex) or xsubfocus) then
       begin
 
       xback :=s.hover;
@@ -47738,7 +51909,7 @@ if (p>=0) and (p<icount) and (dy<=(ch-1-s.bs)) and xtepColorsNULL and xgetitem2(
       end
 
    //.selection
-   else if (xstyle>=lslist) and (p>=iselstart) and (p<(iselstart+iselcount)) then
+   else if (xstyle>=lslist) and (  ((p>=iselstart) and (p<(iselstart+iselcount))) or xsubfocus  ) then
       begin
 
       if (xstyle=lspanel) then xback:=s.row//very subtle highlight
@@ -47753,7 +51924,7 @@ if (p>=0) and (p<icount) and (dy<=(ch-1-s.bs)) and xtepColorsNULL and xgetitem2(
       end
 
    //.no hover highlight
-   else if (xstyle=lslist) and (p=ihoverindex) then//no hover highlight for lsmany - 07apr2020
+   else if (xstyle=lslist) and ((p=xhoverindex) or xsubfocus) then//no hover highlight for lsmany - 07apr2020
       begin
 
       xback :=s.hover;
@@ -47761,7 +51932,7 @@ if (p>=0) and (p<icount) and (dy<=(ch-1-s.bs)) and xtepColorsNULL and xgetitem2(
       end
 
    //.no hover highlight
-   else if (xstyle=lspanel) and (p=ihoverindex) then
+   else if (xstyle=lspanel) and ((p=xhoverindex) or xsubfocus) then
       begin
 
       xback :=s.row;//very subtle
@@ -47783,8 +51954,8 @@ if (p>=0) and (p<icount) and (dy<=(ch-1-s.bs)) and xtepColorsNULL and xgetitem2(
    //.row background
    if (xback<>s.back) then ffillArea(xrowarea,xback,s.r);
 
-   //.xmarkrow
-   xmarkrow :=(ostyle=lsmany) and ((p=imanysel1) or (p=imanysel2)) and (imanysel1<>imanysel2) and (not xtitle);//for "select to here" visual markings - 28sep2022
+   //.xmarkrow -> updated to show only ONE mark arrow - 23may2026
+   xmarkrow :=(ostyle=lsmany) and ((p=imanysel1) or (p=imanysel2)) and (imanysel1<>imanysel2) and (p<>iselstart) and (not xtitle);//for "select to here" visual markings - 28sep2022
 
 
    //indent --------------------------------------------------------------------
@@ -47831,6 +52002,7 @@ if (p>=0) and (p<icount) and (dy<=(ch-1-s.bs)) and xtepColorsNULL and xgetitem2(
    if (not xtitle) or (xtep<>tepnone) then inc(dx,xmaxtepwidth+low__insint(xpad,xmaxtepwidth>=1));
 
    str1:=strdefb(xcaplabel,xcaption);
+
    if (str1<>'') then
       begin
 
@@ -47887,6 +52059,14 @@ if (p>=0) and (p<icount) and (dy<=(ch-1-s.bs)) and xtepColorsNULL and xgetitem2(
    //sep
    if xsep then ffillarea( area__make( ra.left ,ra.bottom ,ra.right ,ra.bottom) ,s.sep,s.r);//19may2025
 
+   //subfocus highlight
+   if xsubfocus and viAccessibilityShow then
+      begin
+
+      xaccessDrawFocus( s ,ra );
+
+      end;
+
    //next row
    inc(dy,rh);
 
@@ -47924,8 +52104,6 @@ ilistcount:=xlist.count32 div 12;
 //flash support
 iwasflashing:=iflashing;
 iflashing:=xflashing;
-
-except;end;
 
 //free
 small__free8(@xlist);
@@ -48023,6 +52201,7 @@ icanmorelessonup:=false;
 
 //start
 if xstart then start;
+
 end;
 
 destructor tsimpleint.destroy;
@@ -48139,7 +52318,9 @@ if (xmin<>imin) or (xmax<>imax) or (xdef<>readdef) or (xval<>readval) then
       end;
 
    low__iroll(ipaintid,1);
+
    end;
+
 except;end;
 end;
 
@@ -48795,6 +52976,25 @@ if (xindex>=0) and (xindex<=high(icaps)) then
    end;
 end;
 
+function tbasicset.gethlps(xindex:longint):string;
+begin
+
+if (xindex>=0) and (xindex<=high(icaps)) then result:=ihlps[xindex] else result:='';
+
+end;
+
+procedure tbasicset.sethlps(xindex:longint;xval:string);
+begin
+
+if (xindex>=0) and (xindex<=high(icaps)) and (xval<>icaps[xindex]) then
+   begin
+
+   ihlps[xindex]      :=xval;
+
+   end;
+
+end;
+
 function tbasicset.getcaps(xindex:longint):string;
 begin
 if (xindex>=0) and (xindex<=high(icaps)) then result:=icaps[xindex] else result:='';
@@ -49093,9 +53293,12 @@ except;end;
 end;
 
 //## tbasicsel #################################################################
+
 constructor tbasicsel.create(xparent:tobject);
 begin
+
 create2(xparent,true);
+
 end;
 
 constructor tbasicsel.create2(xparent:tobject;xstart:boolean);
@@ -49117,16 +53320,22 @@ oboldhead            :=false;
 omididevice          :=false;
 owavedevice          :=false;
 owinedevice          :=false;
+oaccessiblitydevice  :=false;//16jul2026
 oautoreload          :=false;
 oloadfromname        :='';//off
 ovalueclick          :=false;
+
 for p:=0 to high(icaps) do
 begin
+
+ivals[p]             :=0;
 istrs[p]             :='';
 icaps[p]             :='';
 inams[p]             :='';
 ihlps[p]             :='';
+
 end;//p
+
 icount               :=0;
 ilastitemsperline    :=0;
 ilastcount           :=0;
@@ -49151,36 +53360,45 @@ end;
 
 destructor tbasicsel.destroy;
 begin
-try
+
 inherited destroy;
+
 if classnameis('tbasicsel') then track__inc(satSel,-1);
-except;end;
+
 end;
 
-function tbasicsel.getval2(xmin:longint):longint;
+function tbasicsel.getval2(xmin:longint32):longint32;
 begin
-result:=add32(val,xmin);
+
+result      :=add32( val ,xmin );
+
 end;
 
-procedure tbasicsel.setval2(xmin,xval:longint);
+procedure tbasicsel.setval2(xmin,xval:longint32);
 begin
-val:=add32(xval,-xmin);
+
+val         :=add32(xval,-xmin);
+
 end;
 
 procedure tbasicsel.makesleek;
 begin
-oflatback:=true;
+
+oflatback   :=true;
+
 end;
 
 procedure tbasicsel.makesleek2;
 begin
-oflatback:=true;
-oshowtitle:=false;
+
+oflatback   :=true;
+oshowtitle  :=false;
+
 end;
 
 function tbasicsel.makemididevice:tbasicsel;//09sep2025, 21aug2025
 var
-   p:longint;
+   p:longint32;
 
    function xname:string;
    begin
@@ -49209,7 +53427,8 @@ end;
 
 function tbasicsel.makewavedevice:tbasicsel;//21aug2025
 var
-   p:longint;
+   p        :longint32;
+
 begin
 
 //defaults
@@ -49228,7 +53447,8 @@ end;
 
 procedure tbasicsel.xsyncwinestatus;
 var
-   str1:string;
+   str1     :string;
+
 begin
 
 if (viwinemode=1)          then str1:='Manually Enabled'
@@ -49236,26 +53456,42 @@ else if (viwinemode=2)     then str1:='Manually Disabled'
 else if system_winepresent then str1:='Detected'
 else                            str1:='Not Detected';
 
-caption:='Wine Compatibility ( '+str1+' )';
+caption     :='Wine Compatibility ( '+str1+' )';
+
+end;
+
+procedure tbasicsel.xsyncAccessibilityStatus;
+begin
+
+caption     :='Accessibility ( ' + auto__status(true) + ' )';
 
 end;
 
 procedure tbasicsel.xsyncmididevice(xforce:boolean);
 var
-   str1,str2:string;
-   xmin,xmax,int1:longint;
+   str1     :string;
+   str2     :string;
+   xmin     :longint32;
+   xmax     :longint32;
+   int1     :longint32;
 
    procedure xdevicelist;
    var
-      dp,i,p2,p:longint;
-      bol1,iok:boolean;
-      xname,str1,str2:string;
+      dp    :longint32;
+      i     :longint32;
+      p2    :longint32;
+      p     :longint32;
+      bol1  :boolean;
+      iok   :boolean;
+      xname :string;
+      str1  :string;
+      str2  :string;
 
       procedure s(const xlabel,xname:string);
       begin
 
-      str1:=xlabel;
-      str2:=xname;
+      str1  :=xlabel;
+      str2  :=xname;
 
       end;
 
@@ -49263,16 +53499,16 @@ var
    try
 
    //init
-   i     :=val2[xmin];
-   iok   :=mid_deviceok(i);
-   xname :='';
+   i        :=val2[xmin];
+   iok      :=mid_deviceok(i);
+   xname    :='';
 
    //fill list GUI
    for p:=0 to max do
    begin
 
    //.shift range to match system device mapping range (-2..devicecount-1) - 09sep2025
-   dp:=p+xmin;
+   dp       :=p+xmin;
 
    case dp of
    mmsys_mid_broadcast    :s('A', mid_devicename(dp,'') );
@@ -49328,8 +53564,8 @@ begin
 try
 
 //init
-xmin   :=mid_safeDeviceIndexRange(min32);
-xmax   :=mid_safeDeviceIndexRange(max32);
+xmin        :=mid_safeDeviceIndexRange(min32);
+xmax        :=mid_safeDeviceIndexRange(max32);
 
 if (vimidideviceNew>min32) then
    begin
@@ -49356,12 +53592,12 @@ if visyssettingsloaded and low__setint(vimididevice,int1) and (int1<>syssettings
 if (not gui.mousedown) and (vimididevice<>mid_deviceindex) then mid_setdeviceindex(vimididevice);
 
 //set
-int1   :=val+xmin;
-str1   :=mid_devicename( int1,'');
+int1        :=val+xmin;
+str1        :=mid_devicename( int1,'');
 
 if (int1=mmsys_mid_broadcast) then str1:=str1+' ( '+k64(mid_devicecount)+'x )';
 
-str2   :='Playback Device'+insstr(': ',str1<>'')+str1;
+str2        :='Playback Device'+insstr(': ',str1<>'')+str1;
 if not strmatch(caption,str2) then caption:=str2;
 
 except;end;
@@ -49369,20 +53605,28 @@ end;
 
 procedure tbasicsel.xsyncwavedevice(xforce:boolean);
 var
-   str1,str2:string;
-   int1:longint;
+   str1     :string;
+   str2     :string;
+   int1     :longint32;
 
    procedure xdevicelist;
    var
-      i,p2,p:longint;
-      iok:boolean;
-      xname,str1,str2:string;
+      i     :longint32;
+      p2    :longint32;
+      p     :longint32;
+      iok   :boolean;
+      xname :string;
+      str1  :string;
+      str2  :string;
+
    begin
    try
+
    //init
-   i:=val;
-   iok:=wav_deviceok(i);
-   xname:='';
+   i        :=val;
+   iok      :=wav_deviceok(i);
+   xname    :='';
+
    //fill list GUI
    for p:=0 to max do
    begin
@@ -49446,143 +53690,199 @@ if not strmatch(caption,str2) then caption:=str2;
 except;end;
 end;
 
-procedure tbasicsel.settep(x:longint);
+procedure tbasicsel.settep(x:longint32);
 begin
+
 if low__setint(itep,x) then paintnow;
+
 end;
 
 procedure tbasicsel.reload;
 begin
+
 if (oloadfromname<>'') then setparams3(idef,ival,iitemsperline,oloadfromname);
+
 end;
 
-function tbasicsel.findname(xnam:string;var xindex:longint):boolean;
+function tbasicsel.findname(xnam:string;var xindex:longint32):boolean;
 var
-   p:longint;
-begin
-//defaults
-result:=false;
-xindex:=0;
+   p        :longint32;
 
-try
+begin
+
+//defaults
+result      :=false;
+xindex      :=0;
+
 //find
 for p:=0 to high(inams) do
 begin
+
 if strmatch(inams[p],xnam) then
    begin
-   xindex:=p;
-   result:=true;
+
+   xindex   :=p;
+   result   :=true;
+
    break;
+
    end
+
 else if (icaps[p]='') then break;
+
 end;//p
-except;end;
+
 end;
 
-procedure tbasicsel.setitemsperline(x:longint);
+procedure tbasicsel.setitemsperline(x:longint32);
 begin
+
 setparams2(idef,ival,x);
+
 end;
 
-procedure tbasicsel.setparams(xdef,xval:longint);
+procedure tbasicsel.setparams(xdef,xval:longint32);
 begin
+
 setparams2(xdef,xval,iitemsperline);
+
 end;
 
-procedure tbasicsel.setparams2(xdef,xval,xitemsperline:longint);
+procedure tbasicsel.setparams2(xdef,xval,xitemsperline:longint32);
 begin
+
 setparams3(xdef,xval,xitemsperline,'');
+
 end;
 
-procedure tbasicsel.setparams3(xdef,xval,xitemsperline:longint;xloadfromname:string);
+procedure tbasicsel.setparams3(xdef,xval,xitemsperline:longint32;xloadfromname:string);
 var
-   n:string;
-   p:longint;
+   n        :string;
+   p        :longint32;
+
 begin
-try
+
 //range
-xval:=frcrange32(xval,0,imax);
-xitemsperline:=frcrange32(xitemsperline,0,100);
+xval                  :=frcrange32(xval,0,imax);
+xitemsperline         :=frcrange32(xitemsperline,0,100);
+
 //xloadfromname -> overrides "xval" and sets "oloadfromname" in one go - 07sep2020
 if (xloadfromname<>'') then
    begin
-   oloadfromname:=xloadfromname;
-   n:=sfromname(xloadfromname);
+
+   oloadfromname      :=xloadfromname;
+   n                  :=sfromname(xloadfromname);
+
    for p:=0 to high(inams) do
    begin
+
    if strmatch(inams[p],n) then
       begin
-      xval:=p;
+
+      xval            :=p;
+
       break;
+
       end
+
    else if (icaps[p]='') then break;
+
    end;//p
+
    end;
+
 //set
 if (xdef<>idef) or (xval<>ival) or (xitemsperline<>iitemsperline) then
    begin
-   idef:=xdef;
+
+   idef               :=xdef;
+
    if (readval<>xval) then
       begin
+
       writeval(xval);
       low__iroll(ivalid,1);
+
       end;
-   iitemsperline:=xitemsperline;
+
+   iitemsperline      :=xitemsperline;
+
    low__iroll(ipaintid,1);
+
    end;
-except;end;
+
 end;
 
 procedure tbasicsel.xnorects;
 var
-   p:longint;
+   p        :longint32;
 begin
+
 for p:=0 to high(icaps) do irecs[p]:=nilrect;
+
 end;
 
-procedure tbasicsel.setval(xval:longint);
+procedure tbasicsel.setval(xval:longint32);
 begin
+
 setparams(idef,xval);
+
 end;
 
-procedure tbasicsel.writeval(xval:longint);
+procedure tbasicsel.writeval(xval:longint32);
 begin
+
 if assigned(fonreadwriteval) then
    begin
-   xval:=frcrange32(xval,0,imax);
+
+   xval     :=frcrange32(xval,0,imax);
+
    fonreadwriteval(self,xval,true);
+
    end;
-ival:=frcrange32(xval,0,imax);
+
+ival        :=frcrange32(xval,0,imax);
+
 end;
 
-function tbasicsel.readval:longint;
+function tbasicsel.readval:longint32;
 begin
-result:=ival;
+
+result      :=ival;
+
 if assigned(fonreadwriteval) then fonreadwriteval(self,result,false);
-result:=frcrange32(result,0,imax);
+
+result      :=frcrange32(result,0,imax);
+
 end;
 
 procedure tbasicsel._ontimer(sender:tobject);
 var
-   xmustalign,xmustpaint:boolean;
+   xmustalign         :boolean;
+   xmustpaint         :boolean;
+
 begin
-try
+
 //defaults
-xmustalign:=false;
-xmustpaint:=false;
+xmustalign            :=false;
+xmustpaint            :=false;
 
 //reload - 07sep2020
 if oautoreload and (ireloadid<>viloadid) and (not visyncing) and ((not focused) or (not gui.mousedown)) then
    begin
-   ireloadid:=viloadid;
+
+   ireloadid          :=viloadid;
    reload;
+
    end;
 
 //valid
 if (ilastvalid<>ivalid) then
    begin
-   ilastvalid:=ivalid;
+
+   ilastvalid         :=ivalid;
    xonvalue;
+
    end;
 
 //timer500
@@ -49590,12 +53890,13 @@ if (slowms64>=itimer500) then
    begin
 
    //get
-   if      omididevice then xsyncmididevice(false)//05mar2022
-   else if owavedevice then xsyncwavedevice(false)
-   else if owinedevice then xsyncwinestatus;//09sep2025
+   if      omididevice          then xsyncmididevice(false)//05mar2022
+   else if owavedevice          then xsyncwavedevice(false)
+   else if owinedevice          then xsyncwinestatus//09sep2025
+   else if oaccessiblitydevice  then xsyncAccessibilityStatus;//16jul2026
 
    //reset
-   itimer500:=slowms64+500;
+   itimer500          :=slowms64+500;
 
    end;
 
@@ -49603,156 +53904,262 @@ if (slowms64>=itimer500) then
 //alignid
 if (ilastitemsperline<>iitemsperline) or (ilastcount<>icount) then
    begin
-   ilastitemsperline:=iitemsperline;
-   ilastcount:=icount;
-   xmustalign:=true;
+
+   ilastitemsperline  :=iitemsperline;
+   ilastcount         :=icount;
+   xmustalign         :=true;
+
    end;
+
 //paintid
 if (ilastpaintid<>ipaintid) then
    begin
-   ilastpaintid:=ipaintid;
-   xmustpaint:=true;
+
+   ilastpaintid       :=ipaintid;
+   xmustpaint         :=true;
+
    end;
+
 //xmustpaint
 if xmustalign then alignnow;
 if xmustpaint then paintnow;
-except;end;
+
 end;
 
-function tbasicsel.linecount:longint;
+function tbasicsel.linecount:longint32;
 begin
+
 if (iitemsperline>=1) then
    begin
-   result:=icount div iitemsperline;
+
+   result   :=icount div iitemsperline;
+
    if ((result*iitemsperline)<>icount) then inc(result);
+
    end
-else result:=1;
+
+else result :=1;
+
 end;
 
-function tbasicsel.xrowheight:longint;//10dec2025
+function tbasicsel.xrowheight:longint32;//10dec2025
 begin
-result:=virowheight20orLESS;
+
+result      :=virowheight20orLESS;
+
 end;
 
 function tbasicsel.getalignheight(xclientwidth:longint):longint;//10dec2025
 begin
-result:=frcmin32( ((low__insint(1,oshowtitle)+linecount)*xrowheight)+(2*frcmin32(findbordersize,1)) ,scale__px0(ominheight) );
+
+result      :=frcmin32( ((low__insint(1,oshowtitle)+linecount)*xrowheight)+(2*frcmin32(findbordersize,1)) ,scale__px0(ominheight) );
+
 end;
 
 procedure tbasicsel.xclear;
 var
-   p:longint;
+   p        :longint32;
+
 begin
+
 for p:=0 to high(icaps) do
 begin
-istrs[p]:='';
-icaps[p]:='';
-inams[p]:='';
-ihlps[p]:='';
+
+ivals[p]    :=0;
+istrs[p]    :='';
+icaps[p]    :='';
+inams[p]    :='';
+ihlps[p]    :='';
+
 end;//p
 
-val:=0;
+val         :=0;
+
 xsynccount;
+
 end;
 
 procedure tbasicsel.xadd(xcap,xnam,xhlp:string);
 begin
+
 xadd2(xcap,xnam,xhlp,'');
+
 end;
 
 procedure tbasicsel.xadd2(xcap,xnam,xhlp,xstr:string);
 var
-   p:longint;
+   p        :longint32;
+
 begin
+
 for p:=0 to high(icaps) do if (icaps[p]='') then
    begin
-   istrs[p]:=xstr;//12may2021
-   icaps[p]:=xcap;
-   inams[p]:=xnam;//07sep2020
-   ihlps[p]:=xhlp;
+
+   ivals[p] :=strint32(xstr);//23jun2026
+   istrs[p] :=xstr;//12may2021
+   icaps[p] :=xcap;
+   inams[p] :=xnam;//07sep2020
+   ihlps[p] :=xhlp;
+
    break;
+
    end;
 
 xsynccount;
+
 end;
 
 procedure tbasicsel.xsynccount;
 var
-   p,int1,int2:longint;
+   p        :longint32;
+   int1     :longint32;
+   int2     :longint32;
+
 begin
-int1:=0;
-int2:=0;
-for p:=0 to high(icaps) do if (low__len32(icaps[p])>=1) then
+
+int1        :=0;
+int2        :=0;
+
+for p:=0 to high(icaps) do if (icaps[p]<>'') then
    begin
+
    inc(int1);
-   int2:=p;
+
+   int2     :=p;
+
    end;
 
-icount:=int1;
-imax:=int2;
+icount      :=int1;
+imax        :=int2;
+
 end;
 
-function tbasicsel.getcaps(xindex:longint):string;
+function tbasicsel.getcaps(xindex:longint32):string;
 begin
-if (xindex>=0) and (xindex<=high(icaps)) then result:=icaps[xindex] else result:='';
+
+if (xindex>=0) and (xindex<=high(icaps)) then result:=icaps[xindex]
+else                                          result:='';
+
 end;
 
-procedure tbasicsel.setcaps(xindex:longint;xval:string);
+procedure tbasicsel.setcaps(xindex:longint32;xval:string);
 begin
+
 if (xindex>=0) and (xindex<=high(icaps)) and (xval<>icaps[xindex]) then
    begin
-   icaps[xindex]:=xval;
+
+   icaps[xindex]      :=xval;
    xsynccount;
    low__iroll(ipaintid,1);
+
    end;
+
 end;
 
-function tbasicsel.getnams(xindex:longint):string;
+function tbasicsel.getnams(xindex:longint32):string;
 begin
-if (xindex>=0) and (xindex<=high(icaps)) then result:=inams[xindex] else result:='';
+
+if (xindex>=0) and (xindex<=high(icaps)) then result:=inams[xindex]
+else                                          result:='';
+
 end;
 
-procedure tbasicsel.setnams(xindex:longint;xval:string);
+procedure tbasicsel.setnams(xindex:longint32;xval:string);
 begin
+
 if (xindex>=0) and (xindex<=high(icaps)) and (xval<>inams[xindex]) then inams[xindex]:=xval;
+
 end;
 
-function tbasicsel.gethlps(xindex:longint):string;//13mar2022
+function tbasicsel.gethlps(xindex:longint32):string;//13mar2022
 begin
-if (xindex>=0) and (xindex<=high(icaps)) then result:=ihlps[xindex] else result:='';
+
+if (xindex>=0) and (xindex<=high(icaps)) then result:=ihlps[xindex]
+else                                          result:='';
+
 end;
 
-procedure tbasicsel.sethlps(xindex:longint;xval:string);
+procedure tbasicsel.sethlps(xindex:longint32;xval:string);
 begin
+
 if (xindex>=0) and (xindex<=high(icaps)) and (xval<>ihlps[xindex]) then ihlps[xindex]:=xval;
+
 end;
 
-function tbasicsel.getstrs(xindex:longint):string;
+function tbasicsel.getstrs(xindex:longint32):string;
 begin
-if (xindex>=0) and (xindex<=high(icaps)) then result:=istrs[xindex] else result:='';
+
+if (xindex>=0) and (xindex<=high(icaps)) then result:=istrs[xindex]
+else                                          result:='';
+
 end;
 
-procedure tbasicsel.setstrs(xindex:longint;xval:string);
+procedure tbasicsel.setstrs(xindex:longint32;xval:string);
 begin
-if (xindex>=0) and (xindex<=high(icaps)) and (xval<>istrs[xindex]) then istrs[xindex]:=xval;
+
+if (xindex>=0) and (xindex<=high(icaps)) and (xval<>istrs[xindex]) then
+   begin
+
+   istrs[xindex]      :=xval;
+
+   end;
+
+end;
+
+function tbasicsel.getvals(xindex:longint):longint32;
+begin
+
+if (xindex>=0) and (xindex<=high(icaps)) then result:=ivals[xindex]
+else                                          result:=0;
+
+end;
+
+procedure tbasicsel.setvals(xindex:longint32;xval:longint32);
+begin
+
+if (xindex>=0) and (xindex<=high(icaps)) and (xval<>ivals[xindex]) then
+   begin
+
+   ivals[xindex]      :=xval;
+
+   end;
+
 end;
 
 procedure tbasicsel._onpaint(sender:tobject);
 const//Supports enhanced shading
    hsp=2;
 var
-   s:tclientinfo;
-   xhoverindex,v,vsp,int1,int2,xtep,dcount,xlineheight,xlinecount,xcount,xsetwidth,xcapright,p,dx,dy:longint;
-   xdown:boolean;
-   z:string;
+   s                  :tclientinfo;
+   xhoverindex        :longint32;
+   v                  :longint32;
+   vsp                :longint32;
+   int1               :longint32;
+   int2               :longint32;
+   xtep               :longint32;
+   dcount             :longint32;
+   xlineheight        :longint32;
+   xlinecount         :longint32;
+   xcount             :longint32;
+   xsetwidth          :longint32;
+   xcapright          :longint32;
+   p                  :longint32;
+   dx                 :longint32;
+   dy                 :longint32;
+   xdown              :boolean;
+   z                  :string;
 
-   function xlink(zindex:longint;zdraw:boolean):twinrect;
+   function xlink(zindex:longint32;zdraw:boolean):twinrect;
    const
       hsp=2;
+
    var
-      int1,tw:longint;
-      z:string;
-      zdown,zhighlight:boolean;
+      int1            :longint32;
+      tw              :longint32;
+      z               :string;
+      zdown           :boolean;
+      zhighlight      :boolean;
+
    begin
 
    //defaults
@@ -49867,39 +54274,52 @@ end;
 
 function tbasicsel._onnotify(sender:tobject):boolean;
 var
-   p:longint;
+   p                  :longint32;
 
-   function xfinditem(s:tpoint;var xindex:longint):boolean;
+   function xfinditem(s:tpoint;var xindex:longint32):boolean;
    var
-      p:longint;
+      p               :longint32;
+
    begin
-   result:=false;
-   xindex:=-1;
+
+   result             :=false;
+   xindex             :=-1;
+
    for p:=0 to high(icaps) do if (icaps[p]<>'') and area__within2(irecs[p],s) then
       begin
-      xindex:=p;
-      result:=true;
-      break;
-      end;
-   end;
-begin
-//defaults
-result:=false;
 
-try
+      xindex          :=p;
+      result          :=true;
+
+      break;
+
+      end;
+
+   end;
+
+begin
+
+//defaults
+result                :=false;
+
 //wheel
 if (gui.wheel<>0) then
    begin
+
    if enabled then
       begin
-      val:=val-gui.wheel;
-      result:=true;//own the wheel!
+
+      val             :=val-gui.wheel;
+      result          :=true;//own the wheel!
+
       end;
+
    end;
 
 //key
 if (gui.key<>aknone) then
    begin
+
    case gui.key of
    akhome:begin
       if enabled then val:=0;
@@ -49926,46 +54346,62 @@ if (gui.key<>aknone) then
       result:=true;
       end;
    end;//case
+
    end;
 
 //mouse down
 if gui.mousedownstroke then
    begin
+
    xfinditem(mousedownxy,idownindex);
    ihoverindex:=idownindex;
+
    paintnow;
+
    end;
 
 //mouse move
 if gui.mousemoved and (not gui.mousedown) then
    begin
+
    if xfinditem(mousexy,p) then help2:=ihlps[p] else help2:='';
    if low__setint(ihoverindex,p) then paintnow;
+
    end;
 
 //mouse up
 if gui.mouseupstroke then
    begin
+
    if (idownindex>=0) and (idownindex<=high(icaps)) then
       begin
+
       iwasselected:=(val=idownindex);
       val:=idownindex;
+
       end
+
    else iwasselected:=true;//use with "fonclick" to know if current item was previously selected or not - 26mar2022
+
    //reset
    if (idownindex>=0) then
       begin
+
       idownindex:=-1;
       paintnow;
+
       if ovalueclick then xonvalue;//29aug2021
       if assigned(fonclick) then fonclick(self);//07mar2022
+
       end;
+
    end;
 
 //external event override - 01mar2021
 if assigned(fonnotify) then fonnotify(sender);
-except;end;
+
 end;
+
 
 //## tbasicimageexts ###########################################################
 constructor tbasicimageexts.create(xparent:tobject);
@@ -51318,7 +55754,7 @@ else if strmatch(n,'?paste_and_use') then
 else if (strcopy1(n,1,1)<>'?') then
    begin
    //init
-   f:=low__platfolder('schemes')+xname+'.'+cnFileEXT;//no forced lowercase or uppercase on xname
+   f:=app__folderSchemes(true)+xname+'.'+cnFileEXT;//no forced lowercase or uppercase on xname
    b:=str__new8;
    c:=str__new8;
    //get
@@ -51346,9 +55782,9 @@ else if (n='?paste') or (n='?paste.hex') then
 //.paste new
 else if (n='?pastenew') or (n='?pastenew.hex') then
    begin
-   if (sysfile_colorscheme='') then sysfile_colorscheme:=low__platfolder('schemes')+'Untitled.'+cnFileEXT;
+   if (sysfile_colorscheme='') then sysfile_colorscheme:=app__folderSchemes(true)+'Untitled.'+cnFileEXT;
    daction:='';
-   if gui.popsave(sysfile_colorscheme,pebcs,low__platfolder('schemes'),daction) then
+   if gui.popsave(sysfile_colorscheme,pebcs,app__folderSchemes(true),daction) then
       begin
       b:=str__new8;
       str1:=clip__pastetextb;
@@ -53311,4 +57747,5 @@ str__free(@xdata);
 end;
 
 end.
+
 

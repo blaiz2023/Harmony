@@ -6,7 +6,7 @@ interface
 {$ifdef gui2} {$define gui}  {$define jpeg} {$endif}
 {$ifdef gui} {$define snd} {$endif}
 {$ifdef con3} {$define con2} {$define net} {$define ipsec} {$endif}
-{$ifdef con2} {$define jpeg} {$endif}
+{$ifdef con2} {$define con} {$define jpeg} {$endif}//09oct2026
 {$ifdef WIN64}{$define 64bit}{$endif}
 {$ifdef fpc} {$mode delphi}{$define laz} {$define d3laz} {$undef d3} {$else} {$define d3} {$define d3laz} {$undef laz} {$endif}
 uses gosswin2, gossroot, gosswin, gossteps;
@@ -31,21 +31,25 @@ uses gosswin2, gossroot, gosswin, gossteps;
 //##
 //## ==========================================================================================================================================================================================================================
 //## Library.................. sound/audio/midi/chimes (gosssnd.pas)
-//## Version.................. 4.00.9405 (+128)
-//## Items.................... 11
-//## Last Updated ............ 04apr2026, 12dec2025, 04dec2025, 06nov2025, 02nov2025, 24oct2025, 16sep2025, 09sep2025, 07sep2025, 21aug2025, 11aug2025, 29apr2025, 15mar2025, 18feb2025, 18dec2024, 22nov2024, 20jul2024
-//## Lines of Code............ 10,400+
+//## Version.................. 4.00.9930 (+133)
+//## Items.................... 12
+//## Last Updated ............ 22nov2026, 21nov2026, 01jul2026, 04apr2026, 12dec2025, 04dec2025, 06nov2025, 02nov2025, 24oct2025, 16sep2025, 09sep2025, 07sep2025, 21aug2025, 11aug2025, 29apr2025, 15mar2025, 18feb2025, 18dec2024, 22nov2024, 20jul2024
+//## Lines of Code............ 11,900+
 //## Origin .................. Human generated and maintained
 //##
 //## main.pas ................ App specific code
 //## gossdat.pas ............. App specific icons and help documents
+//## gossdoc.pas ............. Multi-format document procs for decoding/encoding document formats
+//## gossepub.pas ............ EPUB generator
 //## gossfast.pas ............ FastDraw - rapid render graphic procs
-//## gossgame.pas ............ GameCore - 2D game engine with integrated menu handler, xbox controller + mouse + keyboard support and window integration
 //## gamefiles.pas ........... Built-in file(s) for GameCore (optional)
+//## gossfold.pas ............ Virtual folder(s) and file viewer(s) for interactive archive support
+//## gossgame.pas ............ GameCore - 2D game engine with integrated menu handler, xbox controller + mouse + keyboard support and window integration
 //## gossgui.pas ............. GUI management and controls
 //## gossimg.pas ............. Multi-format graphic procs for 8, 24 and 32 bit images with IO support
 //## gossio.pas .............. File IO and low level file/folder/disk/data format procs
 //## gossjpg.pas ............. JPEG IO (read/write jpeg image data via third party libraries)
+//## gossmake.pas ............ Dynamic content generators for interactive archive support
 //## gossnet.pas ............. Networking - ip filtering, socket management etc
 //## gossroot.pas ............ App startup and control (GUI, console and service)
 //## gosssnd.pas ............. Sound, audio, midi and midi based chimes
@@ -62,7 +66,8 @@ uses gosswin2, gossroot, gosswin, gossteps;
 //## | tbasicchimes           | tobjectex         | 1.00.2021 | 04dec2025   | Centralised system chiming + audio alerts support via midi - 29apr2025, 15nov2022
 //## | tsnd32                 | tobjectex         | 1.00.220  | 30sep2021   | 32bit slot based audio stream storage and manipulation handler - 14jul2021
 //## | taudiobasic            | tobjectex         | 1.00.300  | 19feb2022   | Audio playback and recording - 20jul2024: updated, 14apr2017: updated, 25JUN2009: created and operational
-//## | tmm                    | tobjectex         | 1.00.600  | 20jul2024   | Managed multimedia playback for audio files - 20jul2024: tweaked for gossamer, 25mar2016: updated, 23may2013: created
+//## | tmm                    | tobjectex         | 1.00.650  | 21nov2026   | Managed multimedia playback for audio files via MCI - 21nov2026: 64-bit support, 20jul2024,20jul2024: tweaked for gossamer, 25mar2016: updated, 23may2013: created
+//## | tme                    | tobjectex         | 1.00.250  | 21nov2026   | Managed multimedia playback for audio files via MF - 21nov2026
 //## | mid_*                  | family of procs   | 1.00.152  | 23oct2025   | Indirect control of midi subsystem - 16sep2025, 14sep2025, 09sep2025, 21aug2025, 22nov2024
 //## | simplemidi__*          | family of procs   | 1.00.120  | 03dec2025   | Simple midi track construction from text code/commands - 14feb2021
 //## | chm_*                  | family of procs   | 1.00.030  | 22nov2024   | Indirect control of chiming subsystem
@@ -78,37 +83,228 @@ uses gosswin2, gossroot, gosswin, gossteps;
 //## when compiling.
 //## ==========================================================================================================================================================================================================================
 
-const
-   //basicmidi proc2 codes
-   bmaNone             =0;
-   bmaReopen           =1;
-   bmaClose            =2;
-   bmaOpen             =3;
-   bmaAutoopen         =4;
-   bmaResetvols        =5;
-   bmaPdo              =6;
-   bmaTest             =7;
-   bmaMax              =7;
 
-   //midi device list indexs
-   mmsys_mid_broadcast     =-2;
-   mmsys_mid_midimapper    =-1;
-   mmsys_mid_devicestart   =0;
-   mmsys_mid_devicefinish  =9;
+const
+
+   MF_VERSION                             =$00020070; // Windows 7+ Media Foundation API version
+   MFSTARTUP_FULL                         =0;
+   MF_MEDIA_ENGINE_AUDIOONLY              =$00000001;
+   AudioCategory_Media                    =11;
+   CLSCTX_ALL                             =23;
+
+   // GUIDs
+   CLSID_MFMediaEngineClassFactory: TGUID = '{b44392da-499b-446b-a4cb-005fead0e6d5}';
+   IID_IMFMediaEngineClassFactory: TGUID  = '{4d645ace-26aa-4688-9be1-df3516990b93}';
+   IID_IMFMediaEngine: TGUID              = '{98a1b0bb-03eb-4935-ae7c-93c1fa0e1c93}';
+   IID_IMFMediaEngineNotify: TGUID        = '{fee7c112-e776-42b5-9bbf-0048524e2bd5}';
+   MF_MEDIA_ENGINE_CALLBACK: TGUID        = '{c60381b8-83a4-41f8-a3d0-de05076849a9}';
+   MF_MEDIA_ENGINE_AUDIO_CATEGORY: TGUID  = '{0C08B8C6-0C37-498E-8E87-43615382735B}';
+
+   // Core Audio CLSIDs & IIDs
+   CLSID_MMDeviceEnumerator   : TGUID = '{BCDE0395-E52F-467C-8E3D-C4579291692E}';
+   IID_IMMDeviceEnumerator    : TGUID = '{A95664D2-9614-4F35-A746-DE8DB63617E6}';
+   IID_IMMDevice              : TGUID = '{D666063F-1587-4E43-81F1-B948E807363F}';
+   IID_IAudioSessionManager2  : TGUID = '{77AA99A0-1BD6-484F-8BC7-2C654C9A9B6F}';
+   IID_IAudioSessionControl2  : TGUID = '{BFB7FF88-7239-4FC9-8FA2-07C950BE9C6D}';
+   IID_IAudioMeterInformation : TGUID = '{C02216F6-8C67-4B5B-9D00-D008E73E0064}';
+   IID_IAudioSessionManager   : TGUID = '{BFA971F1-4D5E-40BB-935E-967039BFBEE4}';
+   MR_POLICY_VOLUME_SERVICE   : TGUID = '{1ABAA2AC-9D3B-47C6-AB48-C59506DE784D}';
+   IID_IMFSimpleAudioVolume   : TGUID = '{089EDF13-CF71-4338-8D13-9E569DBDC319}';
+   IID_IMFGetService          : TGUID = '{FA993888-4383-415A-A930-DD472A8CF6F7}';
+   IID_ISimpleAudioVolume     : TGUID = '{87CE5498-68D6-44E5-9215-6DA47EF883D8}';
+
+   // EDataFlow & ERole constants
+   eConsole                     =0;
+   eRender                      =0;
+   eMultimedia                  =1;
+
+
+   //basicmidi proc2 codes -----------------------------------------------------
+
+   bmaNone                      =0;
+   bmaReopen                    =1;
+   bmaClose                     =2;
+   bmaOpen                      =3;
+   bmaAutoopen                  =4;
+   bmaResetvols                 =5;
+   bmaPdo                       =6;
+   bmaTest                      =7;
+   bmaMax                       =7;
+
+
+   //midi device list indexs ---------------------------------------------------
+
+   mmsys_mid_broadcast          =-2;
+   mmsys_mid_midimapper         =-1;
+   mmsys_mid_devicestart        =0;
+   mmsys_mid_devicefinish       =9;
+
+   // Key MF_MEDIA_ENGINE_EVENT numeric constants (from mfmediaengine.h)
+   MF_MEDIA_ENGINE_EVENT_LOADSTART       = 1;
+   MF_MEDIA_ENGINE_EVENT_PROGRESS        = 2;
+   MF_MEDIA_ENGINE_EVENT_SUSPEND         = 3;
+   MF_MEDIA_ENGINE_EVENT_ABORT           = 4;
+   MF_MEDIA_ENGINE_EVENT_ERROR           = 5;
+   MF_MEDIA_ENGINE_EVENT_EMPTIED         = 6;
+   MF_MEDIA_ENGINE_EVENT_STALLED         = 7;
+   MF_MEDIA_ENGINE_EVENT_PLAY            = 8;
+   MF_MEDIA_ENGINE_EVENT_PAUSE           = 9;
+   MF_MEDIA_ENGINE_EVENT_LOADEDMETADATA  = 10;
+   MF_MEDIA_ENGINE_EVENT_LOADEDDATA      = 11;
+   MF_MEDIA_ENGINE_EVENT_WAITING         = 12;
+   MF_MEDIA_ENGINE_EVENT_PLAYING         = 13;
+   MF_MEDIA_ENGINE_EVENT_CANPLAY         = 14;
+   MF_MEDIA_ENGINE_EVENT_CANPLAYTHROUGH  = 15;
+   MF_MEDIA_ENGINE_EVENT_SEEKING         = 16;
+   MF_MEDIA_ENGINE_EVENT_SEEKED          = 17;
+   MF_MEDIA_ENGINE_EVENT_TIMEUPDATE      = 18;
+   MF_MEDIA_ENGINE_EVENT_ENDED           = 19; // Equivalent to MCI_NOTIFY_SUCCESSFUL
+   MF_MEDIA_ENGINE_EVENT_RATECHANGE      = 20;
+   MF_MEDIA_ENGINE_EVENT_DURATIONCHANGE  = 21;
+   MF_MEDIA_ENGINE_EVENT_VOLUMECHANGE    = 22;
+
+   max_seconds32                         =pred(max32) div 1000;
 
 type
-   tmmodes=(mmNotReady,mmStopped,mmPlaying,mmRecording,mmSeeking,mmPaused,mmOpen);
+
+   tmmodes                      =(mmNotReady,mmStopped,mmPlaying,mmRecording,mmSeeking,mmPaused,mmOpen);
+
+   tmediaenginecallback         =class(TInterfacedObject, IMFMediaEngineNotify)
+   private
+     FNotifyWnd: HWND;
+     FMsgID: UINT32;
+   public
+     constructor Create(ANotifyWnd: HWND; AMsgID: UINT32);
+     // Single method in IMFMediaEngineNotify (Vtable slot 3, right after IUnknown)
+     function EventNotify(event: DWORD32; param1: uauto; param2: DWORD32): HRESULT; stdcall;
+   end;
+
+
+  PSingleArray = ^TSingleArray;
+  TSingleArray = array[0..31] of Single;
+
+  // ---------------------------------------------------------------------------
+  // Minimal COM Interface Declarations (VTable order strictly preserved)
+  // ---------------------------------------------------------------------------
+
+   IAudioMeterInformation = interface(IUnknown)
+     ['{C02216F6-8C67-4B5B-9D00-D008E73E0064}']
+     function GetPeakValue(out pfPeak: Single): HResult; stdcall;
+     function GetMeteringChannelCount(out pnChannelCount: Integer): HResult; stdcall;
+     function GetChannelsPeakValues(u32ChannelCount: Integer; afPeakValues: PSingleArray): HResult; stdcall;
+     function QueryHardwareSupport(out pdwHardwareSupportMask: Integer): HResult; stdcall;
+   end;
+
+   IAudioSessionControl = interface(IUnknown)
+     ['{F4B1A599-7266-4319-A8CA-E70ACB11E8CD}']
+     function GetState(out pRetVal: Integer): HResult; stdcall;
+     function GetDisplayName(out pRetVal: PWideChar): HResult; stdcall;
+     function SetDisplayName(Value: PWideChar; EventContext: PGUID): HResult; stdcall;
+     function GetIconPath(out pRetVal: PWideChar): HResult; stdcall;
+     function SetIconPath(Value: PWideChar; EventContext: PGUID): HResult; stdcall;
+     function GetGroupingParam(out pRetVal: TGUID): HResult; stdcall;
+     function SetGroupingParam(OverrideParam: PGUID; EventContext: PGUID): HResult; stdcall;
+     function RegisterAudioSessionNotification(const NewNotifications: IUnknown): HResult; stdcall;
+     function UnregisterAudioSessionNotification(const NewNotifications: IUnknown): HResult; stdcall;
+   end;
+
+   IAudioSessionControl2 = interface(IAudioSessionControl)
+     ['{BFB7FF88-7239-4FC9-8FA2-07C950BE9C6D}']
+     function GetSessionIdentifier(out pRetVal: PWideChar): HResult; stdcall;
+     function GetSessionInstanceIdentifier(out pRetVal: PWideChar): HResult; stdcall;
+     function GetProcessId(out pRetVal: Integer): HResult; stdcall;
+     function IsSystemSoundsSession: HResult; stdcall;
+     function SetDuckingPreference(optOut: BOOL): HResult; stdcall;
+   end;
+
+   IAudioSessionEnumerator = interface(IUnknown)
+     ['{E2F5BB11-0570-40CA-ACDD-3AA01277DEE8}']
+     function GetCount(out SessionCount: Integer): HResult; stdcall;
+     function GetSession(SessionCount: Integer; out Session: IAudioSessionControl): HResult; stdcall;
+   end;
+
+   IAudioSessionManager2 = interface(IUnknown)
+     ['{77AA99A0-1BD6-484F-8BC7-2C654C9A9B6F}']
+     // IAudioSessionManager methods (vtable slots 3..4)
+     function GetAudioSessionControl(AudioSessionGuid: PGUID; StreamFlags: Integer; out SessionControl: IAudioSessionControl): HResult; stdcall;
+     function GetSimpleAudioVolume(AudioSessionGuid: PGUID; StreamFlags: Integer; out AudioVolume: IUnknown): HResult; stdcall;
+     // IAudioSessionManager2 methods (vtable slots 5..9)
+     function GetSessionEnumerator(out SessionEnum: IAudioSessionEnumerator): HResult; stdcall;
+     function RegisterSessionNotification(const SessionNotification: IUnknown): HResult; stdcall;
+     function UnregisterSessionNotification(const SessionNotification: IUnknown): HResult; stdcall;
+     function RegisterDuckNotification(sessionID: PWideChar; const duckNotification: IUnknown): HResult; stdcall;
+     function UnregisterDuckNotification(const duckNotification: IUnknown): HResult; stdcall;
+   end;
+
+   IMMDevice = interface(IUnknown)
+     ['{D666063F-1587-4E43-81F1-B948E807363F}']
+     function Activate(const iid: TGUID; dwClsCtx: Integer; pActivationParams: Pointer; out ppInterface): HResult; stdcall;
+     function OpenPropertyStore(stgmAccess: Integer; out ppProperties: IUnknown): HResult; stdcall;
+     function GetId(out ppstrId: PWideChar): HResult; stdcall;
+     function GetState(out pdwState: Integer): HResult; stdcall;
+   end;
+
+   IMMDeviceEnumerator = interface(IUnknown)
+     ['{A95664D2-9614-4F35-A746-DE8DB63617E6}']
+     function EnumAudioEndpoints(dataFlow: Integer; dwStateMask: Integer; out ppDevices: IUnknown): HResult; stdcall;
+     function GetDefaultAudioEndpoint(dataFlow: Integer; role: Integer; out ppEndpoint: IMMDevice): HResult; stdcall;
+     function GetDevice(pwstrId: PWideChar; out ppDevice: IMMDevice): HResult; stdcall;
+     function RegisterEndpointNotificationCallback(const pClient: IUnknown): HResult; stdcall;
+     function UnregisterEndpointNotificationCallback(const pClient: IUnknown): HResult; stdcall;
+   end;
+
+   IAudioSessionEvents = interface(IUnknown)
+     ['{24918ACC-64B3-37C1-8CA9-74A66E9957A8}']
+     function OnDisplayNameChanged(NewDisplayName: PWideChar; EventContext: PGUID): HResult; stdcall;
+     function OnIconPathChanged(NewIconPath: PWideChar; EventContext: PGUID): HResult; stdcall;
+     function OnSimpleVolumeChanged(NewVolume: Single; NewMute: BOOL; EventContext: PGUID): HResult; stdcall;
+     function OnChannelVolumeChanged(ChannelCount: DWORD32; NewChannelVolumeArray: PSingle; ChangedChannel: DWORD32; EventContext: PGUID): HResult; stdcall;
+     function OnGroupingParamChanged(NewGroupingParam, EventContext: PGUID): HResult; stdcall;
+     function OnStateChanged(NewState: Integer): HResult; stdcall;
+     function OnSessionDisconnected(DisconnectReason: Integer): HResult; stdcall;
+   end;
+
+   ISimpleAudioVolume = interface(IUnknown)
+     ['{87CE5498-68D6-44E5-9215-6DA47EF883D8}']
+     function SetMasterVolume(fLevel: Single; EventContext: PGUID): HResult; stdcall;
+     function GetMasterVolume(out pfLevel: Single): HResult; stdcall;
+     function SetMute(bMute: BOOL; EventContext: PGUID): HResult; stdcall;
+     function GetMute(out pbMute: BOOL): HResult; stdcall;
+   end;
+
+   IAudioSessionManager = interface(IUnknown)
+     ['{BFA971F1-4D5E-40BB-935E-967039BFBEE4}']
+     function GetAudioSessionControl(AudioSessionGuid: PGUID; StreamFlags: DWORD32; out SessionControl: IAudioSessionControl): HResult; stdcall;
+     function GetSimpleAudioVolume(AudioSessionGuid: PGUID; StreamFlags: DWORD32; out AudioVolume: ISimpleAudioVolume): HResult; stdcall;
+   end;
+
+   IMFSimpleAudioVolume = interface(IUnknown)
+     ['{089EDF13-CF71-4338-8D13-9E569DBDC319}']
+     function SetMasterVolume(fLevel: Single): HResult; stdcall;
+     function GetMasterVolume(out pfLevel: Single): HResult; stdcall;
+     function SetMute(bMute: BOOL): HResult; stdcall;
+     function GetMute(out pbMute: BOOL): HResult; stdcall;
+   end;
+
+   IMFGetService = interface(IUnknown)
+     ['{FA993888-4383-415A-A930-DD472A8CF6F7}']
+     function GetService(const guidService: TGUID; const riid: TGUID; out ppvObject): HResult; stdcall;
+   end;
+
 
 {tbasicmidi}
 //xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx//mmmmmmmmmmmmmmmmmmmmmmmmmmmm
+
    tmidiitem=record
-      handle       :hauto;
-      ms           :longint;//delay offset -> -100..100 ms
-      vol          :longint;//0=mute, 1..200=on
-      ch           :array[0..15] of boolean;
+
+      handle                    :hauto;
+      ms                        :longint32;//delay offset -> -100..100 ms
+      vol                       :longint32;//0=mute, 1..200=on
+      ch                        :array[0..15] of boolean;
+
       end;
 
-   tmidilist=array[0..mmsys_mid_devicefinish] of tmidiitem;//9..9=devices 0..9 -> no midi mapper -> opening some midi devices twice causes a fatal error
+   tmidilist                    =array[0..mmsys_mid_devicefinish] of tmidiitem;//9..9=devices 0..9 -> no midi mapper -> opening some midi devices twice causes a fatal error
 
    tbasicmidi=class(tobjectex)
    private
@@ -179,7 +375,7 @@ type
     //create
     constructor create;
     destructor destroy; override;//02sep2025, 02mar2022
-    procedure xpatch__windows98;//13sep2025, 04sep2025
+    procedure  xpatch__windows98;//13sep2025, 04sep2025
 
     //halt -> use to shut internal operations with Win32 procs for a clean and proper shutdown manner - 10aug2025
     function halted                :boolean;//10aug2025
@@ -521,70 +717,161 @@ type
     end;
 
 {tmm}
-    tmm=class(tobjectex)
+    tmm                         =class(tobjectex)//Note: CDAudio playback is unstable in Win10/11 -> MCI.close bug - 22nov2026
     private
 
-     istate:byte;
-     ideviceid:word;
-     ihandle:hauto;
-     iformat,ifilename:string;
-     iplayBUSY,itrackformat,istoplock,ivalid:boolean;//special note: ibk=true=>using backup audio system (ours) - 19MAY2013
-     itracknumber,itrackstart:longint32;
-     inewposition,ilength:longint;
-     inewpertpos:double;//06mar2022
+     istate                     :byte;
+     ideviceid                  :uint32;//22nov2026
+     iformat                    :string;
+     ifilename                  :string;
+     iplayBUSY                  :boolean;
+     istoplock                  :boolean;
+     ivalid                     :boolean;//special note: ibk=true=>using backup audio system (ours) - 19MAY2013
+     itracknumber               :longint32;
+     itrackstart                :longint32;
+     inewposition               :longint32;
+     ilength                    :longint32;
+     inewpertpos                :double;//06mar2022
+     iplayrec1                  :tmci_play_parms;
+     iplayrec2                  :tmci_play_parms;
+     icda_mode                  :boolean;
 
      procedure _ontimer(sender:tobject);
-     function getplaying:boolean;
-     procedure _stop;
-     function _open(var e:string):boolean;
-     function _play(var e:string):boolean;
-     function gethandle:hauto;
+     function  getplaying:boolean;
+     function  _open(var e:string):boolean;
+     function  _play(var e:string):boolean;
      procedure onmessage(m:msg_message;w:msg_wparam;l:msg_lparam);
-     function getmode:tmmodes;
-     function getposition:longint;
+     function  getmode:tmmodes;
+     function  getposition:longint;
      procedure setposition(x:longint);//Working - 29JUN2010
-     function getpertpos:double;
+     function  getpertpos:double;
      procedure setnewpertpos(x:double);//06mar2022
+     function  mciSendCommand(const xdebugSlot:longint32;const mciId:MCIDEVICEID;const uMessage:uint32;const dwParam1,dwParam2:uauto):MCIERROR;
+     function  xstatusinit(var x:tmci_status_parms):boolean;
 
     public
 
      //options
-     oAutostop:boolean;//default=false
-     oLoop:boolean;//default=false - 01MAY2011
+     oAutostop                  :boolean;//default=false
+     oLoop                      :boolean;//default=false - 01MAY2011
+
      //events
-     onstop:tevent;
+     onstop                     :tevent;
 
      //create
      constructor create;
-     destructor destroy; override;
+     destructor destroy;        override;
 
      //workers
 
      //.play
-     property playBUSY:boolean read iplayBUSY;//true=play() is working and is not yet finished, so POS and LEN could be undefined or incorrect - 23MAY2013
-     function canplay:boolean;
-     function play(x:string;var e:string):boolean;//reinforced, 12AUG2010
-     property playing:boolean read getplaying;
+     property  playBUSY         :boolean            read iplayBUSY;//true=play() is working and is not yet finished, so POS and LEN could be undefined or incorrect - 23MAY2013
+     function  canplay          :boolean;
+     function  play(x:string;var e:string):boolean;//reinforced, 12AUG2010
+     property  playing          :boolean            read getplaying;
 
      //.stop
-     function canstop:boolean;
+     function  canstop          :boolean;
      procedure stop;
 
      //.information
-     function positionBUSY:boolean;//we are waiting for "inewposition" to be implemented - 23MAY2013
-     property position:longint32 read getposition write setposition;
-     property pertpos:double read getpertpos write setnewpertpos;
-     property len:longint read ilength;//set by "play" and "stop"
-     property mode:tmmodes read getmode;
-     property filename:string read ifilename;
-     property state:byte read istate;
-
-     //.handle
-     property handle:hauto read gethandle;
+     function  positionBUSY     :boolean;//we are waiting for "inewposition" to be implemented - 23MAY2013
+     property  position         :longint32          read getposition    write setposition;
+     property  pertpos          :double             read getpertpos     write setnewpertpos;
+     property  len              :longint32          read ilength;//set by "play" and "stop"
+     property  mode             :tmmodes            read getmode;
+     property  filename         :string             read ifilename;
+     property  state            :byte               read istate;
 
     end;
 
-type
+
+{tme}
+    tme                         =class(tobjectex)
+    private
+
+     imfMode                    :longint32;//0=not set ,1=started ,2=failed (in legacy mode)
+     imfAttr                    :IMFAttributes;
+     imfCallback                :IMFMediaEngineNotify;
+     imfFactory                 :IMFMediaEngineClassFactory;
+     imfEngine                  :IMFMediaEngine;
+
+     istate                     :byte;
+     iformat                    :string;
+     ifilename                  :string;
+     iplayBUSY                  :boolean;
+     istoplock                  :boolean;
+     ivalid                     :boolean;//special note: ibk=true=>using backup audio system (ours) - 19MAY2013
+     itracknumber               :longint32;
+     itrackstart                :longint32;
+     inewposition               :longint32;
+     ilength                    :longint32;
+     inewpertpos                :double;//06mar2022
+     ihandle                    :hauto;
+
+     procedure _ontimer(sender:tobject);
+     function  getplaying:boolean;
+     function  gethandle:hauto;
+     procedure onmessage(m:msg_message;w:msg_wparam;l:msg_lparam);
+     function  getmode:tmmodes;
+     function  getposition:longint;
+     procedure setposition(x:longint);//Working - 29JUN2010
+     function  getpertpos:double;
+     procedure setnewpertpos(x:double);//06mar2022
+
+     //ms procs
+     function  ms__fromsec(const xseconds:double):longint32;
+     function  ms__tosec  (const xms:longint32):double;
+
+     //mf procs
+     function  mf__start:boolean;
+     procedure mf__stop;
+
+     //external procs
+     function  api__ok:boolean;
+     procedure api__stop;
+     function  api__open(const xfilename:string;var e:string):boolean;
+     function  api__play(var e:string):boolean;
+
+    public
+
+     //options
+     oAutostop                  :boolean;//default=false
+     oLoop                      :boolean;//default=false - 01MAY2011
+
+     //events
+     onstop                     :tevent;
+
+     //create
+     constructor create;
+     destructor destroy;        override;
+
+     //workers
+
+     //.play
+     property  playBUSY         :boolean            read iplayBUSY;//true=play() is working and is not yet finished, so POS and LEN could be undefined or incorrect - 23MAY2013
+     function  canplay          :boolean;
+     function  play(x:string;var e:string):boolean;//reinforced, 12AUG2010
+     property  playing          :boolean            read getplaying;
+
+     //.stop
+     function  canstop          :boolean;
+     procedure stop;
+
+     //.information
+     function  positionBUSY     :boolean;//we are waiting for "inewposition" to be implemented - 23MAY2013
+     property  position         :longint32          read getposition    write setposition;
+     property  pertpos          :double             read getpertpos     write setnewpertpos;
+     property  len              :longint32          read ilength;//set by "play" and "stop"
+     property  mode             :tmmodes            read getmode;
+     property  filename         :string             read ifilename;
+     property  state            :byte               read istate;
+
+     //.handle
+     property handle            :hauto read gethandle;
+
+    end;
+
 
    tmidinote=record
       timeRAW        :comp;
@@ -623,17 +910,18 @@ type
 
 
 var
-   //.started
-   system_started_snd           :boolean=false;
 
-   //system support - 29mar2021
-   mmsys_midi:tbasicmidi=nil;
-   mmsys_chimes:tbasicchimes=nil;//02mar2022
-   mmsys_wave:taudiobasic=nil;
-   mmsys_mm:tmm=nil;
-   mmsys_mode:longint=0;//0=not in use, 1=initing, 2=inited, 3=shuting, 4=shut
+   //system support - 29mar2021 ------------------------------------------------
 
-   //support refs
+   mmsys_midi                   :tbasicmidi=nil;
+   mmsys_chimes                 :tbasicchimes=nil;//02mar2022
+   mmsys_wave                   :taudiobasic=nil;
+   mmsys_mm                     :tmm=nil;//legacy support via MCI
+   mmsys_me                     :tme=nil;//enhanced support via MF
+
+
+   //support refs --------------------------------------------------------------
+
    //.mid
    mmsys_mid_devicetime         :comp=0;//not init'ed yet - 18apr2021
    mmsys_mid_devicecount        :longint=0;
@@ -671,27 +959,35 @@ var
 
 
 //start-stop procs -------------------------------------------------------------
+
 procedure gosssnd__start;
 procedure gosssnd__stop;
-function gosssnd__onmessage_mm(m:msg_message;w:msg_wparam;l:msg_lparam):msg_result;//multimedia message handler
-function gosssnd__onmessage_wave(m:msg_message;w:msg_wparam;l:msg_lparam):msg_result;//wave message handler
+function  gosssnd__onmessage_mm(m:msg_message;w:msg_wparam;l:msg_lparam):msg_result;//multimedia message handler
+function  gosssnd__onmessage_me(m:msg_message;w:msg_wparam;l:msg_lparam):msg_result;//multimedia message handler - 21nov2026
+function  gosssnd__onmessage_wave(m:msg_message;w:msg_wparam;l:msg_lparam):msg_result;//wave message handler
+
 
 //info procs -------------------------------------------------------------------
+
 function app__info(xname:string):string;
 function info__snd(xname:string):string;//information specific to this unit of code
 
 
 //sound procs ------------------------------------------------------------------
+
 //.core
-function mm_safetohalt:boolean;
+function  mm_safetohalt:boolean;
 procedure mm_init;
 procedure mm_shut;
-function mm_ok:boolean;
-function mm_inited:boolean;
+function  mm_ok:boolean;
+function  mm_inited:boolean;
+function  mm_ext(const xindex:longint32;var dext:string):boolean;
+function  mm_ext2(const xindex:longint32;var dext:string;var canMCI,canMF:boolean):boolean;
+function  mm_canfilename(const xfilename:string;var canMCI,canMF:boolean):boolean;
 
 //.use with "tbasicnav" and optional "tbasicjump" for a complete play management setup - 04apr2026, 22feb2022
 function mm_playmanagement_init(var xmuststop,xmustplay,xplaying:boolean;var xmustpertpos:double;var xmustpos,xlastpos:longint;var xlastfilename:string):boolean;
-function mm_playmanagement(xstyle:string;xmode,xintroms:longint;var xmuststop,xmustplay,xplaying,xhostupdate:boolean;var xmustpertpos:double;var xmustpos,xlastpos:longint;var xlastfilename:string;xxnav:tobject;xxplaylist:tobject;xplaylistmask:string;xxjump:tobject):boolean;//04apr2026
+function mm_playmanagement(xstyle:string;xmode,xintroms:longint;var xmuststop,xmustplay,xplaying,xhostupdate:boolean;var xmustpertpos:double;var xmustpos,xlastpos:longint;var xlastfilename:string;xxnav:tobject;xxplaylist:tobject;xplaylistmask:string;xxjump:tobject):boolean;//22nov2026, 04apr2026
 
 
 //.wave support
@@ -853,88 +1149,109 @@ procedure chm_setvol(x:longint);//chimes volume, not buzzer
 
 //.mm "mci" support -> microsoft support
 //function mm_ok:boolean;
-function mm_canstop:boolean;
-procedure mm_stop;
-function mm_canplay:boolean;
-function mm_play:boolean;
-function mm_playfile(xfilename:string):boolean;
-function mm_bytes:comp;
-function mm_seeking:boolean;
-function mm_canpertpos:boolean;//true=system supports percentage positioning, else not - 06mar2022
-function mm_pos:longint;
-function mm_setpos(x:longint):boolean;
-function mm_setpertpos(x:double):boolean;//06mar2022
-function mm_len:longint;
-function mm_deviceactive:boolean;//have access to midi device - 15apr2021
-function mm_playing:boolean;
-function mm_loop:boolean;
-function mm_setloop(x:boolean):boolean;
-function mm_autostop:boolean;
-function mm_setautostop(x:boolean):boolean;
-function mm_mode:tmmodes;
-function mm_state:byte;
 
+function  mm_canstop:boolean;
+procedure mm_stop;
+function  mm_canplay:boolean;
+function  mm_play:boolean;
+function  mm_playfile(const xfilename:string):boolean;
+function  mm_bytes:longint64;
+function  mm_seeking:boolean;
+function  mm_canpertpos:boolean;//true=system supports percentage positioning, else not - 06mar2022
+function  mm_pos:longint32;
+function  mm_setpos(const x:longint32):boolean;
+function  mm_setpertpos(x:double):boolean;//06mar2022
+function  mm_len:longint32;
+function  mm_deviceactive:boolean;//have access to midi device - 15apr2021
+function  mm_deviceTypeLabel:string;
+function  mm_playing:boolean;
+function  mm_loop:boolean;
+function  mm_setloop(const x:boolean):boolean;
+function  mm_autostop:boolean;
+function  mm_setautostop(const x:boolean):boolean;
+function  mm_mode:tmmodes;
+function  mm_state:byte;
+function  mm_meterVals(var l,r:single):boolean;
+function  mm_meterValsFAST(var l,r:single):boolean;
 
 //.system support
-function mm_midi:tbasicmidi;
-function mm_chimes:tbasicchimes;
-function mm_wave:taudiobasic;
-function mm_mm:tmm;
+function  mm_midi:tbasicmidi;
+function  mm_chimes:tbasicchimes;
+function  mm_wave:taudiobasic;
+function  mm_mm:tmm;
+function  mm_me:tme;//21nov2026
+
 //.wave out
-function waveOutOpen(lphWaveOut:pauto; uDeviceID: uint32; lpFormat: PWaveFormatEx; dwCallback, dwInstance, dwFlags: dword32): MMRESULT;
-function waveOutClose(hWaveOut:hauto): MMRESULT;
+function  waveOutOpen(lphWaveOut:pauto; uDeviceID: uint32; lpFormat: PWaveFormatEx; dwCallback, dwInstance, dwFlags: dword32): MMRESULT;
+function  waveOutClose(hWaveOut:hauto): MMRESULT;
+
 //.wave in
-function waveInOpen(lphWaveIn:pauto; uDeviceID: uint32; lpFormatEx: PWaveFormatEx; dwCallback, dwInstance, dwFlags: dword32): MMRESULT;
-function waveInClose(hWaveIn:hauto): MMRESULT;
+function  waveInOpen(lphWaveIn:pauto; uDeviceID: uint32; lpFormatEx: PWaveFormatEx; dwCallback, dwInstance, dwFlags: dword32): MMRESULT;
+function  waveInClose(hWaveIn:hauto): MMRESULT;
+
 //.midi - out - 20JAN2011
-function midiOutOpen(lphMidiOut:pauto; uDeviceID: uint32; dwCallback, dwInstance, dwFlags: dword32): MMRESULT;
-function midiOutClose(hMidiOut:hauto): MMRESULT;
-function midioutflush(xhandle:hauto):boolean;//01sep2025, 11aug2025
+function  midiOutOpen(lphMidiOut:pauto; uDeviceID: uint32; dwCallback, dwInstance, dwFlags: dword32): MMRESULT;
+function  midiOutClose(hMidiOut:hauto): MMRESULT;
+function  midioutflush(xhandle:hauto):boolean;//01sep2025, 11aug2025
+
 //.volume support
-function low__getvol:longint;//0..100% - 29mar2021,07OCT2010
-procedure low__setvol(x:longint);//0..100% - 29mar2021, 07OCT2010
+function  low__getvol:longint;//0..100% - 29mar2021,07OCT2010
+procedure low__setvol(const x:longint);//21nov2026: MF support, 0..100% - 29mar2021, 07OCT2010
 
 //simple midi procs ------------------------------------------------------------
 //** low level midi contruction procs for use with "tstr8"
-function simplemidi__count(x:tstr8):longint;
-function simplemidi__bytes(x:tstr8):longint;
-function simplemidi__time(x:tstr8):longint;
-function simplemidi__get(x:tstr8;xindex:longint;var xtimeuSEC:comp;var xmsg,xval1,xval2,xval3:byte):boolean;
-function simplemidi__set(x:tstr8;xindex:longint;xtimeuSEC:comp;xmsg,xval1,xval2,xval3:byte):boolean;
-function simplemidi__add(x:tstr8;xtimeuSEC:comp;xmsg,xval1,xval2,xval3:byte):boolean;
-function simplemidi__make(x:string;var xdata:tstr8;var e:string):boolean;//make a simple, single track midi - 03dec2025, 15nov2022, 16mar2022
-function simplemidi__txttomid(x,xtext:tstr8;var e:string):boolean;
+function  simplemidi__count(x:tstr8):longint;
+function  simplemidi__bytes(x:tstr8):longint;
+function  simplemidi__time(x:tstr8):longint;
+function  simplemidi__get(x:tstr8;xindex:longint;var xtimeuSEC:comp;var xmsg,xval1,xval2,xval3:byte):boolean;
+function  simplemidi__set(x:tstr8;xindex:longint;xtimeuSEC:comp;xmsg,xval1,xval2,xval3:byte):boolean;
+function  simplemidi__add(x:tstr8;xtimeuSEC:comp;xmsg,xval1,xval2,xval3:byte):boolean;
+function  simplemidi__make(x:string;var xdata:tstr8;var e:string):boolean;//make a simple, single track midi - 03dec2025, 15nov2022, 16mar2022
+function  simplemidi__txttomid(x,xtext:tstr8;var e:string):boolean;
 
 
 //** tsnd32 support procs and system handlers
-function nsnd32:tsnd32;
+function  nsnd32:tsnd32;
 procedure fsnd32(var x:tsnd32);
-function snd_toformat(xhz,xbits,xchs:longint):string;
-function snd_fromformat(x:string;var xhz,xbits,xchs:longint):boolean;
-function snd_safechs(x:longint):longint;
-function snd_safebits(x:longint):longint;
-function snd_safekhz(x:longint):longint;
-function snd_safehz(x:longint):longint;
-function snd_tokhz(xfromHZ:longint):longint;
-function snd_tohz(xfromKHZ:longint):longint;
-function snd_validkhz(x:longint):boolean;
-function snd_validhz(x:longint):boolean;
-function snd_waveheaderlen:longint;
-function snd_waveheader(format:string;datalen:longint;xoutpos:longint;xout:tstr8):boolean;
+function  snd_toformat(xhz,xbits,xchs:longint):string;
+function  snd_fromformat(x:string;var xhz,xbits,xchs:longint):boolean;
+function  snd_safechs(x:longint):longint;
+function  snd_safebits(x:longint):longint;
+function  snd_safekhz(x:longint):longint;
+function  snd_safehz(x:longint):longint;
+function  snd_tokhz(xfromHZ:longint):longint;
+function  snd_tohz(xfromKHZ:longint):longint;
+function  snd_validkhz(x:longint):boolean;
+function  snd_validhz(x:longint):boolean;
+function  snd_waveheaderlen:longint;
+function  snd_waveheader(format:string;datalen:longint;xoutpos:longint;xout:tstr8):boolean;
 
 //.playlist support - 25mar2022
-function playlist__onelen:longint;//was 1028 but was reduced to 516 on 25mar2022 -> 86,000 items was consuming 180Mb or RAM, now more like 90Mb
-function playlist__titlestart:longint;
-function playlist__namestart:longint;
-function playlist__namelen:longint;
-function playlist__count(x:tstr8):longint;
-function playlist__getone(xplaylistfilename:string;x:tstr8;xindex:longint;var xsec:longint;var xtitle,xfilename:string):boolean;
-function playlist__addone(xplaylistfilename:string;x:tstr8;xsec:longint;xtitle,xfilename,xmask:string):boolean;
-function playlist__addall(xroot,xlistroot:string;x,xlistoffiles:tstr8;xmask:string):boolean;
+function  playlist__onelen:longint;//was 1028 but was reduced to 516 on 25mar2022 -> 86,000 items was consuming 180Mb or RAM, now more like 90Mb
+function  playlist__titlestart:longint;
+function  playlist__namestart:longint;
+function  playlist__namelen:longint;
+function  playlist__count(x:tstr8):longint;
+function  playlist__getone(xplaylistfilename:string;x:tstr8;xindex:longint;var xsec:longint;var xtitle,xfilename:string):boolean;
+function  playlist__addone(xplaylistfilename:string;x:tstr8;xsec:longint;xtitle,xfilename,xmask:string):boolean;
+function  playlist__addall(xroot,xlistroot:string;x,xlistoffiles:tstr8;xmask:string):boolean;
+
 
 implementation
 
 uses gossio {$ifdef snd},gossgui{$endif};
+
+
+var
+
+   system_started_snd           :boolean                      =false;
+
+   mmsys_mode                   :longint                      =0;
+   mm_haveMF                    :boolean                      =false;
+   mm_canMCI                    :boolean                      =false;
+   mm_canMF                     :boolean                      =false;
+   mm_meterList                 :array[0..19] of IAudioMeterInformation;
+
 
 {
 midi reference:
@@ -985,18 +1302,34 @@ end;
 
 function gosssnd__onmessage_mm(m:msg_message;w:msg_wparam;l:msg_lparam):msg_result;//multimedia message handler
 begin
-result:=0;
+
+result                :=0;
+
 if (mmsys_mm<>nil) then mmsys_mm.onmessage(m,w,l);
+
+end;
+
+function gosssnd__onmessage_me(m:msg_message;w:msg_wparam;l:msg_lparam):msg_result;//multimedia message handler - 21nov2026
+begin
+
+result                :=0;
+
+if (mmsys_me<>nil) then mmsys_me.onmessage(m,w,l);
+
 end;
 
 function gosssnd__onmessage_wave(m:msg_message;w:msg_wparam;l:msg_lparam):msg_result;//wave message handler
 begin
-result:=0;
+
+result                :=0;
+
 if (mmsys_wave<>nil) then mmsys_wave.onmessage(m,w,l);
+
 end;
 
 
 //info procs -------------------------------------------------------------------
+
 function app__info(xname:string):string;
 begin
 result:=info__rootfind(xname);
@@ -1015,8 +1348,8 @@ xname:=strlow(xname);
 if (strcopy1(xname,1,8)='gosssnd.') then strdel1(xname,1,8) else exit;
 
 //get
-if      (xname='ver')        then result:='4.00.9405'
-else if (xname='date')       then result:='04apr2026'
+if      (xname='ver')        then result:='4.00.9930'
+else if (xname='date')       then result:='22nov2026'
 else if (xname='name')       then result:='Sound'
 else
    begin
@@ -1024,6 +1357,75 @@ else
    end;
 
 except;end;
+end;
+
+
+//mf procs ---------------------------------------------------------------------
+
+function mf_setmasterVolume100(const xval:longint32):boolean;
+var
+   Enumerator         :IMMDeviceEnumerator;
+   Device             :IMMDevice;
+   SessionMgr2        :IAudioSessionManager2;
+   SessionEnum        :IAudioSessionEnumerator;
+   SessionCtrl        :IAudioSessionControl;
+   SessionCtrl2       :IAudioSessionControl2;
+   Count              :longint32;
+   Pid                :longint32;
+   MyPid              :longint32;
+   simplevol          :ISimpleAudioVolume;
+   p                  :longint32;
+   dval               :single;
+
+begin
+
+//defaults
+result                :=false;
+
+//check
+if not mm_haveMF then exit;
+
+//init
+mypid                 :=win____GetCurrentProcessId;
+dval                  :=frcrangeD64( xval/100 ,0.0 ,1.0 );
+
+// 1. Create the MMDeviceEnumerator
+if hresult__failed(win____CoCreateInstance(CLSID_MMDeviceEnumerator, nil, CLSCTX_ALL, IID_IMMDeviceEnumerator, Enumerator)) then exit;
+
+// 2. Get the default playback endpoint
+if hresult__failed(Enumerator.GetDefaultAudioEndpoint(eRender, eMultimedia, Device)) then exit;
+
+// 3. Activate IAudioSessionManager2 on the device
+if hresult__failed(Device.Activate(IID_IAudioSessionManager2, CLSCTX_ALL, nil, SessionMgr2)) then exit;
+
+// 4. Enumerate all active audio sessions
+if hresult__failed(SessionMgr2.GetSessionEnumerator(SessionEnum)) then exit;
+if hresult__failed(SessionEnum.GetCount(Count))                   then exit;
+
+// 5. find the session belonging to our Process ID
+
+for p:=0 to pred(count) do
+begin
+
+SessionCtrl           :=nil;
+
+if hresult__succeeded(SessionEnum.GetSession(p, SessionCtrl)) and
+   hresult__succeeded(SessionCtrl.QueryInterface(IID_IAudioSessionControl2, SessionCtrl2)) and
+   hresult__succeeded(SessionCtrl2.GetProcessId(Pid)) and (Pid = MyPid) then
+   begin
+
+   //set volume for ALL audio streams connected to app
+   if hresult__succeeded(SessionCtrl.QueryInterface(IID_ISimpleAudioVolume, SimpleVol)) then
+      begin
+
+      SimpleVol.SetMasterVolume( dval, nil );
+
+      end;
+
+   end;
+
+end;//i
+
 end;
 
 
@@ -1042,8 +1444,10 @@ end;
 procedure mm_init;
 label
    skipend;
+
 var
-   p:longint;
+   p                  :longint32;
+
 begin
 
 //check
@@ -1051,25 +1455,28 @@ if      (mmsys_mode=2)  then exit//already inited
 else if (mmsys_mode<>0) then exit;//not free -> error
 
 //get
-mmsys_mode:=1;//initing
+mmsys_mode            :=1;//initing
+mm_haveMF             :=win__ok(vwin2____MFStartup);
 
 //midi
 low__cls(@mmsys_mid_deviceok,sizeof(mmsys_mid_deviceok));
+
 for p:=low(mmsys_mid_deviceok) to high(mmsys_mid_deviceok) do mmsys_mid_devicename[p]:='';//09sep2025: new range -2..N
 
-
 low__cls(@mmsys_mid_voiceindex,sizeof(mmsys_mid_voiceindex));
+
 for p:=0 to high(mmsys_mid_voiceindex) do mmsys_mid_voiceindex[p]:=-1;//not set - 20aug2024
 
 low__cls(@mmsys_mid_mutetrack,sizeof(mmsys_mid_mutetrack));
 low__cls(@mmsys_mid_mutenote,sizeof(mmsys_mid_mutenote));
 low__cls(@mmsys_mid_chvol,sizeof(mmsys_mid_chvol));
+
 for p:=0 to high(mmsys_mid_chvol) do mmsys_mid_chvol[p]:=100;//13sep2025
 
 //.status
-mmsys_mid_dataref   :=0;
-mmsys_mid_ref       :=0;
-mmsys_mid_notesref  :=0;
+mmsys_mid_dataref     :=0;
+mmsys_mid_ref         :=0;
+mmsys_mid_notesref    :=0;
 
 //.tracking
 mid_cleartracking;
@@ -1084,7 +1491,7 @@ mmsys_wav_devicename[p]:='';
 end;//p
 
 //done
-mmsys_mode:=2;//inited
+mmsys_mode            :=2;//inited
 
 end;
 
@@ -1092,13 +1499,14 @@ procedure mm_shut;
 begin
 
 //check
-if (mmsys_mode>=3) then exit//already shuting or shut
+if      (mmsys_mode>=3) then exit//already shuting or shut
 else if (mmsys_mode<>2) then exit;//not inited -> error
 
 //get
-mmsys_mode:=3;//shuting
+mmsys_mode            :=3;//shuting
 
 try
+
 //.internal MIDI shutdown
 freeobj(@mmsys_midi);
 
@@ -1111,10 +1519,13 @@ freeobj(@mmsys_wave);//17jul2021
 //.internal MCI shutdown
 freeobj(@mmsys_mm);
 
+//.internal MF shutdown
+freeobj(@mmsys_me);
+
 except;end;
 
 //done
-mmsys_mode:=4;//shut
+mmsys_mode            :=4;//shut
 
 end;
 
@@ -1125,7 +1536,163 @@ end;
 
 function mm_inited:boolean;
 begin
-result:=(mmsys_mode=2);
+
+result                :=(mmsys_mode=2);
+
+end;
+
+function mm_deviceType:longint32;
+begin
+
+if mm_deviceactive then
+   begin
+
+   if      mm_canMF  then result:=2
+   else if mm_canMCI then result:=1
+   else                   result:=0;
+
+   end
+
+else result                     :=0;
+
+end;
+
+function mm_deviceTypeLabel:string;
+begin
+
+case mm_deviceType of
+
+2    :result:='Windows Media Foundation ( MF )';
+1    :result:='Media Control Interface ( MCI )';
+else  result:='';
+
+end;//case
+
+end;
+
+function mm_canfilename(const xfilename:string;var canMCI,canMF:boolean):boolean;
+var
+   p                  :longint32;
+   sext               :string;
+   dext               :string;
+   bol1               :boolean;
+   bol2               :boolean;
+
+begin
+
+//defaults
+result                :=false;
+canMCI                :=false;
+canMF                 :=false;
+
+//init
+sext                  :=io__readfileext_low( xfilename );
+
+//get
+for p:=0 to max32 do
+begin
+
+if not mm_ext2( p ,dext ,bol1 ,bol2 ) then break
+
+else if strmatch( sext ,dext ) then
+   begin
+
+   result             :=true;
+   canMCI             :=bol1;
+   canMF              :=bol2;
+
+   break;
+
+   end;
+
+end;//p
+
+end;
+
+function mm_ext(const xindex:longint32;var dext:string):boolean;
+var
+   bol1               :boolean;
+   bol2               :boolean;
+
+begin
+
+result                :=mm_ext2( xindex ,dext ,bol1 ,bol2 );
+
+end;
+
+function mm_ext2(const xindex:longint32;var dext:string;var canMCI,canMF:boolean):boolean;
+
+   procedure m(const v:string);//modern MF
+   begin
+
+   result             :=(v <> '');
+   dext               :=v;
+   canMF              :=true;
+   canMCI             :=false;
+
+   end;
+
+   procedure l(const v:string);//legacy MCI
+   begin
+
+   result             :=(v <> '');
+   dext               :=v;
+   canMF              :=false;
+   canMCI             :=true;
+
+   end;
+
+   procedure b(const v:string);//supported by both
+   begin
+
+   result             :=(v <> '');
+   dext               :=v;
+   canMF              :=true;
+   canMCI             :=true;
+
+   end;
+
+begin
+
+//defaults
+result                :=false;
+canMF                 :=false;
+canMCI                :=false;
+dext                  :='';
+
+//get
+case xindex of
+
+0    :m( feac3);
+1    :m( feaac );
+2    :m( feadt );
+3    :m( feadts );
+4    :l( feaiff );//mci only
+5    :l( feaif  );//mci only
+6    :m( fealac );
+7    :m( feamb );//mci only
+8    :m( feamr );
+9    :l( feau   );//mci only
+//mci.close bug -> not safe to play CDA files 10   :l( fecda  );//mci only -> cd audio
+10   :m( feflac );
+11   :m( fempa );
+12   :b( femp2 );
+13   :b( femp3 );
+14   :b( femp4 );
+15   :m( fem4a );
+16   :m( fem4r );
+17   :m( feoga );
+18   :m( feogg );
+19   :m( feopus );
+20   :l( fesnd );//mci only
+21   :b( fewav );
+22   :b( fewma );
+23   :m( fe3gp );
+24   :m( fe3g2 );
+//25   :m( 'mp4' );//debug
+
+end;//case
+
 end;
 
 function mm_playmanagement_init(var xmuststop,xmustplay,xplaying:boolean;var xmustpertpos:double;var xmustpos,xlastpos:longint;var xlastfilename:string):boolean;
@@ -1142,99 +1709,149 @@ xlastfilename   :='';
 
 end;
 
-function mm_playmanagement(xstyle:string;xmode,xintroms:longint;var xmuststop,xmustplay,xplaying,xhostupdate:boolean;var xmustpertpos:double;var xmustpos,xlastpos:longint;var xlastfilename:string;xxnav:tobject;xxplaylist:tobject;xplaylistmask:string;xxjump:tobject):boolean;//04apr2026
+function mm_playmanagement(xstyle:string;xmode,xintroms:longint;var xmuststop,xmustplay,xplaying,xhostupdate:boolean;var xmustpertpos:double;var xmustpos,xlastpos:longint;var xlastfilename:string;xxnav:tobject;xxplaylist:tobject;xplaylistmask:string;xxjump:tobject):boolean;//22nov2026, 04apr2026
 label
    skipend;
+
 var
-   xselectidle:boolean;
-   dstyle,xlen:longint;
-   xnav:tbasicnav;
-   xplaylist:tbasicmenu;
-   xjump:tbasicjump;
+   xselectidle                  :boolean;
+   dstyle                       :longint32;
+   xlen                         :longint32;
+   xnav                         :tbasicnav;
+   xplaylist                    :tbasicmenu;
+   xjump                        :tbasicjump;
 
    function xcanplay:boolean;
    begin
-   if (dstyle=1) then result:=mid_canplaymidi else result:=mm_canplay;
+
+   if (dstyle=1) then result:=mid_canplaymidi
+   else               result:=mm_canplay;
+
    end;
 
-   function m_len:longint;
+   function m_len:longint32;
    begin
-   if (dstyle=1) then result:=mid_len else result:=mm_len;
+
+   if (dstyle=1) then result:=mid_len
+   else               result:=mm_len;
+
    end;
 
-   function m_speed:longint;
+   function m_speed:longint32;
    begin
-   if (dstyle=1) then result:=mid_speed else result:=100;//07sep2025
+
+   if (dstyle=1) then result:=mid_speed
+   else               result:=100;//07sep2025
+
    end;
 
    function m_canpertpos:boolean;//06mar2022
    begin
-   if (dstyle=1) then result:=mid_canpertpos else result:=mm_canpertpos;
+
+   if (dstyle=1) then result:=mid_canpertpos
+   else               result:=mm_canpertpos;
+
    end;
 
-   function m_pos:longint;
+   function m_pos:longint32;
    begin
-   if (dstyle=1) then result:=mid_pos else result:=mm_pos;
+
+   if (dstyle=1) then result:=mid_pos
+   else               result:=mm_pos;
+
    end;
 
-   procedure m_setpos(x:longint);
+   procedure m_setpos(const x:longint32);
    begin
-   if (dstyle=1) then mid_setpos(x) else mm_setpos(x);
+
+   if (dstyle=1) then mid_setpos(x)
+   else               mm_setpos(x);
+
    end;
 
    procedure m_check24hr;
    begin
+
    if (dstyle=1) then mid_check24hr;
+
    end;
 
-   procedure m_setpertpos(x:double);
+   procedure m_setpertpos(const x:double);
    begin
-   if (dstyle=1) then mid_setpertpos(x) else mm_setpertpos(x);
+
+   if (dstyle=1) then mid_setpertpos(x)
+   else               mm_setpertpos(x);
+
    end;
 
    function m_seeking:boolean;
    begin
-   if (dstyle=1) then result:=mid_seeking else result:=mm_seeking;
+
+   if (dstyle=1) then result:=mid_seeking
+   else               result:=mm_seeking;
+
    end;
 
    function m_playing:boolean;
    begin
-   if (dstyle=1) then result:=mid_playing else result:=mm_playing;
+
+   if (dstyle=1) then result:=mid_playing
+   else               result:=mm_playing;
+
    end;
 
-   function m_playfile(x:string):boolean;
+   function m_playfile(const x:string):boolean;
    begin
-   if (dstyle=1) then result:=mid_playfile(x) else result:=mm_playfile(x);
+
+   if (dstyle=1) then result:=mid_playfile(x)
+   else               result:=mm_playfile(x);
+
    end;
 
    procedure m_stop;
    begin
-   if (dstyle=1) then mid_stop else mm_stop;
+
+   if (dstyle=1) then mid_stop
+   else               mm_stop;
+
    end;
 
    function xnavvalue:string;
    begin
-   result:='';
-   if (xnav<>nil) then result:=xnav.value else if (xplaylist<>nil) then result:=xplaylist.xgetval2(xplaylist.itemindex);
+
+   if      (xnav<>nil)      then result   :=xnav.value
+   else if (xplaylist<>nil) then result   :=xplaylist.xgetval2(xplaylist.itemindex)
+   else                          result   :='';
+
    end;
 
-   function xidletime:comp;
+   function xidletime:longint64;
    begin
-   result:=0;
-   if (xnav<>nil) then result:=xnav.idletime else if (xplaylist<>nil) then result:=xplaylist.idletime;
+
+   if      (xnav<>nil     ) then result:=xnav.idletime
+   else if (xplaylist<>nil) then result:=xplaylist.idletime
+   else                          result:=0;
+
    end;
 
    function xnavlist:tbasicmenu;
    begin
-   result:=nil;
-   if (xnav<>nil) then result:=xnav.xlist else if (xplaylist<>nil) then result:=xplaylist;
+
+   if      (xnav     <>nil) then result:=xnav.xlist
+   else if (xplaylist<>nil) then result:=xplaylist
+   else                          result:=nil;
+
    end;
 
    function xnavmask:string;
    begin
-   result:='';
-   if (xnav<>nil) then result:=xnav.omasklist else if (xplaylist<>nil) then result:=xplaylistmask;
+
+   if      (xnav     <>nil) then result:=xnav.omasklist
+   else if (xplaylist<>nil) then result:=xplaylistmask
+   else                          result:='';
+
    end;
+
 begin
 
 //defaults
@@ -1243,10 +1860,11 @@ xhostupdate           :=false;
 
 
 try
+
 //check class
-if (xxnav<>nil) and (xxnav is tbasicnav)             then xnav:=(xxnav as tbasicnav)                 else xnav:=nil;
-if (xxplaylist<>nil) and (xxplaylist is tbasicmenu)  then xplaylist:=(xxplaylist as tbasicmenu)      else xplaylist:=nil;
-if (xxjump<>nil) and (xxjump is tbasicjump)          then xjump:=(xxjump as tbasicjump)              else xjump:=nil;
+if (xxnav     <>nil) and (xxnav      is tbasicnav)   then xnav      :=(xxnav      as tbasicnav)  else xnav      :=nil;
+if (xxplaylist<>nil) and (xxplaylist is tbasicmenu)  then xplaylist :=(xxplaylist as tbasicmenu) else xplaylist :=nil;
+if (xxjump    <>nil) and (xxjump     is tbasicjump)  then xjump     :=(xxjump     as tbasicjump) else xjump     :=nil;
 
 //required
 if (xnav=nil) and (xplaylist=nil) then exit;
@@ -1260,8 +1878,9 @@ else                   dstyle:=0;//mm
 //check
 if (not xcanplay) or m_seeking then exit;
 
+
 //range
-xintroms:=frcmin32(xintroms,0);
+xintroms              :=frcmin32(xintroms,0);
 
 //init
 xlen                  :=frcrange32(m_len,0,low__aorb(max32,xintroms,xintroms>0));
@@ -1269,8 +1888,12 @@ xmode                 :=frcrange32(xmode,0,mmMax);//playback mode (once, repeat 
 xselectidle           :=(xidletime>=2000) and (not xmustplay);//list idleness detector - 21feb2022
 
 //file - manual list
-if xplaying and (not strmatch(xlastfilename,xnavvalue)) then xmustplay:=true;
+if xplaying and (not strmatch(xlastfilename,xnavvalue)) then
+   begin
 
+   xmustplay          :=true;
+
+   end;
 
 //stop - takes priority over play - 21feb2022
 if xmuststop then
@@ -1490,21 +2113,38 @@ end;
 
 function wav_setvol(x:longint):boolean;
 var
-   a:tint4;
-   woc:twaveoutcaps;
-begin
-result:=mm_inited;
+   a                  :tint4;
+   woc                :twaveoutcaps;
 
-try
+begin
+
+//defaults
+result                :=mm_inited;
+
 //check
 if not result then exit;
 
-//range
-a.wrds[0]:=frcrange32(frcrange32(x,0,100)*round(maxword/100),0,maxword);//left
-a.wrds[1]:=a.wrds[0];//right
+try
 
-//wave - required since we READ the volume from wave - 23mar2022
-if (win____waveoutgetdevcaps(wave_mapper,@woc,sizeof(woc))=MMSYSERR_NOERROR) and ((woc.dwSupport and WAVECAPS_VOLUME)=WAVECAPS_VOLUME) then win____waveOutSetVolume(wave_mapper,a.val);
+//set volume via MF sub-system
+if mm_haveMF then
+   begin
+
+   mf_setmasterVolume100( x );
+
+   end
+
+//fallback -> set volume via legacy sub-system
+else begin
+
+   a.wrds[0]          :=frcrange32(frcrange32(x,0,100)*round(maxword/100),0,maxword);//left
+   a.wrds[1]          :=a.wrds[0];//right
+
+   //wave - required since we READ the volume from wave - 23mar2022
+   if (win____waveoutgetdevcaps(wave_mapper,@woc,sizeof(woc))=MMSYSERR_NOERROR) and ((woc.dwSupport and WAVECAPS_VOLUME)=WAVECAPS_VOLUME) then win____waveOutSetVolume(wave_mapper,a.val);
+
+   end;
+
 except;end;
 end;
 
@@ -2117,6 +2757,7 @@ function mid_SafeDeviceIndexRange(const x:longint):longint;
 begin
 
 result:=frcrange32(x,low(mmsys_mid_deviceok),high(mmsys_mid_deviceok));
+
 if not mmsys_mid_AllowAllDevices then result:=frcmin32(result,mmsys_mid_midimapper);
 
 end;
@@ -2510,8 +3151,8 @@ begin
 result :=true;
 
 //get
-v      :=io__fromfilestr2( mid_itemfilename(xindex,false,true) );//load setings from device name, failing that, load from slot #0..N
-if (v='') then v:=io__fromfilestr2( mid_itemfilename(xindex,false,false) );
+v      :=io__fromfilestrb( mid_itemfilename(xindex,false,true) );//load setings from device name, failing that, load from slot #0..N
+if (v='') then v:=io__fromfilestrb( mid_itemfilename(xindex,false,false) );
 
 //set
 mid_setitemsettings( xindex, v );
@@ -2875,203 +3516,368 @@ if (strcopy1(result,2,1)<>':') then
 except;end;
 end;
 
-//.mm support ------------------------------------------------------------------
+
+//mm procs ---------------------------------------------------------------------
+
 function mm_canstop:boolean;
 begin
-result:=mm_inited and (mm_mm.canstop or mm_playing);
+
+if      mm_canMF  then result:=mm_me.canstop or mm_playing
+else if mm_canMCI then result:=mm_mm.canstop or mm_playing
+else                   result:=false;
+
 end;
 
 procedure mm_stop;
 begin
+
 if mm_inited then
    begin
-   mmsys_mm_lastpos:=mm_pos;
-   mm_mm.stop;
+
+   mmsys_mm_lastpos      :=mm_pos;
+
+   if (mmsys_me<>nil) then mmsys_me.stop;
+   if (mmsys_mm<>nil) then mmsys_mm.stop;
+
    end;
+   
 end;
 
 function mm_canplay:boolean;
 begin
-result:=mm_inited and (not mm_mm.playbusy);
+
+if      mm_canMF  then result:=(not mm_me.playbusy)
+else if mm_canMCI then result:=(not mm_mm.playbusy)
+else                   result:=mm_inited;
+
 end;
 
 function mm_play:boolean;
 begin
-if mm_inited and mm_canplay then
+
+if mm_canplay then
    begin
-   result:=mm_playfile(mmsys_mm_lastfilename);
-   mm_setpos(mmsys_mm_lastpos);
+
+   result             :=mm_playfile( mmsys_mm_lastfilename );
+
+   mm_setpos( mmsys_mm_lastpos );
+
    end
-else result:=false;
+
+else result           :=false;
+
 end;
 
-function mm_playfile(xfilename:string):boolean;
+function mm_playfile(const xfilename:string):boolean;
+label
+   skipend;
+
 var
-   e:string;
-begin
-result:=mm_inited and mm_mm.play(xfilename,e);
+   dcanMF             :boolean;
+   dcanMCI            :boolean;
+   e                  :string;
 
-case result of
-true:begin
-   mmsys_mm_lastfilename:=xfilename;
-   mmsys_mm_lastsize:=io__filesize64(xfilename);
-   mmsys_mm_lastlen:=mm_mm.len;
-   mmsys_mm_lastpos:=mm_mm.position;
+begin
+
+//defaults
+result                :=false;
+mm_canMCI             :=false;
+mm_canMF              :=false;
+
+//check
+if not mm_inited then exit;
+
+//get
+if not mm_canfilename( xfilename ,dcanMCI ,dcanMF ) then
+   begin
+
+   mm_stop;
+
+   goto skipend;
+
    end;
+
+//.play via MF
+if (not result) and mm_haveMF and dcanMF and mm_me.play(xfilename,e) then
+   begin
+
+   result             :=true;
+   mm_canMF           :=true;
+   mm_canMCI          :=false;
+   mmsys_mm_lastlen   :=mm_me.len;
+   mmsys_mm_lastpos   :=mm_me.position;
+
+   if (mmsys_mm<>nil) then mmsys_mm.stop;
+
+   end;
+
+//.play via MCI
+if (not result) and dcanMCI and mm_mm.play(xfilename,e) then
+   begin
+
+   result             :=true;
+   mm_canMF           :=false;
+   mm_canMCI          :=true;
+   mmsys_mm_lastlen   :=mm_mm.len;
+   mmsys_mm_lastpos   :=mm_mm.position;
+
+   if (mmsys_me<>nil) then mmsys_me.stop;
+
+   end;
+
+skipend:
+
+if result then
+   begin
+
+   mmsys_mm_lastfilename     :=xfilename;
+   mmsys_mm_lastsize         :=io__filesize64(xfilename);
+
+   end
+
 else begin
-   mmsys_mm_lastfilename:='';
-   mmsys_mm_lastsize:=0;
-   mmsys_mm_lastlen:=0;
-   mmsys_mm_lastpos:=0;
+
+   mmsys_mm_lastfilename        :='';
+   mmsys_mm_lastsize            :=0;
+   mmsys_mm_lastlen             :=0;
+   mmsys_mm_lastpos             :=0;
+
+   if (mmsys_me<>nil) then mmsys_me.stop;
+   if (mmsys_mm<>nil) then mmsys_mm.stop;
+
    end;
-end;//case
+
 end;
 
-function mm_bytes:comp;
+function mm_bytes:longint64;
 begin
-result:=mmsys_mm_lastsize;
+
+result                          :=mmsys_mm_lastsize;
+
 end;
 
 function mm_seeking:boolean;
 begin
-result:=mm_inited and (mm_mm.playbusy or mm_mm.positionbusy);
+
+if      mm_canMF  then result:=mm_me.playbusy or mm_me.positionbusy
+else if mm_canMCI then result:=mm_mm.playbusy or mm_mm.positionbusy
+else                   result:=false;
+
 end;
 
 function mm_canpertpos:boolean;//true=system supports percentage positioning, else not - 06mar2022
 begin
-result:=true;
+
+result                          :=true;
+
 end;
 
-function mm_pos:longint;
+function mm_pos:longint32;
 begin
+
 if mm_inited then
    begin
-   if mm_playing and (not mm_seeking) then result:=mm_mm.position else result:=frcrange32(mmsys_mm_lastpos,0,mm_len);//maintain position value even when playback has stopped - 20feb2022
+
+   if mm_playing and (not mm_seeking) then
+      begin
+
+      if      mm_canMF  then result:=mm_me.position
+      else if mm_canMCI then result:=mm_mm.position
+      else                   result:=0;
+
+      end
+
+   else begin
+
+      result                    :=frcrange32( mmsys_mm_lastpos ,0 ,mm_len );//maintain position value even when playback has stopped - 20feb2022
+
+      end;
+
    end
+
 else result:=0;
+
 end;
 
-function mm_setpos(x:longint):boolean;
+function mm_setpos(const x:longint32):boolean;
 begin
-result:=mm_inited;
+
+result                          :=mm_inited;
+
 if result then
    begin
-   mm_mm.position:=frcmin32(x,0);
-   mmsys_mm_lastpos:=frcmin32(x,0);
+
+   if      mm_canMF  then mm_me.position:=frcmin32(x,0)
+   else if mm_canMCI then mm_mm.position:=frcmin32(x,0);
+
+   mmsys_mm_lastpos             :=frcmin32(x,0);
+
    end;
+
 end;
 
 function mm_setpertpos(x:double):boolean;//06mar2022
 var
-   v:longint;
+   v                            :longint32;
+
 begin
-result:=mm_inited;
+
+result                          :=mm_inited;
+
 if result then
    begin
-   if (x<0) then x:=0 else if (x>100) then x:=100;
-   v:=frcrange32(round(mm_mm.len*x) div 100,0,frcmin32(mm_mm.len-1,0));
-   mm_mm.position:=frcmin32(v,0);
-   mmsys_mm_lastpos:=frcmin32(v,0);
+
+   //range
+   if      (x<  0) then x       :=0
+   else if (x>100) then x       :=100;
+
+
+   //get
+   if      mm_canMF  then v:=frcrange32(round(mm_me.len*x) div 100,0,frcmin32(mm_me.len-1,0))
+   else if mm_canMCI then v:=frcrange32(round(mm_mm.len*x) div 100,0,frcmin32(mm_mm.len-1,0))
+   else                   v:=0;
+
+   //set
+   if      mm_canMF  then mm_me.position:=frcmin32(v,0)
+   else if mm_canMCI then mm_mm.position:=frcmin32(v,0);
+
+   mmsys_mm_lastpos             :=frcmin32(v,0);
+
    end;
+
 end;
 
 function mm_len:longint;
 begin
-if mm_inited then result:=mmsys_mm_lastlen else result:=0;//maintain length value even when playback has stopped - 20feb2022
+
+if mm_inited then result        :=mmsys_mm_lastlen//maintain length value even when playback has stopped - 20feb2022
+else              result        :=0;
+
 end;
 
-function mm_deviceactive:boolean;//have access to midi device - 15apr2021
+function mm_deviceactive:boolean;
 begin
-result:=mm_inited and (mm_mm.handle<>0) and (mm_mm.state>=msHold);
+
+if      mm_canMF  then result:=(mm_me.handle<>0) and (mm_me.state>=msHold)
+else if mm_canMCI then result:=(mm_mm.state>=msHold)
+else                   result:=false;
+
 end;
 
 function mm_playing:boolean;
 begin
-result:=mm_inited and mm_mm.playing;
+
+if      mm_canMF  then result:=mm_me.playing
+else if mm_canMCI then result:=mm_mm.playing
+else                   result:=false;
+
 end;
 
 function mm_loop:boolean;
 begin
-result:=mm_inited and mm_mm.oloop;
+
+result      :=mm_inited or (mm_mm.oloop or mm_me.oloop);
+
 end;
 
-function mm_setloop(x:boolean):boolean;
+function mm_setloop(const x:boolean):boolean;
 begin
-result:=mm_inited;
-if result then mm_mm.oloop:=x;
+
+result                :=mm_inited;
+
+if result then
+   begin
+
+   mm_me.oloop        :=x;
+   mm_mm.oloop        :=x;
+
+   end;
+
 end;
 
 function mm_autostop:boolean;
 begin
-result:=mm_inited and mm_mm.oautostop;
+
+result      :=mm_inited or (mm_mm.oautostop or mm_me.oautostop);
+
 end;
 
-function mm_setautostop(x:boolean):boolean;
+function mm_setautostop(const x:boolean):boolean;
 begin
-result:=mm_inited;
-if result then mm_mm.oautostop:=x;
+
+result                          :=mm_inited;
+
+if result then
+   begin
+
+   mm_me.oautostop              :=x;
+   mm_mm.oautostop              :=x;
+
+   end;
+
 end;
 
 function mm_mode:tmmodes;
 begin
-if mm_inited then result:=mm_mm.mode else result:=mmNotReady;
+
+if      mm_canMF  then result:=mm_me.mode
+else if mm_canMCI then result:=mm_mm.mode
+else                   result:=mmNotReady;
+
 end;
 
 function mm_state:byte;
 begin
-if mm_inited then result:=mm_mm.state else result:=msFree;
+
+if      mm_canMF  then result:=mm_me.state
+else if mm_canMCI then result:=mm_mm.state
+else                   result:=msFree;
+
 end;
 
 function mm_midi:tbasicmidi;
 begin
-result:=mmsys_midi;
 
-try
-if zznil(result,4500) then
-   begin
-   mmsys_midi:=tbasicmidi.create;
-   result:=mmsys_midi;
-   end;
-except;end;
+if (mmsys_midi=nil) then mmsys_midi       :=tbasicmidi.create;
+
+result                                    :=mmsys_midi;
+
 end;
 
 function mm_chimes:tbasicchimes;
 begin
-result:=mmsys_chimes;
 
-try
-if zznil(result,4500) then
-   begin
-   mmsys_chimes:=tbasicchimes.create;
-   result:=mmsys_chimes;
-   end;
-except;end;
+if (mmsys_chimes=nil) then mmsys_chimes   :=tbasicchimes.create;
+
+result                                    :=mmsys_chimes;
+
 end;
 
 function mm_wave:taudiobasic;
 begin
-result:=mmsys_wave;
 
-try
-if zznil(result,4501) then
-   begin
-   mmsys_wave:=taudiobasic.create;
-   result:=mmsys_wave;
-   end;
-except;end;
+if (mmsys_wave=nil) then mmsys_wave       :=taudiobasic.create;
+
+result                                    :=mmsys_wave;
+
 end;
 
 function mm_mm:tmm;
 begin
-result:=mmsys_mm;
 
-try
-if zznil(result,4501) then
-   begin
-   mmsys_mm:=tmm.create;
-   result:=mmsys_mm;
-   end;
-except;end;
+if (mmsys_mm=nil) then mmsys_mm           :=tmm.create;
+
+result                                    :=mmsys_mm;
+
+end;
+
+function mm_me:tme;//21nov2026
+begin
+
+if (mmsys_me=nil) then mmsys_me           :=tme.create;
+
+result                                    :=mmsys_me;
+
 end;
 
 function low__getvol:longint;//0..100% - 29mar2021,07OCT2010
@@ -3137,11 +3943,12 @@ end;//case
 except;end;
 end;
 
-procedure low__setvol(x:longint);//0..100% - 29mar2021, 07OCT2010
+procedure low__setvol(const x:longint);//21nov2026: MF support, 0..100% - 29mar2021, 07OCT2010
 var
-   a:tint4;
-   woc:twaveoutcaps;
-   moc:tmidioutcaps;
+   a                  :tint4;
+   woc                :twaveoutcaps;
+   moc                :tmidioutcaps;
+   
 begin
 try
 
@@ -3157,13 +3964,25 @@ a.wrds[1]:=a.wrds[0];//right
 //wave
 if (win____waveoutgetdevcaps(wave_mapper,@woc,sizeof(woc))=MMSYSERR_NOERROR) and ((woc.dwSupport and WAVECAPS_VOLUME)=WAVECAPS_VOLUME) then
    begin
+
    win____waveOutSetVolume(wave_mapper,a.val);
+
    end;
 
+//MF volume
+if mm_canMF then
+   begin
+
+   mf_setmastervolume100( x  );
+
+   end;
+   
 //midi
 if (win____midioutgetdevcaps(mid_deviceindex-1,@moc,sizeof(moc))=MMSYSERR_NOERROR) and ((moc.dwSupport and MIDICAPS_VOLUME)=MIDICAPS_VOLUME) then
    begin
+
    win____midiOutSetVolume(mid_deviceindex-1,a.val);
+
    end;
 
 except;end;
@@ -4225,6 +5044,7 @@ end;
 
 
 //## tbasicmidi ################################################################
+
 procedure mid__timeusec__add(var xtimeuSEC:comp;xtempo,xtimediv,xmultipler:longint);//12dec2025, 22nov2024
 begin
 try;if (xtimediv<>0) and (xmultipler<>0) then xtimeuSEC:=xtimeuSEC + round64((xtempo/xtimediv)*xmultipler);except;end;
@@ -6455,7 +7275,7 @@ inherited create;
 if classnameis('tbasicchimes') then track__inc(satChimes,1);
 
 //need MM -> midi support to function
-need_mm;
+need_mm( true );
 
 //vars
 ivol           :=100;
@@ -9288,7 +10108,7 @@ end;
 
 //xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx//vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv
 //## taudiobasic ###############################################################
-function waveOutOpen(lphWaveOut:pointer3264; uDeviceID: uint32; lpFormat: PWaveFormatEx; dwCallback, dwInstance, dwFlags: dword32): MMRESULT;
+function waveOutOpen(lphWaveOut:pauto; uDeviceID: uint32; lpFormat: PWaveFormatEx; dwCallback, dwInstance, dwFlags: dword32): MMRESULT;
 begin
 result:=0;
 try
@@ -9297,7 +10117,7 @@ if (result=0) then track__inc(satWaveopen,1);
 except;end;
 end;
 
-function waveOutClose(hWaveOut:longint3264): MMRESULT;
+function waveOutClose(hWaveOut:iauto): MMRESULT;
 begin
 result:=0;
 try
@@ -9306,7 +10126,7 @@ if (result=0) then track__inc(satWaveopen,-1);
 except;end;
 end;
 
-function waveInOpen(lphWaveIn:pointer3264; uDeviceID: uint32; lpFormatEx: PWaveFormatEx; dwCallback, dwInstance, dwFlags: dword32): MMRESULT;
+function waveInOpen(lphWaveIn:pauto; uDeviceID: uint32; lpFormatEx: PWaveFormatEx; dwCallback, dwInstance, dwFlags: dword32): MMRESULT;
 begin
 result:=0;
 try
@@ -9315,7 +10135,7 @@ if (result=0) then track__inc(satWaveopen,1);
 except;end;
 end;
 
-function waveInClose(hWaveIn:longint3264): MMRESULT;
+function waveInClose(hWaveIn:iauto): MMRESULT;
 begin
 result:=0;
 try
@@ -10019,22 +10839,27 @@ end;
 
 
 //## tmm #######################################################################
+
 constructor tmm.create;
 begin//sate: 0=nil, 1=opened, 2=playing, 3=closing
 
 //self
 inherited create;
+
 if classnameis('tmm') then track__inc(satMM,1);
 
 //defaults
-itracknumber   :=1;
-itrackformat   :=false;//if true then media being played (eg CD) uses tracks to play it's data and must use different procs for this
-istate         :=msFree;
-ihandle        :=0;
-ideviceid      :=0;
-ifilename      :='';
-ivalid         :=false;
-inewposition   :=-1;
+itracknumber                    :=1;
+istate                          :=msFree;
+ideviceid                       :=0;
+ifilename                       :='';
+ivalid                          :=false;
+inewposition                    :=-1;
+itrackstart                     :=0;
+icda_mode                       :=false;
+
+low__cls( @iplayrec1 ,sizeof( iplayrec1 ) );
+low__cls( @iplayrec2 ,sizeof( iplayrec2 ) );
 
 //timer - fast
 low__timerset(self,_ontimer,50);//start timer
@@ -10051,361 +10876,1258 @@ low__timerdel(self,_ontimer);//disconnect our timer event from the system timer
 //stop
 stop;
 
-//handle
-if (ihandle<>0) then ihandle:=0;
-
 //self
 if classnameis('tmm') then track__inc(satMM,-1);
+
 inherited destroy;
 
 except;end;
 end;
 
+function tmm.mciSendCommand(const xdebugSlot:longint32;const mciId:MCIDEVICEID;const uMessage:uint32;const dwParam1,dwParam2:uauto):MCIERROR;
+begin
+
+result                          :=win____mciSendCommand( mciId ,uMessage ,dwParam1 ,dwParam2 );
+
+//debug status only: stdbstatus32( xdebugSlot ,result );
+
+end;
+
+function tmm.xstatusinit(var x:tmci_status_parms):boolean;
+begin
+
+result                          :=true;//pass-thru
+
+low__cls( @x ,sizeof(x) );
+
+end;
+
 function tmm.positionBUSY:boolean;//we are waiting for "inewposition" to be implemented - 23MAY2013
 begin
-result:=(inewposition>=0);
+
+result                          :=(inewposition>=0);
+
 end;
 
 procedure tmm._ontimer(sender:tobject);
 label
    skipend;
+
 var
-   genparm:tmci_generic_parms;
-   playparm:tmci_play_parms;
+   genparm                      :tmci_generic_parms;
+
 begin
 try
 
 //range
-if (istate=msFree) and (inewposition>=0) then inewposition:=-1;//automatic safe reset - 23MAY2013
+if (istate=msFree) and (inewposition>=0) then
+   begin
+
+   inewposition                 :=-1;//automatic safe reset - 23MAY2013
+
+   end;
+
 //.newposition
-if ivalid and (istate=msWorking) and (inewposition>=0) and (inewposition>=ilength) then inewposition:=frcmin32(ilength-1,-1);
+if ivalid and (istate=msWorking) and (inewposition>=0) and (inewposition>=ilength) then
+   begin
+
+   inewposition                 :=frcmin32(ilength-1,-1);
+
+   end;
+
 //.position
 if ivalid and (istate=msWorking) and (ilength>=0) and (inewposition>=0) then
    begin
-   //set
-   try
+
    //soft stop
    fillchar(genparm,sizeof(@genparm),#0);
-   genparm.dwCallback:=handle;
-   win____mciSendCommand(ideviceid,mci_stop,longint(mci_notify or mci_wait),longint(@genparm));
+
+   mciSendCommand( 0 ,ideviceid ,mci_stop ,uauto(mci_wait) ,uauto(@genparm) );
+
    //play - new position
-   fillchar(playparm,sizeof(playparm),#0);
-   playparm.dwCallback:=handle;
-   playparm.dwFrom:=itrackstart+frcrange32(frcmax32(inewposition,ilength-1),0,ilength);
-   win____mciSendCommand(ideviceid,mci_play,longint(mci_from or mci_notify),longint(@playparm));
-   except;end;
+   iplayrec2.dwFrom             :=itrackstart+frcrange32(frcmax32(inewposition,ilength-1),0,ilength);
+
+   mciSendCommand(1,ideviceid,mci_play,uauto(mci_from),uauto(@iplayrec2));
+
    //reset
-   inewposition:=-1;
+   inewposition                 :=-1;
+
    end;
+
 //stop/loop - 01MAY2011
 if (oLoop or oAutostop) and ivalid and (istate=msWorking) and (position>=len) then
    begin
-   if oLoop then inewposition:=0//start at the begining
+
+   if      oLoop     then inewposition    :=0//start at the begining
    else if oAutostop then stop;//stop playback
+
    end;
+
 skipend:
+
 except;end;
 end;
 
 function tmm.canplay:boolean;
 begin
-result:=(istate=msFree) or (istate=msWorking);
+
+result                          :=(istate=msFree) or (istate=msWorking);
+
 end;
 
 function tmm.getplaying:boolean;
 begin
-result:=(istate<>msFree);
+
+result                          :=(istate<>msFree);
+
 end;
 
 function tmm.play(x:string;var e:string):boolean;//reinforced, 12AUG2010
 label
    skipend;
+
 var
-   z:longint32;
-   s:currency;
-   statusparm:tmci_status_parms;
-   fflags:longint;
+   z                            :longint32;
+   s                            :currency;
+   statusparm                   :tmci_status_parms;
+   fflags                       :uauto;
 
-   function len:longint;
+   function len:longint32;
    begin
+
    //defaults
-   result:=0;
+   result                       :=0;
 
-   try
    //track ms
-   fflags:=mci_Wait or mci_status_Item or mci_track;
-   statusparm.dwItem:=mci_status_length;
-   statusParm.dwTrack:=longint(itracknumber);
-   win____mciSendCommand(ideviceid,mci_status,fflags,longint(@statusparm));
-   if (0=win____mciSendCommand(ideviceid,mci_status,fflags,longint(@statusparm))) then result:=frcmin32(statusparm.dwReturn,0);
-   except;end;
-   end;
-begin
-//defaults
-result:=false;
-e:=gecUnexpectedError;
-iplayBUSY:=true;
+   fflags                       :=mci_Wait or mci_status_Item or mci_track;
 
-try
+   xstatusinit( statusparm );
+
+   statusparm.dwItem            :=mci_status_length;
+   statusParm.dwTrack           :=longint(itracknumber);
+
+   mciSendCommand(2,ideviceid,mci_status,fflags,uauto(@statusparm));
+
+   if (0=mciSendCommand(3,ideviceid,mci_status,fflags,uauto(@statusparm))) then
+      begin
+
+      result                    :=frcmin32(statusparm.dwReturn,0);
+
+      end;
+
+   end;
+
+begin
+
+//defaults
+result                          :=false;
+e                               :=gecUnexpectedError;
+iplayBUSY                       :=true;
+
 //check
-if canplay then
-   begin
-   //.stop
-   stop;
-   //.init
-   istate:=msHold;
-   ivalid:=false;
-   end
-else exit;
-//process
-//.get
-iformat:='';//reset - 19MAY2013
-ifilename:=x;
+if not canplay then exit;
+
+//stop + hold
+stop;
+
+istate                          :=msHold;
+
+//get
+iformat                         :='';//reset - 19MAY2013
+ifilename                       :=x;
+
 if not io__fileexists(x) then
    begin
-   e:=gecFileNotFound;
+
+   e                            :=gecFileNotFound;
    goto skipend;
+
    end;
+
 //.open
 if not _open(e) then goto skipend;
-istate:=msQueued;
+
+istate                          :=msQueued;
+
 //.length
-s:=ms64+5000;
-z:=0;
+s                               :=ms64+5000;
+z                               :=0;
+
 while TRUE do
 begin
-z:=len;
-if (z>=1) then break
+
+z                               :=len;
+
+if      (z>=1  ) then break
 else if (ms64>s) then break
-end;
-ilength:=(z div 10)*10;//round down for CD's last track
+
+end;//while
+
+ilength                         :=(z div 10)*10;//round down for CD's last track
+
 if (ilength=0) then goto skipend;
+
 //.trackpos
-fflags:=mci_wait or mci_status_item or mci_track;
-statusparm.dwItem:=mci_status_position;
-statusparm.dwTrack:=longint(itracknumber);
-if (0=win____mciSendCommand(ideviceid,mci_status,fflags,longint(@statusparm))) then itrackstart:=frcmin32(statusparm.dwReturn,0) else itrackstart:=0;
+fflags                          :=mci_wait or mci_status_item or mci_track;
+
+xstatusinit( statusparm );
+
+statusparm.dwItem               :=mci_status_position;
+statusparm.dwTrack              :=longint32(itracknumber);
+
+if   (0=mciSendCommand(4,ideviceid,mci_status,fflags,uauto(@statusparm))) then itrackstart  :=frcmin32(statusparm.dwReturn,0)
+else                                                                           itrackstart  :=0;
+
 //.play
 if not _play(e) then goto skipend;
+
 //successful
-istate:=msWorking;
-ivalid:=true;
-result:=true;
+istate                          :=msWorking;
+ivalid                          :=true;
+result                          :=true;
+
 skipend:
-except;end;
-try
-inewposition:=-1;//reset
+
+//reset
+inewposition                    :=-1;
+
 if (not result) then stop;
-iplayBUSY:=false;
-except;end;
+
+iplayBUSY                       :=false;
+
 end;
 
 function tmm.canstop:boolean;
 begin
-result:=(istate<>msFree) and (not istoplock);
+
+result                          :=(istate<>msFree) and (not istoplock);
+
 end;
 
 procedure tmm.stop;
+var
+   xid                        :uint32;
+
 begin
-try
+
 //check
 if not canstop then exit;
-//process
-//.istoplock
-istoplock:=true;
-//.stop
-_stop;
-//.free
-ivalid:=false;
-istate:=msFree;
-//.event
-low__fireevent(self,onstop);//20feb2022
-except;end;
-try;istoplock:=false;except;end;
-end;
 
-procedure tmm._stop;
-var
-   genparm:tmci_generic_parms;
-begin
-try
-if (ideviceid<>0) then
+//lock
+istoplock                       :=true;
+
+//init
+ivalid                          :=false;
+istate                          :=msFree;
+xid                             :=ideviceid;
+ideviceid                       :=0;
+ilength                         :=0;
+inewposition                    :=-1;//not in use
+icda_mode                       :=false;
+
+//get
+if (xid<>0) then
    begin
+
    //#1 - soft stop - CDAudio
-   fillchar(genparm,sizeof(@genparm),#0);
-   genparm.dwCallback:=handle;
-   win____mciSendCommand(ideviceid,mci_stop,longint(mci_notify or mci_wait),longint(@genparm));
+   mciSendCommand(5,xid,mci_stop,uauto(mci_wait),0);
+
    //#2 - close for all others
-   genparm.dwCallback:=0;//handle;
-   win____mciSendCommand(ideviceid,mci_close,longint(mci_wait),longint(@genparm));
-   ideviceid:=0;
+   mciSendCommand(6,xid,mci_close,uauto(mci_wait),0);
+
    end;
-except;end;
-try
-ilength:=0;
-inewposition:=-1;//not in use
-except;end;
+
+//event
+low__fireevent(self,onstop);//20feb2022
+
+//unlock
+istoplock                       :=false;
+
 end;
 
 function tmm._open(var e:string):boolean;
 label
-   skipone,skipend;
+   skipend;
+   
 var
-   openparm:tmci_open_parms;
-   setparm:tmci_set_parms;
-   _tracknumber,ferror,fflags:longint;
-   ext:string;
+   openparm                     :tmci_open_parms;
+   setparm                      :tmci_set_parms;
+   xtrackformat                 :boolean;
+   xtracknumber                 :longint32;
+   fflags                       :uauto;
+
+   function derror(const v:longint32):boolean;
+   begin
+
+   result                       :=(v<>0);
+
+   if result then e             :=gecTaskFailed;
+
+   end;
+
 begin
+
 //defaults
-result:=false;
-e:=gecUnexpectedError;
-ext:='';
-_tracknumber:=1;
+result                          :=false;
+e                               :=gecUnexpectedError;
+xtracknumber                    :=1;
 
 //check
 if (istate<>msHold) then exit;
 
-try
-//process
-//.fill
-fillchar(openparm,sizeof(openparm),0);
-openparm.dwCallback:=0;
+//init
+low__cls( @openparm ,sizeof(openparm) );
+
+icda_mode                       :=strmatch( io__readfileext(ifilename,true) ,feCDA );
+
 //..Note: must convert "long filenames => short filename" since "MCI" can only handle ~125c filenames safely, after this they fail to open/play - 23FEB2008
 //..Also: "misc.shortfile" only works for existing filenames (short names accessed from disk system)
 if (ifilename<>'') then
    begin
+
    //.nn smart cache - 26feb2015
-   openparm.lpstrElementName:=pchar(io__shortfile(ifilename));
-   ext:=io__readfileext(ifilename,true);
+   openparm.lpstrElementName    :=pchar(io__shortfile(ifilename));
+
    //.device type
-   if (ext='CDA') then
+   if icda_mode then
       begin
-      openparm.lpstrDeviceType:=pchar('CDAudio');
-      _tracknumber:=strint32(copy(ifilename,low__len32(ifilename)-5,2));
+
+      openparm.lpstrDeviceType  :=pchar('CDAudio');
+      xtracknumber              :=strint32(strcopy1(ifilename,low__len32(ifilename)-5,2));
+
       end;
+
    end;
-itrackformat:=(string(openparm.lpstrDeviceType)<>'');
-itracknumber:=frcmin32(_tracknumber,1);
+
+xtrackformat                    :=(string(openparm.lpstrDeviceType)<>'');
+itracknumber                    :=frcmin32(xtracknumber,1);
+
 //..flags
-fflags:=mci_wait;
-if (ifilename<>'') then fflags:=fflags or mci_open_element;
-if itrackformat then fflags:=fflags or mci_open_type;//CDA => CDAudio
-//.set
-ferror:=win____mciSendCommand(0,mci_open,fflags,longint(@openparm));
-skipone:
-if (ferror<>0) then
-   begin
-   e:=gecTaskFailed;
-   goto skipend;
-   end;
-//successful
-ideviceid:=openparm.wdeviceid;
+fflags                          :=mci_wait;
+if (ifilename<>'') then fflags  :=fflags or mci_open_element;
+if xtrackformat    then fflags  :=fflags or mci_open_type;//CDA => CDAudio
+
+//set
+if derror( mciSendCommand(7,0,mci_open,fflags,uauto(@openparm)) ) then goto skipend;
+
+ideviceid                    :=openparm.wdeviceid;
+
 //time format - milliseconds
-fillchar(setparm,sizeof(setparm),#0);
-setparm.dwTimeFormat:=longint(0);
-win____mciSendCommand(ideviceid,mci_set,longint(mci_set_time_format or mci_wait),longint(@setparm));
+low__cls( @setparm ,sizeof(setparm) );
+
+setparm.dwTimeFormat            :=longint32(0);
+
+mciSendCommand(8,ideviceid,mci_set,uauto(mci_set_time_format or mci_wait),uauto(@setparm));
+
 //successful
-result:=true;
+result                          :=true;
+
 skipend:
-except;end;
+
 end;
 
 function tmm._play(var e:string):boolean;
 var
-   playparm:tmci_play_parms;
-   ferror:longint;
+   ferror                       :longint32;
+   
 begin
-//defaults
-result:=false;
-e:=gecUnexpectedError;
 
-try
+//defaults
+result                          :=false;
+e                               :=gecUnexpectedError;
+
 //check
 if (istate<>msQueued) then exit;
+
 //set
-//.ms
-fillchar(playparm,sizeof(playparm),#0);
-playparm.dwCallback:=handle;
+
 //Note: XP can't handle playing a short fast midi when "mci_from" flag is specified - a double ding ship's bell fails sometimes to play BOTH DONGS - 29SEP2010
 if (itrackstart>=1) then
    begin
-   playparm.dwFrom:=itrackstart;
-   ferror:=win____mciSendCommand(ideviceid,mci_play,longint(mci_from or mci_notify),longint(@playparm));
+
+   iplayrec1.dwFrom             :=itrackstart;
+   ferror                       :=mciSendCommand(9,ideviceid,mci_play,uauto(mci_from),uauto(@iplayrec1));
+
    end
-else ferror:=win____mciSendCommand(ideviceid,mci_play,longint(mci_notify),longint(@playparm));
+
+else ferror                     :=mciSendCommand(10,ideviceid,mci_play,0,uauto(@iplayrec1));
 
 //return result
-result:=(ferror=0);
-except;end;
-end;
+result                          :=(ferror=0);
 
-function tmm.gethandle:hauto;
-begin
-if (ihandle=0) then ihandle:=app__wproc.window;//system message handler - shared
-result:=ihandle;
 end;
 
 function tmm.getmode:tmmodes;
 var
-   statusparm:tmci_status_parms;
-   ferror,fflags:longint;
+   statusparm                   :tmci_status_parms;
+   ferror                       :longint32;
+   fflags                       :uauto;
+
 begin
+
 if ivalid then
    begin
-   fflags:=mci_wait or mci_status_item;
-   statusparm.dwItem:=mci_status_mode;
-   try;ferror:=win____mciSendCommand(ideviceid,mci_status,fflags,longint(@statusparm));except;end;
-   result:=tmmodes(statusparm.dwReturn-524);//MCI Mode #s are 524+enum
+
+   fflags                       :=mci_wait or mci_status_item;
+
+   xstatusinit( statusparm );
+
+   statusparm.dwItem            :=mci_status_mode;
+   ferror                       :=mciSendCommand(11,ideviceid,mci_status,fflags,uauto(@statusparm));
+   result                       :=tmmodes(statusparm.dwReturn-524);//MCI Mode #s are 524+enum
+
    end
-else result:=mmNotReady;
+
+else result                     :=mmNotReady;
+
 end;
 
-function tmm.getposition:longint;
+function tmm.getposition:longint32;
 var
-   statusparm:tmci_status_parms;
-   ferror,fflags:longint;
+   statusparm                   :tmci_status_parms;
+   ferror                       :longint32;
+   fflags                       :uauto;
+
 begin
+
 if ivalid then
    begin
-   ferror:=0;
-   fflags:=mci_wait or mci_status_item;
-   statusparm.dwItem:=mci_status_position;
-   try;ferror:=win____mciSendCommand(ideviceid,mci_status,fflags,longint(@statusparm));except;end;
-   if (ferror=0) then result:=frcmin32(statusparm.dwReturn,0) else result:=0;//04JUL2010
+
+   ferror                       :=0;
+   fflags                       :=mci_wait or mci_status_item;
+
+   xstatusinit( statusparm );
+
+   statusparm.dwItem            :=mci_status_position;
+   ferror                       :=mciSendCommand(12,ideviceid,mci_status,fflags,uauto(@statusparm));
+
+   if (ferror=0) then result    :=frcmin32(statusparm.dwReturn,0)
+   else               result    :=0;//04JUL2010
 
    //adjust for track
-   result:=frcrange32(result-itrackstart,0,ilength);
+   result                       :=frcrange32(result-itrackstart,0,ilength);
+
    end
 else result:=0;
+
 end;
 
 procedure tmm.setposition(x:longint);
 begin
-if (x>=0) then inewposition:=x;
+
+if (x>=0) then inewposition     :=x;
+
 end;
 
 function tmm.getpertpos:double;
 begin
-if ivalid then result:=low__makepertD0(position,len) else result:=0;
+
+if ivalid then result           :=low__makepertD0(position,len) else result:=0;
+
 end;
 
 procedure tmm.setnewpertpos(x:double);
 begin
+
 //range
-if (x<0) then x:=0 else if (x>100) then x:=100;
+if      (x<0  ) then x:=0
+else if (x>100) then x:=100;
+
 //get
-inewpertpos:=x;
+inewpertpos           :=x;
+
 end;
 
 procedure tmm.onmessage(m:msg_message;w:msg_wparam;l:msg_lparam);
 begin
-case m of
-mm_mcinotify:begin
-   case msg_w32(w) of
-   mci_notify_aborted,mci_notify_successful,mci_notify_failure:;
-   end;
-   end;
+
+//nil
+
 end;
+
+
+//## tme #######################################################################
+
+constructor tme.create;
+begin//sate: 0=nil, 1=opened, 2=playing, 3=closing
+
+//self
+inherited create;
+
+if classnameis('tmm') then track__inc(satMM,1);
+
+//defaults
+imfMode                         :=0;
+imfAttr                         :=nil;
+imfCallback                     :=nil;
+imfFactory                      :=nil;
+imfEngine                       :=nil;
+
+itracknumber                    :=1;
+istate                          :=msFree;
+ihandle                         :=0;
+ifilename                       :='';
+ivalid                          :=false;
+inewposition                    :=-1;
+itrackstart                     :=0;
+
+//timer - fast
+low__timerset(self,_ontimer,50);//start timer
+
+end;
+
+destructor tme.destroy;
+begin
+try
+
+//timer
+low__timerdel(self,_ontimer);//disconnect our timer event from the system timer
+
+//stop
+stop;
+
+//handle
+if (ihandle<>0) then ihandle    :=0;
+
+//mf
+mf__stop;
+
+//self
+if classnameis('tmm') then track__inc(satMM,-1);
+
+inherited destroy;
+
+except;end;
+end;
+
+function tme.positionBUSY:boolean;//we are waiting for "inewposition" to be implemented - 23MAY2013
+begin
+
+result                          :=(inewposition>=0);
+
+end;
+
+procedure tme._ontimer(sender:tobject);
+label
+   skipend;
+
+var
+   dvalid                       :boolean;
+begin
+try
+
+//init
+dvalid                          :=ivalid and api__ok;
+
+//range
+if (istate=msFree) and (inewposition>=0) then
+   begin
+
+   inewposition                 :=-1;//automatic safe reset - 23MAY2013
+
+   end;
+
+//.newposition
+if dvalid and (istate=msWorking) and (inewposition>=0) and (inewposition>=ilength) then
+   begin
+
+   inewposition                 :=frcmin32(ilength-1,-1);
+
+   end;
+
+//.position
+if dvalid and (istate=msWorking) and (ilength>=0) and (inewposition>=0) then
+   begin
+
+   //soft stop
+   imfEngine.pause;
+
+   //play - new position
+   imfEngine.setcurrenttime(ms__tosec(  frcrange32( frcmax32(inewposition,pred(ilength)) ,0 ,ilength )  ));
+
+   imfEngine.play;
+
+   //reset
+   inewposition                 :=-1;
+
+   end;
+
+//stop/loop - 01MAY2011
+if (oLoop or oAutostop) and dvalid and (istate=msWorking) and (position>=len) then
+   begin
+
+   if      oLoop     then inewposition    :=0//start at the begining
+   else if oAutostop then stop;//stop playback
+
+   end;
+
+skipend:
+
+except;end;
+end;
+
+function tme.canplay:boolean;
+begin
+
+result                          :=(istate=msFree) or (istate=msWorking);
+
+end;
+
+function tme.getplaying:boolean;
+begin
+
+result                          :=(istate<>msFree);
+
+end;
+
+function tme.play(x:string;var e:string):boolean;//reinforced, 12AUG2010
+label
+   skipend;
+
+var
+   xref64                       :longint64;
+   xref642                      :longint64;
+
+begin
+
+//defaults
+result                          :=false;
+e                               :=gecUnexpectedError;
+iplayBUSY                       :=true;
+
+//check
+if canplay then
+   begin
+
+   //.stop
+   stop;
+
+   //.init
+   istate                       :=msHold;
+   ivalid                       :=false;
+
+   end
+
+else exit;
+
+//get
+iformat                         :='';//reset - 19MAY2013
+ifilename                       :=x;
+
+if not io__fileexists(x) then
+   begin
+
+   e                            :=gecFileNotFound;
+   goto skipend;
+
+   end;
+
+//open
+if not api__open( ifilename ,e ) then goto skipend;
+
+//length
+istate                          :=msQueued;
+
+//wait for media to load -> get ilength
+xref64                          :=add64( ms64 ,5000  );
+xref642                         :=add64( ms64 ,20000 );
+ilength                         :=0;
+
+while TRUE do
+begin
+
+if not api__ok then break;
+
+if (imfEngine.getreadystate>=1) and (not math__nanORinfinite( imfEngine.getduration )) then
+   begin
+
+   //.duration is not a number/infinite when engine media is not ready/live stream??
+   ilength                      :=ms__fromsec( imfEngine.getduration );
+
+   break;
+
+   end
+
+else if imfEngine.IsSeeking then
+   begin
+
+   if (ms64>xref642) then break;//longer time out for seeking
+
+   end
+
+else if (ms64>xref64 ) then break;//time out
+
+end;//while
+
+if (ilength<=0) then goto skipend;
+
+
+mf_setmastervolume100( wav_vol );
+
+//.play
+if not api__play(e) then goto skipend;
+
+//successful
+istate                          :=msWorking;
+ivalid                          :=true;
+result                          :=true;
+
+skipend:
+
+//reset
+inewposition                    :=-1;
+
+if (not result) then stop;
+
+iplayBUSY                       :=false;
+
+end;
+
+function tme.canstop:boolean;
+begin
+
+result                          :=(istate<>msFree) and (not istoplock);
+
+end;
+
+procedure tme.stop;
+begin
+
+//check
+if not canstop then exit;
+
+//get
+istoplock                       :=true;
+
+api__stop;
+
+ilength                         :=0;
+inewposition                    :=-1;//not in use
+ivalid                          :=false;
+istate                          :=msFree;
+
+//.event
+low__fireevent(self,onstop);//20feb2022
+
+istoplock                       :=false;
+
+end;
+
+function tme.gethandle:hauto;
+begin
+
+if (ihandle=0) then ihandle     :=app__wproc.window;//system message handler - shared
+
+result                          :=ihandle;
+
+end;
+
+function tme.getmode:tmmodes;
+begin
+
+result                          :=mmNotReady;
+
+end;
+
+function tme.getposition:longint;
+begin
+
+if api__ok then result          :=ms__fromsec( imfEngine.getcurrenttime )
+else            result          :=0;
+
+end;
+
+procedure tme.setposition(x:longint);
+begin
+
+if (x>=0) then inewposition     :=x;
+
+end;
+
+function tme.getpertpos:double;
+begin
+
+if ivalid then result           :=low__makepertD0(position,len)
+else           result           :=0;
+
+end;
+
+procedure tme.setnewpertpos(x:double);
+begin
+
+//range
+if      (x<0  ) then x:=0
+else if (x>100) then x:=100;
+
+//get
+inewpertpos           :=x;
+
+end;
+
+procedure tme.onmessage(m:msg_message;w:msg_wparam;l:msg_lparam);
+begin
+
+//nil
+
+end;
+
+function tme.api__ok:boolean;
+begin
+
+result                          :=(imfMode=1) and (imfEngine<>nil);
+
+end;
+
+procedure tme.api__stop;
+var
+   genparm                      :tmci_generic_parms;
+
+begin
+
+if api__ok then
+   begin
+
+   imfEngine.pause;
+
+   imfEngine.setcurrenttime( 0.0 );
+
+   mf__stop;
+
+   end;
+
+end;
+
+function tme.api__open(const xfilename:string;var e:string):boolean;
+begin
+
+//defaults
+result                          :=false;
+e                               :=gecTaskfailed;
+
+//check
+if (istate<>msHold) then exit;
+
+//mf.start
+if not mf__start then exit;
+
+//get
+result                          :=api__ok and (s_ok = imfEngine.setsource(  com__makebstr( xfilename )  ));
+
+end;
+
+function tme.api__play(var e:string):boolean;
+begin
+
+//defaults
+result                          :=false;
+e                               :=gecUnexpectedError;
+
+//check
+if (istate<>msQueued) then exit;
+
+//set
+if api__ok then
+   begin
+
+   result                       :=(s_ok = imfEngine.play);
+
+   end;
+
+end;
+
+function tme.mf__start:boolean;
+label
+   skipend;
+
+   function dfailed:boolean;
+   begin
+
+   result                       :=true;//pass-thru;
+   imfMode                      :=2;
+
+   end;
+
+begin
+
+if (imfMode=0) then
+   begin
+
+   //assume OK
+   imfMode                      :=1;
+
+   //start MF -> else fallback to legacy (disables this entire control)
+   if (s_ok<>win2____MFStartup( MF_VERSION, MFSTARTUP_FULL )) and dfailed then goto skipend;
+
+   //setup MF  -> else fallback to legace
+   if (s_ok<>win2____MFCreateAttributes( imfAttr ,1 ))        and dfailed then goto skipend;
+
+   if (imfCallback=nil) then
+      begin
+
+      imfCallback               :=tmediaenginecallback.create( handle, wm_onmessage_me );
+
+      end;
+
+   //.sync volume with app volume
+   imfAttr.Setuint32( MF_MEDIA_ENGINE_AUDIO_CATEGORY ,uint32(AudioCategory_Media) );
+
+   if (s_ok<>imfAttr.setunknown( MF_MEDIA_ENGINE_CALLBACK, imfCallback)) and dfailed then goto skipend;
+
+   if (s_ok<>win____CoCreateInstance(CLSID_MFMediaEngineClassFactory, nil, CLSCTX_INPROC_SERVER, IID_IMFMediaEngineClassFactory, imfFactory )) and dfailed then goto skipend;
+
+   if (s_ok<>imfFactory.createinstance(MF_MEDIA_ENGINE_AUDIOONLY, imfAttr, imfEngine )) and dfailed then goto skipend;
+
+
+   end;
+
+skipend:
+
+result                          :=(imfMode = 1);
+
+end;
+
+procedure tme.mf__stop;
+begin
+
+if  (imfMode<>0) then
+    begin
+
+    imfMode                     :=0;
+
+    if (imfEngine<>nil) then imfEngine.shutdown;
+
+    imfEngine                   :=nil;//invokes "iunknown._release" for each
+    imfFactory                  :=nil;
+    imfAttr                     :=nil;
+
+    win2____MFShutdown;
+
+    end;
+
+end;
+
+function  tme.ms__fromsec(const xseconds:double):longint32;
+begin
+
+if (xseconds<0)                    then result      :=0
+else if (xseconds>max_seconds32)   then result      :=round( max_seconds32 * 1000 )
+else                                    result      :=round( xseconds      * 1000 );
+
+end;
+
+function  tme.ms__tosec(const xms:longint32):double;
+begin
+
+if      (xms<0)          then result      :=0
+else if (xms>max32)      then result      :=max32 / 1000
+else                          result      :=xms  / 1000;
+
+end;
+
+
+//## TMediaEngineCallback#######################################################
+
+constructor TMediaEngineCallback.Create(ANotifyWnd: HWND; AMsgID: UINT32);
+begin
+
+inherited Create;
+
+FNotifyWnd            :=ANotifyWnd;
+FMsgID                :=AMsgID;
+
+end;
+
+function TMediaEngineCallback.EventNotify(event: DWORD32; param1: uauto; param2: DWORD32): HRESULT; stdcall;
+begin
+
+result                :=s_ok;
+
+// Use PostMessage to forward to app message loop -> media engine uses a background thread for processing
+if (FNotifyWnd <> 0) then win____PostMessage(FNotifyWnd, FMsgID, msg_wparam(event), msg_lparam(param1));
+
+end;
+
+function mm_meterVals(var l,r:single):boolean;
+var
+   Enumerator         :IMMDeviceEnumerator;
+   Device             :IMMDevice;
+   SessionMgr2        :IAudioSessionManager2;
+   SessionEnum        :IAudioSessionEnumerator;
+   SessionCtrl        :IAudioSessionControl;
+   SessionCtrl2       :IAudioSessionControl2;
+   Count              :longint32;
+   i                  :longint32;
+   Pid                :longint32;
+   MyPid              :longint32;
+   pcount             :longint32;
+   xmeter             :IAudioMeterInformation;
+   vlist              :array[0..1] of single;
+
+   procedure xfindPeak;
+   var
+      xcount          :longint32;
+      xok             :boolean;
+   begin
+
+   //defaults
+   xok                :=false;
+
+   //stero
+   if hresult__succeeded(xmeter.GetMeteringChannelCount(xcount)) and (xcount>=1)         and
+      hresult__succeeded(xmeter.GetChannelsPeakValues(frcmax32(xcount,2), @vlist[0]))    then
+      begin
+
+      case xcount of
+
+      1:begin
+
+         if (vlist[0]>l) then l :=vlist[0];
+         if (vlist[0]>r) then r :=vlist[0];
+
+         end;
+
+      2:begin
+
+         if (vlist[0]>l) then l :=vlist[0];
+         if (vlist[1]>r) then r :=vlist[1];
+
+         end;
+
+      end;//case
+
+      result                    :=true;
+      xok                       :=true;
+
+      end;
+
+   //mono
+   if (not xok) and hresult__succeeded(xmeter.GetPeakValue(vlist[0])) then
+      begin
+
+      if (vlist[0]>l) then l    :=vlist[0];
+      if (vlist[0]>r) then r    :=vlist[0];
+
+      result               :=true;
+
+      end;
+
+   end;
+   
+begin
+
+//defaults
+result                :=false;
+mypid                 :=win____GetCurrentProcessId;
+pcount                :=0;
+xmeter                :=nil;
+l                     :=0;
+r                     :=0;
+
+// 1. Create the MMDeviceEnumerator
+if hresult__failed(win____CoCreateInstance(CLSID_MMDeviceEnumerator, nil, CLSCTX_ALL, IID_IMMDeviceEnumerator, Enumerator)) then exit;
+
+// 2. Get the default playback endpoint
+if hresult__failed(Enumerator.GetDefaultAudioEndpoint(eRender, eMultimedia, Device)) then exit;
+
+// 3. Activate IAudioSessionManager2 on the device
+if hresult__failed(Device.Activate(IID_IAudioSessionManager2, CLSCTX_ALL, nil, SessionMgr2)) then exit;
+
+// 4. Enumerate all active audio sessions
+if hresult__failed(SessionMgr2.GetSessionEnumerator(SessionEnum)) then exit;
+if hresult__failed(SessionEnum.GetCount(Count))                   then exit;
+
+// 5. find the session belonging to our Process ID
+
+for i:=0 to pred(count) do
+begin
+
+SessionCtrl           :=nil;
+
+if hresult__succeeded(SessionEnum.GetSession(i, SessionCtrl)) and (SessionCtrl <> nil)     and
+   hresult__succeeded(SessionCtrl.QueryInterface(IID_IAudioSessionControl2, SessionCtrl2)) and
+   hresult__succeeded(SessionCtrl2.GetProcessId(Pid)) and (Pid = MyPid)                    and
+   hresult__succeeded(SessionCtrl2.QueryInterface(IID_IAudioMeterInformation, xmeter)) then// 6. Query IAudioMeterInformation from app session
+   begin
+
+   xfindPeak;
+
+   if (l>=1) and (r>=1) then break;
+
+   end;
+
+end;//i
+
+end;
+
+function mm_findMeterList(out x:array of IAudioMeterInformation):boolean;
+var
+   Enumerator         :IMMDeviceEnumerator;
+   Device             :IMMDevice;
+   SessionMgr2        :IAudioSessionManager2;
+   SessionEnum        :IAudioSessionEnumerator;
+   SessionCtrl        :IAudioSessionControl;
+   SessionCtrl2       :IAudioSessionControl2;
+   Count              :longint32;
+   p                  :longint32;
+   Pid                :longint32;
+   MyPid              :longint32;
+   dcount             :longint32;
+
+begin
+
+//defaults
+result                :=false;
+mypid                 :=win____GetCurrentProcessId;
+dcount                :=0;
+
+//clear
+for p:=0 to high(x) do
+begin
+
+x[p]:=nil;
+
+end;
+
+//get --------------------------------------------------------------------------
+
+// 1. Create the MMDeviceEnumerator
+if hresult__failed(win____CoCreateInstance(CLSID_MMDeviceEnumerator, nil, CLSCTX_ALL, IID_IMMDeviceEnumerator, Enumerator)) then exit;
+
+// 2. Get the default playback endpoint
+if hresult__failed(Enumerator.GetDefaultAudioEndpoint(eRender, eMultimedia, Device)) then exit;
+
+// 3. Activate IAudioSessionManager2 on the device
+if hresult__failed(Device.Activate(IID_IAudioSessionManager2, CLSCTX_ALL, nil, SessionMgr2)) then exit;
+
+// 4. Enumerate all active audio sessions
+if hresult__failed(SessionMgr2.GetSessionEnumerator(SessionEnum)) then exit;
+if hresult__failed(SessionEnum.GetCount(Count))                   then exit;
+
+// 5. find the session belonging to our Process ID
+
+for p:=0 to pred(count) do
+begin
+
+SessionCtrl           :=nil;
+
+if hresult__succeeded(SessionEnum.GetSession(p, SessionCtrl)) and (SessionCtrl <> nil)     and
+   hresult__succeeded(SessionCtrl.QueryInterface(IID_IAudioSessionControl2, SessionCtrl2)) and
+   hresult__succeeded(SessionCtrl2.GetProcessId(Pid)) and (Pid = MyPid)                    and
+   hresult__succeeded(SessionCtrl2.QueryInterface(IID_IAudioMeterInformation, x[dcount])) then// 6. Query IAudioMeterInformation from app session
+   begin
+
+   //x[dcount]          :=xmeter;
+
+   inc(dcount);
+
+   if (dcount>=high(x)) then break;
+
+   end;
+
+end;//i
+
+end;
+
+function mm_meterValsFAST(var l,r:single):boolean;
+label
+   redo;
+   
+var
+   Count              :longint32;
+   p                  :longint32;
+   xonce              :boolean;
+
+   function xfindPeak(m:IAudioMeterInformation):boolean;
+   var
+      vlist           :TSingleArray;
+      xcount          :longint32;
+
+   begin
+
+   //defaults
+   result             :=false;
+
+   //check
+   if (m=nil) then exit;
+
+   //stero
+   if hresult__succeeded(m.GetMeteringChannelCount(xcount)) and (xcount>=1)                       and
+      hresult__succeeded(m.GetChannelsPeakValues( frcmax32(xcount,succ(high(vlist))), @vlist[0])) then
+      begin
+
+      case xcount of
+
+      1:begin
+
+         if (vlist[0]>l) then l :=vlist[0];
+         if (vlist[0]>r) then r :=vlist[0];
+
+         end;
+
+      2:begin
+
+         if (vlist[0]>l) then l :=vlist[0];
+         if (vlist[1]>r) then r :=vlist[1];
+
+         end;
+
+      end;//case
+
+      result                    :=true;
+
+      end;
+
+   //mono
+   if (m<>nil) and (not result) and hresult__succeeded(m.GetPeakValue(vlist[0])) then
+      begin
+
+      if (vlist[0]>l) then l    :=vlist[0];
+      if (vlist[0]>r) then r    :=vlist[0];
+
+      result               :=true;
+
+      end;
+
+   end;
+
+begin
+
+//defaults
+result                :=false;
+l                     :=0;
+r                     :=0;
+xonce                 :=false;
+
+//get
+redo:
+
+for p:=0 to high(mm_meterList) do
+begin
+
+if xfindPeak( mm_meterList[p] ) then
+   begin
+
+   result             :=true;
+
+   if (l>=1) and (r>=1) then break;
+
+   end;
+
+end;//p
+
+//set
+if (not result) and (not xonce) then
+   begin
+
+   xonce              :=true;
+
+   mm_findMeterList( mm_meterList );
+
+   goto redo;
+
+   end;
+
 end;
 
 end.
+

@@ -24,7 +24,8 @@ uses
   gosszip,
   gossfast,
   gossteps,
-  gosstext;
+  gosstext,
+  gossdoc;
   { you can add units after this }
 
 
